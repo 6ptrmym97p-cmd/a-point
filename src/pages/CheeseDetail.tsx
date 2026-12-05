@@ -1,4 +1,5 @@
-import { Pencil, Plus, Utensils } from 'lucide-react';
+import { Pencil, Plus, Send, Utensils } from 'lucide-react';
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { tastingAge, useCheese } from '../db/queries';
 import type { Purchase, Shop, Tasting } from '../db/types';
@@ -6,6 +7,7 @@ import { ageOn, formatStatedAge } from '../lib/age';
 import { average, formatDate, formatEuro, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
 import { PhotoGallery } from '../ui/PhotoGallery';
+import { StinkertjeSheet } from '../ui/StinkertjeSheet';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
@@ -16,6 +18,7 @@ export default function CheeseDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const data = useCheese(id);
+  const [sharing, setSharing] = useState(false);
 
   if (data === undefined) return null;
   const s = data?.summary;
@@ -44,9 +47,14 @@ export default function CheeseDetail() {
         </IconButton>
       }
       footer={
-        <Button className="flex-1" onClick={() => navigate(`/kaas/${cheese.id}/proef`)}>
-          Proef deze kaas
-        </Button>
+        <>
+          <Button variant="secondary" aria-label="Stuur een stinkertje" onClick={() => setSharing(true)}>
+            <Send size={20} /> Stinkertje
+          </Button>
+          <Button className="flex-1" onClick={() => navigate(`/kaas/${cheese.id}/proef`)}>
+            Proef
+          </Button>
+        </>
       }
     >
       <div className="flex gap-4">
@@ -141,6 +149,8 @@ export default function CheeseDetail() {
           <p className="whitespace-pre-line text-crust">{cheese.notes}</p>
         </Section>
       )}
+
+      {sharing && <StinkertjeSheet cheese={cheese} rating={s.avgRating} onClose={() => setSharing(false)} />}
     </Page>
   );
 }

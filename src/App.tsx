@@ -8,6 +8,7 @@ import QuickAdd from './pages/QuickAdd';
 import { ShopDetail, ShopForm, ShopList } from './pages/Shops';
 import Settings from './pages/Settings';
 import Stats from './pages/Stats';
+import StinkertjeReceive from './pages/StinkertjeReceive';
 import Wishlist from './pages/Wishlist';
 import TastingForm from './pages/TastingForm';
 
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/verlanglijst" element={<Wishlist />} />
         <Route path="/statistiek" element={<Stats />} />
         <Route path="/instellingen" element={<Settings />} />
+        <Route path="/stinkertje" element={<StinkertjeReceive />} />
         <Route path="*" element={<Board />} />
       </Routes>
     </>
