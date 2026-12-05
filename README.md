@@ -58,6 +58,7 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 
 - **Kaasplank**: raster met foto, sterren en leeftijd; zoeken (ook op batchcode) en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
 - **Ontdekken**: blader door 935 kazen, ruim de helft met foto, zonder iets toe te voegen; zet ze op je verlanglijst of tik op *Gekocht*.
+- **Kaasstress** ("Waar heb ik zin in?"): kies stap voor stap (hard of zacht, korst, dier, smaak uit je eigen proefnotities, land, streek, nieuw of bekend, AOP) en zie na elke keuze hoeveel kazen er overblijven. Vragen die niets meer onderscheiden worden overgeslagen. Logica en tests in `src/lib/mood.ts`.
 - **Snel toevoegen** (de rode ＋): naam met autocomplete, batchcode, foto, kaasboer, leeftijd met een slider (1 week tot 5 jaar), rauw of gepasteuriseerd en wat je betaalde. Eén scherm, Opslaan in de duimzone.
 - **Batchcode-geheugen**: typ je een code die je eerder invoerde, dan stelt de app die kaas en productiedatum voor. Een gedeelde database met codes van anderen vraagt een server; die komt later.
 - **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst).

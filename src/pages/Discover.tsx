@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ChevronRight, Heart, Plus, Search } from 'lucide-react';
+import { Check, ChevronRight, Heart, Plus, Search, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
@@ -57,6 +57,20 @@ export function DiscoverList() {
   if (!data) return null;
   return (
     <>
+      <button
+        type="button"
+        onClick={() => navigate('/zin')}
+        className="mb-4 flex w-full items-center gap-3 rounded-card bg-crust px-4 py-4 text-left text-paper transition active:scale-[0.99]"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-wax">
+          <Sparkles size={22} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-serif text-[21px] leading-tight">Kaasstress?</span>
+          <span className="block text-[14px] text-paper/75">Waar heb je zin in? Kies tot je kaas overblijft</span>
+        </span>
+        <ChevronRight size={20} className="text-paper/75" />
+      </button>
       <div className="relative">
         <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
         <Input
