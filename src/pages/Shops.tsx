@@ -1,11 +1,11 @@
-import { ChevronRight, MapPin, Pencil, Plus, Store } from 'lucide-react';
+import { ChevronRight, Heart, MapPin, Pencil, Plus, Store } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { create, db, save, softDelete } from '../db/db';
 import { type Board, useBoard } from '../db/queries';
 import type { Shop } from '../db/types';
 import { average, formatDate, formatEuro, formatRating } from '../lib/format';
-import { Button, Field, IconButton, Input, Textarea } from '../ui/controls';
+import { Button, Chip, Field, IconButton, Input, Textarea } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
@@ -38,12 +38,12 @@ export function ShopList() {
         />
       ) : (
         <div className="space-y-3">
-          {board.shops.map((shop) => {
+          {[...board.shops].sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite)).map((shop) => {
             const { bought, avg } = shopStats(board, shop.id);
             return (
               <Card key={shop.id} className="flex items-center gap-4 p-4" onClick={() => navigate(`/kaasboer/${shop.id}`)}>
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-curd-soft text-rind">
-                  <Store size={22} />
+                <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-curd-soft text-rind'}`}>
+                  {shop.favorite ? <Heart size={22} fill="currentColor" /> : <Store size={22} />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-serif text-lg text-crust">{shop.name}</div>
@@ -81,9 +81,14 @@ export function ShopDetail() {
       back
       title={shop.name}
       actions={
-        <IconButton label="Bewerken" onClick={() => navigate(`/kaasboer/${shop.id}/bewerken`)}>
-          <Pencil size={20} />
-        </IconButton>
+        <>
+          <IconButton label={shop.favorite ? 'Geen favoriet meer' : 'Favoriet'} onClick={() => save(db.shops, { ...shop, favorite: !shop.favorite || undefined })}>
+            <Heart size={22} className={shop.favorite ? 'text-wax' : ''} fill={shop.favorite ? 'currentColor' : 'none'} />
+          </IconButton>
+          <IconButton label="Bewerken" onClick={() => navigate(`/kaasboer/${shop.id}/bewerken`)}>
+            <Pencil size={20} />
+          </IconButton>
+        </>
       }
     >
       {shop.place && (
@@ -116,7 +121,7 @@ export function ShopDetail() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-medium text-crust">{s.cheese.name}</div>
                     <div className="truncate text-sm text-muted">
-                      {[formatDate(p.date), p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`].filter(Boolean).join(' · ')}
+                      {[formatDate(p.date), p.pricePaid && formatEuro(p.pricePaid), p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`].filter(Boolean).join(' · ')}
                     </div>
                   </div>
                   {r !== undefined ? <Stars value={r} size={14} showNumber /> : <span className="text-sm text-muted">nog niet geproefd</span>}
@@ -132,9 +137,10 @@ export function ShopDetail() {
 
 export function ShopForm() {
   const { id } = useParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
   const [original, setOriginal] = useState<Shop>();
-  const [draft, setDraft] = useState<Pick<Shop, 'name' | 'place' | 'note'>>({ name: '' });
+  const [draft, setDraft] = useState<Pick<Shop, 'name' | 'place' | 'note' | 'favorite'>>({ name: '', favorite: params.has('favoriet') || undefined });
 
   useEffect(() => {
     if (!id) return;
@@ -176,8 +182,13 @@ export function ShopForm() {
           <Input value={draft.place ?? ''} onChange={(e) => setDraft({ ...draft, place: e.target.value || undefined })} placeholder="bv. Utrecht, markt op zaterdag" />
         </Field>
         <Field label="Notitie">
-          <Textarea value={draft.note ?? ''} onChange={(e) => setDraft({ ...draft, note: e.target.value || undefined })} placeholder="Openingstijden, specialiteiten, wie je daar helpt…" />
+          <Textarea value={draft.note ?? ''} onChange={(e) => setDraft({ ...draft, note: e.target.value || undefined })} placeholder="Wat is er lekker of leuk? Specialiteiten, openingstijden…" />
         </Field>
+        <Chip selected={!!draft.favorite} onClick={() => setDraft({ ...draft, favorite: !draft.favorite || undefined })}>
+          <span className="inline-flex items-center gap-1.5">
+            <Heart size={16} fill={draft.favorite ? 'currentColor' : 'none'} /> Favoriete kaasboer
+          </span>
+        </Chip>
       </div>
       {original && (
         <Section>

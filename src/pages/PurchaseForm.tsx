@@ -71,6 +71,17 @@ export default function PurchaseForm() {
 
       <Section>
         <div className="space-y-4">
+          <Field label="Betaald in totaal (€)">
+            <Input
+              type="number"
+              inputMode="decimal"
+              step="0.01"
+              min={0}
+              value={draft.pricePaid ?? ''}
+              onChange={(e) => set('pricePaid', e.target.value ? Number(e.target.value.replace(',', '.')) : undefined)}
+              placeholder="bv. 8,40"
+            />
+          </Field>
           <Field label="Prijs per kg (€)">
             <Input
               type="number"
@@ -85,7 +96,7 @@ export default function PurchaseForm() {
           <Field label="Seizoen of melkperiode">
             <Input value={draft.milkPeriod ?? ''} onChange={(e) => set('milkPeriod', e.target.value || undefined)} placeholder="bv. zomermelk, alpage" />
           </Field>
-          <Field label="Kaasmerkcode" hint="Staat op het kaasmerk van boerenkaas.">
+          <Field label="Batchcode / kaasmerk" hint="De code op het etiket, of het kaasmerk van boerenkaas.">
             <Input value={draft.kaasmerkCode ?? ''} onChange={(e) => set('kaasmerkCode', e.target.value || undefined)} autoCapitalize="characters" />
           </Field>
           {decoded && decoded.date !== draft.productionDate && (

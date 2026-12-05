@@ -41,6 +41,8 @@ export interface Purchase extends Base {
   date: DateStr;
   shopId?: Id;
   pricePerKg?: number;
+  /** Wat je in totaal voor dit stuk betaalde. */
+  pricePaid?: number;
   statedAge?: StatedAge;
   productionDate?: DateStr;
   milkPeriod?: string;
@@ -72,6 +74,8 @@ export interface Shop extends Base {
   name: string;
   place?: string;
   note?: string;
+  /** Een kaasboer die je lekker of leuk vindt. */
+  favorite?: boolean;
 }
 
 export interface WishItem extends Base {

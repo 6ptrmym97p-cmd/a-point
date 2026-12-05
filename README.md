@@ -56,12 +56,14 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 
 ## Wat zit erin
 
-- **Kaasplank**: raster met foto, sterren en leeftijd; zoeken en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
-- **Snel toevoegen** (de rode ＋): naam met autocomplete, foto, kaasboer, leeftijd met snelknoppen. Eén scherm, Opslaan in de duimzone.
+- **Kaasplank**: raster met foto, sterren en leeftijd; zoeken (ook op batchcode) en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
+- **Ontdekken**: blader door 935 kazen zonder iets toe te voegen; zet ze op je verlanglijst of tik op *Gekocht*.
+- **Snel toevoegen** (de rode ＋): naam met autocomplete, batchcode, foto, kaasboer, leeftijd met een slider (1 week tot 5 jaar), rauw of gepasteuriseerd en wat je betaalde. Eén scherm, Opslaan in de duimzone.
+- **Batchcode-geheugen**: typ je een code die je eerder invoerde, dan stelt de app die kaas en productiedatum voor. Een gedeelde database met codes van anderen vraagt een server; die komt later.
 - **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst).
 - **Proefmoment**: halve sterren, smaakprofiel-schuiven, smaaknoten in groepen, textuur, waarbij, met wie.
 - **Leeftijd bij het eten**: exact (productiedatum) of afgeleid (opgegeven leeftijd + dagen sinds aankoop). Bij Goudse kaas en boerenkaas zie je ook de rijpingsklasse.
-- **Kaasboeren**, **Verlanglijst**, **Jouw smaak** (statistieken en top 10).
+- **Kaasboeren** (met favorieten), **Verlanglijst**, **Jouw smaak** (statistieken, favoriete kaasboeren en top 10).
 - **Stinkertje**: stuur iemand een kaastip met jouw score en notitie. Alles zit in de link, dus er is geen server nodig. De ontvanger zet de kaas met één tik op de eigen verlanglijst.
 - **Back-up**: export en import als JSON, inclusief foto's. Importeren voegt samen (de nieuwste versie wint) en wist niets.
 
@@ -70,7 +72,8 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 | Wat | Waar |
 |---|---|
 | Grenzen van de rijpingsklassen | `src/config/ripeness.ts` (de gangbare grenzen; nog niet tegen de officiële tekst gecontroleerd) |
-| Startcatalogus (151 kazen) | `src/data/catalog.json`. Velden die niet zeker zijn, zijn weggelaten. |
+| Catalogus, handmatig (151 kazen) | `src/data/catalog.json`. Velden die niet zeker zijn, zijn weggelaten. |
+| Catalogus uit Wikidata (784 kazen, CC0) | `src/data/catalog-wikidata.json`. Verversen met `scripts/update-wikidata-catalog.sh`. Industriële kaas, smeerkaas en merknamen zijn eruit gefilterd. |
 | Smaaknoten, textuur, waarbij | `src/lib/labels.ts` |
 | Kleuren en typografie | `@theme` in `src/index.css`. Componenten gebruiken alleen die tokens. |
 | Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |

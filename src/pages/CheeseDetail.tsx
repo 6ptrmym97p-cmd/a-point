@@ -37,6 +37,7 @@ export default function CheeseDetail() {
     value: average(tastings.map((t) => t.profile?.[a.key]).filter((v): v is number => v !== undefined)),
   })).filter((a) => a.value !== undefined);
   const tagCounts = countTags(tastings);
+  const textures = countTags(tastings.map((t) => ({ ...t, tags: t.texture ? [t.texture] : [] })));
 
   return (
     <Page
@@ -72,6 +73,7 @@ export default function CheeseDetail() {
         {cheese.milkTreatment && <Pill tone={cheese.milkTreatment === 'rauw' ? 'herb' : 'curd'}>{treatmentLabel(cheese.milkTreatment)}</Pill>}
         {cheese.pdo && <Pill tone="wax">AOP</Pill>}
         {cheese.affineur && <Pill tone="line">Affineur: {cheese.affineur}</Pill>}
+        {textures[0] && <Pill tone="line">Textuur: {textures[0][0]}</Pill>}
       </div>
 
       <Card className="mt-5 flex items-center gap-4 p-4">
@@ -157,7 +159,7 @@ export default function CheeseDetail() {
 
 function PurchaseCard({ p, shop, gouda, onClick }: { p: Purchase; shop?: Shop; gouda?: boolean; onClick: () => void }) {
   const stated = p.productionDate ? `gemaakt op ${formatDate(p.productionDate)}` : p.statedAge ? `opgegeven ${formatStatedAge(p.statedAge)}` : undefined;
-  const details = [stated, p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`, p.milkPeriod, p.kaasmerkCode && `kaasmerk ${p.kaasmerkCode}`].filter(Boolean).join(' · ');
+  const details = [stated, p.pricePaid && `betaald ${formatEuro(p.pricePaid)}`, p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`, p.milkPeriod, p.kaasmerkCode && `batch ${p.kaasmerkCode}`].filter(Boolean).join(' · ');
   return (
     <Card className="p-4" onClick={onClick}>
       <div className="flex items-center justify-between gap-3">

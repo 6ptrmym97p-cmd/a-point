@@ -1,13 +1,17 @@
 import { X } from 'lucide-react';
-import { useState } from 'react';
+import { History } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { create, db, save } from '../db/db';
-import type { Cheese } from '../db/types';
-import { addToUserCatalog, fromCatalog, type Suggestion } from '../lib/catalog';
-import { today } from '../lib/format';
+import type { Cheese, MilkTreatment } from '../db/types';
+import { addToUserCatalog, fromCatalog, loadCatalog, type Suggestion } from '../lib/catalog';
+import { lookupBatch, type BatchMatch } from '../lib/batch';
+import { formatStatedAge } from '../lib/age';
+import { formatDate, today } from '../lib/format';
 import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
-import { Button, Field, IconButton, Input } from '../ui/controls';
+import { Button, Chip, ChipSelect, Field, IconButton, Input } from '../ui/controls';
+import { MILK_TREATMENTS } from '../lib/labels';
 import { Page, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
 import { PhotoInput } from '../ui/PhotoInput';
@@ -25,13 +29,53 @@ export default function QuickAdd() {
   const [age, setAge] = useState<AgeValue>({});
   const [photo, setPhoto] = useState<Compressed>();
   const photoUrl = useObjectUrl(photo?.blob);
+  const [treatment, setTreatment] = useState<MilkTreatment>();
+  const [price, setPrice] = useState('');
+  const [perKg, setPerKg] = useState(false);
+  const [batch, setBatch] = useState('');
+  const [match, setMatch] = useState<BatchMatch>();
+  const [ageKey, setAgeKey] = useState(0);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const id = params.get('catalogus');
+    if (!id) return;
+    loadCatalog().then((all) => {
+      const entry = all.find((e) => e.id === id);
+      if (entry) pick({ kind: 'catalog', entry, own: id.startsWith('u:') });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    let current = true;
+    lookupBatch(batch).then((m) => current && setMatch(m));
+    return () => {
+      current = false;
+    };
+  }, [batch]);
+
+  function priceFields() {
+    const n = Number(price.replace(',', '.'));
+    if (!price.trim() || !(n > 0)) return {};
+    return perKg ? { pricePerKg: n } : { pricePaid: n };
+  }
+
+  function applyMatch(m: BatchMatch) {
+    if (m.cheese) pick({ kind: 'cheese', cheese: m.cheese });
+    if (m.productionDate || m.statedAge) {
+      setAge({ productionDate: m.productionDate, statedAge: m.productionDate ? undefined : m.statedAge });
+      setAgeKey((k) => k + 1);
+    }
+    setMatch(undefined);
+  }
 
   function pick(s: Suggestion) {
     setPicked(s);
     if (s.kind === 'cheese') {
       setName(s.cheese.name);
       setMaker(s.cheese.maker ?? '');
+      setTreatment(s.cheese.milkTreatment);
     } else {
       setName(s.entry.name);
     }
@@ -43,6 +87,16 @@ export default function QuickAdd() {
   }
 
   async function findOrCreateCheese(): Promise<Cheese> {
+    const c = await findOrCreateCheeseBase();
+    if (treatment && treatment !== c.milkTreatment) {
+      const next = { ...c, milkTreatment: treatment };
+      await save(db.cheeses, next);
+      return next;
+    }
+    return c;
+  }
+
+  async function findOrCreateCheeseBase(): Promise<Cheese> {
     if (picked?.kind === 'cheese') {
       const c = picked.cheese;
       if (maker.trim() && maker.trim() !== c.maker) {
@@ -71,6 +125,8 @@ export default function QuickAdd() {
         shopId: await resolveShop(shopId, newShop),
         statedAge: age.statedAge?.value ? age.statedAge : undefined,
         productionDate: age.productionDate,
+        kaasmerkCode: batch.trim() || undefined,
+        ...priceFields(),
       });
       if (photo) await addPhoto(cheese.id, 'kaas', photo);
       navigate(`/kaas/${cheese.id}`, { replace: true });
@@ -93,6 +149,34 @@ export default function QuickAdd() {
       {name.trim() && !picked && <p className="mt-2 text-sm text-muted">Nieuwe kaas: hij komt ook in je eigen catalogus.</p>}
       {picked?.kind === 'cheese' && <p className="mt-2 text-sm text-muted">Ligt al op je plank: dit wordt een nieuwe aankoop.</p>}
 
+      <Section>
+        <Field label="Batchcode / kaasmerk (optioneel)">
+          <Input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder="Code op etiket of kaasmerk" autoCapitalize="characters" autoCorrect="off" />
+        </Field>
+        {match && (
+          <button
+            type="button"
+            onClick={() => applyMatch(match)}
+            className="mt-2 flex w-full items-center gap-3 rounded-card border border-herb/30 bg-herb/10 p-3 text-left active:scale-[0.99]"
+          >
+            <History size={22} className="shrink-0 text-herb" />
+            <span className="flex-1 text-[15px] text-crust">
+              Bekende code ({match.source}):{' '}
+              <span className="font-semibold">
+                {[
+                  match.cheese?.name,
+                  match.productionDate && `gemaakt ${formatDate(match.productionDate)}`,
+                  match.statedAge && `nu ± ${formatStatedAge(match.statedAge)}`,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
+            </span>
+            <span className="text-sm font-semibold text-herb">Neem over</span>
+          </button>
+        )}
+      </Section>
+
       <Section title="Foto">
         {photoUrl ? (
           <div className="relative">
@@ -111,7 +195,34 @@ export default function QuickAdd() {
       </Section>
 
       <Section title="Leeftijd">
-        <AgeInput value={age} onChange={setAge} />
+        <AgeInput key={ageKey} value={age} onChange={setAge} />
+      </Section>
+
+      <Section title="Melk">
+        <ChipSelect options={MILK_TREATMENTS} value={treatment} onChange={setTreatment} />
+      </Section>
+
+      <Section title="Betaald">
+        <div className="flex items-center gap-2">
+          <div className="w-32 shrink-0">
+          <Input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="0.01"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+            placeholder="€ 0,00"
+            aria-label="Prijs"
+          />
+          </div>
+          <Chip selected={!perKg} onClick={() => setPerKg(false)}>
+            totaal
+          </Chip>
+          <Chip selected={perKg} onClick={() => setPerKg(true)}>
+            per kg
+          </Chip>
+        </div>
       </Section>
 
       <Section>

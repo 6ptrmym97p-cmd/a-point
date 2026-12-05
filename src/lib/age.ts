@@ -74,3 +74,20 @@ export const AGE_GROUPS: { key: string; label: string; maxDays: number }[] = [
 export function ageGroup(days: number): string {
   return AGE_GROUPS.find((g) => days < g.maxDays)!.key;
 }
+
+/** Stappen voor de leeftijdsslider: per week tot 12 weken, per maand tot 2 jaar, daarna grover tot 5 jaar. */
+export const AGE_STOPS: StatedAge[] = [
+  ...Array.from({ length: 12 }, (_, i) => ({ value: i + 1, unit: 'weken' as const })),
+  ...Array.from({ length: 22 }, (_, i) => ({ value: i + 3, unit: 'maanden' as const })),
+  ...[27, 30, 33, 36, 42, 48, 54, 60].map((value) => ({ value, unit: 'maanden' as const })),
+];
+
+/** Index van de stap die het dichtst bij deze leeftijd ligt. */
+export function nearestStop(a: StatedAge): number {
+  const days = toDays(a);
+  let best = 0;
+  AGE_STOPS.forEach((s, i) => {
+    if (Math.abs(toDays(s) - days) < Math.abs(toDays(AGE_STOPS[best]) - days)) best = i;
+  });
+  return best;
+}

@@ -1,4 +1,4 @@
-import { ChartColumn } from 'lucide-react';
+import { ChartColumn, Heart, Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { tastingAge, useBoard } from '../db/queries';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
@@ -48,6 +48,7 @@ export default function Stats() {
           text="Leg proefmomenten vast, dan zie je hier welke kazen, leeftijden en kaasboeren jij het lekkerst vindt."
           action={<Button onClick={() => navigate('/')}>Naar je kaasplank</Button>}
         />
+        <FavoriteShops board={board} />
       </Page>
     );
 
@@ -101,6 +102,8 @@ export default function Stats() {
         </Section>
       )}
 
+      <FavoriteShops board={board} />
+
       <Section title="Top 10">
         <div className="space-y-2">
           {top.map((s, i) => (
@@ -129,6 +132,44 @@ export default function Stats() {
         </Section>
       )}
     </Page>
+  );
+}
+
+function FavoriteShops({ board }: { board: NonNullable<ReturnType<typeof useBoard>> }) {
+  const navigate = useNavigate();
+  const favs = board.shops.filter((s) => s.favorite);
+  return (
+    <Section
+      title="Favoriete kaasboeren"
+      action={
+        <Button variant="ghost" size="sm" onClick={() => navigate('/kaasboer/nieuw?favoriet')}>
+          <Plus size={16} /> Toevoegen
+        </Button>
+      }
+    >
+      {favs.length === 0 ? (
+        <p className="text-muted">Tik op het hartje bij een kaasboer die je lekker of leuk vindt.</p>
+      ) : (
+        <div className="space-y-2">
+          {favs.map((shop) => {
+            const ratings = board.summaries.flatMap((s) =>
+              s.tastings.filter((t) => s.purchases.some((p) => p.id === t.purchaseId && p.shopId === shop.id)).map((t) => t.rating),
+            );
+            const avg = average(ratings);
+            return (
+              <Card key={shop.id} className="flex items-center gap-3 p-3" onClick={() => navigate(`/kaasboer/${shop.id}`)}>
+                <Heart size={20} className="shrink-0 text-wax" fill="currentColor" />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-medium text-crust">{shop.name}</div>
+                  {(shop.place || shop.note) && <div className="truncate text-sm text-muted">{shop.place ?? shop.note}</div>}
+                </div>
+                {avg !== undefined && <span className="font-semibold text-crust tabular-nums">★ {formatRating(avg)}</span>}
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </Section>
   );
 }
 

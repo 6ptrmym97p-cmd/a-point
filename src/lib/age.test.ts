@@ -103,3 +103,20 @@ describe('ageGroup', () => {
     expect(ageGroup(1000)).toBe('gt24');
   });
 });
+
+describe('AGE_STOPS', () => {
+  it('loopt op van 1 week tot 5 jaar zonder dubbele stappen', async () => {
+    const { AGE_STOPS } = await import('./age');
+    const days = AGE_STOPS.map(toDays);
+    expect(AGE_STOPS[0]).toEqual({ value: 1, unit: 'weken' });
+    expect(AGE_STOPS.at(-1)).toEqual({ value: 60, unit: 'maanden' });
+    days.slice(1).forEach((d, i) => expect(d).toBeGreaterThan(days[i]));
+  });
+  it('vindt de dichtstbijzijnde stap', async () => {
+    const { AGE_STOPS, nearestStop } = await import('./age');
+    expect(AGE_STOPS[nearestStop({ value: 18, unit: 'maanden' })]).toEqual({ value: 18, unit: 'maanden' });
+    expect(AGE_STOPS[nearestStop({ value: 6, unit: 'weken' })]).toEqual({ value: 6, unit: 'weken' });
+    expect(AGE_STOPS[nearestStop({ value: 2, unit: 'jaren' })]).toEqual({ value: 24, unit: 'maanden' });
+    expect(AGE_STOPS[nearestStop({ value: 10, unit: 'jaren' })]).toEqual({ value: 60, unit: 'maanden' });
+  });
+});

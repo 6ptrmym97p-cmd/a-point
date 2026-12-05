@@ -46,6 +46,7 @@ body {
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 /* iOS Safari zoomt in bij invoervelden kleiner dan 16px. */
