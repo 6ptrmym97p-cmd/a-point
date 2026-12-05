@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { create, db, deleteCheese, save } from '../db/db';
 import type { Cheese } from '../db/types';
+import { syncUserCatalog } from '../lib/catalog';
 import { MILK_ANIMALS, MILK_TREATMENTS, STYLES } from '../lib/labels';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
@@ -32,7 +33,9 @@ export default function CheeseForm() {
   async function submit() {
     const clean = { ...draft, name: draft.name.trim() };
     if (original) {
-      await save(db.cheeses, { ...original, ...clean } as Cheese);
+      const next = { ...original, ...clean } as Cheese;
+      await save(db.cheeses, next);
+      await syncUserCatalog(next);
       navigate(-1);
     } else {
       const c = await create(db.cheeses, clean);

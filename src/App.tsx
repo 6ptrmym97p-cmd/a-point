@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Board from './pages/Board';
 import CheeseDetail from './pages/CheeseDetail';
 import CheeseForm from './pages/CheeseForm';
+import QuickAdd from './pages/QuickAdd';
 import TastingForm from './pages/TastingForm';
 import { EmptyState, Page } from './ui/layout';
 
@@ -29,7 +30,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Board />} />
-        <Route path="/nieuw" element={<CheeseForm />} />
+        <Route path="/nieuw" element={<QuickAdd />} />
         <Route path="/kaas/:id" element={<CheeseDetail />} />
         <Route path="/kaas/:id/bewerken" element={<CheeseForm />} />
         <Route path="/kaas/:cheeseId/proef" element={<TastingForm />} />
