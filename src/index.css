@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens: één bron voor kleur, type en vorm. Gebruik in componenten alleen deze namen. */
+@theme {
+  --color-cream: #f6efe0;
+  --color-paper: #fffbf2;
+  --color-curd: #f0dca2;
+  --color-curd-soft: #f8eed0;
+  --color-rind: #9a6a35;
+  --color-crust: #4a3322;
+  --color-ink: #2a1f16;
+  --color-muted: #7d6c59;
+  --color-line: #e8dcc4;
+  --color-wax: #b3372a;
+  --color-wax-dark: #922b20;
+  --color-herb: #5e6e33;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pb-nav {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+@utility bottom-nav {
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+html,
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* iOS Safari zoomt in bij invoervelden kleiner dan 16px. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-wax);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

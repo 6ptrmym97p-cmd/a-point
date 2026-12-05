@@ -1,0 +1,140 @@
+import { Pencil, Utensils } from 'lucide-react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useCheese } from '../db/queries';
+import type { Tasting } from '../db/types';
+import { average, formatDate } from '../lib/format';
+import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
+import { Button, IconButton, ProfileBar } from '../ui/controls';
+import { CheeseThumb } from '../ui/CheeseThumb';
+import { Card, EmptyState, Page, Pill, Section } from '../ui/layout';
+import { Stars } from '../ui/Stars';
+
+export default function CheeseDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const data = useCheese(id);
+
+  if (data === undefined) return null;
+  const s = data?.summary;
+  if (!s)
+    return (
+      <Page back title="Kaas">
+        <EmptyState icon={<Utensils />} title="Niet gevonden" text="Deze kaas bestaat niet (meer)." />
+      </Page>
+    );
+
+  const { cheese, tastings } = s;
+  const origin = [cheese.region, cheese.country].filter(Boolean).join(', ');
+  const profile = PROFILE_AXES.map((a) => ({
+    ...a,
+    value: average(tastings.map((t) => t.profile?.[a.key]).filter((v): v is number => v !== undefined)),
+  })).filter((a) => a.value !== undefined);
+  const tagCounts = countTags(tastings);
+
+  return (
+    <Page
+      back
+      actions={
+        <IconButton label="Bewerken" onClick={() => navigate(`/kaas/${cheese.id}/bewerken`)}>
+          <Pencil size={20} />
+        </IconButton>
+      }
+      footer={
+        <Button className="flex-1" onClick={() => navigate(`/kaas/${cheese.id}/proef`)}>
+          Proef deze kaas
+        </Button>
+      }
+    >
+      <div className="flex gap-4">
+        <CheeseThumb cheese={cheese} className="h-28 w-28 shrink-0 rounded-card text-[1.4rem]" />
+        <div className="min-w-0 flex-1 pt-1">
+          <h1 className="font-serif text-[28px] leading-tight text-crust">{cheese.name}</h1>
+          {cheese.maker && <p className="mt-1 text-[15px] text-crust">{cheese.maker}</p>}
+          {origin && <p className="text-[15px] text-muted">{origin}</p>}
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {cheese.style && <Pill>{styleLabel(cheese.style)}</Pill>}
+        {cheese.milkAnimal && <Pill>{milkLabel(cheese.milkAnimal)}</Pill>}
+        {cheese.milkTreatment && <Pill tone={cheese.milkTreatment === 'rauw' ? 'herb' : 'curd'}>{treatmentLabel(cheese.milkTreatment)}</Pill>}
+        {cheese.pdo && <Pill tone="wax">AOP</Pill>}
+        {cheese.affineur && <Pill tone="line">Affineur: {cheese.affineur}</Pill>}
+      </div>
+
+      <Card className="mt-5 flex items-center gap-4 p-4">
+        <div className="font-serif text-5xl text-crust tabular-nums">
+          {s.avgRating ? s.avgRating.toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : '–'}
+        </div>
+        <div>
+          <Stars value={s.avgRating ?? 0} size={22} />
+          <div className="mt-1 text-sm text-muted">
+            {tastings.length === 0 ? 'Nog niet geproefd' : `${tastings.length} ${tastings.length === 1 ? 'proefmoment' : 'proefmomenten'}`}
+          </div>
+        </div>
+      </Card>
+
+      {profile.length > 0 && (
+        <Section title="Smaakprofiel">
+          <Card className="space-y-4 p-4">
+            {profile.map((a) => (
+              <ProfileBar key={a.key} left={a.left} right={a.right} value={a.value!} />
+            ))}
+          </Card>
+        </Section>
+      )}
+
+      {tagCounts.length > 0 && (
+        <Section title="Smaaknoten">
+          <div className="flex flex-wrap gap-2">
+            {tagCounts.map(([tag, n]) => (
+              <span key={tag} className="rounded-full border border-line bg-paper px-3 py-1.5 text-[15px] text-crust">
+                {tag}
+                {n > 1 && <span className="ml-1 text-muted">×{n}</span>}
+              </span>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <Section title="Proefmomenten">
+        {tastings.length === 0 ? (
+          <p className="text-muted">Proef hem en geef hem sterren.</p>
+        ) : (
+          <div className="space-y-3">
+            {tastings.map((t) => (
+              <TastingCard key={t.id} t={t} onClick={() => navigate(`/proef/${t.id}`)} />
+            ))}
+          </div>
+        )}
+      </Section>
+
+      {cheese.notes && (
+        <Section title="Notitie">
+          <p className="whitespace-pre-line text-crust">{cheese.notes}</p>
+        </Section>
+      )}
+    </Page>
+  );
+}
+
+function TastingCard({ t, onClick }: { t: Tasting; onClick: () => void }) {
+  const extras = [t.texture, ...t.pairing, t.company && `met ${t.company}`].filter(Boolean).join(' · ');
+  return (
+    <Card className="p-4" onClick={onClick}>
+      <div className="flex items-center justify-between">
+        <Stars value={t.rating} showNumber />
+        <span className="text-sm text-muted">{formatDate(t.date)}</span>
+      </div>
+      {t.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{t.tags.join(', ')}</p>}
+      {extras && <p className="mt-1 text-sm text-muted">{extras}</p>}
+      {t.notes && <p className="mt-2 text-[15px] italic text-crust">“{t.notes}”</p>}
+    </Card>
+  );
+}
+
+function countTags(tastings: Tasting[]): [string, number][] {
+  const m = new Map<string, number>();
+  for (const t of tastings) for (const tag of t.tags) m.set(tag, (m.get(tag) ?? 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
