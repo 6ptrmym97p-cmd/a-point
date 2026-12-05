@@ -1,12 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowUpRight, ChevronRight, MapPin, Plus, Search, Store } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Heart, MapPin, Plus, Search, Store } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { alive, db } from '../db/db';
 import { loadBoard } from '../db/queries';
-import type { Maker } from '../db/types';
+import type { CatalogEntry, Maker, Shop } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
+import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { average, formatRating, normalize } from '../lib/format';
+import { catalogRank } from '../lib/rank';
 import { cheesesOfMaker, KIND_LABEL, makerById, makerOfCheese, makerOfEntry, makerPlace, MAKERS } from '../lib/makers';
 import { CatalogTile } from '../ui/CatalogTile';
 import { SuggestLink } from '../ui/Community';
@@ -18,32 +20,45 @@ import { LoadOnScroll } from '../ui/LoadOnScroll';
 
 const PAGE = 60;
 
-/** Per maker: hoeveel kazen de catalogus kent en wat jij van zijn kazen vond. */
+/** Per maker: zijn kazen in de catalogus en wat jij van zijn kazen vond. */
 function useMakerStats() {
   return useLiveQuery(async () => {
-    const [catalog, board] = await Promise.all([loadCatalog(), loadBoard()]);
-    const count = new Map<string, number>();
+    const [catalog, board, wishes] = await Promise.all([loadCatalog(), loadBoard(), db.wishlist.toArray()]);
+    const byMaker = new Map<string, CatalogEntry[]>();
     for (const e of catalog) {
       const m = makerOfEntry(e);
-      if (m) count.set(m.id, (count.get(m.id) ?? 0) + 1);
+      if (m) byMaker.set(m.id, [...(byMaker.get(m.id) ?? []), e]);
     }
     const ratings = new Map<string, number[]>();
     for (const s of board.summaries) {
       const m = makerOfCheese(s.cheese);
       if (m) ratings.set(m.id, [...(ratings.get(m.id) ?? []), ...s.tastings.map((t) => t.rating)]);
     }
-    return { catalog, board, count, ratings };
+    const onBoard = new Map(board.summaries.filter((s) => s.cheese.catalogId).map((s) => [s.cheese.catalogId!, s]));
+    const wished = new Set(alive(wishes).map((w) => w.catalogId).filter(Boolean));
+    return { catalog, board, byMaker, ratings, onBoard, wished };
   }, []);
 }
 
-/** Alle makers om in te bladeren, zoals de wijnhuizen bij Vivino. */
-export function MakerList() {
+/** Een eigen kaasboer (waar je koopt), met wat je er kocht. */
+export interface ShopRow {
+  shop: Shop;
+  bought: number;
+  avg?: number;
+}
+
+/**
+ * Alle kaasboeren en makers om in te bladeren, zoals de wijnhuizen bij Vivino. Zoeken werkt ook op kaas:
+ * "Texelse" vindt de makers van Texelse kazen en de kazen zelf. Met `shops` staan je eigen kaasboeren erboven.
+ */
+export function MakerList({ shops }: { shops?: ShopRow[] }) {
   const data = useMakerStats();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState<string>();
   const [region, setRegion] = useState<string>();
   const [limit, setLimit] = useState(PAGE);
+  const q = normalize(query.trim());
 
   const countries = useMemo(() => {
     const c = new Map<string, number>();
@@ -60,11 +75,26 @@ export function MakerList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [country, data]);
 
+  // Kazen die bij de zoekterm passen, en per maker welke daarvan hij maakt.
+  const cheeseHits = useMemo(() => {
+    if (!data || q.length < 2) return [];
+    return data.catalog
+      .filter((e) => normalize(e.name).includes(q) && (!country || e.country === country))
+      .sort((a, b) => Number(!makerOfEntry(a)) - Number(!makerOfEntry(b)) || catalogRank(a.id) - catalogRank(b.id) || Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) || a.name.localeCompare(b.name, 'nl'));
+  }, [data, q, country]);
+  const viaCheese = useMemo(() => {
+    const m = new Map<string, string[]>();
+    for (const e of cheeseHits) {
+      const mk = makerOfEntry(e);
+      if (mk) m.set(mk.id, [...(m.get(mk.id) ?? []), e.name]);
+    }
+    return m;
+  }, [cheeseHits]);
+
   const list = useMemo(() => {
-    const q = normalize(query);
     return MAKERS.filter(
       (m) =>
-        (!q || normalize(`${m.name} ${m.place ?? ''} ${m.region ?? ''} ${m.country ?? ''}`).includes(q)) &&
+        (!q || normalize(`${m.name} ${m.place ?? ''} ${m.region ?? ''} ${m.country ?? ''}`).includes(q) || viaCheese.has(m.id)) &&
         (!country || m.country === country) &&
         (!region || m.region === region),
     ).sort(
@@ -72,10 +102,15 @@ export function MakerList() {
       (a, b) =>
         (data?.ratings.has(b.id) ? 1 : 0) - (data?.ratings.has(a.id) ? 1 : 0) ||
         (b.country === 'Nederland' ? 1 : 0) - (a.country === 'Nederland' ? 1 : 0) ||
-        (data?.count.get(b.id) ?? 0) - (data?.count.get(a.id) ?? 0) ||
+        (data?.byMaker.get(b.id)?.length ?? 0) - (data?.byMaker.get(a.id)?.length ?? 0) ||
         a.name.localeCompare(b.name, 'nl'),
     );
-  }, [query, country, region, data]);
+    // MAKERS groeit mee met data (gedeelde catalogus).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, country, region, data, viaCheese]);
+
+  const myShops = shops?.filter((r) => !q || normalize(`${r.shop.name} ${r.shop.place ?? ''}`).includes(q));
+  const reset = () => setLimit(PAGE);
 
   return (
     <>
@@ -84,22 +119,67 @@ export function MakerList() {
         <Input
           type="search"
           value={query}
-          onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
-          placeholder={`Zoek in ${MAKERS.length} makers`}
+          onChange={(e) => (setQuery(e.target.value), reset())}
+          placeholder="Zoek een kaasboer, plaats of kaas"
+          aria-label={`Zoek in ${MAKERS.length} kaasboeren en hun kazen`}
           className="pl-11"
         />
       </div>
       <div className="mt-3 space-y-2">
-        <ChipSelect scroll options={countries} value={country} onChange={(v) => (setCountry(v), setRegion(undefined), setLimit(PAGE))} />
-        {regions.length > 1 && <ChipSelect scroll options={regions} value={region} onChange={(v) => (setRegion(v), setLimit(PAGE))} />}
+        <ChipSelect scroll options={countries} value={country} onChange={(v) => (setCountry(v), setRegion(undefined), reset())} />
+        {regions.length > 1 && <ChipSelect scroll options={regions} value={region} onChange={(v) => (setRegion(v), reset())} />}
       </div>
-      <p className="mt-3 text-sm text-muted">
-        {list.length} {list.length === 1 ? 'maker' : 'makers'}
+
+      {shops && !country && (myShops!.length > 0 || !q) && <YourShops rows={myShops!} />}
+
+      {cheeseHits.length > 0 && data && (
+        <Section
+          title={`Kazen (${cheeseHits.length})`}
+          action={
+            cheeseHits.length > 6 && (
+              <button
+                type="button"
+                onClick={() => navigate(`/?tab=ontdek&q=${encodeURIComponent(query.trim())}`)}
+                className="flex items-center gap-0.5 text-[15px] font-semibold text-crust underline-offset-4 hover:underline"
+              >
+                Alle {cheeseHits.length} <ChevronRight size={16} />
+              </button>
+            )
+          }
+        >
+          <div className={TILE_GRID}>
+            {cheeseHits.slice(0, 6).map((e) => {
+              const mine = data.onBoard.get(e.id);
+              return (
+                <CatalogTile
+                  key={e.id}
+                  e={e}
+                  onBoard={!!mine}
+                  wished={data.wished.has(e.id)}
+                  score={mine?.avgRating}
+                  onClick={() => navigate(mine ? `/kaas/${mine.cheese.id}` : `/catalogus/${encodeURIComponent(e.id)}`)}
+                />
+              );
+            })}
+          </div>
+        </Section>
+      )}
+
+      {(shops || cheeseHits.length > 0) && <h2 className="mt-7 font-serif text-xl text-crust">{q ? 'Kaasboeren' : 'Alle kaasboeren en makers'}</h2>}
+      <p className={`${shops || cheeseHits.length > 0 ? 'mt-1' : 'mt-3'} text-sm text-muted`}>
+        {list.length} {list.length === 1 ? 'kaasboer' : 'kaasboeren'}
+        {!q && ' · tik er een aan voor zijn kazen'}
       </p>
       <ul className="mt-2 divide-y divide-line border-y border-line lg:grid lg:grid-cols-2 lg:gap-x-8 lg:divide-y-0 lg:border-0">
         {list.slice(0, limit).map((m) => (
           <li key={m.id} className="lg:border-b lg:border-line">
-            <MakerRow m={m} count={data?.count.get(m.id) ?? 0} avg={average(data?.ratings.get(m.id) ?? [])} onClick={() => navigate(`/maker/${m.id}`)} />
+            <MakerRow
+              m={m}
+              cheeses={data?.byMaker.get(m.id) ?? []}
+              makes={viaCheese.get(m.id)}
+              avg={average(data?.ratings.get(m.id) ?? [])}
+              onClick={() => navigate(`/maker/${encodeURIComponent(m.id)}`)}
+            />
           </li>
         ))}
       </ul>
@@ -108,7 +188,7 @@ export function MakerList() {
       ) : (
         <div className="mt-4">
           <SuggestLink to={`/aanvullen?wat=maker${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
-            Staat je maker er niet tussen? Voeg hem toe
+            Staat je kaasboer er niet tussen? Voeg hem toe
           </SuggestLink>
         </div>
       )}
@@ -116,7 +196,53 @@ export function MakerList() {
   );
 }
 
-function MakerRow({ m, count, avg, onClick }: { m: Maker; count: number; avg?: number; onClick: () => void }) {
+/** Je eigen kaasboeren, waar je kaas koopt; zonder: een uitnodiging om er een vast te leggen. */
+function YourShops({ rows }: { rows: ShopRow[] }) {
+  const navigate = useNavigate();
+  return (
+    <Section
+      title="Waar jij koopt"
+      action={
+        <Button variant="ghost" size="sm" onClick={() => navigate('/kaasboer/nieuw')}>
+          <Plus size={16} /> Toevoegen
+        </Button>
+      }
+    >
+      {rows.length === 0 ? (
+        <p className="text-[15px] text-muted">Leg je eigen kaasboer vast, dan zie je wat je daar kocht en hoe je het vond.</p>
+      ) : (
+        <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+          {[...rows]
+            .sort((a, b) => Number(!!b.shop.favorite) - Number(!!a.shop.favorite) || b.bought - a.bought)
+            .map(({ shop, bought, avg }) => (
+              <button
+                key={shop.id}
+                type="button"
+                onClick={() => navigate(`/kaasboer/${shop.id}`)}
+                className="flex w-60 shrink-0 items-center gap-3 rounded-card bg-paper px-3.5 py-3 text-left transition hover:bg-[#ece7de] active:scale-[0.99] lg:w-auto"
+              >
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-white text-crust'}`}>
+                  {shop.favorite ? <Heart size={19} fill="currentColor" /> : <Store size={19} />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[16px] font-semibold text-crust">{shop.name}</span>
+                  <span className="block truncate text-[13px] text-muted">
+                    {[shop.place, `${bought} ${bought === 1 ? 'aankoop' : 'aankopen'}`].filter(Boolean).join(' · ')}
+                  </span>
+                </span>
+                {avg !== undefined && <span className="text-[15px] font-bold text-wax">{formatRating(avg)}</span>}
+              </button>
+            ))}
+        </div>
+      )}
+    </Section>
+  );
+}
+
+function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: CatalogEntry[]; makes?: string[]; avg?: number; onClick: () => void }) {
+  const count = cheeses.length;
+  // Een paar kazen met foto, zodat je ziet dat er kazen onder dit huis hangen.
+  const shown = cheeses.filter((e) => catalogImage(e.id)).slice(0, 3);
   return (
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-3 text-left transition hover:bg-paper/60 active:bg-paper">
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-paper font-serif text-[18px] text-rind">{initials(m.name)}</span>
@@ -126,7 +252,15 @@ function MakerRow({ m, count, avg, onClick }: { m: Maker; count: number; avg?: n
           {[m.kind && KIND_LABEL[m.kind], makerPlace(m)].filter(Boolean).join(' · ')}
           {count > 0 && ` · ${count} ${count === 1 ? 'kaas' : 'kazen'}`}
         </span>
+        {makes && <span className="block truncate text-[13px] text-crust">Maakt {makes.slice(0, 3).join(', ')}</span>}
       </span>
+      {shown.length > 0 && (
+        <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
+          {shown.map((e) => (
+            <img key={e.id} src={imageUrl(catalogImage(e.id)!)} alt="" loading="lazy" className="h-8 w-8 rounded-full border-2 border-white bg-paper object-cover" />
+          ))}
+        </span>
+      )}
       {avg !== undefined && <span className="text-[17px] font-bold tracking-[-0.03em] text-wax">{formatRating(avg)}</span>}
       <ChevronRight size={18} className="shrink-0 text-muted" />
     </button>
@@ -145,6 +279,7 @@ export function MakerDetail() {
   const navigate = useNavigate();
   const data = useMakerStats();
   const wished = useLiveQuery(async () => new Set(alive(await db.wishlist.toArray()).map((w) => w.catalogId).filter(Boolean)), []);
+  const [find, setFind] = useState('');
   const m = makerById(id);
   if (!data) return null;
   if (!m)
@@ -166,6 +301,10 @@ export function MakerDetail() {
     m.bron && m.bron !== m.web && { label: 'Bron', href: m.bron },
   ].filter(Boolean) as { label: string; href: string }[];
   const total = fromCatalog.length + ownOnly.length;
+  // Bij een huis met veel kazen: zoeken binnen zijn kazen.
+  const f = normalize(find.trim());
+  const shownCatalog = f ? fromCatalog.filter((e) => normalize(e.name).includes(f)) : fromCatalog;
+  const shownOwn = f ? ownOnly.filter((s) => normalize(s.cheese.name).includes(f)) : ownOnly;
 
   return (
     <Page
@@ -218,8 +357,15 @@ export function MakerDetail() {
         {total === 0 ? (
           <p className="text-[15px] text-muted">Nog geen kazen van dit huis bekend. Proef je er een, voeg hem dan toe; dan staat hij hier.</p>
         ) : (
+          <>
+          {total > 9 && (
+            <div className="relative mb-4">
+              <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
+              <Input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder={`Zoek in de ${total} kazen van dit huis`} className="pl-11" />
+            </div>
+          )}
           <div className={TILE_GRID}>
-            {fromCatalog.map((e) => {
+            {shownCatalog.map((e) => {
               const mine = ownByCatalog.get(e.id);
               return (
                 <CatalogTile
@@ -233,7 +379,7 @@ export function MakerDetail() {
                 />
               );
             })}
-            {ownOnly.map((s) => (
+            {shownOwn.map((s) => (
               <CheeseTile
                 key={s.cheese.id}
                 image={<CheeseThumb cheese={s.cheese} className="h-full w-full" />}
@@ -244,6 +390,7 @@ export function MakerDetail() {
               />
             ))}
           </div>
+          </>
         )}
       </Section>
 
@@ -256,6 +403,8 @@ export function MakerDetail() {
           ? 'Gegevens: © OpenStreetMap-bijdragers (ODbL).'
           : m.src === 'wikipedia'
             ? 'Gegevens uit een Wikipedia-lijst (CC BY-SA).'
+            : m.src === 'wikidata'
+              ? 'Gegevens uit Wikidata (CC0).'
             : m.src === 'gemeenschap'
               ? 'Toegevoegd door gebruikers van à point (CC0).'
               : 'Handmatig toegevoegd; zie de bron.'}

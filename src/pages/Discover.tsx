@@ -63,15 +63,15 @@ export function DiscoverList() {
           </button>
         ))}
       </div>
-      {makers ? <MakerList /> : <CheeseList />}
+      {makers ? <MakerList /> : <CheeseList initialQuery={params.get('q') ?? ''} />}
     </>
   );
 }
 
-function CheeseList() {
+function CheeseList({ initialQuery }: { initialQuery: string }) {
   const data = useDiscoverData();
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [style, setStyle] = useState<Style>();
   const [milk, setMilk] = useState<MilkAnimal>();
   const [country, setCountry] = useState<string>();

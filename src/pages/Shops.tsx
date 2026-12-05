@@ -1,4 +1,4 @@
-import { ChevronRight, Heart, MapPin, Pencil, Plus, Store } from 'lucide-react';
+import { Heart, MapPin, Pencil, Plus, Store } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { create, db, save, softDelete } from '../db/db';
@@ -9,6 +9,7 @@ import { Button, Chip, Field, IconButton, Input, Textarea } from '../ui/controls
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
+import { MakerList, type ShopRow } from './Makers';
 
 function shopStats(board: Board, shopId: string) {
   const bought = board.summaries.flatMap((s) => s.purchases.filter((p) => p.shopId === shopId).map((p) => ({ s, p })));
@@ -16,49 +17,29 @@ function shopStats(board: Board, shopId: string) {
   return { bought: bought.sort((a, b) => b.p.date.localeCompare(a.p.date)), avg: average(ratings) };
 }
 
+/**
+ * Kaasboeren: bovenaan je eigen kaasboeren (waar je koopt), daaronder alle bekende kaasboeren en makers
+ * met hun kazen. Zoeken werkt op kaasboer, plaats en kaas.
+ */
 export function ShopList() {
   const board = useBoard();
   const navigate = useNavigate();
   if (!board) return null;
+  const shops: ShopRow[] = board.shops.map((shop) => {
+    const { bought, avg } = shopStats(board, shop.id);
+    return { shop, bought: bought.length, avg };
+  });
   return (
     <Page
       wide
       title="Kaasboeren"
       actions={
-        <IconButton label="Kaasboer toevoegen" onClick={() => navigate('/kaasboer/nieuw')}>
+        <IconButton label="Eigen kaasboer toevoegen" onClick={() => navigate('/kaasboer/nieuw')}>
           <Plus size={24} />
         </IconButton>
       }
     >
-      {board.shops.length === 0 ? (
-        <EmptyState
-          icon={<Store size={34} />}
-          title="Nog geen kaasboeren"
-          text="Ze verschijnen hier vanzelf zodra je bij het toevoegen van een kaas een kaasboer kiest."
-          action={<Button onClick={() => navigate('/kaasboer/nieuw')}>Kaasboer toevoegen</Button>}
-        />
-      ) : (
-        <div className="grid gap-3 lg:grid-cols-2">
-          {[...board.shops].sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite)).map((shop) => {
-            const { bought, avg } = shopStats(board, shop.id);
-            return (
-              <Card key={shop.id} className="flex items-center gap-4 p-4" onClick={() => navigate(`/kaasboer/${shop.id}`)}>
-                <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-paper text-crust'}`}>
-                  {shop.favorite ? <Heart size={22} fill="currentColor" /> : <Store size={22} />}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate font-serif text-lg text-crust">{shop.name}</div>
-                  <div className="truncate text-sm text-muted">
-                    {[shop.place, `${bought.length} ${bought.length === 1 ? 'aankoop' : 'aankopen'}`].filter(Boolean).join(' · ')}
-                  </div>
-                </div>
-                {avg !== undefined && <span className="font-semibold text-crust tabular-nums">★ {formatRating(avg)}</span>}
-                <ChevronRight size={20} className="text-muted" />
-              </Card>
-            );
-          })}
-        </div>
-      )}
+      <MakerList shops={shops} />
     </Page>
   );
 }

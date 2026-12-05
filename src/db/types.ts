@@ -125,7 +125,7 @@ export interface Maker {
   bron?: string;
   /** OpenStreetMap-object, bv. 'node/123'. */
   osm?: string;
-  src?: 'handmatig' | 'osm' | 'wikipedia' | 'gemeenschap';
+  src?: 'handmatig' | 'osm' | 'wikipedia' | 'wikidata' | 'gemeenschap';
   /** Door gebruikers aangevuld via de gedeelde catalogus. */
   aangevuld?: boolean;
   /** Kazen uit de catalogus die deze maker maakt maar daar zonder maker in staan. */

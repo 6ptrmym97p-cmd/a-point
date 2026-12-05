@@ -4,6 +4,7 @@ Gebruik: python3 scripts/build-makers.py [osm.json]
 Bronnen:
 - scripts/data/makers-nl.json: handmatige Nederlandse makers en hun kazen, elk met bron.
 - src/data/catalog-lists.json + scripts/data/catalog-lists-extra.json: kazen uit de Wikipedia-lijsten; hun maker wordt 'makerId'.
+- src/data/catalog-details.json: de fabrikant volgens Wikidata (P176) koppelt bekende kazen aan hun huis.
 - osm.json (optioneel): uitkomst van scripts/osm-kaasmakers.overpass; die wordt bewaard in scripts/data/osm-makers.json
   (© OpenStreetMap-bijdragers, ODbL), zodat het script ook zonder nieuwe download werkt.
   Zonder provincie in de uitkomst: eerst scripts/osm-provincies.py (PDOK), dat 'addr:province' toevoegt.
@@ -106,6 +107,24 @@ for e in lists:
     if not name: continue
     m = add_maker({'name': name, 'kind': kind_of(name), 'region': e.get('region'), 'country': e['country'], 'src': 'wikipedia'})
     e['makerId'] = m['id']
+
+# 4. Fabrikant volgens Wikidata (P176, in catalog-details.json als 'mk'): zo hangen ook bekende kazen onder hun huis.
+try:
+    details = json.load(open('src/data/catalog-details.json'))
+except FileNotFoundError:
+    details = {}
+known = {e['id']: e for e in json.load(open('src/data/catalog.json')) + json.load(open('src/data/catalog-wikidata.json'))}
+COMPANY = r'group|groupe|\bsa\b|\bag\b|gmbh|foods|campina|lactalis|valio|\btine\b|arla|mleczarnia|kraft|bongrain|\bbel\b|cooperati|cooperati|zuivel'
+for cid, d in sorted(details.items()):
+    e = known.get(cid)
+    if not e or not d.get('mk'):
+        continue
+    name = d['mk'][0]
+    if norm(name) in ('agrarier', 'boer', 'farmer', 'kaasmaker'):
+        continue
+    m = add_maker({'name': name, 'kind': 'zuivelbedrijf' if re.search(COMPANY, norm(name)) else kind_of(name), 'country': e.get('country'), 'src': 'wikidata'})
+    if cid not in m.setdefault('cat', []):
+        m['cat'].append(cid)
 
 # Kazen van de handmatige makers
 cheeses = []
