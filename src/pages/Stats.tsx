@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { tastingAge, useBoard } from '../db/queries';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { average, formatRating } from '../lib/format';
+import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Button } from '../ui/controls';
@@ -61,6 +62,9 @@ export default function Stats() {
   const byStyle = rows(group(tastings, (x) => x.s.cheese.style, rating), STYLES.map((m) => ({ key: m.value, label: m.label })));
   const byShop = rows(group(tastings, (x) => x.shopId, rating), board.shops.map((s) => ({ key: s.id, label: s.name }))).sort((a, b) => b.avg - a.avg);
 
+  const houses = [...new Set(tastings.map((x) => houseOf(x.s.cheese)).filter((h): h is string => !!h))];
+  const byHouse = rows(group(tastings, (x) => houseOf(x.s.cheese), rating), houses.map((h) => ({ key: h, label: h }))).sort((a, b) => b.avg - a.avg);
+
   const sweetSpot = [...byAge].sort((a, b) => b.avg - a.avg || b.n - a.n)[0];
   const top = board.summaries
     .filter((s) => s.avgRating !== undefined)
@@ -95,6 +99,12 @@ export default function Stats() {
       {byStyle.length > 0 && (
         <Section title="Score per stijl">
           <Bars rows={byStyle} />
+        </Section>
+      )}
+      {byHouse.length > 0 && (
+        <Section title="Score per huis">
+          <Bars rows={byHouse} />
+          <p className="mt-2 text-sm text-muted">Maker of affineur, zoals het domaine bij wijn.</p>
         </Section>
       )}
       {byShop.length > 0 && (

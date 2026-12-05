@@ -8,6 +8,7 @@ import { average, formatDate, formatEuro, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
 import { PhotoGallery } from '../ui/PhotoGallery';
 import { StinkertjeSheet } from '../ui/StinkertjeSheet';
+import { compareHouses, type HouseRow, houseOf } from '../lib/house';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
@@ -63,7 +64,7 @@ export default function CheeseDetail() {
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
       <div className="lg:sticky lg:top-24">
-      <CheeseHeader cheese={cheese} origin={origin} />
+      <CheeseHeader cheese={cheese} origin={origin} onAddHouse={() => navigate(`/kaas/${cheese.id}/bewerken`)} />
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {cheese.style && <Pill>{styleLabel(cheese.style)}</Pill>}
@@ -111,6 +112,8 @@ export default function CheeseDetail() {
 
       </div>
       <div>
+      <HouseComparison rows={compareHouses(cheese, data.summaries, shopById)} current={cheese.id} onOpen={(id) => navigate(`/kaas/${id}`)} />
+
       <Section title="Proefmomenten">
         {tastings.length === 0 ? (
           <p className="text-muted">Proef hem en geef hem sterren.</p>
@@ -205,7 +208,8 @@ function countTags(tastings: Tasting[]): [string, number][] {
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 
-function CheeseHeader({ cheese, origin }: { cheese: Cheese; origin: string }) {
+function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: string; onAddHouse: () => void }) {
+  const house = houseOf(cheese);
   const image = useCheeseImage(cheese, true);
   return (
     <>
@@ -216,10 +220,61 @@ function CheeseHeader({ cheese, origin }: { cheese: Cheese; origin: string }) {
         </div>
         <div className="min-w-0 flex-1 pt-1 lg:pt-0">
           <h1 className="font-serif text-[28px] leading-tight text-crust lg:text-[40px] lg:tracking-[-0.02em]">{cheese.name}</h1>
-          {cheese.maker && <p className="mt-1 text-[15px] text-crust">{cheese.maker}</p>}
+          {house ? (
+            <p className="mt-1 text-[16px] font-medium text-crust lg:text-[18px]">{house}</p>
+          ) : (
+            <button type="button" onClick={onAddHouse} className="mt-1 text-[15px] text-wax underline-offset-4 hover:underline">
+              + Huis toevoegen
+            </button>
+          )}
           {origin && <p className="text-[15px] text-muted">{origin}</p>}
         </div>
       </div>
     </>
+  );
+}
+
+/** Dezelfde kaas per huis en kaasboer naast elkaar, zoals wijnen van verschillende domaines. */
+function HouseComparison({ rows, current, onOpen }: { rows: HouseRow[]; current: string; onOpen: (cheeseId: string) => void }) {
+  if (rows.length < 2) return null;
+  const best = Math.max(...rows.map((r) => r.avg ?? 0));
+  return (
+    <Section title="Per huis en kaasboer">
+      <Card className="divide-y divide-line">
+        {rows.map((r) => (
+          <button
+            key={r.key}
+            type="button"
+            onClick={() => r.cheeseId !== current && onOpen(r.cheeseId)}
+            className={`flex w-full items-center gap-3 px-4 py-3 text-left first:rounded-t-card last:rounded-b-card ${r.cheeseId === current ? 'cursor-default bg-curd-soft/50' : 'hover:bg-cream'}`}
+            aria-current={r.cheeseId === current || undefined}
+          >
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[16px] text-crust">
+                {r.house ?? 'Huis onbekend'}
+              </div>
+              <div className="truncate text-[13px] text-muted">{r.shop ? `bij ${r.shop}` : 'kaasboer onbekend'}</div>
+            </div>
+            {r.avg !== undefined && (
+              <div className="hidden w-20 shrink-0 min-[380px]:block sm:w-28">
+                <div className="h-1.5 rounded-full bg-cream">
+                  <div className="h-full rounded-full bg-wax" style={{ width: `${(r.avg / 5) * 100}%` }} />
+                </div>
+              </div>
+            )}
+            <div className="shrink-0 text-right">
+              {r.avg !== undefined ? (
+                <span className={`font-serif text-[20px] tabular-nums ${r.avg === best ? 'text-wax' : 'text-crust'}`}>
+                  {r.avg.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                </span>
+              ) : (
+                <span className="whitespace-nowrap text-[13px] text-muted">nog proeven</span>
+              )}
+              {r.n > 1 && <div className="text-[12px] text-muted">{r.n}×</div>}
+            </div>
+          </button>
+        ))}
+      </Card>
+    </Section>
   );
 }

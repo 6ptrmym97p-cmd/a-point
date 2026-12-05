@@ -65,6 +65,6 @@ export function useCheese(id?: string) {
   return useLiveQuery(async () => {
     if (!id) return null;
     const board = await loadBoard();
-    return { summary: board.summaries.find((s) => s.cheese.id === id) ?? null, shopById: board.shopById };
+    return { summary: board.summaries.find((s) => s.cheese.id === id) ?? null, shopById: board.shopById, summaries: board.summaries };
   }, [id]);
 }

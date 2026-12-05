@@ -6,6 +6,7 @@ import { type CheeseSummary, useBoard } from '../db/queries';
 import type { MilkAnimal, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup, formatAge } from '../lib/age';
 import { normalize } from '../lib/format';
+import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
@@ -207,13 +208,14 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
 }
 
 function CheeseCard({ s, onClick }: { s: CheeseSummary; onClick: () => void }) {
-  const sub = s.cheese.maker || [s.cheese.region, s.cheese.country].filter(Boolean).join(', ');
+  const house = houseOf(s.cheese);
+  const sub = house || [s.cheese.region, s.cheese.country].filter(Boolean).join(', ');
   return (
     <button type="button" onClick={onClick} className="overflow-hidden rounded-card border border-line bg-paper text-left shadow-[0_1px_2px_rgba(74,51,34,0.05)] transition active:scale-[0.98]">
       <CheeseThumb cheese={s.cheese} className="aspect-square w-full" />
       <div className="p-3">
         <div className="line-clamp-2 font-serif text-[17px] leading-snug text-crust">{s.cheese.name}</div>
-        {sub && <div className="mt-0.5 truncate text-[13px] text-muted">{sub}</div>}
+        {sub && <div className={`mt-0.5 truncate text-[13px] ${house ? 'font-medium text-crust' : 'text-muted'}`}>{sub}</div>}
         {s.lastAge && <div className="mt-0.5 text-[13px] text-rind">{formatAge(s.lastAge.days)}</div>}
         <div className="mt-2">
           {s.avgRating ? <Stars value={s.avgRating} size={14} showNumber /> : <span className="text-[13px] text-muted">Nog niet geproefd</span>}

@@ -2,12 +2,13 @@ import { X } from 'lucide-react';
 import { History } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { create, db, save } from '../db/db';
+import { alive, create, db, save } from '../db/db';
 import type { Cheese, MilkTreatment } from '../db/types';
 import { addToUserCatalog, fromCatalog, loadCatalog, type Suggestion } from '../lib/catalog';
 import { lookupBatch, type BatchMatch } from '../lib/batch';
 import { formatStatedAge } from '../lib/age';
 import { formatDate, today } from '../lib/format';
+import { houseOf, sameHouse } from '../lib/house';
 import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
 import { Button, Chip, ChipSelect, Field, IconButton, Input } from '../ui/controls';
@@ -96,18 +97,32 @@ export default function QuickAdd() {
     return c;
   }
 
+  /**
+   * Een kaas op je plank is een kaas van één huis (maker of affineur), zoals een wijn van één domaine.
+   * Zelfde kaas en zelfde huis: nieuwe aankoop. Ander huis: een aparte kaas, zodat je ze kunt vergelijken.
+   */
   async function findOrCreateCheeseBase(): Promise<Cheese> {
+    const house = { maker: maker.trim() || undefined };
     if (picked?.kind === 'cheese') {
       const c = picked.cheese;
-      if (maker.trim() && maker.trim() !== c.maker) {
-        const next = { ...c, maker: maker.trim() };
+      if (!house.maker || sameHouse(c, house)) return c;
+      if (!houseOf(c)) {
+        // Het huis was nog onbekend: nu vullen we het in.
+        const next = { ...c, maker: house.maker };
         await save(db.cheeses, next);
         return next;
       }
-      return c;
+      const { name: n, catalogId, country, region, milkAnimal, style, pdo, isGouda, milkTreatment } = c;
+      return create(db.cheeses, { name: n, catalogId, country, region, milkAnimal, style, pdo, isGouda, milkTreatment, ...house });
+    }
+    if (picked?.kind === 'catalog') {
+      // Ligt deze kaas van dit huis al op je plank? Dan wordt het daar een aankoop bij.
+      const mine = alive(await db.cheeses.filter((c) => c.catalogId === picked.entry.id).toArray());
+      const existing = mine.find((c) => sameHouse(c, house));
+      if (existing) return existing;
     }
     const base = picked?.kind === 'catalog' ? fromCatalog(picked.entry) : {};
-    let c = await create(db.cheeses, { ...base, name: name.trim(), maker: maker.trim() || undefined });
+    let c = await create(db.cheeses, { ...base, name: name.trim(), ...house });
     if (!picked) {
       c = { ...c, catalogId: await addToUserCatalog(c) };
       await save(db.cheeses, c);
@@ -147,7 +162,20 @@ export default function QuickAdd() {
     >
       <NameAutocomplete value={name} onChange={changeName} onPick={pick} picked={!!picked} />
       {name.trim() && !picked && <p className="mt-2 text-sm text-muted">Nieuwe kaas: hij komt ook in je eigen catalogus.</p>}
-      {picked?.kind === 'cheese' && <p className="mt-2 text-sm text-muted">Ligt al op je plank: dit wordt een nieuwe aankoop.</p>}
+      {picked?.kind === 'cheese' && (
+        <p className="mt-2 text-sm text-muted">
+          {maker.trim() && houseOf(picked.cheese) && !sameHouse(picked.cheese, { maker })
+            ? `Ander huis dan je eerdere ${picked.cheese.name} (${houseOf(picked.cheese)}): dit wordt een aparte kaas, zodat je ze kunt vergelijken.`
+            : 'Ligt al op je plank: dit wordt een nieuwe aankoop.'}
+        </p>
+      )}
+
+      <div className="mt-4">
+        <Field label="Huis: maker of affineur">
+          <Input value={maker} onChange={(e) => setMaker(e.target.value)} placeholder="bv. Marcel Petite, Fromagerie Dongé" autoCapitalize="words" />
+        </Field>
+        {!maker.trim() && <p className="mt-1.5 text-[13px] text-muted">Zoals het domaine bij wijn: dezelfde kaas smaakt per huis anders.</p>}
+      </div>
 
       <Section>
         <Field label="Batchcode / kaasmerk (optioneel)">
@@ -225,11 +253,6 @@ export default function QuickAdd() {
         </div>
       </Section>
 
-      <Section>
-        <Field label="Maker / boerderij (optioneel)">
-          <Input value={maker} onChange={(e) => setMaker(e.target.value)} placeholder="bv. Fromagerie …" autoCapitalize="words" />
-        </Field>
-      </Section>
     </Page>
   );
 }
