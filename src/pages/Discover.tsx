@@ -18,6 +18,7 @@ import { Button, ChipSelect, Input } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
 import { CheeseInfo } from '../ui/CheeseInfo';
+import { CommunityCredit, SuggestLink } from '../ui/Community';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { EmptyState, Page, Pill, Section } from '../ui/layout';
 import { MakerList } from './Makers';
@@ -141,7 +142,15 @@ function CheeseList() {
           <CatalogTile key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
         ))}
       </div>
-      {list.length > limit && <LoadOnScroll shown={limit} onMore={() => setLimit((l) => l + PAGE)} />}
+      {list.length > limit ? (
+        <LoadOnScroll shown={limit} onMore={() => setLimit((l) => l + PAGE)} />
+      ) : (
+        <div className="mt-6">
+          <SuggestLink to={`/aanvullen?wat=kaas${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
+            Kaas niet gevonden? Zet hem in de catalogus
+          </SuggestLink>
+        </div>
+      )}
     </>
   );
 }
@@ -269,6 +278,10 @@ export function CatalogDetail() {
         <CheeseInfo catalogId={e.id} name={e.name} />
       </div>
       <SimilarCheeses base={e} catalog={data.catalog} />
+      <div className="mt-8 border-t border-line pt-3">
+        <SuggestLink to={`/aanvullen?wat=kaas&doel=${encodeURIComponent(e.id)}`}>Klopt er iets niet of weet je meer? Vul aan</SuggestLink>
+      </div>
+      <CommunityCredit kind={e.community} />
     </Page>
   );
 }

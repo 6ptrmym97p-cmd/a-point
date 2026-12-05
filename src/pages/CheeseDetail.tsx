@@ -16,6 +16,7 @@ import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
 import { ImageCredit } from '../ui/ImageCredit';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { CheeseInfo } from '../ui/CheeseInfo';
+import { ShareCheeseCard } from '../ui/Community';
 import { Card, EmptyState, Page, Pill, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
 
@@ -146,6 +147,7 @@ export default function CheeseDetail() {
         )}
       </Section>
 
+      <ShareCheeseCard cheese={cheese} />
       <CheeseInfo catalogId={cheese.catalogId} name={cheese.name} />
 
       <Section title="Foto's">

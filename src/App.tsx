@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Board from './pages/Board';
 import CheeseDetail from './pages/CheeseDetail';
 import CheeseForm from './pages/CheeseForm';
+import { MyContributions, Review } from './pages/Community';
+import Contribute from './pages/Contribute';
 import { CatalogDetail } from './pages/Discover';
 import { MakerDetail } from './pages/Makers';
 import Mood from './pages/Mood';
@@ -46,6 +48,9 @@ export default function App() {
         <Route path="/instellingen" element={<Settings />} />
         <Route path="/catalogus/:id" element={<CatalogDetail />} />
         <Route path="/maker/:id" element={<MakerDetail />} />
+        <Route path="/aanvullen" element={<Contribute />} />
+        <Route path="/aanvullingen" element={<MyContributions />} />
+        <Route path="/beheer" element={<Review />} />
         <Route path="/zin" element={<Mood />} />
         <Route path="/stinkertje" element={<StinkertjeReceive />} />
         <Route path="*" element={<Board />} />

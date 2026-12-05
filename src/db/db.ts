@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import type { Contribution } from '../lib/community/merge';
 import type {
   Base,
   Cheese,
@@ -20,6 +21,10 @@ export class KaasDB extends Dexie {
   userCatalog!: Table<UserCatalogEntry, string>;
   photos!: Table<Photo, string>;
   settings!: Table<Setting, string>;
+  /** Goedgekeurde aanvullingen uit de gedeelde catalogus, voor offline (src/lib/community). */
+  community!: Table<Contribution, string>;
+  /** Je eigen voorstellen aan de gedeelde catalogus, met hun stand. */
+  myContributions!: Table<Contribution & { label: string; cheeseId?: string }, string>;
 
   constructor() {
     super('a-point');
@@ -33,12 +38,16 @@ export class KaasDB extends Dexie {
       photos: 'id, ownerId, updatedAt',
       settings: 'key',
     });
+    this.version(2).stores({
+      community: 'id',
+      myContributions: 'id, createdAt',
+    });
   }
 }
 
 export const db = new KaasDB();
 
-export type SyncTable = Exclude<keyof KaasDB, keyof Dexie | 'settings'>;
+export type SyncTable = Exclude<keyof KaasDB, keyof Dexie | 'settings' | 'community' | 'myContributions'>;
 export const SYNC_TABLES = [
   'cheeses',
   'purchases',

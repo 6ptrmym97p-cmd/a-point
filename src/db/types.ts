@@ -105,6 +105,8 @@ export interface CatalogEntry {
   soort?: string;
   /** Van rauwe melk, als de bron dat zegt. */
   raw?: boolean;
+  /** Uit de gedeelde catalogus: nieuw van gebruikers, of door gebruikers aangevuld (src/lib/community). */
+  community?: 'nieuw' | 'aangevuld';
 }
 
 export type MakerKind = 'boerderij' | 'kaasmakerij' | 'affineur' | 'zuivelbedrijf';
@@ -123,7 +125,9 @@ export interface Maker {
   bron?: string;
   /** OpenStreetMap-object, bv. 'node/123'. */
   osm?: string;
-  src?: 'handmatig' | 'osm' | 'wikipedia';
+  src?: 'handmatig' | 'osm' | 'wikipedia' | 'gemeenschap';
+  /** Door gebruikers aangevuld via de gedeelde catalogus. */
+  aangevuld?: boolean;
   /** Kazen uit de catalogus die deze maker maakt maar daar zonder maker in staan. */
   cat?: string[];
 }

@@ -3,9 +3,10 @@ import lists from '../data/catalog-lists.json';
 import makerCheeses from '../data/catalog-makers.json';
 import wikidata from '../data/catalog-wikidata.json';
 import { alive, create, db, save } from '../db/db';
-import type { CatalogEntry, Cheese } from '../db/types';
+import type { CatalogEntry, Cheese, Maker } from '../db/types';
+import { mergeCommunity } from './community/merge';
 import { normalize } from './format';
-import { makerOfEntry } from './makers';
+import { BASE_MAKERS, makerOfEntry, setMakers } from './makers';
 
 /** Eerst de handmatig gecontroleerde lijst en de kazen van bekende makers, dan Wikidata, dan de Wikipedia-lijsten. */
 export const BUILT_IN = [...curated, ...makerCheeses, ...wikidata, ...lists] as CatalogEntry[];
@@ -22,7 +23,24 @@ export async function loadCatalog(): Promise<CatalogEntry[]> {
     ...rest,
     id: USER_PREFIX + id,
   }));
-  return [...user, ...BUILT_IN];
+  return [...user, ...(await sharedCatalog())];
+}
+
+let merged: { key: string; catalog: CatalogEntry[]; makers: Maker[] } | undefined;
+/**
+ * De ingebouwde catalogus met de goedgekeurde aanvullingen uit de gedeelde catalogus (offline bewaard in db.community).
+ * Zet ook de makerslijst bij. Omdat dit db.community leest, tekenen lijsten met useLiveQuery vanzelf opnieuw na bijwerken.
+ */
+async function sharedCatalog(): Promise<CatalogEntry[]> {
+  const rows = await db.community.toArray();
+  if (!rows.length) {
+    setMakers(BASE_MAKERS);
+    return BUILT_IN;
+  }
+  const key = `${rows.length}:${rows.reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), '')}`;
+  if (merged?.key !== key) merged = { key, ...mergeCommunity(rows, BUILT_IN, BASE_MAKERS) };
+  setMakers(merged.makers);
+  return merged.catalog;
 }
 
 function score(name: string, q: string): number {

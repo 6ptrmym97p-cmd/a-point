@@ -2,12 +2,31 @@ import makersData from '../data/makers.json';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
 import { normalize } from './format';
 
-/** Alle bekende makers (scripts/build-makers.py): handmatig met bron, uit OpenStreetMap en uit Wikipedia-lijsten. */
-export const MAKERS = makersData as Maker[];
+/** De ingebouwde makers (scripts/build-makers.py): handmatig met bron, uit OpenStreetMap en uit Wikipedia-lijsten. */
+export const BASE_MAKERS = makersData as Maker[];
 
-const byId = new Map(MAKERS.map((m) => [m.id, m]));
+/** Alle makers, met die uit de gedeelde catalogus erbij zodra loadCatalog() die heeft samengevoegd. */
+export let MAKERS = BASE_MAKERS;
+
+let byId = new Map<string, Maker>();
 /** Catalogus-kazen die in de catalogus zonder maker staan maar wel bij een maker horen (bv. Remeker). */
-const catMaker = new Map(MAKERS.flatMap((m) => (m.cat ?? []).map((id) => [id, m.id] as const)));
+let catMaker = new Map<string, string>();
+let byKey = new Map<string, Maker>();
+
+function index(list: Maker[]) {
+  byId = new Map(list.map((m) => [m.id, m]));
+  catMaker = new Map(list.flatMap((m) => (m.cat ?? []).map((id) => [id, m.id] as const)));
+  // Bij dezelfde naam wint de eerste: ingebouwd (handmatig voorop) gaat voor de gedeelde catalogus.
+  byKey = new Map();
+  for (const m of list) if (!byKey.has(makerKey(m.name))) byKey.set(makerKey(m.name), m);
+}
+
+/** Vervangt de makerslijst (ingebouwd plus gedeelde catalogus); zie loadCatalog(). */
+export function setMakers(list: Maker[]): void {
+  if (list === MAKERS) return;
+  MAKERS = list;
+  index(list);
+}
 
 // Bij het vergelijken van namen tellen "kaasboerderij", "farmhouse cheese" en dergelijke niet mee.
 const GENERIC = /\b(kaasboerderij|kaasmakerij|geitenkaasboerderij|zuivelboerderij|boerderij|kaas|cheese|farmhouse|farm|dairy|creamery|company|co|products|natural|organic|the|de|het)\b/g;
@@ -15,7 +34,7 @@ export function makerKey(name: string): string {
   const n = normalize(name).replace(/[^a-z0-9]+/g, ' ').trim();
   return n.replace(GENERIC, ' ').replace(/\s+/g, ' ').trim() || n;
 }
-const byKey = new Map(MAKERS.map((m) => [makerKey(m.name), m]));
+index(BASE_MAKERS);
 
 export function makerById(id?: string): Maker | undefined {
   return id ? byId.get(id) : undefined;

@@ -2,7 +2,7 @@
 
 Een persoonlijke kaasplank voor speciaalkazen: Vivino, maar dan voor kaas. Je legt bij de kaasboer in een paar tikken een kaas vast (naam met autocomplete, kaasboer, opgegeven leeftijd en een foto). Later voeg je proefmomenten met sterren toe, en de app laat zien hoe oud de kaas was toen je hem at.
 
-Mobile-first PWA: je zet hem op je beginscherm en hij werkt zonder internet. Alle data staat lokaal in IndexedDB. Er is geen backend en er zijn geen accounts.
+Mobile-first PWA: je zet hem op je beginscherm en hij werkt zonder internet. Je eigen data (kazen, scores, notities, foto's) staat alleen lokaal in IndexedDB, zonder account. Alleen de catalogus kan gedeeld worden: gebruikers vullen kazen en makers aan, en na nakijken ziet iedereen ze (zie *Gedeelde catalogus*). Zonder die instelling werkt de app helemaal zonder backend.
 
 ## Lokaal draaien
 
@@ -11,7 +11,7 @@ Je hebt Node 20 of nieuwer nodig.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # tests voor de leeftijdsberekening en stinkertjes
+npm test           # tests, ook van het databaseschema van de gedeelde catalogus (in PGlite)
 npm run build      # productiebuild in dist/
 npm run preview    # productiebuild bekijken op http://localhost:4173 (met service worker)
 ```
@@ -70,6 +70,28 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 - **Stinkertje**: stuur iemand een kaastip met jouw score en notitie. Alles zit in de link, dus er is geen server nodig. De ontvanger zet de kaas met één tik op de eigen verlanglijst.
 - **Back-up**: export en import als JSON, inclusief foto's. Importeren voegt samen (de nieuwste versie wint) en wist niets.
 
+- **Gedeelde catalogus**: mis je een kaas of maker, of klopt er iets niet? Via *Vul aan* op een kaas- of makerpagina, *Kaas niet gevonden?* onder de lijst, of de kaart *Zet deze kaas in de catalogus* bij een eigen kaas stuur je een voorstel in, zonder account of e-mail. Een beheerder kijkt het na (*Instellingen → Nakijken*); daarna staat het bij iedereen in de catalogus, ook offline. Je scores en notities gaan nooit mee. Code in `src/lib/community/`, schema in `supabase/migrations/`.
+
+## Gedeelde catalogus aanzetten (Supabase, gratis)
+
+Zonder deze stappen verschijnen de knoppen voor aanvullen niet en werkt alles zoals voorheen.
+
+1. Maak een gratis project op [supabase.com](https://supabase.com) en kies een regio in de EU (bijvoorbeeld Frankfurt).
+2. **SQL Editor**: plak de inhoud van `supabase/migrations/20261205000000_gedeelde_catalogus.sql` en klik *Run*. Dat maakt de tabel met voorstellen, de controles (alleen bekende velden en waarden, hooguit 50 voorstellen per dag per toestel) en de toegangsregels: iedereen leest goedgekeurde voorstellen, iedereen met de app mag voorstellen doen, alleen beheerders keuren goed.
+3. **Authentication → Sign In / Providers**: zet *Allow anonymous sign-ins* aan. Zo kan iemand voorstellen zonder e-mailadres.
+4. **Authentication → URL Configuration**: zet *Site URL* op het adres van de app (bijvoorbeeld `https://<gebruiker>.github.io/a-point/`) en zet hetzelfde adres bij *Redirect URLs*.
+5. **Authentication → Users → Add user**: maak een gebruiker met je eigen e-mailadres. Maak die beheerder in de SQL Editor:
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'jij@voorbeeld.nl';
+   ```
+6. Optioneel, handig in de geïnstalleerde app: **Authentication → Email Templates → Magic Link**, zet `{{ .Token }}` in de mail. Dan kun je de code intypen in plaats van op de link te tikken.
+7. **Project Settings → API Keys**: kopieer de *Project URL* en de *anon*- of *publishable*-sleutel. Die sleutel is openbaar bedoeld; de toegangsregels in de database beschermen de gegevens.
+8. **GitHub → je repository → Settings → Secrets and variables → Actions → Variables**: maak `SUPABASE_URL` en `SUPABASE_ANON_KEY` aan. Start daarna de deploy opnieuw (een push, of *Actions → Deploy naar GitHub Pages → Run workflow*). Lokaal zet je dezelfde waarden als `VITE_SUPABASE_URL` en `VITE_SUPABASE_ANON_KEY` in `.env.local`.
+
+Nakijken doe je in de app via *Instellingen → Gedeelde catalogus → Nakijken*: log in met je e-mail, en neem voorstellen op of wijs ze af (met een reden die de inzender ziet). Proberen zonder Supabase kan met `VITE_COMMUNITY=lokaal npm run dev`: dan gebeurt alles in je eigen browser en ben jij beheerder.
+
+Aanvullingen zijn vrij te gebruiken (CC0), net als Wikidata. Wie iets voorstelt is anoniem: de database bewaart alleen een willekeurig account-id, en dat is via de API voor niemand te lezen. Oude anonieme accounts kun je opruimen met `delete from auth.users where is_anonymous and created_at < now() - interval '90 days';`; goedgekeurde aanvullingen blijven dan staan.
+
 ## Aanpassen
 
 | Wat | Waar |
@@ -89,10 +111,10 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 
 ## Datamodel
 
-`cheeses` → `purchases` (een stuk, met kaasboer, leeftijd en kaasmerk) → `tastings`. Daarnaast `shops`, `wishlist`, `userCatalog` (je eigen catalogus) en `photos` (blobs).
+`cheeses` → `purchases` (een stuk, met kaasboer, leeftijd en kaasmerk) → `tastings`. Daarnaast `shops`, `wishlist`, `userCatalog` (je eigen catalogus) en `photos` (blobs). Van de gedeelde catalogus bewaart de app `community` (goedgekeurde aanvullingen, voor offline) en `myContributions` (je eigen voorstellen en hun stand); die gaan niet mee in de back-up.
 
 Elke rij heeft een UUID, `createdAt`, `updatedAt` en `deletedAt` (zacht verwijderen). Synchroniseren, bijvoorbeeld met Supabase, kan later met een simpele "laatste schrijver wint" op `updatedAt`.
 
 ## Stack
 
-Vite, React, TypeScript, Tailwind CSS v4, Dexie (IndexedDB), vite-plugin-pwa (Workbox) en Vitest.
+Vite, React, TypeScript, Tailwind CSS v4, Dexie (IndexedDB), vite-plugin-pwa (Workbox) en Vitest. Voor de gedeelde catalogus: Supabase (Postgres met row level security), aangesproken via de REST-API zonder extra bibliotheek, en PGlite om het schema te testen.

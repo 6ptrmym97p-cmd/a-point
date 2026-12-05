@@ -9,6 +9,7 @@ import { loadCatalog } from '../lib/catalog';
 import { average, formatRating, normalize } from '../lib/format';
 import { cheesesOfMaker, KIND_LABEL, makerById, makerOfCheese, makerOfEntry, makerPlace, MAKERS } from '../lib/makers';
 import { CatalogTile } from '../ui/CatalogTile';
+import { SuggestLink } from '../ui/Community';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
 import { Button, ChipSelect, Input } from '../ui/controls';
@@ -48,13 +49,16 @@ export function MakerList() {
     const c = new Map<string, number>();
     MAKERS.forEach((m) => m.country && c.set(m.country, (c.get(m.country) ?? 0) + 1));
     return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => ({ value: v, label: v }));
-  }, []);
+    // data: na bijwerken van de gedeelde catalogus kan de makerslijst gegroeid zijn.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
   const regions = useMemo(() => {
     if (!country) return [];
     const c = new Map<string, number>();
     MAKERS.forEach((m) => m.country === country && m.region && c.set(m.region, (c.get(m.region) ?? 0) + 1));
     return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => ({ value: v, label: v }));
-  }, [country]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [country, data]);
 
   const list = useMemo(() => {
     const q = normalize(query);
@@ -99,7 +103,15 @@ export function MakerList() {
           </li>
         ))}
       </ul>
-      {list.length > limit && <LoadOnScroll shown={limit} onMore={() => setLimit((l) => l + PAGE)} />}
+      {list.length > limit ? (
+        <LoadOnScroll shown={limit} onMore={() => setLimit((l) => l + PAGE)} />
+      ) : (
+        <div className="mt-4">
+          <SuggestLink to={`/aanvullen?wat=maker${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
+            Staat je maker er niet tussen? Voeg hem toe
+          </SuggestLink>
+        </div>
+      )}
     </>
   );
 }
@@ -235,12 +247,19 @@ export function MakerDetail() {
         )}
       </Section>
 
-      <p className="mt-10 text-[13px] text-muted">
+      <div className="mt-8 border-t border-line pt-3">
+        <SuggestLink to={`/aanvullen?wat=kaas&maker=${encodeURIComponent(m.id)}`}>Een kaas van dit huis in de catalogus zetten</SuggestLink>
+        <SuggestLink to={`/aanvullen?wat=maker&doel=${encodeURIComponent(m.id)}`}>Klopt er iets niet? Vul dit huis aan</SuggestLink>
+      </div>
+      <p className="mt-6 text-[13px] text-muted">
         {m.src === 'osm'
           ? 'Gegevens: © OpenStreetMap-bijdragers (ODbL).'
           : m.src === 'wikipedia'
             ? 'Gegevens uit een Wikipedia-lijst (CC BY-SA).'
-            : 'Handmatig toegevoegd; zie de bron.'}
+            : m.src === 'gemeenschap'
+              ? 'Toegevoegd door gebruikers van à point (CC0).'
+              : 'Handmatig toegevoegd; zie de bron.'}
+        {m.aangevuld && m.src !== 'gemeenschap' && ' Aangevuld door gebruikers van à point (CC0).'}
       </p>
     </Page>
   );

@@ -1,6 +1,9 @@
-import { Download, ShieldCheck, ShieldAlert, Upload } from 'lucide-react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Download, RefreshCw, ShieldCheck, ShieldAlert, Upload, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { getSetting, setSetting } from '../db/db';
+import { db, getSetting, setSetting } from '../db/db';
+import { communityEnabled, syncCommunity } from '../lib/community';
 import { exportBackup, importBackup, saveBackup } from '../lib/backup';
 import { requestPersistence, storageStatus } from '../lib/storage';
 import { Button, Field, Input } from '../ui/controls';
@@ -83,6 +86,8 @@ export default function Settings() {
         </div>
       </Section>
 
+      {communityEnabled && <SharedCatalog />}
+
       <Section title="Stinkertjes">
         <Field label="Je naam" hint="Staat bij elk stinkertje dat je verstuurt.">
           <Input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setSetting('senderName', name.trim())} autoCapitalize="words" />
@@ -91,5 +96,46 @@ export default function Settings() {
 
       <p className="mt-10 text-center font-serif text-muted">à point · je kaasplank</p>
     </Page>
+  );
+}
+
+/** De gedeelde catalogus: wat erin zit, je eigen voorstellen en (voor beheerders) nakijken. */
+function SharedCatalog() {
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const info = useLiveQuery(async () => ({
+    approved: await db.community.count(),
+    mine: await db.myContributions.count(),
+    syncedAt: await getSetting('community.syncedAt', 0),
+  }), []);
+  return (
+    <Section title="Gedeelde catalogus">
+      <Card className="flex items-start gap-3 p-4">
+        <Users className="mt-0.5 shrink-0 text-crust" />
+        <div className="flex-1">
+          <p className="text-sm text-muted">
+            Kazen en makers die gebruikers aanvullen staan na nakijken bij iedereen in de catalogus. Je scores, notities en foto's blijven op dit
+            toestel.
+          </p>
+          {info && (
+            <p className="mt-2 text-sm text-crust">
+              {info.approved} {info.approved === 1 ? 'aanvulling' : 'aanvullingen'} opgenomen
+              {info.syncedAt > 0 && ` · bijgewerkt ${new Date(info.syncedAt).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`}
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="secondary" size="sm" onClick={() => navigate('/aanvullingen')}>
+              Mijn voorstellen{info?.mine ? ` (${info.mine})` : ''}
+            </Button>
+            <Button variant="ghost" size="sm" disabled={busy} onClick={() => (setBusy(true), syncCommunity(true).finally(() => setBusy(false)))}>
+              <RefreshCw size={16} className={busy ? 'animate-spin' : ''} /> Nu bijwerken
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => navigate('/beheer')}>
+              Nakijken
+            </Button>
+          </div>
+        </div>
+      </Card>
+    </Section>
   );
 }
