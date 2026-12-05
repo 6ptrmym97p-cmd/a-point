@@ -1,16 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ChevronRight, Heart, Plus, Search, Sparkles } from 'lucide-react';
+import { Check, ChevronRight, Heart, Plus, Search, Sparkles, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
-import type { CatalogEntry, MilkAnimal, Style } from '../db/types';
-import { loadCatalog } from '../lib/catalog';
+import type { CatalogEntry, Cheese, MilkAnimal, Style } from '../db/types';
+import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { Thumb } from '../ui/CheeseThumb';
 import { Button, ChipSelect, Input } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
+import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { Card, EmptyState, Page, Pill } from '../ui/layout';
 
 const PAGE = 60;
@@ -143,6 +144,12 @@ export function CatalogDetail() {
   const fromWikidata = e.id.startsWith('wd-');
   const img = catalogImage(e.id);
 
+  /** Beoordelen zonder aankoop: de kaas komt op je plank en je gaat meteen naar het proefmoment. */
+  async function rate() {
+    const cheese = await create(db.cheeses, { ...fromCatalog(e!) } as Parameters<typeof create<Cheese>>[1]);
+    navigate(`/kaas/${cheese.id}/proef`, { replace: true });
+  }
+
   async function wish() {
     await create(db.wishlist, { name: e!.name, catalogId: e!.id });
     setJustWished(true);
@@ -151,6 +158,7 @@ export function CatalogDetail() {
   return (
     <Page
       back
+      wide
       footer={
         boardId ? (
           <Button className="flex-1" onClick={() => navigate(`/kaas/${boardId}`)}>
@@ -158,11 +166,15 @@ export function CatalogDetail() {
           </Button>
         ) : (
           <>
-            <Button variant="secondary" onClick={wish} disabled={wished}>
-              {wished ? <Check size={20} /> : <Heart size={20} />} {wished ? 'Op verlanglijst' : 'Verlanglijst'}
+            <Button variant="secondary" onClick={wish} disabled={wished} aria-label={wished ? 'Op verlanglijst' : 'Op verlanglijst zetten'} className="w-14 shrink-0 px-0! sm:w-auto sm:px-6!">
+              {wished ? <Check size={20} /> : <Heart size={20} />}
+              <span className="hidden sm:inline">{wished ? 'Op verlanglijst' : 'Verlanglijst'}</span>
             </Button>
-            <Button className="flex-1" onClick={() => navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)}>
-              <Plus size={20} /> Gekocht
+            <Button variant="secondary" onClick={() => navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)} className="shrink-0 px-5!">
+              <Plus size={20} className="hidden sm:block" /> Gekocht
+            </Button>
+            <Button className="min-w-0 flex-1" onClick={rate}>
+              <Star size={20} /> Beoordeel
             </Button>
           </>
         )
@@ -171,10 +183,10 @@ export function CatalogDetail() {
       <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-10">
       {img ? (
         <figure className="mt-2 mb-5 lg:mb-0">
-          <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
-          <figcaption>
-            <ImageCredit img={img} className="mt-1.5 text-right" />
-          </figcaption>
+          <div className="relative">
+            <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
+            <ImageCredit img={img} />
+          </div>
         </figure>
       ) : (
         <Thumb name={e.name} style={e.style} className="mx-auto mt-2 mb-4 h-24 w-24 rounded-full text-[19px] lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-card lg:text-[32px]" />
@@ -199,6 +211,7 @@ export function CatalogDetail() {
       )}
       </div>
       </div>
+      <SimilarCheeses base={e} catalog={data.catalog} />
     </Page>
   );
 }

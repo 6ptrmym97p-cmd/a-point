@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { create, db, deleteCheese, save } from '../db/db';
 import type { Cheese } from '../db/types';
-import { syncUserCatalog } from '../lib/catalog';
-import { MILK_ANIMALS, MILK_TREATMENTS, STYLES } from '../lib/labels';
+import { BUILT_IN, syncUserCatalog } from '../lib/catalog';
+import { MILK_ANIMALS, MILK_TREATMENTS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
-import { Page, Section } from '../ui/layout';
+import { Card, Page, Pill, Section } from '../ui/layout';
 
 type Draft = Omit<Cheese, 'id' | 'createdAt' | 'updatedAt'>;
 
@@ -24,6 +24,10 @@ export default function CheeseForm() {
     });
   }, [id]);
 
+  // Een kaas uit de kaasdatabase: wat de database weet staat vast; alleen lege velden en je eigen gegevens zijn vrij.
+  const entry = draft.catalogId ? BUILT_IN.find((e) => e.id === draft.catalogId) : undefined;
+  const fixed = (k: 'name' | 'country' | 'region' | 'style' | 'milkAnimal' | 'pdo' | 'isGouda') => entry?.[k] !== undefined;
+
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const text = (k: 'name' | 'maker' | 'affineur' | 'country' | 'region' | 'notes') => ({
     value: draft[k] ?? '',
@@ -32,6 +36,8 @@ export default function CheeseForm() {
 
   async function submit() {
     const clean = { ...draft, name: draft.name.trim() };
+    // Vaste velden altijd terugzetten naar de database, ook als ze ooit anders waren opgeslagen.
+    if (entry) for (const k of ['name', 'country', 'region', 'style', 'milkAnimal', 'pdo', 'isGouda'] as const) if (entry[k] !== undefined) Object.assign(clean, { [k]: entry[k] });
     if (original) {
       const next = { ...original, ...clean } as Cheese;
       await save(db.cheeses, next);
@@ -59,46 +65,77 @@ export default function CheeseForm() {
         </Button>
       }
     >
+      {entry && (
+        <Card className="mb-5 p-4">
+          <div className="font-serif text-[22px] text-crust">{entry.name}</div>
+          <div className="mt-0.5 text-[15px] text-muted">{[entry.region, entry.country].filter(Boolean).join(', ')}</div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {entry.style && <Pill>{styleLabel(entry.style)}</Pill>}
+            {entry.milkAnimal && <Pill>{milkLabel(entry.milkAnimal)}</Pill>}
+            {entry.pdo && <Pill tone="wax">AOP</Pill>}
+            {entry.isGouda && <Pill>Goudse kaas</Pill>}
+          </div>
+          <p className="mt-3 text-sm text-muted">
+            Uit de kaasdatabase; deze gegevens liggen vast. Je vult hieronder je eigen gegevens in, en wat de database nog niet weet.
+          </p>
+        </Card>
+      )}
       <div className="space-y-4">
-        <Field label="Naam">
-          <Input {...text('name')} placeholder="bv. Comté 24 maanden" autoCapitalize="words" />
-        </Field>
+        {!fixed('name') && (
+          <Field label="Naam">
+            <Input {...text('name')} placeholder="bv. Comté 24 maanden" autoCapitalize="words" />
+          </Field>
+        )}
         <Field label="Maker / boerderij">
           <Input {...text('maker')} placeholder="bv. Fruitière de …" />
         </Field>
         <Field label="Affineur">
           <Input {...text('affineur')} placeholder="bv. Marcel Petite" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Land">
-            <Input {...text('country')} placeholder="Frankrijk" />
-          </Field>
-          <Field label="Regio">
-            <Input {...text('region')} placeholder="Jura" />
-          </Field>
-        </div>
+        {!(fixed('country') && fixed('region')) && (
+          <div className="grid grid-cols-2 gap-3">
+            {!fixed('country') && (
+              <Field label="Land">
+                <Input {...text('country')} placeholder="Frankrijk" />
+              </Field>
+            )}
+            {!fixed('region') && (
+              <Field label="Regio">
+                <Input {...text('region')} placeholder="Jura" />
+              </Field>
+            )}
+          </div>
+        )}
       </div>
 
-      <Section title="Stijl">
-        <ChipSelect options={STYLES} value={draft.style} onChange={(v) => set('style', v)} />
-      </Section>
+      {!fixed('style') && (
+        <Section title="Stijl">
+          <ChipSelect options={STYLES} value={draft.style} onChange={(v) => set('style', v)} />
+        </Section>
+      )}
       <Section title="Melk">
         <div className="space-y-3">
-          <ChipSelect options={MILK_ANIMALS} value={draft.milkAnimal} onChange={(v) => set('milkAnimal', v)} />
+          {!fixed('milkAnimal') && <ChipSelect options={MILK_ANIMALS} value={draft.milkAnimal} onChange={(v) => set('milkAnimal', v)} />}
           <ChipSelect options={MILK_TREATMENTS} value={draft.milkTreatment} onChange={(v) => set('milkTreatment', v)} />
         </div>
       </Section>
+      {!(fixed('pdo') && fixed('isGouda')) && (
       <Section title="Kenmerken">
         <div className="flex flex-wrap gap-2">
-          <Chip selected={!!draft.pdo} onClick={() => set('pdo', !draft.pdo || undefined)}>
-            AOP / BOB
-          </Chip>
-          <Chip selected={!!draft.isGouda} onClick={() => set('isGouda', !draft.isGouda || undefined)}>
-            Goudse / boerenkaas
-          </Chip>
+          {!fixed('pdo') && (
+            <Chip selected={!!draft.pdo} onClick={() => set('pdo', !draft.pdo || undefined)}>
+              AOP / BOB
+            </Chip>
+          )}
+          {!fixed('isGouda') && (
+            <Chip selected={!!draft.isGouda} onClick={() => set('isGouda', !draft.isGouda || undefined)}>
+              Goudse / boerenkaas
+            </Chip>
+          )}
         </div>
         <p className="mt-2 text-sm text-muted">Bij Goudse kaas en boerenkaas toon ik de rijpingsklasse (jong, belegen, oud…).</p>
       </Section>
+      )}
       <Section title="Notitie">
         <Textarea {...text('notes')} placeholder="Wat wil je onthouden over deze kaas?" />
       </Section>

@@ -12,6 +12,7 @@ import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labe
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
 import { ImageCredit } from '../ui/ImageCredit';
+import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { Card, EmptyState, Page, Pill, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
 
@@ -153,6 +154,8 @@ export default function CheeseDetail() {
       </div>
       </div>
 
+      <SimilarCheeses base={{ ...cheese, id: cheese.catalogId }} />
+
       {sharing && <StinkertjeSheet cheese={cheese} rating={s.avgRating} onClose={() => setSharing(false)} />}
     </Page>
   );
@@ -207,14 +210,16 @@ function CheeseHeader({ cheese, origin }: { cheese: Cheese; origin: string }) {
   return (
     <>
       <div className="flex gap-4 lg:flex-col lg:gap-5">
-        <Thumb key={image.src} name={cheese.name} style={cheese.style} src={image.src} large className="h-28 w-28 shrink-0 rounded-card text-[1.4rem] lg:aspect-[4/3] lg:h-auto lg:w-full lg:text-[2.4rem]" />
+        <div className="relative shrink-0 lg:w-full">
+          <Thumb key={image.src} name={cheese.name} style={cheese.style} src={image.src} large className="h-28 w-28 rounded-card text-[1.4rem] lg:aspect-[4/3] lg:h-auto lg:w-full lg:text-[2.4rem]" />
+          {image.credit && <ImageCredit img={image.credit} />}
+        </div>
         <div className="min-w-0 flex-1 pt-1 lg:pt-0">
           <h1 className="font-serif text-[28px] leading-tight text-crust lg:text-[40px] lg:tracking-[-0.02em]">{cheese.name}</h1>
           {cheese.maker && <p className="mt-1 text-[15px] text-crust">{cheese.maker}</p>}
           {origin && <p className="text-[15px] text-muted">{origin}</p>}
         </div>
       </div>
-      {image.credit && <ImageCredit img={image.credit} className="mt-1.5" />}
     </>
   );
 }
