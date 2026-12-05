@@ -7,6 +7,7 @@ import CheeseForm from './pages/CheeseForm';
 import PurchaseForm from './pages/PurchaseForm';
 import QuickAdd from './pages/QuickAdd';
 import { ShopDetail, ShopForm, ShopList } from './pages/Shops';
+import Stats from './pages/Stats';
 import Wishlist from './pages/Wishlist';
 import TastingForm from './pages/TastingForm';
 import { EmptyState, Page } from './ui/layout';
@@ -45,7 +46,7 @@ export default function App() {
         <Route path="/kaasboer/:id" element={<ShopDetail />} />
         <Route path="/kaasboer/:id/bewerken" element={<ShopForm />} />
         <Route path="/verlanglijst" element={<Wishlist />} />
-        <Route path="/statistiek" element={<Soon title="Jouw smaak" />} />
+        <Route path="/statistiek" element={<Stats />} />
         <Route path="/instellingen" element={<Soon title="Instellingen" />} />
         <Route path="*" element={<Board />} />
       </Routes>
