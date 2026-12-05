@@ -1,32 +1,86 @@
-# React + TypeScript + Vite
+# à point
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Een persoonlijke kaasplank voor speciaalkazen: Vivino, maar dan voor kaas. Je legt bij de kaasboer in een paar tikken een kaas vast (naam met autocomplete, kaasboer, opgegeven leeftijd en een foto). Later voeg je proefmomenten met sterren toe, en de app laat zien hoe oud de kaas was toen je hem at.
 
-Currently, two official plugins are available:
+Mobile-first PWA: je zet hem op je beginscherm en hij werkt zonder internet. Alle data staat lokaal in IndexedDB. Er is geen backend en er zijn geen accounts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Lokaal draaien
 
-## React Compiler
+Je hebt Node 20 of nieuwer nodig.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # tests voor de leeftijdsberekening en stinkertjes
+npm run build      # productiebuild in dist/
+npm run preview    # productiebuild bekijken op http://localhost:4173 (met service worker)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+De service worker draait alleen in de productiebuild, dus offline gebruik test je met `npm run build && npm run preview`.
+
+## Testen op je iPhone
+
+Safari staat de service worker (offline) en blijvende opslag alleen toe via **HTTPS**. `http://192.168.x.x:5173` werkt voor een snelle blik, maar offline werkt het dan niet. Kies een van deze drie:
+
+1. **Tunnel (snelste):** start de productiebuild en zet er een tijdelijke HTTPS-tunnel voor, bijvoorbeeld met Cloudflare:
+   ```bash
+   npm run build && npm run preview
+   ```
+   ```bash
+   npx cloudflared tunnel --url http://localhost:4173
+   ```
+   Open de `https://….trycloudflare.com`-link in Safari op je iPhone.
+2. **Lokale HTTPS met mkcert:** maak met [mkcert](https://github.com/FiloSottile/mkcert) een certificaat voor je lokale IP en installeer de root-CA op je iPhone (Instellingen › Algemeen › Info › Certificaatvertrouwen). Dit kost meer werk, maar je bent niet afhankelijk van een tunnel.
+3. **Gewoon online zetten** (zie hieronder) en daar testen. Dat is ook je echte installatie.
+
+Op de iPhone: open de link in **Safari** › deelknop › **Zet op beginscherm**. Open daarna één keer de app vanaf het beginscherm terwijl je online bent. Vanaf dan werkt hij ook zonder bereik.
+
+> Tip: data staat per adres. Wat je via de tunnel invoert, zie je niet op je Vercel-adres terug. Gebruik **Instellingen › Exporteer** en **Importeer** om data mee te nemen.
+
+## Gratis online zetten
+
+### Vercel (aanrader)
+1. Zet deze map in een GitHub-repository.
+2. Ga naar [vercel.com](https://vercel.com) › *Add New Project* › kies de repository.
+3. Vercel herkent Vite: build command `npm run build`, output `dist`. Klik op *Deploy*.
+
+Netlify en Cloudflare Pages werken op dezelfde manier.
+
+### GitHub Pages
+In `.github/workflows/deploy.yml` staat een workflow die bij elke push naar `main` bouwt en publiceert.
+1. Push naar GitHub.
+2. Repository › *Settings* › *Pages* › Source: **GitHub Actions**.
+3. De app komt op `https://<gebruiker>.github.io/<repository>/`.
+
+Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`) en hash-routing (`#/kaas/…`) gebruikt.
+
+## Wat zit erin
+
+- **Kaasplank**: raster met foto, sterren en leeftijd; zoeken en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
+- **Snel toevoegen** (de rode ＋): naam met autocomplete, foto, kaasboer, leeftijd met snelknoppen. Eén scherm, Opslaan in de duimzone.
+- **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst).
+- **Proefmoment**: halve sterren, smaakprofiel-schuiven, smaaknoten in groepen, textuur, waarbij, met wie.
+- **Leeftijd bij het eten**: exact (productiedatum) of afgeleid (opgegeven leeftijd + dagen sinds aankoop). Bij Goudse kaas en boerenkaas zie je ook de rijpingsklasse.
+- **Kaasboeren**, **Verlanglijst**, **Jouw smaak** (statistieken en top 10).
+- **Stinkertje**: stuur iemand een kaastip met jouw score en notitie. Alles zit in de link, dus er is geen server nodig. De ontvanger zet de kaas met één tik op de eigen verlanglijst.
+- **Back-up**: export en import als JSON, inclusief foto's. Importeren voegt samen (de nieuwste versie wint) en wist niets.
+
+## Aanpassen
+
+| Wat | Waar |
+|---|---|
+| Grenzen van de rijpingsklassen | `src/config/ripeness.ts` (de gangbare grenzen; nog niet tegen de officiële tekst gecontroleerd) |
+| Startcatalogus (151 kazen) | `src/data/catalog.json`. Velden die niet zeker zijn, zijn weggelaten. |
+| Smaaknoten, textuur, waarbij | `src/lib/labels.ts` |
+| Kleuren en typografie | `@theme` in `src/index.css`. Componenten gebruiken alleen die tokens. |
+| Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |
+
+## Datamodel
+
+`cheeses` → `purchases` (een stuk, met kaasboer, leeftijd en kaasmerk) → `tastings`. Daarnaast `shops`, `wishlist`, `userCatalog` (je eigen catalogus) en `photos` (blobs).
+
+Elke rij heeft een UUID, `createdAt`, `updatedAt` en `deletedAt` (zacht verwijderen). Synchroniseren, bijvoorbeeld met Supabase, kan later met een simpele "laatste schrijver wint" op `updatedAt`.
+
+## Stack
+
+Vite, React, TypeScript, Tailwind CSS v4, Dexie (IndexedDB), vite-plugin-pwa (Workbox) en Vitest.

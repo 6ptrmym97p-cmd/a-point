@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { create, db, save, softDelete } from '../db/db';
 import type { Purchase } from '../db/types';
-import { today } from '../lib/format';
+import { decodeKaasmerk } from '../decoders';
+import { formatDate, today } from '../lib/format';
 import { AgeInput } from '../ui/AgeInput';
 import { Button, Field, Input, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
@@ -26,6 +27,7 @@ export default function PurchaseForm() {
     });
   }, [purchaseId]);
 
+  const decoded = draft.kaasmerkCode ? decodeKaasmerk(draft.kaasmerkCode) : undefined;
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
 
   async function submit() {
@@ -61,6 +63,7 @@ export default function PurchaseForm() {
 
       <Section title="Leeftijd bij aankoop">
         <AgeInput
+          key={`${original?.id}-${!!draft.productionDate}`}
           value={{ statedAge: draft.statedAge, productionDate: draft.productionDate }}
           onChange={(v) => setDraft((d) => ({ ...d, statedAge: v.statedAge, productionDate: v.productionDate }))}
         />
@@ -85,6 +88,11 @@ export default function PurchaseForm() {
           <Field label="Kaasmerkcode" hint="Staat op het kaasmerk van boerenkaas.">
             <Input value={draft.kaasmerkCode ?? ''} onChange={(e) => set('kaasmerkCode', e.target.value || undefined)} autoCapitalize="characters" />
           </Field>
+          {decoded && decoded.date !== draft.productionDate && (
+            <Button variant="secondary" size="sm" onClick={() => setDraft((d) => ({ ...d, productionDate: decoded.date, statedAge: undefined }))}>
+              Gebruik productiedatum {formatDate(decoded.date)} ({decoded.decoder})
+            </Button>
+          )}
           <Field label="Notitie">
             <Textarea value={draft.notes ?? ''} onChange={(e) => set('notes', e.target.value || undefined)} />
           </Field>
