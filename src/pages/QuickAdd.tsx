@@ -1,13 +1,16 @@
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { create, db, save } from '../db/db';
 import type { Cheese } from '../db/types';
 import { addToUserCatalog, fromCatalog, type Suggestion } from '../lib/catalog';
 import { today } from '../lib/format';
+import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
-import { Button, Field, Input } from '../ui/controls';
+import { Button, Field, IconButton, Input } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
+import { PhotoInput } from '../ui/PhotoInput';
 import { ShopPicker, resolveShop } from '../ui/ShopPicker';
 
 /** Snel toevoegen bij de kaasboer: alles op één scherm, Opslaan in de duimzone. */
@@ -20,6 +23,8 @@ export default function QuickAdd() {
   const [shopId, setShopId] = useState<string>();
   const [newShop, setNewShop] = useState('');
   const [age, setAge] = useState<AgeValue>({});
+  const [photo, setPhoto] = useState<Compressed>();
+  const photoUrl = useObjectUrl(photo?.blob);
   const [busy, setBusy] = useState(false);
 
   function pick(s: Suggestion) {
@@ -67,6 +72,7 @@ export default function QuickAdd() {
         statedAge: age.statedAge?.value ? age.statedAge : undefined,
         productionDate: age.productionDate,
       });
+      if (photo) await addPhoto(cheese.id, 'kaas', photo);
       navigate(`/kaas/${cheese.id}`, { replace: true });
     } finally {
       setBusy(false);
@@ -86,6 +92,19 @@ export default function QuickAdd() {
       <NameAutocomplete value={name} onChange={changeName} onPick={pick} picked={!!picked} />
       {name.trim() && !picked && <p className="mt-2 text-sm text-muted">Nieuwe kaas: hij komt ook in je eigen catalogus.</p>}
       {picked?.kind === 'cheese' && <p className="mt-2 text-sm text-muted">Ligt al op je plank: dit wordt een nieuwe aankoop.</p>}
+
+      <Section title="Foto">
+        {photoUrl ? (
+          <div className="relative">
+            <img src={photoUrl} alt="" className="h-48 w-full rounded-card object-cover" />
+            <IconButton label="Foto weghalen" className="absolute top-2 right-2 bg-paper/90" onClick={() => setPhoto(undefined)}>
+              <X size={20} />
+            </IconButton>
+          </div>
+        ) : (
+          <PhotoInput onPhoto={setPhoto} />
+        )}
+      </Section>
 
       <Section title="Kaasboer">
         <ShopPicker value={shopId} onChange={setShopId} newName={newShop} onNewName={setNewShop} />

@@ -1,4 +1,5 @@
 import type { Cheese } from '../db/types';
+import { useCoverPhoto, useObjectUrl } from '../lib/images';
 
 const PALETTES: Record<string, string> = {
   hard: 'from-curd to-rind/60',
@@ -9,12 +10,18 @@ const PALETTES: Record<string, string> = {
   vers: 'from-paper to-cream',
 };
 
-/** Vierkant beeld van een kaas: foto als die er is, anders een warm vlak met de beginletter. */
+/** Beeld van een kaas: omslagfoto als die er is, anders een warm vlak met de beginletter. */
 export function CheeseThumb({ cheese, className = '' }: { cheese: Cheese; className?: string }) {
+  const cover = useCoverPhoto(cheese.id);
+  const url = useObjectUrl(cover?.blob);
   const palette = PALETTES[cheese.style ?? ''] ?? 'from-curd-soft to-curd';
   return (
     <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-br ${palette} ${className}`}>
-      <span className="font-serif text-[2.5em] text-crust/40 select-none">{cheese.name.trim().charAt(0).toUpperCase()}</span>
+      {url ? (
+        <img src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <span className="font-serif text-[2.5em] text-crust/40 select-none">{cheese.name.trim().charAt(0).toUpperCase()}</span>
+      )}
     </div>
   );
 }

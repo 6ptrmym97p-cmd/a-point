@@ -5,6 +5,7 @@ import type { Purchase, Shop, Tasting } from '../db/types';
 import { ageOn, formatStatedAge } from '../lib/age';
 import { average, formatDate, formatEuro, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
+import { PhotoGallery } from '../ui/PhotoGallery';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
@@ -129,6 +130,10 @@ export default function CheeseDetail() {
             ))}
           </div>
         )}
+      </Section>
+
+      <Section title="Foto's">
+        <PhotoGallery cheeseId={cheese.id} />
       </Section>
 
       {cheese.notes && (
