@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { create, db, deleteCheese, save } from '../db/db';
 import type { Cheese } from '../db/types';
 import { BUILT_IN, syncUserCatalog } from '../lib/catalog';
+import { findMaker } from '../lib/makers';
 import { MILK_ANIMALS, MILK_TREATMENTS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { Card, Page, Pill, Section } from '../ui/layout';
@@ -35,7 +36,8 @@ export default function CheeseForm() {
   });
 
   async function submit() {
-    const clean = { ...draft, name: draft.name.trim() };
+    // De vaste makerkoppeling volgt het huis: een bekende naam koppelt, een onbekende maakt los.
+    const clean = { ...draft, name: draft.name.trim(), makerId: findMaker(draft.maker)?.id ?? findMaker(draft.affineur)?.id };
     // Vaste velden altijd terugzetten naar de database, ook als ze ooit anders waren opgeslagen.
     if (entry) for (const k of ['name', 'country', 'region', 'style', 'milkAnimal', 'pdo', 'isGouda'] as const) if (entry[k] !== undefined) Object.assign(clean, { [k]: entry[k] });
     if (original) {

@@ -1,4 +1,4 @@
-import { Pencil, Plus, Send, Utensils } from 'lucide-react';
+import { ChevronRight, Pencil, Plus, Send, Utensils } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { tastingAge, useCheese } from '../db/queries';
@@ -9,6 +9,7 @@ import { AgeBadge } from '../ui/AgeBadge';
 import { PhotoGallery } from '../ui/PhotoGallery';
 import { StinkertjeSheet } from '../ui/StinkertjeSheet';
 import { compareHouses, type HouseRow, houseOf } from '../lib/house';
+import { makerOfCheese } from '../lib/makers';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
@@ -212,6 +213,8 @@ function countTags(tastings: Tasting[]): [string, number][] {
 
 function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: string; onAddHouse: () => void }) {
   const house = houseOf(cheese);
+  const maker = makerOfCheese(cheese);
+  const navigate = useNavigate();
   const image = useCheeseImage(cheese, true);
   return (
     <>
@@ -222,7 +225,15 @@ function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: 
         </div>
         <div className="min-w-0 flex-1 pt-1 lg:pt-0">
           <h1 className="font-serif text-[28px] leading-tight text-crust lg:text-[40px] lg:tracking-[-0.02em]">{cheese.name}</h1>
-          {house ? (
+          {house && maker ? (
+            <button
+              type="button"
+              onClick={() => navigate(`/maker/${maker.id}`)}
+              className="mt-1 inline-flex items-center gap-0.5 text-left text-[16px] font-medium text-crust underline decoration-line underline-offset-4 hover:decoration-crust lg:text-[18px]"
+            >
+              {house} <ChevronRight size={18} className="shrink-0 text-muted" />
+            </button>
+          ) : house ? (
             <p className="mt-1 text-[16px] font-medium text-crust lg:text-[18px]">{house}</p>
           ) : (
             <button type="button" onClick={onAddHouse} className="mt-1 text-[15px] text-wax underline-offset-4 hover:underline">

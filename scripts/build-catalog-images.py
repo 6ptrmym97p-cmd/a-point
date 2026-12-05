@@ -1,12 +1,14 @@
 """Koppelt Wikidata-foto's (P18, Wikimedia Commons) aan de catalogus, met maker en licentie.
 
 Gebruik: python3 scripts/build-catalog-images.py <wikidata-images.json>
+   of:   python3 scripts/build-catalog-images.py --aanvullen   (alleen foto's van de lijstkazen toevoegen)
 Schrijft src/data/catalog-images.json: { catalogId: { f: bestandsnaam, a: maker, l: licentie } }.
 """
 import html, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 src = sys.argv[1]
-rows = json.load(open(src))['results']['bindings']
+add_only = src == '--aanvullen'
+rows = [] if add_only else json.load(open(src))['results']['bindings']
 curated = json.load(open('src/data/catalog.json'))
 wikidata = json.load(open('src/data/catalog-wikidata.json'))
 
@@ -40,6 +42,11 @@ for e in curated:
     f = by_name.get(norm(e['name']))
     if f and plausible(e['name'], f):
         files[e['id']] = f
+# Kazen uit de Wikipedia-lijsten: de foto hoort bij hun eigen Wikidata-item, dus geen naamcontrole nodig.
+lists = {e['id'] for e in json.load(open('src/data/catalog-lists.json'))}
+for cid, x in json.load(open('scripts/data/catalog-lists-extra.json')).items():
+    if 'img' in x and cid in lists and cid not in files:
+        files[cid] = x['img']
 print(len(files), 'kazen met een foto;', sum(k in files for k in (e['id'] for e in curated)), 'uit de handmatige lijst')
 
 def strip(s):
@@ -75,7 +82,7 @@ for i in range(0, len(unique), 50):
         meta[title.replace(' ', '_')] = {'a': strip(info.get('Artist', {}).get('value'))[:80] or 'onbekend', 'l': lic}
     time.sleep(2)
 
-out = {}
+out = json.load(open('src/data/catalog-images.json')) if add_only else {}
 for cid, f in files.items():
     m = meta.get(f.replace(' ', '_'))
     if m:

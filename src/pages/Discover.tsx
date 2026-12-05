@@ -1,21 +1,26 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
-import type { CatalogEntry, Cheese, MilkAnimal, Style } from '../db/types';
+import type { Cheese, MilkAnimal, Style } from '../db/types';
 import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
+import { catalogRank } from '../lib/rank';
 import { normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
+import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
 import { CheeseArt } from '../ui/CheeseArt';
 import { Thumb } from '../ui/CheeseThumb';
-import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
+import { CatalogTile } from '../ui/CatalogTile';
+import { TILE_GRID } from '../ui/CheeseTile';
 import { Button, ChipSelect, Input } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
+import { LoadOnScroll } from '../ui/LoadOnScroll';
 import { CheeseInfo } from '../ui/CheeseInfo';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
-import { EmptyState, Page, Pill } from '../ui/layout';
+import { EmptyState, Page, Pill, Section } from '../ui/layout';
+import { MakerList } from './Makers';
 
 const PAGE = 63;
 
@@ -28,8 +33,41 @@ function useDiscoverData() {
   }, []);
 }
 
-/** De hele catalogus om in te bladeren, zonder iets toe te voegen. */
+/** Ontdekken: alle kazen of alle makers, zonder iets toe te voegen. */
 export function DiscoverList() {
+  const [params, setParams] = useSearchParams();
+  const makers = params.get('wat') === 'makers';
+  const setMode = (m: 'kazen' | 'makers') =>
+    setParams(
+      (p) => {
+        if (m === 'makers') p.set('wat', 'makers');
+        else p.delete('wat');
+        return p;
+      },
+      { replace: true },
+    );
+  return (
+    <>
+      <div className="mb-4 inline-flex rounded-xl bg-paper p-1" role="tablist">
+        {(['kazen', 'makers'] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={makers === (m === 'makers')}
+            onClick={() => setMode(m)}
+            className={`h-9 rounded-lg px-4 text-[15px] font-semibold transition ${makers === (m === 'makers') ? 'bg-white text-crust shadow-sm' : 'text-muted hover:text-crust'}`}
+          >
+            {m === 'kazen' ? 'Kazen' : 'Makers'}
+          </button>
+        ))}
+      </div>
+      {makers ? <MakerList /> : <CheeseList />}
+    </>
+  );
+}
+
+function CheeseList() {
   const data = useDiscoverData();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -48,11 +86,17 @@ export function DiscoverList() {
     if (!data) return [];
     const q = normalize(query);
     return data.catalog
-      .filter((e) => (!q || normalize(`${e.name} ${e.region ?? ''} ${e.country ?? ''}`).includes(q)) && (!style || e.style === style) && (!milk || e.milkAnimal === milk) && (!country || e.country === country))
-      // Bekende kazen (eigen en handmatige lijst) eerst, daarna de rest uit Wikidata; binnen elke groep die met een foto eerst.
+      .filter(
+        (e) =>
+          (!q || normalize(`${e.name} ${e.region ?? ''} ${e.country ?? ''} ${makerOfEntry(e)?.name ?? ''}`).includes(q)) &&
+          (!style || e.style === style) &&
+          (!milk || e.milkAnimal === milk) &&
+          (!country || e.country === country),
+      )
+      // Bekende kazen (eigen, handmatig en van bekende makers) eerst, dan Wikidata, dan de lijsten; binnen elke groep die met een foto eerst.
       .sort(
         (a, b) =>
-          Number(a.id.startsWith('wd-')) - Number(b.id.startsWith('wd-')) ||
+          catalogRank(a.id) - catalogRank(b.id) ||
           Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) ||
           a.name.localeCompare(b.name, 'nl'),
       );
@@ -80,7 +124,7 @@ export function DiscoverList() {
           type="search"
           value={query}
           onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
-          placeholder={`Zoek in ${data.catalog.length} kazen`}
+          placeholder={`Zoek in ${data.catalog.length} kazen of op maker`}
           className="pl-11"
         />
       </div>
@@ -94,36 +138,11 @@ export function DiscoverList() {
       </p>
       <div className={`mt-3 ${TILE_GRID}`}>
         {list.slice(0, limit).map((e) => (
-          <CatalogRow key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
+          <CatalogTile key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
         ))}
       </div>
-      {list.length > limit && (
-        <Button variant="secondary" className="mt-4 w-full" onClick={() => setLimit((l) => l + PAGE * 2)}>
-          Meer tonen ({list.length - limit})
-        </Button>
-      )}
+      {list.length > limit && <LoadOnScroll shown={limit} onMore={() => setLimit((l) => l + PAGE)} />}
     </>
-  );
-}
-
-function CatalogRow({ e, onBoard, wished, onClick }: { e: CatalogEntry; onBoard: boolean; wished: boolean; onClick: () => void }) {
-  const img = catalogImage(e.id);
-  return (
-    <CheeseTile
-      image={<Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-full w-full" />}
-      name={e.name}
-      sub={e.region ?? e.country}
-      onClick={onClick}
-      marker={
-        onBoard ? (
-          <span className="rounded-md bg-wax px-1.5 py-0.5 text-[11px] font-semibold text-white">Op plank</span>
-        ) : wished ? (
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-white/90">
-            <Heart size={14} className="text-wax" fill="currentColor" />
-          </span>
-        ) : undefined
-      }
-    />
   );
 }
 
@@ -143,6 +162,9 @@ export function CatalogDetail() {
   const boardId = data.onBoard.get(e.id);
   const wished = justWished || data.wished.has(e.id);
   const img = catalogImage(e.id);
+  const maker = makerOfEntry(e);
+  const soort = e.soort ? data.catalog.find((x) => x.id === e.soort) : undefined;
+  const versions = versionsOfSoort(e.id, data.catalog);
 
   /** Beoordelen zonder aankoop: de kaas komt op je plank en je gaat meteen naar het proefmoment. */
   async function rate() {
@@ -151,7 +173,7 @@ export function CatalogDetail() {
   }
 
   async function wish() {
-    await create(db.wishlist, { name: e!.name, catalogId: e!.id });
+    await create(db.wishlist, { name: e!.name, catalogId: e!.id, maker: maker?.name });
     setJustWished(true);
   }
 
@@ -181,28 +203,68 @@ export function CatalogDetail() {
       }
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-10">
-      {img ? (
-        <figure className="mt-2 mb-5 lg:mb-0">
-          <div className="relative">
-            <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
-            <ImageCredit img={img} />
+        {img ? (
+          <figure className="mt-2 mb-5 lg:mb-0">
+            <div className="relative">
+              <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
+              <ImageCredit img={img} />
+            </div>
+          </figure>
+        ) : (
+          <Thumb name={e.name} style={e.style} className="mt-2 mb-5 aspect-[4/3] w-full rounded-card lg:mb-0" />
+        )}
+        <div>
+          <h1 className="font-serif text-[32px] leading-[1.05] text-crust lg:text-[46px]">{e.name}</h1>
+          <p className="mt-1.5 text-[17px] text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {e.style && <Pill>{styleLabel(e.style)}</Pill>}
+            {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
+            {e.raw && <Pill>Rauwe melk</Pill>}
+            {e.pdo && <Pill tone="wax">AOP</Pill>}
+            {e.isGouda && <Pill>Goudse kaas</Pill>}
           </div>
-        </figure>
-      ) : (
-        <Thumb name={e.name} style={e.style} className="mt-2 mb-5 aspect-[4/3] w-full rounded-card lg:mb-0" />
+          {maker && (
+            <button
+              type="button"
+              onClick={() => navigate(`/maker/${maker.id}`)}
+              className="mt-5 flex w-full items-center gap-3 rounded-card bg-paper px-4 py-3 text-left transition hover:bg-[#ece7de] active:scale-[0.99]"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] text-muted">{maker.kind ? KIND_LABEL[maker.kind] : 'Maker'}</span>
+                <span className="block truncate text-[17px] font-semibold text-crust">{maker.name}</span>
+                {makerPlace(maker) && <span className="block truncate text-[14px] text-muted">{makerPlace(maker)}</span>}
+              </span>
+              <ChevronRight size={20} className="shrink-0 text-muted" />
+            </button>
+          )}
+          {soort && (
+            <button
+              type="button"
+              onClick={() => navigate(`/catalogus/${encodeURIComponent(soort.id)}`)}
+              className="mt-2 flex items-center gap-1 text-[15px] font-medium text-crust underline-offset-4 hover:underline"
+            >
+              Meer {soort.name} van andere makers <ChevronRight size={16} />
+            </button>
+          )}
+        </div>
+      </div>
+      {versions.length > 0 && (
+        <Section title="Gemaakt door">
+          <div className={TILE_GRID}>
+            {versions.map((v) => (
+              <CatalogTile
+                key={v.id}
+                e={v}
+                title={makerOfEntry(v)?.name}
+                sub={makerOfEntry(v) && makerPlace(makerOfEntry(v)!)}
+                onBoard={data.onBoard.has(v.id)}
+                wished={data.wished.has(v.id)}
+                onClick={() => navigate(`/catalogus/${encodeURIComponent(v.id)}`)}
+              />
+            ))}
+          </div>
+        </Section>
       )}
-      <div>
-      <h1 className="font-serif text-[32px] leading-[1.05] text-crust lg:text-[46px]">{e.name}</h1>
-      <p className="mt-1.5 text-[17px] text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {e.style && <Pill>{styleLabel(e.style)}</Pill>}
-        {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
-        {e.pdo && <Pill tone="wax">AOP</Pill>}
-        {e.isGouda && <Pill>Goudse kaas</Pill>}
-      </div>
-      
-      </div>
-      </div>
       <div className="lg:max-w-3xl">
         <CheeseInfo catalogId={e.id} name={e.name} />
       </div>

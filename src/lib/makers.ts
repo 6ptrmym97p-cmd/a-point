@@ -1,0 +1,62 @@
+import makersData from '../data/makers.json';
+import type { CatalogEntry, Cheese, Maker } from '../db/types';
+import { normalize } from './format';
+
+/** Alle bekende makers (scripts/build-makers.py): handmatig met bron, uit OpenStreetMap en uit Wikipedia-lijsten. */
+export const MAKERS = makersData as Maker[];
+
+const byId = new Map(MAKERS.map((m) => [m.id, m]));
+/** Catalogus-kazen die in de catalogus zonder maker staan maar wel bij een maker horen (bv. Remeker). */
+const catMaker = new Map(MAKERS.flatMap((m) => (m.cat ?? []).map((id) => [id, m.id] as const)));
+
+// Bij het vergelijken van namen tellen "kaasboerderij", "farmhouse cheese" en dergelijke niet mee.
+const GENERIC = /\b(kaasboerderij|kaasmakerij|geitenkaasboerderij|zuivelboerderij|boerderij|kaas|cheese|farmhouse|farm|dairy|creamery|company|co|products|natural|organic|the|de|het)\b/g;
+export function makerKey(name: string): string {
+  const n = normalize(name).replace(/[^a-z0-9]+/g, ' ').trim();
+  return n.replace(GENERIC, ' ').replace(/\s+/g, ' ').trim() || n;
+}
+const byKey = new Map(MAKERS.map((m) => [makerKey(m.name), m]));
+
+export function makerById(id?: string): Maker | undefined {
+  return id ? byId.get(id) : undefined;
+}
+
+/** De maker van een catalogus-kaas, als die bekend is. */
+export function makerOfEntry(e: Pick<CatalogEntry, 'id' | 'makerId'>): Maker | undefined {
+  return makerById(e.makerId ?? catMaker.get(e.id));
+}
+
+/** Zoekt een bekende maker bij een ingetypte naam ("Captein" vindt "Kaasboerderij Captein"). */
+export function findMaker(name?: string): Maker | undefined {
+  if (!name?.trim()) return undefined;
+  return byKey.get(makerKey(name));
+}
+
+/** De maker van een kaas op je plank: eerst de vaste koppeling, dan de naam, dan de catalogus. */
+export function makerOfCheese(c: Pick<Cheese, 'makerId' | 'maker' | 'affineur' | 'catalogId'>): Maker | undefined {
+  return makerById(c.makerId) ?? findMaker(c.maker) ?? findMaker(c.affineur) ?? (c.catalogId ? makerById(catMaker.get(c.catalogId)) : undefined);
+}
+
+export const KIND_LABEL: Record<NonNullable<Maker['kind']>, string> = {
+  boerderij: 'Kaasboerderij',
+  kaasmakerij: 'Kaasmakerij',
+  affineur: 'Affineur',
+  zuivelbedrijf: 'Zuivelbedrijf',
+};
+
+/** "Lunteren, Gelderland" of "Ierland"; het land alleen buiten Nederland of als er verder niets is. */
+export function makerPlace(m: Maker): string {
+  const parts = [m.place, m.region].filter(Boolean) as string[];
+  if (m.country && (m.country !== 'Nederland' || parts.length === 0)) parts.push(m.country);
+  return [...new Set(parts)].join(', ');
+}
+
+/** Alle catalogus-kazen van een maker. */
+export function cheesesOfMaker(id: string, catalog: CatalogEntry[]): CatalogEntry[] {
+  return catalog.filter((e) => makerOfEntry(e)?.id === id);
+}
+
+/** De versies van een soort bij verschillende makers (bv. Texelse schapenkaas van Wezenspyk en van De Waddel). */
+export function versionsOfSoort(soortId: string, catalog: CatalogEntry[]): CatalogEntry[] {
+  return catalog.filter((e) => e.soort === soortId);
+}

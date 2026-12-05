@@ -1,5 +1,6 @@
 import type { CatalogEntry } from '../db/types';
 import { catalogImage } from './catalogImages';
+import { catalogRank } from './rank';
 import { normalize } from './format';
 
 type Traits = Pick<CatalogEntry, 'style' | 'milkAnimal' | 'country' | 'region' | 'pdo'> & { id?: string; name?: string };
@@ -30,7 +31,7 @@ export function similarCheeses(base: Traits, catalog: CatalogEntry[], limit = 8)
     .sort(
       (x, y) =>
         y.score - x.score ||
-        Number(x.e.id.startsWith('wd-')) - Number(y.e.id.startsWith('wd-')) ||
+        catalogRank(x.e.id) - catalogRank(y.e.id) ||
         Number(!catalogImage(x.e.id)) - Number(!catalogImage(y.e.id)) ||
         x.e.name.localeCompare(y.e.name, 'nl'),
     )

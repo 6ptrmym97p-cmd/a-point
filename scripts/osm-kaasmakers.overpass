@@ -1,0 +1,14 @@
+[out:json][timeout:170];
+area["ISO3166-1"="NL"][admin_level=2]->.nl;
+rel(area.nl)["admin_level"="4"]["boundary"="administrative"];
+map_to_area->.provs;
+foreach.provs->.p(
+  .p out tags;
+  (
+    nwr(area.p)["name"~"[Kk]aas ?(boerderij|makerij|maker|hoeve)|[Gg]eitenkaas|[Ss]chapenkaas|[Kk]aasbedrijf"];
+    nwr(area.p)["craft"~"cheese"];
+    nwr(area.p)["produce"~"cheese|kaas"];
+    nwr(area.p)["product"~"cheese|kaas"];
+  );
+  out center tags;
+);

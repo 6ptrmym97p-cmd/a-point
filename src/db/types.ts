@@ -24,6 +24,8 @@ export interface Cheese extends Base {
   name: string;
   catalogId?: string;
   maker?: string;
+  /** Bekende maker uit de makerslijst; `maker` blijft de naam zoals je die ziet. */
+  makerId?: string;
   affineur?: string;
   country?: string;
   region?: string;
@@ -97,6 +99,33 @@ export interface CatalogEntry {
   style?: Style;
   pdo?: boolean;
   isGouda?: boolean;
+  /** De kaas van één maker (zoals een wijn van één domaine); zonder maker is het een soort, zoals Comté. */
+  makerId?: string;
+  /** Bij de kaas van een maker: de soort waar hij een versie van is (catalogus-id). */
+  soort?: string;
+  /** Van rauwe melk, als de bron dat zegt. */
+  raw?: boolean;
+}
+
+export type MakerKind = 'boerderij' | 'kaasmakerij' | 'affineur' | 'zuivelbedrijf';
+
+/** Het huis achter een kaas: boerderij, kaasmakerij of affineur. */
+export interface Maker {
+  id: string;
+  name: string;
+  kind?: MakerKind;
+  place?: string;
+  /** Provincie, county of streek. */
+  region?: string;
+  country?: string;
+  web?: string;
+  /** Waar de gegevens vandaan komen. */
+  bron?: string;
+  /** OpenStreetMap-object, bv. 'node/123'. */
+  osm?: string;
+  src?: 'handmatig' | 'osm' | 'wikipedia';
+  /** Kazen uit de catalogus die deze maker maakt maar daar zonder maker in staan. */
+  cat?: string[];
 }
 
 export interface UserCatalogEntry extends Base, Omit<CatalogEntry, 'id'> {}

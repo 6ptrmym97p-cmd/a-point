@@ -5,12 +5,13 @@ import { useNavigate } from 'react-router-dom';
 import { loadBoard } from '../db/queries';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
+import { catalogRank } from '../lib/rank';
 import { normalize } from '../lib/format';
 import { type Answers, answerLabel, filterItems, type MoodItem, nextStep } from '../lib/mood';
 import { Thumb } from '../ui/CheeseThumb';
-import { Button } from '../ui/controls';
 import { EmptyState, Page } from '../ui/layout';
 import { CheeseTile } from '../ui/CheeseTile';
+import { LoadOnScroll } from '../ui/LoadOnScroll';
 
 const RESULTS_PAGE = 36;
 
@@ -150,7 +151,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
         (a, b) =>
           (b.rating ?? 0) - (a.rating ?? 0) ||
           Number(!catalogImage(a.catalogId, a.name)) - Number(!catalogImage(b.catalogId, b.name)) ||
-          Number(!!a.catalogId?.startsWith('wd-')) - Number(!!b.catalogId?.startsWith('wd-')) ||
+          catalogRank(a.catalogId) - catalogRank(b.catalogId) ||
           a.name.localeCompare(b.name, 'nl'),
       ),
     [items],
@@ -186,11 +187,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
           })}
         </div>
       )}
-      {items.length > limit && (
-        <Button variant="secondary" className="mt-6 w-full" onClick={onMore}>
-          Meer tonen ({items.length - limit})
-        </Button>
-      )}
+      {items.length > limit && <LoadOnScroll shown={limit} onMore={onMore} />}
     </section>
   );
 }

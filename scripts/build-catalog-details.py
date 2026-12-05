@@ -111,8 +111,18 @@ for e in curated:
     out[e['id']] = details[q]
     matched += 1
 
+# Kazen uit de Wikipedia-lijsten (scripts/lists): Wikidata-gegevens als ze een item hebben, anders het artikel;
+# altijd de lijst waar ze uit komen, voor de naamsvermelding (CC BY-SA).
+lists_extra = json.load(open('scripts/data/catalog-lists-extra.json'))
+for cid, x in lists_extra.items():
+    d = dict(details.get(x['q'], {})) if 'q' in x else {}
+    if 'wp' in x and 'wp' not in d:
+        d['wp'] = x['wp']
+    d['src'] = x['src']
+    out[cid] = d
+
 # Alleen bewaren wat meer zegt dan wat de catalogus al weet.
-out = {k: v for k, v in out.items() if len(v) > 1}
+out = {k: v for k, v in out.items() if len([f for f in v if f != 'q']) > 0}
 
 # Handmatig: de enige "kaas" zonder melk. x = extra feitjes [label, tekst].
 out['pindakaas'] = {
@@ -120,6 +130,25 @@ out['pindakaas'] = {
     't': ['broodbeleg', 'geen kaas'], 'm': ["pinda's"],
     'x': [['Waarom kaas?', 'Pindaboter mocht het niet heten: de Boterwet hield "boter" voor zuivel. Calvé bracht het in 1948 daarom als pindakaas op de markt.']],
 }
+# Lijstkazen zonder stijl of melkdier: aanvullen uit de Wikidata-kenmerken, als die eenduidig zijn.
+STYLE_OF = [('blauw', r'blauw'), ('gewassen-korst', r'gewassen korst|roodflora'), ('witte-korst', r'witschimmel|witte korst'),
+            ('vers', r'verse kaas|wei-kaas|wrongel'), ('hard', r'harde kaas|verhitte geperste|alpenkaas'), ('halfhard', r'halfharde|halfzachte|geperste kaas')]
+MILK_OF = {'koemelk': 'koe', 'geitenmelk': 'geit', 'schapenmelk': 'schaap', 'buffelmelk': 'buffel'}
+lists_cat = json.load(open('src/data/catalog-lists.json'))
+filled = 0
+for e in lists_cat:
+    d = out.get(e['id'], {})
+    if 'style' not in e and d.get('t'):
+        hits = {st for st, rx in STYLE_OF if any(re.search(rx, t.lower()) for t in d['t'])}
+        if len(hits) == 1: e['style'] = hits.pop(); filled += 1
+    if 'milkAnimal' not in e and d.get('m'):
+        animals = {MILK_OF[m] for m in d['m'] if m in MILK_OF}
+        if len(animals) == 1: e['milkAnimal'] = animals.pop(); filled += 1
+        elif len(animals) > 1: e['milkAnimal'] = 'gemengd'; filled += 1
+with open('src/data/catalog-lists.json', 'w') as fh:
+    fh.write('[\n' + ',\n'.join('  ' + json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in lists_cat) + '\n]\n')
+print(filled, 'stijlen en melkdieren aangevuld bij lijstkazen')
+
 with open('src/data/catalog-details.json', 'w') as fh:
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 print(len(out), 'kazen met extra gegevens;', matched, 'handmatige kazen gekoppeld;',

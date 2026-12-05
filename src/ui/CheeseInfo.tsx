@@ -27,6 +27,18 @@ export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: stri
   ];
   const shown = facts.filter((f): f is [string, string] => !!f[1]);
   const long = (wiki?.extract.length ?? 0) > 420;
+  const links = detailLinks(d);
+  const credit = d.src && (
+    <p className="mt-4 text-[13px] text-muted">
+      Opgenomen uit{' '}
+      <a href={`https://${d.src[0]}.wikipedia.org/wiki/${encodeURIComponent(d.src[1].replace(/ /g, '_'))}`} target="_blank" rel="noreferrer" className="underline">
+        {d.src[1]}
+      </a>{' '}
+      (Wikipedia, CC BY-SA)
+    </p>
+  );
+  // Alleen een bronvermelding en verder niets: geen leeg blok, wel de naamsvermelding.
+  if (!d.wp && !d.d && shown.length === 0 && links.length === 0) return credit ? <div className="mt-6">{credit}</div> : null;
 
   return (
     <Section title="Over deze kaas">
@@ -68,7 +80,7 @@ export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: stri
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {detailLinks(d).map((l) => (
+        {links.map((l) => (
           <a
             key={l.label}
             href={l.href}
@@ -80,6 +92,7 @@ export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: stri
           </a>
         ))}
       </div>
+      {credit}
     </Section>
   );
 }

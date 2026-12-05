@@ -4,6 +4,7 @@ import Board from './pages/Board';
 import CheeseDetail from './pages/CheeseDetail';
 import CheeseForm from './pages/CheeseForm';
 import { CatalogDetail } from './pages/Discover';
+import { MakerDetail } from './pages/Makers';
 import Mood from './pages/Mood';
 import PurchaseForm from './pages/PurchaseForm';
 import QuickAdd from './pages/QuickAdd';
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/statistiek" element={<Stats />} />
         <Route path="/instellingen" element={<Settings />} />
         <Route path="/catalogus/:id" element={<CatalogDetail />} />
+        <Route path="/maker/:id" element={<MakerDetail />} />
         <Route path="/zin" element={<Mood />} />
         <Route path="/stinkertje" element={<StinkertjeReceive />} />
         <Route path="*" element={<Board />} />

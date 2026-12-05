@@ -1,0 +1,1032 @@
+[
+{
+"name": "Kaasboerderij Heileuver",
+"kind": "boerderij",
+"place": "Dalmsholte",
+"region": "Overijssel",
+"country": "Nederland",
+"web": "https://www.heileuver.nl/",
+"osm": "node/656842052",
+"src": "osm"
+},
+{
+"name": "De Kaashoeve",
+"kind": "boerderij",
+"place": "Numansdorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/1403908207",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Schellach",
+"kind": "boerderij",
+"place": "Middelburg",
+"region": "Zeeland",
+"country": "Nederland",
+"web": "https://www.schellach.nl/",
+"osm": "node/1776881943",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Captein",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijcaptein.nl",
+"osm": "node/2466405556",
+"src": "osm"
+},
+{
+"name": "De Kaasmakerij",
+"kind": "kaasmakerij",
+"place": "Almere",
+"region": "Flevoland",
+"country": "Nederland",
+"web": null,
+"osm": "node/2591497295",
+"src": "osm"
+},
+{
+"name": "Kaashoeve",
+"kind": "boerderij",
+"place": "Rotterdam",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/2610207086",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij van Leeuwen",
+"kind": "boerderij",
+"place": "Nootdorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijvanleeuwen.nl/",
+"osm": "node/2634397460",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij de Vierhuizen",
+"kind": "boerderij",
+"place": "Leidschendam",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "http://www.kaasboerderijdevierhuizen.nl",
+"osm": "node/2687390509",
+"src": "osm"
+},
+{
+"name": "De Jong en zonen",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://boerderijzuivel.nl/leden/vof-c-q-l-de-jong-en-zonen/",
+"osm": "node/2691934851",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij van Veen",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijvanveen.nl",
+"osm": "node/2691936956",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Sol",
+"kind": "boerderij",
+"place": "Hazerswoude-Dorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "http://www.kaasboerderijsol.nl/",
+"osm": "node/2693539907",
+"src": "osm"
+},
+{
+"name": "'t Piepertje",
+"kind": "boerderij",
+"place": "Hazerswoude-Dorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "http://streekshoppen.nl/streekshops/bekijk/boerderijwinkel-t-piepertje",
+"osm": "node/2695644977",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Sol",
+"kind": "boerderij",
+"place": "Hazerswoude-Dorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "http://www.kaasboerderijsol.nl",
+"osm": "node/2695645437",
+"src": "osm"
+},
+{
+"name": "de Versboerderij de Volharding",
+"kind": "boerderij",
+"place": "Hoofddorp",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "http://deversboerderij.nl",
+"osm": "node/2733440915",
+"src": "osm"
+},
+{
+"name": "De Landyn",
+"kind": "boerderij",
+"place": "Zwaanshoek",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://www.delandyn.nl/",
+"osm": "node/2734251328",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Staelenhoef",
+"kind": "boerderij",
+"place": "Soest",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://www.destaelenhoef.nl",
+"osm": "node/2749873594",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Weenink",
+"kind": "boerderij",
+"place": "Lievelde",
+"region": "Gelderland",
+"country": "Nederland",
+"web": null,
+"osm": "node/2757268973",
+"src": "osm"
+},
+{
+"name": "Kaasmakerij Karwij",
+"kind": "kaasmakerij",
+"place": "Rolde",
+"region": "Drenthe",
+"country": "Nederland",
+"web": "https://benbkaasmakerijrolde.jouwweb.nl/",
+"osm": "node/2770775996",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Ossenblok",
+"kind": "boerderij",
+"place": "Sprundel",
+"region": "Noord-Brabant",
+"country": "Nederland",
+"web": "https://www.kaasboerderijossenblok.nl",
+"osm": "node/2789563459",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Noorderlicht",
+"kind": "boerderij",
+"place": "Noordeloos",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/2798676418",
+"src": "osm"
+},
+{
+"name": "De Winterswijkse Kaasboerderij Harmienehoeve",
+"kind": "boerderij",
+"place": "Winterswijk Woold",
+"region": "Gelderland",
+"country": "Nederland",
+"web": "https://www.harmienehoeve.nl",
+"osm": "node/2805304147",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Graaf",
+"kind": "boerderij",
+"place": "Bodegraven",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijdegraaf.nl",
+"osm": "node/2825127438",
+"src": "osm"
+},
+{
+"name": "Boerderij Peters",
+"kind": "boerderij",
+"place": "Woubrugge",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.boerderijpeters.nl/",
+"osm": "node/2826570065",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Hooiberg",
+"kind": "boerderij",
+"place": "Bladel",
+"region": "Noord-Brabant",
+"country": "Nederland",
+"web": "https://www.hooibergkaas.nl",
+"osm": "node/2827271774",
+"src": "osm"
+},
+{
+"name": "De Oude Streek",
+"kind": "boerderij",
+"place": "Zevenhuizen",
+"region": "Groningen",
+"country": "Nederland",
+"web": null,
+"osm": "node/2830163417",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij van Harten",
+"kind": "boerderij",
+"place": "Woubrugge",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijvanharten.nl/",
+"osm": "node/2833170261",
+"src": "osm"
+},
+{
+"name": "Boerderij Buitenverwachting",
+"kind": "boerderij",
+"place": "Hoogmade",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://boerderijbuitenverwachting.nl/",
+"osm": "node/2833410917",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij de Leyendaler",
+"kind": "boerderij",
+"place": "Goirle",
+"region": "Noord-Brabant",
+"country": "Nederland",
+"web": "https://www.leyedaeler.nl",
+"osm": "node/2833833594",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Kwakernaak",
+"kind": "boerderij",
+"place": "Oud Ade",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://boerderijzuivel.nl/locaties/zuivelboerderij-fam-kwakernaak/",
+"osm": "node/2836178346",
+"src": "osm"
+},
+{
+"name": "Weidegeluk",
+"kind": "boerderij",
+"place": "Oud Ade",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.weidegeluk.nl/",
+"osm": "node/2836978518",
+"src": "osm"
+},
+{
+"name": "Rotteveel Boerenkaas",
+"kind": "boerderij",
+"place": "Rijpwetering",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.rotteveelboerenkaas.nl",
+"osm": "node/2840130410",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Mathijssen",
+"kind": "boerderij",
+"place": "Udenhout",
+"region": "Noord-Brabant",
+"country": "Nederland",
+"web": "https://kaasboerderijmathijssen.nl",
+"osm": "node/2843543472",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Alida Hoeve",
+"kind": "boerderij",
+"place": "Volendam",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://henriwillig.com/kaasboerderij/volendam/",
+"osm": "node/2844615782",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Ossenwaard",
+"kind": "boerderij",
+"place": "Werkhoven",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://www.de-ossenwaard.nl",
+"osm": "node/2847857896",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij 't Bosch",
+"kind": "boerderij",
+"place": "Made",
+"region": "Noord-Brabant",
+"country": "Nederland",
+"web": "https://kaasboerderijmade.nl",
+"osm": "node/2851085138",
+"src": "osm"
+},
+{
+"name": "Kaasmakerij De Marel Esch",
+"kind": "kaasmakerij",
+"place": "Drouwen",
+"region": "Drenthe",
+"country": "Nederland",
+"web": "https://www.kaasmakerijmarelesch.nl/",
+"osm": "node/2851583900",
+"src": "osm"
+},
+{
+"name": "Windmolenkaas bv",
+"kind": "boerderij",
+"place": "Woerden",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://www.windmolenkaas.nl/",
+"osm": "node/2872109361",
+"src": "osm"
+},
+{
+"name": "De Rijk Zuivel",
+"kind": "boerderij",
+"place": "Alphen aan den Rijn",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://derijkzuivel.nl",
+"osm": "node/2872550187",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Geingenoegen",
+"kind": "boerderij",
+"place": "Abcoude",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "http://kaasboerderij-geingenoegen.nl/",
+"osm": "node/2874068253",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Sterreschans",
+"kind": "boerderij",
+"place": "Nieuwer Ter Aa",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://www.kaasboerderijsterreschans.nl/",
+"osm": "node/2881782760",
+"src": "osm"
+},
+{
+"name": "Boer Peter",
+"kind": "boerderij",
+"place": "Haarzuilens",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://www.boerpeter.com/",
+"osm": "node/2887637761",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Vrede-Oord",
+"kind": "boerderij",
+"place": "Kamerik",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "http://www.kaasboerderijvredeoord.nl/",
+"osm": "node/2894317819",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij van Eijk",
+"kind": "boerderij",
+"place": "Vlist",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/2913097225",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Twee Hoeven",
+"kind": "boerderij",
+"place": "Haastrecht",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/2914880923",
+"src": "osm"
+},
+{
+"name": "Jongehoeve Kaasboerderij",
+"kind": "boerderij",
+"place": "Bergambacht",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.jongenhoeve.nl",
+"osm": "node/2920890255",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Gelder",
+"kind": "boerderij",
+"place": "Tijnje",
+"region": "Fryslân",
+"country": "Nederland",
+"web": null,
+"osm": "node/2926587161",
+"src": "osm"
+},
+{
+"name": "Pennings",
+"kind": "boerderij",
+"place": "Warmond",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.zuivelboerderijpennings.nl",
+"osm": "node/2939684282",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Luyben",
+"kind": "boerderij",
+"place": "Aarlanderveen",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://kaasboerderijluyben.nl",
+"osm": "node/2939868377",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij de Zuidgeest",
+"kind": "boerderij",
+"place": "Bergen op Zoom",
+"region": "Noord-Brabant",
+"country": "Nederland",
+"web": "https://www.dezuidgeest.nl",
+"osm": "node/2961893801",
+"src": "osm"
+},
+{
+"name": "De Landkruidenier",
+"kind": "boerderij",
+"place": "Zevenhoven",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://delandkruidenier.nl/",
+"osm": "node/2980744021",
+"src": "osm"
+},
+{
+"name": "Biologische Kaasboerderij Kleikracht",
+"kind": "boerderij",
+"place": "Winsum",
+"region": "Groningen",
+"country": "Nederland",
+"web": "https://kleikracht.nl",
+"osm": "node/3086960669",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Lena's Hoeve",
+"kind": "boerderij",
+"place": "Hazerswoude-Dorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://lenashoeve.nl/",
+"osm": "node/4001569665",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Stelp",
+"kind": "boerderij",
+"place": "Oldeberkoop",
+"region": "Fryslân",
+"country": "Nederland",
+"web": "https://www.dekaasboerderij.nl/",
+"osm": "node/4338020843",
+"src": "osm"
+},
+{
+"name": "Den Hollander",
+"kind": "boerderij",
+"place": "Wassenaar",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/4394417496",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Annahoeve",
+"kind": "boerderij",
+"place": "Sassenheim",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.deannahoeve.nl/",
+"osm": "node/4633304753",
+"src": "osm"
+},
+{
+"name": "Landwinkel Castelijn",
+"kind": "boerderij",
+"place": "Rijpwetering",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://landwinkel.nl/landwinkels/landwinkel-castelijn-rijpwetering/",
+"osm": "node/5862738826",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Van Wees",
+"kind": "boerderij",
+"place": "Nieuw-Vennep",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://vanweeskaas.nl",
+"osm": "node/6029831829",
+"src": "osm"
+},
+{
+"name": "de Vrijbuitertjes / van Dorp",
+"kind": "boerderij",
+"place": "Weteringbrug",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/6029845720",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Jacobs Hoeve",
+"kind": "boerderij",
+"place": "Katwoude",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://henriwillig.com/bezoek-ons/kaasboerderij/katwoude",
+"osm": "node/6504210060",
+"src": "osm"
+},
+{
+"name": "Kaasmakerij De Terschellinger",
+"kind": "kaasmakerij",
+"place": "Oosterend",
+"region": "Fryslân",
+"country": "Nederland",
+"web": null,
+"osm": "node/6715665585",
+"src": "osm"
+},
+{
+"name": "Bloeiend Landlust",
+"kind": "boerderij",
+"place": "Alphen aan den Rijn",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://bloeiendlandlust.nl",
+"osm": "node/6717781329",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Heileuver",
+"kind": "boerderij",
+"place": "Dalmsholte",
+"region": "Overijssel",
+"country": "Nederland",
+"web": null,
+"osm": "node/6892798709",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Onderwater",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "http://www.kaasboerderijonderwater.nl",
+"osm": "node/7134055242",
+"src": "osm"
+},
+{
+"name": "De Keizershof",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.dekeizershof.nl",
+"osm": "node/7134055243",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Sloten",
+"kind": "boerderij",
+"place": "Amsterdam",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijsloten.nl/",
+"osm": "node/7194078555",
+"src": "osm"
+},
+{
+"name": "De Kleine Kazenboerderij",
+"kind": "boerderij",
+"place": "Hoogmade",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kleine-kazenboerderij.com",
+"osm": "node/7942983750",
+"src": "osm"
+},
+{
+"name": "de Vosseburch",
+"kind": "boerderij",
+"place": "Ter Aar",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.vosseburch.com/",
+"osm": "node/8222754395",
+"src": "osm"
+},
+{
+"name": "Zuivelboerderij Tesselaar",
+"kind": "boerderij",
+"place": "Huisduinen",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/8909611450",
+"src": "osm"
+},
+{
+"name": "Booij Kaasmakers",
+"kind": "kaasmakerij",
+"place": "Rotterdam",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://booijkaasmakers.nl/",
+"osm": "node/9466412543",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Speksnijder",
+"kind": "boerderij",
+"place": "Lekkerkerk",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://kaasboerderijspeksnijder.nl/",
+"osm": "node/9598175868",
+"src": "osm"
+},
+{
+"name": "'t Geertje",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/9831723971",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Deelen",
+"kind": "boerderij",
+"place": "Tijnje",
+"region": "Fryslân",
+"country": "Nederland",
+"web": "https://kaasboerderijdedeelen.nl",
+"osm": "node/9966248332",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Ameland",
+"kind": "boerderij",
+"place": "Hollum",
+"region": "Fryslân",
+"country": "Nederland",
+"web": null,
+"osm": "node/10807348036",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Ossenwaard",
+"kind": "boerderij",
+"place": "Werkhoven",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://www.de-ossenwaard.nl",
+"osm": "node/10932211588",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Speksnijder",
+"kind": "boerderij",
+"place": "Lekkerkerk",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://kaasboerderijspeksnijder.nl",
+"osm": "node/10936621902",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Boer Bas",
+"kind": "boerderij",
+"place": "Ouderkerk aan den IJssel",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "node/10939055951",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij de Graafstroom",
+"kind": "boerderij",
+"place": "Bleskensgraaf ca",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijdegraafstroom.com",
+"osm": "node/10964815868",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Mollinkwoner",
+"kind": "boerderij",
+"place": "Ambt Delden",
+"region": "Overijssel",
+"country": "Nederland",
+"web": null,
+"osm": "node/12012042702",
+"src": "osm"
+},
+{
+"name": "Ruyge Weyde",
+"kind": "boerderij",
+"place": "Oudewater",
+"region": "Utrecht",
+"country": "Nederland",
+"web": "https://ruygeweydekaas.nl/",
+"osm": "node/12474326942",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Ameland",
+"kind": "boerderij",
+"place": "Hollum",
+"region": "Fryslân",
+"country": "Nederland",
+"web": null,
+"osm": "node/12766907052",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Catharina Hoeve",
+"kind": "boerderij",
+"place": "Zaandam",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://henriwillig.com/bezoek-ons/kaasboerderij/zaanse-schans/",
+"osm": "node/12776876749",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij DeFranschman",
+"kind": "boerderij",
+"place": "Bergen (NH)",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": "https://www.kaasboerderijdefranschman.nl/",
+"osm": "node/13326162009",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Cromwijk",
+"kind": "boerderij",
+"place": "Papekop",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "node/13460177605",
+"src": "osm"
+},
+{
+"name": "Kaashoeve",
+"kind": "boerderij",
+"place": "Houten",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "way/7011423",
+"src": "osm"
+},
+{
+"name": "Kaashoeve",
+"kind": "boerderij",
+"place": "Houten",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "way/199055803",
+"src": "osm"
+},
+{
+"name": "Boerderij Nellensteijn",
+"kind": "boerderij",
+"place": "Wassenaar",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.nellesteijn.nl/",
+"osm": "way/266004505",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij De Vos",
+"kind": "boerderij",
+"place": "Biervliet",
+"region": "Zeeland",
+"country": "Nederland",
+"web": null,
+"osm": "way/270008725",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Weenink",
+"kind": "boerderij",
+"place": "Lievelde",
+"region": "Gelderland",
+"country": "Nederland",
+"web": null,
+"osm": "way/270729102",
+"src": "osm"
+},
+{
+"name": "Kaashoeve",
+"kind": "boerderij",
+"place": "Houten",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "way/278308662",
+"src": "osm"
+},
+{
+"name": "Kaasmakerij De Nieuwe Tijd",
+"kind": "kaasmakerij",
+"place": "Westbeemster",
+"region": "Noord-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "way/280992923",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij de Eenzaamheid",
+"kind": "boerderij",
+"place": "Warmond",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://boerderijdeeenzaamheid.nl/",
+"osm": "way/295664930",
+"src": "osm"
+},
+{
+"name": "Kaasmakersweide",
+"kind": "kaasmakerij",
+"place": "Nieuwegein",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "way/335555267",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Schrama",
+"kind": "boerderij",
+"place": "Rijpwetering",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://kaasboerderijschrama.nl",
+"osm": "way/530912704",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij 't Groene Hart",
+"kind": "boerderij",
+"place": "Hoogmade",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "way/704036762",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Captein",
+"kind": "boerderij",
+"place": "Zoeterwoude",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "way/760057912",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Sol",
+"kind": "boerderij",
+"place": "Hazerswoude-Dorp",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "http://www.kaasboerderijsol.nl",
+"osm": "way/770975089",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Luyben",
+"kind": "boerderij",
+"place": "Aarlanderveen",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "way/799212296",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij de Graaf",
+"kind": "boerderij",
+"place": "Bodegraven",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "way/837952023",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij 't Groene Hart",
+"kind": "boerderij",
+"place": "Hoogmade",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": "https://www.boerderijgroenehart.nl",
+"osm": "way/1069378685",
+"src": "osm"
+},
+{
+"name": "Kaasmakerserf",
+"kind": "kaasmakerij",
+"place": "Hoogeveen",
+"region": "Drenthe",
+"country": "Nederland",
+"web": null,
+"osm": "way/1148807897",
+"src": "osm"
+},
+{
+"name": "Kaasboerderij Mulder",
+"kind": "boerderij",
+"place": "Melissant",
+"region": "Zuid-Holland",
+"country": "Nederland",
+"web": null,
+"osm": "way/1319229786",
+"src": "osm"
+},
+{
+"name": "Kaasmakerhof",
+"kind": "kaasmakerij",
+"place": "Montfoort",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "way/1495911002",
+"src": "osm"
+},
+{
+"name": "Kaasmakerhof",
+"kind": "kaasmakerij",
+"place": "Montfoort",
+"region": "Utrecht",
+"country": "Nederland",
+"web": null,
+"osm": "way/1495911003",
+"src": "osm"
+}
+]

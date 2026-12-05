@@ -1,11 +1,15 @@
 import curated from '../data/catalog.json';
+import lists from '../data/catalog-lists.json';
+import makerCheeses from '../data/catalog-makers.json';
 import wikidata from '../data/catalog-wikidata.json';
 import { alive, create, db, save } from '../db/db';
 import type { CatalogEntry, Cheese } from '../db/types';
 import { normalize } from './format';
+import { makerOfEntry } from './makers';
 
-/** Eerst de handmatig gecontroleerde lijst, daarna kazen uit Wikidata. */
-export const BUILT_IN = [...curated, ...wikidata] as CatalogEntry[];
+/** Eerst de handmatig gecontroleerde lijst en de kazen van bekende makers, dan Wikidata, dan de Wikipedia-lijsten. */
+export const BUILT_IN = [...curated, ...makerCheeses, ...wikidata, ...lists] as CatalogEntry[];
+
 /** Eigen catalogusitems krijgen het voorvoegsel 'u:' zodat ze nooit botsen met de startcatalogus. */
 const USER_PREFIX = 'u:';
 
@@ -48,8 +52,20 @@ export function suggest(query: string, cheeses: Cheese[], catalog: CatalogEntry[
 }
 
 export function fromCatalog(e: CatalogEntry): Partial<Cheese> {
-  const { id, name, country, region, milkAnimal, style, pdo, isGouda } = e;
-  return { catalogId: id, name, country, region, milkAnimal, style, pdo, isGouda };
+  const { id, name, country, region, milkAnimal, style, pdo, isGouda, raw } = e;
+  const maker = makerOfEntry(e);
+  return {
+    catalogId: id,
+    name,
+    country,
+    region,
+    milkAnimal,
+    style,
+    pdo,
+    isGouda,
+    ...(raw ? { milkTreatment: 'rauw' as const } : {}),
+    ...(maker ? { maker: maker.name, makerId: maker.id } : {}),
+  };
 }
 
 /** Een nieuwe kaas die niet in de catalogus stond, komt in je eigen catalogus. */

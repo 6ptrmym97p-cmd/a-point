@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import curated from '../data/catalog.json';
-import wikidata from '../data/catalog-wikidata.json';
+import { BUILT_IN } from './catalog';
 import { normalize } from './format';
 
 /** Extra kenmerken uit Wikidata (CC0); zie scripts/build-catalog-details.py. */
 export interface CheeseDetails {
-  q: string;
+  q?: string;
+  /** De Wikipedia-lijst waar de kaas uit komt (scripts/lists): [taal, titel]. */
+  src?: [string, string];
   d?: string;
   wp?: [string, string];
   t?: string[];
@@ -34,7 +35,8 @@ let byName: Map<string, string> | undefined;
 export function resolveCatalogId(catalogId?: string, name?: string): string | undefined {
   if (catalogId && !catalogId.startsWith('u:')) return catalogId;
   if (!name) return undefined;
-  byName ??= new Map([...wikidata, ...curated].map((e) => [normalize(e.name), e.id] as const));
+  // Bij dubbele namen wint de eerste (handmatig) in de catalogus.
+  byName ??= new Map([...BUILT_IN].reverse().map((e) => [normalize(e.name), e.id] as const));
   return byName.get(normalize(name));
 }
 
@@ -115,6 +117,6 @@ export function detailLinks(d: CheeseDetails): { label: string; href: string }[]
   if (d.ea) links.push({ label: 'EU-register', href: `https://ec.europa.eu/agriculture/eambrosia/geographical-indications-register/details/${d.ea}` });
   if (d.inao) links.push({ label: 'INAO', href: `https://www.inao.gouv.fr/produit/${d.inao}` });
   if (d.w && /^https?:\/\//.test(d.w)) links.push({ label: 'Website', href: d.w });
-  links.push({ label: 'Wikidata', href: `https://www.wikidata.org/wiki/${d.q}` });
+  if (d.q) links.push({ label: 'Wikidata', href: `https://www.wikidata.org/wiki/${d.q}` });
   return links;
 }

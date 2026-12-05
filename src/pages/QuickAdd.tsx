@@ -9,6 +9,7 @@ import { lookupBatch, type BatchMatch } from '../lib/batch';
 import { formatStatedAge } from '../lib/age';
 import { formatDate, today } from '../lib/format';
 import { houseOf, sameHouse } from '../lib/house';
+import { findMaker, makerById, makerOfEntry, makerPlace, MAKERS } from '../lib/makers';
 import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
 import { Button, Chip, ChipSelect, Field, IconButton, Input } from '../ui/controls';
@@ -24,7 +25,8 @@ export default function QuickAdd() {
   const [params] = useSearchParams();
   const [name, setName] = useState(params.get('naam') ?? '');
   const [picked, setPicked] = useState<Suggestion>();
-  const [maker, setMaker] = useState(params.get('maker') ?? '');
+  // Via "Kaas van dit huis" komt het maker-id mee; anders mag er ook een naam in staan.
+  const [maker, setMaker] = useState(() => makerById(params.get('maker') ?? undefined)?.name ?? params.get('maker') ?? '');
   const [shopId, setShopId] = useState<string>();
   const [newShop, setNewShop] = useState('');
   const [age, setAge] = useState<AgeValue>({});
@@ -79,6 +81,8 @@ export default function QuickAdd() {
       setTreatment(s.cheese.milkTreatment);
     } else {
       setName(s.entry.name);
+      const m = makerOfEntry(s.entry);
+      if (m && !maker.trim()) setMaker(m.name);
     }
   }
 
@@ -102,13 +106,14 @@ export default function QuickAdd() {
    * Zelfde kaas en zelfde huis: nieuwe aankoop. Ander huis: een aparte kaas, zodat je ze kunt vergelijken.
    */
   async function findOrCreateCheeseBase(): Promise<Cheese> {
-    const house = { maker: maker.trim() || undefined };
+    const typed = maker.trim();
+    const house = { maker: typed || undefined, makerId: findMaker(typed)?.id };
     if (picked?.kind === 'cheese') {
       const c = picked.cheese;
       if (!house.maker || sameHouse(c, house)) return c;
       if (!houseOf(c)) {
         // Het huis was nog onbekend: nu vullen we het in.
-        const next = { ...c, maker: house.maker };
+        const next = { ...c, ...house };
         await save(db.cheeses, next);
         return next;
       }
@@ -172,8 +177,21 @@ export default function QuickAdd() {
 
       <div className="mt-4">
         <Field label="Huis: maker of affineur">
-          <Input value={maker} onChange={(e) => setMaker(e.target.value)} placeholder="bv. Marcel Petite, Fromagerie Dongé" autoCapitalize="words" />
+          <Input list="bekende-makers" value={maker} onChange={(e) => setMaker(e.target.value)} placeholder="bv. Marcel Petite, Kaasboerderij Captein" autoCapitalize="words" />
         </Field>
+        <datalist id="bekende-makers">
+          {MAKERS.map((m) => (
+            <option key={m.id} value={m.name}>
+              {makerPlace(m)}
+            </option>
+          ))}
+        </datalist>
+        {findMaker(maker) && (
+          <p className="mt-1.5 text-[13px] text-muted">
+            Bekend huis: {findMaker(maker)!.name}
+            {makerPlace(findMaker(maker)!) && `, ${makerPlace(findMaker(maker)!)}`}
+          </p>
+        )}
       </div>
 
       <Section>
