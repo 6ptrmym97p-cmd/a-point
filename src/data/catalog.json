@@ -27,6 +27,7 @@
   {"id":"brie-de-melun","name":"Brie de Melun","country":"Frankrijk","region":"Île-de-France","milkAnimal":"koe","style":"witte-korst","pdo":true},
   {"id":"coulommiers","name":"Coulommiers","country":"Frankrijk","region":"Île-de-France","milkAnimal":"koe","style":"witte-korst","pdo":false},
   {"id":"brillat-savarin","name":"Brillat-Savarin","country":"Frankrijk","milkAnimal":"koe","style":"witte-korst","pdo":false},
+  {"id":"barisien","name":"Barisien","country":"Frankrijk","milkAnimal":"koe","style":"witte-korst"},
   {"id":"camembert-de-normandie","name":"Camembert de Normandie","country":"Frankrijk","region":"Normandië","milkAnimal":"koe","style":"witte-korst","pdo":true},
   {"id":"livarot","name":"Livarot","country":"Frankrijk","region":"Normandië","milkAnimal":"koe","style":"gewassen-korst","pdo":true},
   {"id":"pont-l-eveque","name":"Pont-l'Évêque","country":"Frankrijk","region":"Normandië","milkAnimal":"koe","style":"gewassen-korst","pdo":true},
