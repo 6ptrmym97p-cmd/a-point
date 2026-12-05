@@ -1,8 +1,10 @@
-import { Pencil, Utensils } from 'lucide-react';
+import { Pencil, Plus, Utensils } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useCheese } from '../db/queries';
-import type { Tasting } from '../db/types';
-import { average, formatDate } from '../lib/format';
+import { tastingAge, useCheese } from '../db/queries';
+import type { Purchase, Shop, Tasting } from '../db/types';
+import { ageOn, formatStatedAge } from '../lib/age';
+import { average, formatDate, formatEuro, today } from '../lib/format';
+import { AgeBadge } from '../ui/AgeBadge';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
@@ -23,7 +25,8 @@ export default function CheeseDetail() {
       </Page>
     );
 
-  const { cheese, tastings } = s;
+  const { cheese, tastings, purchases } = s;
+  const shopById = data.shopById;
   const origin = [cheese.region, cheese.country].filter(Boolean).join(', ');
   const profile = PROFILE_AXES.map((a) => ({
     ...a,
@@ -103,7 +106,26 @@ export default function CheeseDetail() {
         ) : (
           <div className="space-y-3">
             {tastings.map((t) => (
-              <TastingCard key={t.id} t={t} onClick={() => navigate(`/proef/${t.id}`)} />
+              <TastingCard key={t.id} t={t} gouda={cheese.isGouda} purchases={purchases} onClick={() => navigate(`/proef/${t.id}`)} />
+            ))}
+          </div>
+        )}
+      </Section>
+
+      <Section
+        title="Aankopen"
+        action={
+          <Button variant="ghost" size="sm" onClick={() => navigate(`/kaas/${cheese.id}/aankoop`)}>
+            <Plus size={16} /> Aankoop
+          </Button>
+        }
+      >
+        {purchases.length === 0 ? (
+          <p className="text-muted">Nog geen aankoop vastgelegd.</p>
+        ) : (
+          <div className="space-y-3">
+            {purchases.map((p) => (
+              <PurchaseCard key={p.id} p={p} shop={p.shopId ? shopById.get(p.shopId) : undefined} gouda={cheese.isGouda} onClick={() => navigate(`/aankoop/${p.id}`)} />
             ))}
           </div>
         )}
@@ -118,7 +140,25 @@ export default function CheeseDetail() {
   );
 }
 
-function TastingCard({ t, onClick }: { t: Tasting; onClick: () => void }) {
+function PurchaseCard({ p, shop, gouda, onClick }: { p: Purchase; shop?: Shop; gouda?: boolean; onClick: () => void }) {
+  const stated = p.productionDate ? `gemaakt op ${formatDate(p.productionDate)}` : p.statedAge ? `opgegeven ${formatStatedAge(p.statedAge)}` : undefined;
+  const details = [stated, p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`, p.milkPeriod, p.kaasmerkCode && `kaasmerk ${p.kaasmerkCode}`].filter(Boolean).join(' · ');
+  return (
+    <Card className="p-4" onClick={onClick}>
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-medium text-crust">{shop?.name ?? 'Onbekende kaasboer'}</span>
+        <span className="text-sm text-muted">{formatDate(p.date)}</span>
+      </div>
+      {details && <p className="mt-1 text-sm text-muted">{details}</p>}
+      <div className="mt-2">
+        <AgeBadge age={ageOn(p, today())} gouda={gouda} prefix="Nu " />
+      </div>
+    </Card>
+  );
+}
+
+function TastingCard({ t, gouda, purchases, onClick }: { t: Tasting; gouda?: boolean; purchases: Purchase[]; onClick: () => void }) {
+  const age = tastingAge(t, purchases);
   const extras = [t.texture, ...t.pairing, t.company && `met ${t.company}`].filter(Boolean).join(' · ');
   return (
     <Card className="p-4" onClick={onClick}>
@@ -126,6 +166,11 @@ function TastingCard({ t, onClick }: { t: Tasting; onClick: () => void }) {
         <Stars value={t.rating} showNumber />
         <span className="text-sm text-muted">{formatDate(t.date)}</span>
       </div>
+      {age && (
+        <div className="mt-2">
+          <AgeBadge age={age} gouda={gouda} />
+        </div>
+      )}
       {t.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{t.tags.join(', ')}</p>}
       {extras && <p className="mt-1 text-sm text-muted">{extras}</p>}
       {t.notes && <p className="mt-2 text-[15px] italic text-crust">“{t.notes}”</p>}

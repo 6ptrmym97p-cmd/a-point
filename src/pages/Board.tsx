@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { type CheeseSummary, useBoard } from '../db/queries';
 import type { MilkAnimal, Style } from '../db/types';
+import { AGE_GROUPS, ageGroup, formatAge } from '../lib/age';
 import { normalize } from '../lib/format';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
@@ -17,6 +18,7 @@ interface Filters {
   country?: string;
   shop?: string;
   minScore?: string;
+  age?: string;
 }
 
 const SORTS: { value: Sort; label: string }[] = [
@@ -24,6 +26,7 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: 'score', label: 'Score' },
   { value: 'naam', label: 'Naam' },
 ];
+const AGES = AGE_GROUPS.map((g) => ({ value: g.key, label: g.label }));
 const SCORES = ['3', '3.5', '4', '4.5'].map((v) => ({ value: v, label: `≥ ${v.replace('.', ',')}★` }));
 
 export default function Board() {
@@ -42,13 +45,14 @@ export default function Board() {
   const list = useMemo(() => {
     if (!board) return [];
     const q = normalize(query);
-    const rows = board.summaries.filter(({ cheese: c, avgRating, shopIds }) => {
+    const rows = board.summaries.filter(({ cheese: c, avgRating, shopIds, lastAge }) => {
       if (q && !normalize([c.name, c.maker, c.affineur, c.region, c.country].join(' ')).includes(q)) return false;
       if (filters.style && c.style !== filters.style) return false;
       if (filters.milk && c.milkAnimal !== filters.milk) return false;
       if (filters.country && c.country !== filters.country) return false;
       if (filters.shop && !shopIds.includes(filters.shop)) return false;
       if (filters.minScore && (avgRating ?? 0) < Number(filters.minScore)) return false;
+      if (filters.age && (!lastAge || ageGroup(lastAge.days) !== filters.age)) return false;
       return true;
     });
     const by: Record<Sort, (a: CheeseSummary, b: CheeseSummary) => number> = {
@@ -120,6 +124,9 @@ export default function Board() {
               <FilterRow label="Score">
                 <ChipSelect scroll options={SCORES} value={filters.minScore} onChange={(v) => setF('minScore', v)} />
               </FilterRow>
+              <FilterRow label="Leeftijd bij het eten">
+                <ChipSelect scroll options={AGES} value={filters.age} onChange={(v) => setF('age', v)} />
+              </FilterRow>
               {activeFilters > 0 && (
                 <Button variant="ghost" size="sm" onClick={() => setFilters({})}>
                   <X size={16} /> Wis filters
@@ -177,6 +184,7 @@ function CheeseCard({ s, onClick }: { s: CheeseSummary; onClick: () => void }) {
       <div className="p-3">
         <div className="line-clamp-2 font-serif text-[17px] leading-snug text-crust">{s.cheese.name}</div>
         {sub && <div className="mt-0.5 truncate text-[13px] text-muted">{sub}</div>}
+        {s.lastAge && <div className="mt-0.5 text-[13px] text-rind">{formatAge(s.lastAge.days)}</div>}
         <div className="mt-2">
           {s.avgRating ? <Stars value={s.avgRating} size={14} showNumber /> : <span className="text-[13px] text-muted">Nog niet geproefd</span>}
         </div>

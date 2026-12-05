@@ -22,7 +22,7 @@ export class KaasDB extends Dexie {
   settings!: Table<Setting, string>;
 
   constructor() {
-    super('kaaslog');
+    super('a-point');
     this.version(1).stores({
       cheeses: 'id, name, updatedAt',
       purchases: 'id, cheeseId, shopId, date, updatedAt',

@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Board from './pages/Board';
 import CheeseDetail from './pages/CheeseDetail';
 import CheeseForm from './pages/CheeseForm';
+import PurchaseForm from './pages/PurchaseForm';
 import QuickAdd from './pages/QuickAdd';
 import TastingForm from './pages/TastingForm';
 import { EmptyState, Page } from './ui/layout';
@@ -35,6 +36,8 @@ export default function App() {
         <Route path="/kaas/:id/bewerken" element={<CheeseForm />} />
         <Route path="/kaas/:cheeseId/proef" element={<TastingForm />} />
         <Route path="/proef/:tastingId" element={<TastingForm />} />
+        <Route path="/kaas/:cheeseId/aankoop" element={<PurchaseForm />} />
+        <Route path="/aankoop/:purchaseId" element={<PurchaseForm />} />
         <Route path="/kaasboeren" element={<Soon title="Kaasboeren" />} />
         <Route path="/verlanglijst" element={<Soon title="Verlanglijst" />} />
         <Route path="/statistiek" element={<Soon title="Jouw smaak" />} />

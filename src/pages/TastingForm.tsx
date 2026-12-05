@@ -1,11 +1,13 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { create, db, save, softDelete } from '../db/db';
+import { alive, create, db, save, softDelete } from '../db/db';
 import type { TasteProfile, Tasting } from '../db/types';
-import { today } from '../lib/format';
+import { ageOn } from '../lib/age';
+import { formatDate, today } from '../lib/format';
+import { AgeBadge } from '../ui/AgeBadge';
 import { PAIRINGS, PROFILE_AXES, TAG_GROUPS, TEXTURES } from '../lib/labels';
-import { Button, ChipMulti, ChipSelect, Field, Input, ProfileSlider, Textarea } from '../ui/controls';
+import { Button, Chip, ChipMulti, ChipSelect, Field, Input, ProfileSlider, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
 import { StarInput } from '../ui/Stars';
 
@@ -28,6 +30,21 @@ export default function TastingForm() {
   }, [tastingId]);
 
   const cheese = useLiveQuery(() => (draft.cheeseId ? db.cheeses.get(draft.cheeseId) : undefined), [draft.cheeseId]);
+  const pieces = useLiveQuery(async () => {
+    const [ps, shops] = await Promise.all([db.purchases.where('cheeseId').equals(draft.cheeseId).toArray(), db.shops.toArray()]);
+    const names = new Map(shops.map((s) => [s.id, s.name]));
+    return alive(ps)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map((p) => ({ p, label: [formatDate(p.date), p.shopId && names.get(p.shopId)].filter(Boolean).join(' · ') }));
+  }, [draft.cheeseId]);
+
+  // Een nieuw proefmoment hoort standaard bij het laatst gekochte stuk.
+  useEffect(() => {
+    if (!tastingId && pieces?.length && draft.purchaseId === undefined) setDraft((d) => ({ ...d, purchaseId: pieces[0].p.id }));
+  }, [pieces, tastingId, draft.purchaseId]);
+
+  const piece = pieces?.find((x) => x.p.id === draft.purchaseId)?.p;
+  const age = piece ? ageOn(piece, draft.date) : undefined;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const setProfile = (k: keyof TasteProfile, v?: number) => set('profile', { ...draft.profile, [k]: v });
@@ -70,6 +87,22 @@ export default function TastingForm() {
       <Field label="Gegeten op">
         <Input type="date" value={draft.date} onChange={(e) => set('date', e.target.value || today())} />
       </Field>
+
+      {pieces && pieces.length > 0 && (
+        <Section title="Welk stuk?">
+          {pieces.length > 1 && (
+            <div className="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
+              {pieces.map(({ p, label }) => (
+                <Chip key={p.id} selected={draft.purchaseId === p.id} onClick={() => set('purchaseId', p.id)}>
+                  {label}
+                </Chip>
+              ))}
+            </div>
+          )}
+          {pieces.length === 1 && <p className="mb-2 text-sm text-muted">Gekocht {pieces[0].label}</p>}
+          <AgeBadge age={age} gouda={cheese?.isGouda} prefix="Leeftijd bij het eten: " />
+        </Section>
+      )}
 
       <Section title="Smaakprofiel">
         <div className="space-y-3">

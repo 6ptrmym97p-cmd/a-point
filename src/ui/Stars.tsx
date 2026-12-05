@@ -1,5 +1,5 @@
 import { Star } from 'lucide-react';
-import type { PointerEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { formatRating } from '../lib/format';
 
 function StarShape({ fill, size }: { fill: number; size: number }) {
@@ -29,7 +29,7 @@ export function Stars({ value, size = 18, showNumber }: { value: number; size?: 
 /** Tik op de linkerhelft van een ster voor een halve ster. */
 export function StarInput({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   const size = 48;
-  function pick(e: PointerEvent<HTMLDivElement>) {
+  function pick(e: MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = Math.min(Math.max(e.clientX - rect.left, 0), rect.width - 1);
     const raw = (x / rect.width) * 5;
@@ -46,10 +46,15 @@ export function StarInput({ value, onChange }: { value: number; onChange: (v: nu
         tabIndex={0}
         className="flex touch-none select-none"
         onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
           pick(e);
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            // Sommige browsers weigeren capture; slepen werkt dan alleen binnen de sterren.
+          }
         }}
         onPointerMove={(e) => e.buttons && pick(e)}
+        onClick={pick}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') onChange(Math.min(5, value + 0.5));
           if (e.key === 'ArrowLeft') onChange(Math.max(0.5, value - 0.5));

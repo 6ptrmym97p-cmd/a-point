@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { type Age, ageOn } from '../lib/age';
 import { average } from '../lib/format';
 import { alive, db } from './db';
 import type { Cheese, Purchase, Shop, Tasting } from './types';
@@ -12,6 +13,13 @@ export interface CheeseSummary {
   lastPurchase?: Purchase;
   shopIds: string[];
   lastActivity: string;
+  /** Leeftijd bij het laatste proefmoment. */
+  lastAge?: Age;
+}
+
+export function tastingAge(t: Tasting, purchases: Purchase[]): Age | undefined {
+  const p = purchases.find((x) => x.id === t.purchaseId);
+  return p ? ageOn(p, t.date) : undefined;
 }
 
 export interface Board {
@@ -42,6 +50,7 @@ export async function loadBoard(): Promise<Board> {
       lastPurchase: cp[0],
       shopIds: [...new Set(cp.map((p) => p.shopId).filter((x): x is string => !!x))],
       lastActivity: [ct[0]?.date, cp[0]?.date, created].filter(Boolean).sort().at(-1)!,
+      lastAge: ct[0] ? tastingAge(ct[0], cp) : undefined,
     };
   });
   const liveShops = alive(shops).sort((a, b) => a.name.localeCompare(b.name, 'nl'));
