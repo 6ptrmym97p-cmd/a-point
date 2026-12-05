@@ -1,0 +1,17 @@
+# Per kaas: naam, korte omschrijving, Wikipedia-artikelen, links naar andere databases en jaar van ontstaan (CC0).
+SELECT ?item (SAMPLE(?nl) AS ?nlLabel) (SAMPLE(?en) AS ?enLabel) (SAMPLE(?dnl) AS ?nlDesc) (SAMPLE(?den) AS ?enDesc)
+       (SAMPLE(?wnl) AS ?nlwiki) (SAMPLE(?wen) AS ?enwiki) (SAMPLE(?ta) AS ?tasteatlas) (SAMPLE(?ea) AS ?eambrosia)
+       (SAMPLE(?inao) AS ?inaoId) (SAMPLE(?web) AS ?website) (MIN(YEAR(?inc)) AS ?year) WHERE {
+  ?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q10943 .
+  OPTIONAL { ?item rdfs:label ?nl FILTER(LANG(?nl)="nl") }
+  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)="en") }
+  OPTIONAL { ?item schema:description ?dnl FILTER(LANG(?dnl)="nl") }
+  OPTIONAL { ?item schema:description ?den FILTER(LANG(?den)="en") }
+  OPTIONAL { ?anl schema:about ?item ; schema:isPartOf <https://nl.wikipedia.org/> ; schema:name ?wnl }
+  OPTIONAL { ?aen schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+  OPTIONAL { ?item wdt:P5456 ?ta }
+  OPTIONAL { ?item wdt:P9854 ?ea }
+  OPTIONAL { ?item wdt:P3895 ?inao }
+  OPTIONAL { ?item wdt:P856 ?web }
+  OPTIONAL { ?item wdt:P571 ?inc }
+} GROUP BY ?item

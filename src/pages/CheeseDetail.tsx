@@ -14,6 +14,7 @@ import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
 import { ImageCredit } from '../ui/ImageCredit';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
+import { CheeseInfo } from '../ui/CheeseInfo';
 import { Card, EmptyState, Page, Pill, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
 
@@ -143,6 +144,8 @@ export default function CheeseDetail() {
           </div>
         )}
       </Section>
+
+      <CheeseInfo catalogId={cheese.catalogId} name={cheese.name} />
 
       <Section title="Foto's">
         <PhotoGallery cheeseId={cheese.id} />

@@ -4,14 +4,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { DiscoverList } from './Discover';
 import { type CheeseSummary, useBoard } from '../db/queries';
 import type { MilkAnimal, Style } from '../db/types';
-import { AGE_GROUPS, ageGroup, formatAge } from '../lib/age';
+import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { EmptyState, Page, Section } from '../ui/layout';
-import { ScoreMark } from '../ui/ScoreMark';
+import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
 
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
@@ -185,7 +185,7 @@ export default function Board() {
           </div>
 
           <Section>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 xl:grid-cols-5">
+            <div className={TILE_GRID}>
               {list.map((s) => (
                 <CheeseCard key={s.cheese.id} s={s} onClick={() => navigate(`/kaas/${s.cheese.id}`)} />
               ))}
@@ -208,21 +208,13 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
 }
 
 function CheeseCard({ s, onClick }: { s: CheeseSummary; onClick: () => void }) {
-  const house = houseOf(s.cheese);
-  const origin = [s.cheese.region, s.cheese.country].filter(Boolean).join(', ');
   return (
-    <button type="button" onClick={onClick} className="group flex min-w-0 flex-col text-left">
-      <div className="relative">
-        <CheeseThumb cheese={s.cheese} className="aspect-square w-full rounded-card transition group-hover:brightness-[0.97]" />
-        {s.avgRating !== undefined && <ScoreMark value={s.avgRating} className="absolute bottom-2 left-2" />}
-      </div>
-      <div className="pt-2.5 pr-1">
-        <div className="line-clamp-2 text-[16px] leading-snug font-semibold text-crust">{s.cheese.name}</div>
-        {house && <div className="truncate text-[14px] text-crust">{house}</div>}
-        <div className="truncate text-[13px] text-muted">
-          {[s.lastAge && formatAge(s.lastAge.days), !house && origin].filter(Boolean).join(' · ') || (s.avgRating === undefined ? 'Nog niet geproefd' : '')}
-        </div>
-      </div>
-    </button>
+    <CheeseTile
+      image={<CheeseThumb cheese={s.cheese} className="h-full w-full" />}
+      name={s.cheese.name}
+      sub={houseOf(s.cheese)}
+      score={s.avgRating}
+      onClick={onClick}
+    />
   );
 }

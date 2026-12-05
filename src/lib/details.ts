@@ -1,0 +1,118 @@
+import { useEffect, useState } from 'react';
+import curated from '../data/catalog.json';
+import wikidata from '../data/catalog-wikidata.json';
+import { normalize } from './format';
+
+/** Extra kenmerken uit Wikidata (CC0); zie scripts/build-catalog-details.py. */
+export interface CheeseDetails {
+  q: string;
+  d?: string;
+  wp?: [string, string];
+  t?: string[];
+  m?: string[];
+  o?: string[];
+  c?: string[];
+  n?: string[];
+  s?: string[];
+  k?: string[];
+  mk?: string[];
+  y?: number;
+  ta?: string;
+  ea?: string;
+  inao?: string;
+  w?: string;
+}
+
+// Het bestand (±150 kB) laden we pas als iemand een kaas opent; de service worker bewaart het voor offline.
+let all: Promise<Record<string, CheeseDetails>> | undefined;
+const loadAll = () => (all ??= import('../data/catalog-details.json').then((m) => m.default as unknown as Record<string, CheeseDetails>));
+
+let byName: Map<string, string> | undefined;
+/** Catalogus-id van een kaas; zonder (of met een eigen 'u:') koppeling zoeken we op exact dezelfde naam. */
+export function resolveCatalogId(catalogId?: string, name?: string): string | undefined {
+  if (catalogId && !catalogId.startsWith('u:')) return catalogId;
+  if (!name) return undefined;
+  byName ??= new Map([...wikidata, ...curated].map((e) => [normalize(e.name), e.id] as const));
+  return byName.get(normalize(name));
+}
+
+export function useDetails(catalogId?: string, name?: string): CheeseDetails | undefined {
+  const id = resolveCatalogId(catalogId, name);
+  const [details, setDetails] = useState<CheeseDetails>();
+  useEffect(() => {
+    let live = true;
+    setDetails(undefined);
+    if (id) loadAll().then((d) => live && setDetails(d[id]));
+    return () => {
+      live = false;
+    };
+  }, [id]);
+  return details;
+}
+
+export interface WikiSummary {
+  extract: string;
+  url: string;
+  lang: string;
+}
+
+/** Inleiding van het Wikipedia-artikel (CC BY-SA), alleen online op te halen; daarna uit de cache. */
+export function useWikipedia(wp?: [string, string]): WikiSummary | undefined | null {
+  const [summary, setSummary] = useState<WikiSummary | null>();
+  const key = wp?.join(':');
+  useEffect(() => {
+    if (!wp) return setSummary(null);
+    let live = true;
+    setSummary(undefined);
+    const [lang, title] = wp;
+    fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!live) return;
+        const extract = typeof j?.extract === 'string' ? j.extract.trim() : '';
+        const url = typeof j?.content_urls?.desktop?.page === 'string' ? j.content_urls.desktop.page : `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+        setSummary(extract ? { extract, url, lang } : null);
+      })
+      .catch(() => live && setSummary(null));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return summary;
+}
+
+/** Keurmerken kort en in het Nederlands; dubbelingen (AOP/BOB in drie talen) vallen samen. */
+const CERTS: [RegExp, string][] = [
+  [/^(beschermde oorsprongsbenaming|appellation d'origine protégée|denominazione di origine protetta|protected designation of origin)$/i, 'BOB (AOP)'],
+  [/^appellation d'origine contrôlée$/i, 'AOC'],
+  [/^(beschermde geografische aanduiding|protected geographical indication)$/i, 'BGA'],
+  [/^gegarandeerde traditionele specialiteit$/i, 'GTS'],
+  [/^prodotto agroalimentare tradizionale$/i, 'Traditioneel Italiaans product (PAT)'],
+  [/^sicily's traditional food products$/i, 'Traditioneel Siciliaans product'],
+  [/^oorsprongsbenaming$/i, ''],
+];
+export function certLabels(c: string[] = []): string[] {
+  const out: string[] = [];
+  for (const raw of c) {
+    const hit = CERTS.find(([re]) => re.test(raw));
+    const label = hit ? hit[1] : raw;
+    if (label && !out.includes(label)) out.push(label);
+  }
+  return out;
+}
+
+export function yearLabel(y: number): string {
+  return y < 0 ? `${-y} v.Chr.` : String(y);
+}
+
+/** Links naar andere databases; de URL-vormen komen uit Wikidata zelf (P1630). */
+export function detailLinks(d: CheeseDetails): { label: string; href: string }[] {
+  const links: { label: string; href: string }[] = [];
+  if (d.ta) links.push({ label: 'TasteAtlas', href: `https://tasteatlas.com/${d.ta}` });
+  if (d.ea) links.push({ label: 'EU-register', href: `https://ec.europa.eu/agriculture/eambrosia/geographical-indications-register/details/${d.ea}` });
+  if (d.inao) links.push({ label: 'INAO', href: `https://www.inao.gouv.fr/produit/${d.inao}` });
+  if (d.w && /^https?:\/\//.test(d.w)) links.push({ label: 'Website', href: d.w });
+  links.push({ label: 'Wikidata', href: `https://www.wikidata.org/wiki/${d.q}` });
+  return links;
+}

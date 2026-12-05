@@ -10,12 +10,14 @@ import { normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { CheeseArt } from '../ui/CheeseArt';
 import { Thumb } from '../ui/CheeseThumb';
+import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
 import { Button, ChipSelect, Input } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
+import { CheeseInfo } from '../ui/CheeseInfo';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { EmptyState, Page, Pill } from '../ui/layout';
 
-const PAGE = 60;
+const PAGE = 63;
 
 function useDiscoverData() {
   return useLiveQuery(async () => {
@@ -90,7 +92,7 @@ export function DiscoverList() {
       <p className="mt-3 text-sm text-muted">
         {list.length} {list.length === 1 ? 'kaas' : 'kazen'}
       </p>
-      <div className="mt-1 grid lg:grid-cols-2 lg:gap-x-8">
+      <div className={`mt-3 ${TILE_GRID}`}>
         {list.slice(0, limit).map((e) => (
           <CatalogRow key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
         ))}
@@ -105,19 +107,23 @@ export function DiscoverList() {
 }
 
 function CatalogRow({ e, onBoard, wished, onClick }: { e: CatalogEntry; onBoard: boolean; wished: boolean; onClick: () => void }) {
-  const sub = [e.region ?? e.country, styleLabel(e.style), milkLabel(e.milkAnimal)].filter(Boolean).join(' · ');
   const img = catalogImage(e.id);
   return (
-    <button type="button" onClick={onClick} className="group flex min-w-0 items-center gap-3 border-b border-line py-3 text-left">
-      <Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-16 w-16 shrink-0 rounded-xl" />
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-[17px] font-semibold text-crust group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">{e.name}</div>
-        {sub && <div className="truncate text-[14px] text-muted">{sub}</div>}
-      </div>
-      {onBoard && <span className="shrink-0 text-[13px] font-semibold text-wax">Op je plank</span>}
-      {!onBoard && wished && <Heart size={18} className="shrink-0 text-wax" fill="currentColor" />}
-      {!onBoard && !wished && e.pdo && <Pill tone="line">AOP</Pill>}
-    </button>
+    <CheeseTile
+      image={<Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-full w-full" />}
+      name={e.name}
+      sub={e.region ?? e.country}
+      onClick={onClick}
+      marker={
+        onBoard ? (
+          <span className="rounded-md bg-wax px-1.5 py-0.5 text-[11px] font-semibold text-white">Op plank</span>
+        ) : wished ? (
+          <span className="grid h-6 w-6 place-items-center rounded-full bg-white/90">
+            <Heart size={14} className="text-wax" fill="currentColor" />
+          </span>
+        ) : undefined
+      }
+    />
   );
 }
 
@@ -136,7 +142,6 @@ export function CatalogDetail() {
     );
   const boardId = data.onBoard.get(e.id);
   const wished = justWished || data.wished.has(e.id);
-  const fromWikidata = e.id.startsWith('wd-');
   const img = catalogImage(e.id);
 
   /** Beoordelen zonder aankoop: de kaas komt op je plank en je gaat meteen naar het proefmoment. */
@@ -195,15 +200,11 @@ export function CatalogDetail() {
         {e.pdo && <Pill tone="wax">AOP</Pill>}
         {e.isGouda && <Pill>Goudse kaas</Pill>}
       </div>
-      {fromWikidata && (
-        <p className="mt-6 text-[13px] text-muted">
-          Bron:{' '}
-          <a className="underline" href={`https://www.wikidata.org/wiki/${e.id.slice(3).toUpperCase()}`} target="_blank" rel="noreferrer">
-            Wikidata
-          </a>
-        </p>
-      )}
+      
       </div>
+      </div>
+      <div className="lg:max-w-3xl">
+        <CheeseInfo catalogId={e.id} name={e.name} />
       </div>
       <SimilarCheeses base={e} catalog={data.catalog} />
     </Page>

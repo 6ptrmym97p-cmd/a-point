@@ -56,13 +56,13 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 
 ## Wat zit erin
 
-- **Kaasplank**: raster met foto, sterren en leeftijd; zoeken (ook op batchcode) en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
+- **Kaasplank**: dicht fotoraster (3 per rij op de telefoon, tot 7 op een breed scherm) met score en huis; zoeken (ook op batchcode) en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
 - **Ontdekken**: blader door 936 kazen, ruim de helft met foto, zonder iets toe te voegen; zet ze op je verlanglijst of tik op *Gekocht*.
 - **Kaasstress** ("Waar heb ik zin in?"): kies stap voor stap (hard of zacht, korst, dier, smaak uit je eigen proefnotities, land, streek, nieuw of bekend, AOP) en zie na elke keuze hoeveel kazen er overblijven. Vragen die niets meer onderscheiden worden overgeslagen. Logica en tests in `src/lib/mood.ts`.
 - **Snel toevoegen** (de rode ＋): naam met autocomplete, batchcode, foto, kaasboer, leeftijd met een slider (1 week tot 5 jaar), rauw of gepasteuriseerd en wat je betaalde. Eén scherm, Opslaan in de duimzone.
 - **Batchcode-geheugen**: typ je een code die je eerder invoerde, dan stelt de app die kaas en productiedatum voor. Een gedeelde database met codes van anderen vraagt een server; die komt later.
 - **Huis**: een kaas op je plank is een kaas van één huis (maker of affineur), zoals een wijn van één domaine. Dezelfde kaas van een ander huis wordt een aparte kaas; op de kaaspagina zie je alle versies naast elkaar per huis en kaasboer, en in Jouw smaak je score per huis. Logica en tests in `src/lib/house.ts`.
-- **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst).
+- **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst). Onder *Over deze kaas* staan de inleiding van het Wikipedia-artikel, kenmerken uit Wikidata (soort, melk, herkomst, keurmerk, vorm, sinds wanneer) en links naar TasteAtlas, het EU-register en INAO, als die er zijn.
 - **Proefmoment**: halve sterren, smaakprofiel-schuiven, smaaknoten in groepen, textuur, waarbij, met wie.
 - **Leeftijd bij het eten**: exact (productiedatum) of afgeleid (opgegeven leeftijd + dagen sinds aankoop). Bij Goudse kaas en boerenkaas zie je ook de rijpingsklasse.
 - **Kaasboeren** (met favorieten), **Verlanglijst**, **Jouw smaak** (statistieken, favoriete kaasboeren en top 10).
@@ -77,6 +77,8 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 | Catalogus, handmatig (152 kazen) | `src/data/catalog.json`. Velden die niet zeker zijn, zijn weggelaten. |
 | Catalogus uit Wikidata (784 kazen, CC0) | `src/data/catalog-wikidata.json`. Verversen met `scripts/update-wikidata-catalog.sh`. Industriële kaas, smeerkaas en merknamen zijn eruit gefilterd. |
 | Catalogusfoto's (511 kazen) | `src/data/catalog-images.json`: foto's van Wikimedia Commons met maker en licentie, die de app bij elke foto vermeldt. Opnieuw opbouwen met `scripts/wikidata-cheese-images.rq` en `scripts/build-catalog-images.py`. Eenmaal bekeken foto's werken ook offline. |
+| Extra kenmerken per kaas (878 kazen) | `src/data/catalog-details.json`, uit Wikidata (CC0). Opnieuw opbouwen met `scripts/wikidata-details-base.rq`, `scripts/wikidata-details-values.rq` en `scripts/build-catalog-details.py`. Handmatige kazen worden alleen gekoppeld als naam en land overeenkomen. Het bestand laadt pas als je een kaas opent. |
+| Wikipedia-inleiding | Haalt de app online op uit de Wikipedia-samenvatting (CC BY-SA 4.0, met naamsvermelding en link onder de tekst) en bewaart hem daarna voor offline. Logica in `src/lib/details.ts`. |
 | Smaaknoten, textuur, waarbij | `src/lib/labels.ts` |
 | Kleuren en typografie | `@theme` in `src/index.css`: wit, Edammer-rood, Goudse-geel en Schibsted Grotesk (OFL, offline meegeleverd). Componenten gebruiken alleen die tokens. Zonder foto tekent `src/ui/CheeseArt.tsx` een punt kaas per stijl. |
 | Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |

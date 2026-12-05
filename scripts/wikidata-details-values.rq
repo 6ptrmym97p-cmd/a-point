@@ -1,0 +1,8 @@
+# Per kaas: kenmerken met een naam (soort, melk, plaats van herkomst, keurmerk, vernoemd naar, vorm, kleur, maker).
+SELECT ?item ?p ?vnl ?ven WHERE {
+  ?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q10943 .
+  VALUES (?p ?pd) { ("t" wdt:P279) ("m" wdt:P186) ("o" wdt:P1071) ("c" wdt:P1389) ("n" wdt:P138) ("s" wdt:P1419) ("k" wdt:P462) ("mk" wdt:P176) ("land" wdt:P495) }
+  ?item ?pd ?v .
+  OPTIONAL { ?v rdfs:label ?vnl FILTER(LANG(?vnl)="nl") }
+  OPTIONAL { ?v rdfs:label ?ven FILTER(LANG(?ven)="en") }
+}

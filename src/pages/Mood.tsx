@@ -6,14 +6,13 @@ import { loadBoard } from '../db/queries';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { normalize } from '../lib/format';
-import { milkLabel, styleLabel } from '../lib/labels';
 import { type Answers, answerLabel, filterItems, type MoodItem, nextStep } from '../lib/mood';
 import { Thumb } from '../ui/CheeseThumb';
 import { Button } from '../ui/controls';
 import { EmptyState, Page } from '../ui/layout';
-import { ScoreMark } from '../ui/ScoreMark';
+import { CheeseTile } from '../ui/CheeseTile';
 
-const RESULTS_PAGE = 24;
+const RESULTS_PAGE = 36;
 
 /** Catalogus plus je eigen plank: wat je al had, krijgt je score en smaaknoten mee. */
 function useMoodItems() {
@@ -171,18 +170,18 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
       {items.length === 0 ? (
         <EmptyState icon={<X />} title="Geen kaas gevonden" text="Haal een keuze weg om weer meer kazen te zien." />
       ) : (
-        <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:gap-x-4">
+        <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-4 lg:gap-x-4">
           {sorted.slice(0, limit).map((i) => {
             const img = catalogImage(i.catalogId, i.name);
             return (
-              <button key={i.key} type="button" onClick={() => navigate(i.href)} className="group flex min-w-0 flex-col text-left">
-                <div className="relative">
-                  <Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="aspect-[4/3] w-full rounded-xl transition group-hover:brightness-[0.97]" />
-                  {i.rating !== undefined && <ScoreMark value={i.rating} className="absolute bottom-1.5 left-1.5" />}
-                </div>
-                <div className="mt-2 truncate text-[15px] font-semibold text-crust">{i.name}</div>
-                <div className="truncate text-[13px] text-muted">{[i.region ?? i.country, styleLabel(i.style), milkLabel(i.milkAnimal)].filter(Boolean).join(' · ')}</div>
-              </button>
+              <CheeseTile
+                key={i.key}
+                image={<Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="h-full w-full" />}
+                name={i.name}
+                sub={i.region ?? i.country}
+                score={i.rating}
+                onClick={() => navigate(i.href)}
+              />
             );
           })}
         </div>

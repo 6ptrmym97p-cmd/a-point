@@ -44,6 +44,16 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            // Wikipedia-inleidingen per kaas: eenmaal gelezen, daarna ook offline.
+            urlPattern: ({ url }) => url.hostname.endsWith('.wikipedia.org') && url.pathname.startsWith('/api/rest_v1/page/summary/'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'wikipedia',
+              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
         ],
       },
     }),
