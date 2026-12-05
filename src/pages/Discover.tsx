@@ -1,0 +1,166 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Check, ChevronRight, Heart, Plus, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { alive, create, db } from '../db/db';
+import type { CatalogEntry, MilkAnimal, Style } from '../db/types';
+import { loadCatalog } from '../lib/catalog';
+import { normalize } from '../lib/format';
+import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
+import { Button, ChipSelect, Input } from '../ui/controls';
+import { Card, EmptyState, Page, Pill } from '../ui/layout';
+
+const PAGE = 60;
+
+function useDiscoverData() {
+  return useLiveQuery(async () => {
+    const [catalog, cheeses, wishes] = await Promise.all([loadCatalog(), db.cheeses.toArray(), db.wishlist.toArray()]);
+    const onBoard = new Map(alive(cheeses).filter((c) => c.catalogId).map((c) => [c.catalogId!, c.id]));
+    const wished = new Set(alive(wishes).map((w) => w.catalogId).filter(Boolean));
+    return { catalog, onBoard, wished };
+  }, []);
+}
+
+/** De hele catalogus om in te bladeren, zonder iets toe te voegen. */
+export function DiscoverList() {
+  const data = useDiscoverData();
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [style, setStyle] = useState<Style>();
+  const [milk, setMilk] = useState<MilkAnimal>();
+  const [country, setCountry] = useState<string>();
+  const [limit, setLimit] = useState(PAGE);
+
+  const countries = useMemo(() => {
+    const counts = new Map<string, number>();
+    data?.catalog.forEach((e) => e.country && counts.set(e.country, (counts.get(e.country) ?? 0) + 1));
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c]) => ({ value: c, label: c }));
+  }, [data]);
+
+  const list = useMemo(() => {
+    if (!data) return [];
+    const q = normalize(query);
+    return data.catalog
+      .filter((e) => (!q || normalize(`${e.name} ${e.region ?? ''} ${e.country ?? ''}`).includes(q)) && (!style || e.style === style) && (!milk || e.milkAnimal === milk) && (!country || e.country === country))
+      // Bekende kazen (eigen en handmatige lijst) eerst, daarna de rest uit Wikidata.
+      .sort((a, b) => Number(a.id.startsWith('wd-')) - Number(b.id.startsWith('wd-')) || a.name.localeCompare(b.name, 'nl'));
+  }, [data, query, style, milk, country]);
+
+  if (!data) return null;
+  return (
+    <>
+      <div className="relative">
+        <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
+        <Input
+          type="search"
+          value={query}
+          onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
+          placeholder={`Zoek in ${data.catalog.length} kazen`}
+          className="pl-11"
+        />
+      </div>
+      <div className="mt-3 space-y-2">
+        <ChipSelect scroll options={STYLES} value={style} onChange={(v) => (setStyle(v), setLimit(PAGE))} />
+        <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
+        <ChipSelect scroll options={countries} value={country} onChange={(v) => (setCountry(v), setLimit(PAGE))} />
+      </div>
+      <p className="mt-3 text-sm text-muted">
+        {list.length} {list.length === 1 ? 'kaas' : 'kazen'}
+      </p>
+      <div className="mt-2 space-y-2">
+        {list.slice(0, limit).map((e) => (
+          <CatalogRow key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
+        ))}
+      </div>
+      {list.length > limit && (
+        <Button variant="secondary" className="mt-4 w-full" onClick={() => setLimit((l) => l + PAGE * 2)}>
+          Meer tonen ({list.length - limit})
+        </Button>
+      )}
+    </>
+  );
+}
+
+function CatalogRow({ e, onBoard, wished, onClick }: { e: CatalogEntry; onBoard: boolean; wished: boolean; onClick: () => void }) {
+  const sub = [e.region, e.country].filter(Boolean).join(', ');
+  return (
+    <Card className="flex items-center gap-3 px-4 py-3" onClick={onClick}>
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-[17px] text-crust">{e.name}</div>
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
+          {sub && <span>{sub}</span>}
+          {e.style && <span>· {styleLabel(e.style)}</span>}
+          {e.milkAnimal && <span>· {milkLabel(e.milkAnimal)}</span>}
+        </div>
+      </div>
+      {onBoard && <Pill tone="wax">op je plank</Pill>}
+      {!onBoard && wished && <Heart size={18} className="text-wax" fill="currentColor" />}
+      {!onBoard && !wished && e.pdo && <Pill tone="line">AOP</Pill>}
+      <ChevronRight size={18} className="shrink-0 text-muted" />
+    </Card>
+  );
+}
+
+export function CatalogDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const data = useDiscoverData();
+  const [justWished, setJustWished] = useState(false);
+  if (!data) return null;
+  const e = data.catalog.find((x) => x.id === id);
+  if (!e)
+    return (
+      <Page back title="Kaas">
+        <EmptyState icon={<Search />} title="Niet gevonden" />
+      </Page>
+    );
+  const boardId = data.onBoard.get(e.id);
+  const wished = justWished || data.wished.has(e.id);
+  const fromWikidata = e.id.startsWith('wd-');
+
+  async function wish() {
+    await create(db.wishlist, { name: e!.name, catalogId: e!.id });
+    setJustWished(true);
+  }
+
+  return (
+    <Page
+      back
+      footer={
+        boardId ? (
+          <Button className="flex-1" onClick={() => navigate(`/kaas/${boardId}`)}>
+            Bekijk op je kaasplank
+          </Button>
+        ) : (
+          <>
+            <Button variant="secondary" onClick={wish} disabled={wished}>
+              {wished ? <Check size={20} /> : <Heart size={20} />} {wished ? 'Op verlanglijst' : 'Verlanglijst'}
+            </Button>
+            <Button className="flex-1" onClick={() => navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)}>
+              <Plus size={20} /> Gekocht
+            </Button>
+          </>
+        )
+      }
+    >
+      <div className="mx-auto mt-2 mb-4 grid h-24 w-24 place-items-center rounded-full bg-curd font-serif text-5xl text-crust/50">{e.name.charAt(0)}</div>
+      <h1 className="text-center font-serif text-[30px] leading-tight text-crust">{e.name}</h1>
+      <p className="mt-1 text-center text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
+      <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+        {e.style && <Pill>{styleLabel(e.style)}</Pill>}
+        {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
+        {e.pdo && <Pill tone="wax">AOP</Pill>}
+        {e.isGouda && <Pill>Goudse kaas</Pill>}
+      </div>
+      {fromWikidata && (
+        <p className="mt-8 text-center text-sm text-muted">
+          Gegevens uit{' '}
+          <a className="underline" href={`https://www.wikidata.org/wiki/${e.id.slice(3).toUpperCase()}`} target="_blank" rel="noreferrer">
+            Wikidata
+          </a>
+          . Ontbreekt er iets? Na het toevoegen vul je het zelf aan.
+        </p>
+      )}
+    </Page>
+  );
+}

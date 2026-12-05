@@ -1,6 +1,7 @@
 import { Search, Settings, SlidersHorizontal, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { DiscoverList } from './Discover';
 import { type CheeseSummary, useBoard } from '../db/queries';
 import type { MilkAnimal, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup, formatAge } from '../lib/age';
@@ -36,6 +37,7 @@ export default function Board() {
   const [sort, setSort] = useState<Sort>('recent');
   const [filters, setFilters] = useState<Filters>({});
   const [showFilters, setShowFilters] = useState(false);
+  const [params, setParams] = useSearchParams();
 
   const countries = useMemo(
     () => [...new Set(board?.summaries.map((s) => s.cheese.country).filter((c): c is string => !!c))].sort(),
@@ -45,8 +47,8 @@ export default function Board() {
   const list = useMemo(() => {
     if (!board) return [];
     const q = normalize(query);
-    const rows = board.summaries.filter(({ cheese: c, avgRating, shopIds, lastAge }) => {
-      if (q && !normalize([c.name, c.maker, c.affineur, c.region, c.country].join(' ')).includes(q)) return false;
+    const rows = board.summaries.filter(({ cheese: c, avgRating, shopIds, lastAge, purchases }) => {
+      if (q && !normalize([c.name, c.maker, c.affineur, c.region, c.country, ...purchases.map((p) => p.kaasmerkCode)].join(' ')).includes(q)) return false;
       if (filters.style && c.style !== filters.style) return false;
       if (filters.milk && c.milkAnimal !== filters.milk) return false;
       if (filters.country && c.country !== filters.country) return false;
@@ -64,6 +66,7 @@ export default function Board() {
   }, [board, query, filters, sort]);
 
   if (!board) return null;
+  const tab = params.get('tab') ?? (board.summaries.length ? 'plank' : 'ontdek');
   const activeFilters = Object.values(filters).filter(Boolean).length;
   const setF = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters((f) => ({ ...f, [k]: v }));
 
@@ -76,19 +79,43 @@ export default function Board() {
         </IconButton>
       }
     >
-      {board.summaries.length === 0 ? (
+      <div className="mb-4 grid grid-cols-2 rounded-full border border-line bg-paper p-1">
+        {[
+          { key: 'plank', label: `Mijn plank${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
+          { key: 'ontdek', label: 'Ontdekken' },
+        ].map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => setParams({ tab: t.key }, { replace: true })}
+            className={`h-10 rounded-full text-[15px] font-semibold transition ${tab === t.key ? 'bg-crust text-paper' : 'text-crust'}`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tab === 'ontdek' ? (
+        <DiscoverList />
+      ) : board.summaries.length === 0 ? (
         <EmptyState
           icon={<span className="font-serif text-4xl">K</span>}
           title="Je kaasplank is nog leeg"
           text="Sta je bij de kaasboer? Tik op de rode plus en leg je eerste kaas vast."
-          action={<Button onClick={() => navigate('/nieuw')}>Eerste kaas toevoegen</Button>}
+          action={
+            <div className="flex flex-col gap-3">
+              <Button onClick={() => navigate('/nieuw')}>Eerste kaas toevoegen</Button>
+              <Button variant="secondary" onClick={() => setParams({ tab: 'ontdek' }, { replace: true })}>
+                Blader door alle kazen
+              </Button>
+            </div>
+          }
         />
       ) : (
         <>
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
-              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek kaas, maker, regio" className="pl-11" type="search" />
+              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek kaas, maker, regio, batch" className="pl-11" type="search" />
             </div>
             <button
               type="button"

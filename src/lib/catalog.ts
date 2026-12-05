@@ -1,9 +1,11 @@
-import builtIn from '../data/catalog.json';
+import curated from '../data/catalog.json';
+import wikidata from '../data/catalog-wikidata.json';
 import { alive, create, db, save } from '../db/db';
 import type { CatalogEntry, Cheese } from '../db/types';
 import { normalize } from './format';
 
-export const BUILT_IN = builtIn as CatalogEntry[];
+/** Eerst de handmatig gecontroleerde lijst, daarna kazen uit Wikidata. */
+export const BUILT_IN = [...curated, ...wikidata] as CatalogEntry[];
 /** Eigen catalogusitems krijgen het voorvoegsel 'u:' zodat ze nooit botsen met de startcatalogus. */
 const USER_PREFIX = 'u:';
 

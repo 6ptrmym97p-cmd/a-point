@@ -1,0 +1,12 @@
+SELECT ?item ?nl ?en ?countryNl ?countryEn (GROUP_CONCAT(DISTINCT ?matEn; separator="|") AS ?mats) (GROUP_CONCAT(DISTINCT ?typeEn; separator="|") AS ?types) (GROUP_CONCAT(DISTINCT ?regionNl; separator="|") AS ?regions) (SAMPLE(?sub) AS ?hasSub) WHERE {
+  ?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q10943 .
+  ?item wdt:P495 ?country .
+  OPTIONAL { ?item rdfs:label ?nl FILTER(LANG(?nl)="nl") }
+  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)="en") }
+  OPTIONAL { ?country rdfs:label ?countryNl FILTER(LANG(?countryNl)="nl") }
+  OPTIONAL { ?country rdfs:label ?countryEn FILTER(LANG(?countryEn)="en") }
+  OPTIONAL { ?item wdt:P186 ?mat . ?mat rdfs:label ?matEn FILTER(LANG(?matEn)="en") }
+  OPTIONAL { ?item (wdt:P31|wdt:P279) ?type . ?type rdfs:label ?typeEn FILTER(LANG(?typeEn)="en") }
+  OPTIONAL { ?item wdt:P131 ?reg . ?reg rdfs:label ?regionNl FILTER(LANG(?regionNl)="nl") }
+  OPTIONAL { ?sub wdt:P279 ?item }
+} GROUP BY ?item ?nl ?en ?countryNl ?countryEn
