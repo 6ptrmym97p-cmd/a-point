@@ -1,0 +1,95 @@
+import { Download, ShieldCheck, ShieldAlert, Upload } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { getSetting, setSetting } from '../db/db';
+import { exportBackup, importBackup, saveBackup } from '../lib/backup';
+import { requestPersistence, storageStatus } from '../lib/storage';
+import { Button, Field, Input } from '../ui/controls';
+import { Card, Page, Section } from '../ui/layout';
+
+export default function Settings() {
+  const [status, setStatus] = useState<{ persisted: boolean; usedMB?: number }>();
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState<{ ok: boolean; text: string }>();
+  const [busy, setBusy] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    storageStatus().then(setStatus);
+    getSetting('senderName', '').then(setName);
+  }, []);
+
+  async function persist() {
+    await requestPersistence();
+    setStatus(await storageStatus());
+  }
+
+  async function doExport() {
+    setBusy(true);
+    try {
+      await saveBackup(await exportBackup());
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function doImport(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setBusy(true);
+    try {
+      const r = await importBackup(file);
+      setMessage({ ok: true, text: `Klaar: ${r.added} toegevoegd, ${r.updated} bijgewerkt, ${r.skipped} ongewijzigd.` });
+    } catch (err) {
+      setMessage({ ok: false, text: (err as Error).message });
+    } finally {
+      setBusy(false);
+      setStatus(await storageStatus());
+    }
+  }
+
+  return (
+    <Page back title="Instellingen">
+      <Section title="Opslag">
+        <Card className="flex items-start gap-3 p-4">
+          {status?.persisted ? <ShieldCheck className="mt-0.5 shrink-0 text-herb" /> : <ShieldAlert className="mt-0.5 shrink-0 text-wax" />}
+          <div className="flex-1">
+            <div className="font-medium text-crust">{status?.persisted ? 'Je data blijft bewaard' : 'De browser mag je data opruimen'}</div>
+            <p className="mt-1 text-sm text-muted">
+              Alles staat alleen op dit toestel
+              {status?.usedMB !== undefined && ` (${status.usedMB.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} MB)`}. Zet de app op je
+              beginscherm en maak af en toe een back-up.
+            </p>
+            {status && !status.persisted && (
+              <Button variant="secondary" size="sm" className="mt-3" onClick={persist}>
+                Vraag om blijvende opslag
+              </Button>
+            )}
+          </div>
+        </Card>
+      </Section>
+
+      <Section title="Back-up">
+        <div className="space-y-3">
+          <Button variant="secondary" className="w-full" onClick={doExport} disabled={busy}>
+            <Download size={20} /> Exporteer alles (JSON)
+          </Button>
+          <Button variant="secondary" className="w-full" onClick={() => fileRef.current?.click()} disabled={busy}>
+            <Upload size={20} /> Importeer back-up
+          </Button>
+          <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
+          <p className="text-sm text-muted">Importeren voegt samen: bij dubbele items wint de nieuwste versie. Er wordt niets gewist.</p>
+          {message && <p className={`text-sm ${message.ok ? 'text-herb' : 'text-wax'}`}>{message.text}</p>}
+        </div>
+      </Section>
+
+      <Section title="Stinkertjes">
+        <Field label="Je naam" hint="Staat bij elk stinkertje dat je verstuurt.">
+          <Input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setSetting('senderName', name.trim())} autoCapitalize="words" />
+        </Field>
+      </Section>
+
+      <p className="mt-10 text-center font-serif text-muted">à point · je kaasplank</p>
+    </Page>
+  );
+}

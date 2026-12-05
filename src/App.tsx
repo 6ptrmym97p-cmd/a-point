@@ -1,4 +1,3 @@
-import { Hammer } from 'lucide-react';
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Board from './pages/Board';
@@ -7,10 +6,10 @@ import CheeseForm from './pages/CheeseForm';
 import PurchaseForm from './pages/PurchaseForm';
 import QuickAdd from './pages/QuickAdd';
 import { ShopDetail, ShopForm, ShopList } from './pages/Shops';
+import Settings from './pages/Settings';
 import Stats from './pages/Stats';
 import Wishlist from './pages/Wishlist';
 import TastingForm from './pages/TastingForm';
-import { EmptyState, Page } from './ui/layout';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -20,13 +19,6 @@ function ScrollToTop() {
   return null;
 }
 
-function Soon({ title }: { title: string }) {
-  return (
-    <Page title={title}>
-      <EmptyState icon={<Hammer />} title="Komt eraan" text="Dit scherm wordt in een volgende stap gebouwd." />
-    </Page>
-  );
-}
 
 export default function App() {
   return (
@@ -47,7 +39,7 @@ export default function App() {
         <Route path="/kaasboer/:id/bewerken" element={<ShopForm />} />
         <Route path="/verlanglijst" element={<Wishlist />} />
         <Route path="/statistiek" element={<Stats />} />
-        <Route path="/instellingen" element={<Soon title="Instellingen" />} />
+        <Route path="/instellingen" element={<Settings />} />
         <Route path="*" element={<Board />} />
       </Routes>
     </>
