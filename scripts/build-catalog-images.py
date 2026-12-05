@@ -80,6 +80,8 @@ for cid, f in files.items():
     m = meta.get(f.replace(' ', '_'))
     if m:
         out[cid] = {'f': f.replace(' ', '_'), **m}
+# Handmatig: pindakaas staat niet als kaas in Wikidata.
+out['pindakaas'] = {'f': 'PeanutButter.jpg', 'a': 'PiccoloNamek at English Wikipedia', 'l': 'CC BY-SA 3.0'}
 with open('src/data/catalog-images.json', 'w') as fh:
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 print(len(out), 'foto\'s met licentie opgeslagen')

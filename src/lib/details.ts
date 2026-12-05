@@ -21,6 +21,8 @@ export interface CheeseDetails {
   ea?: string;
   inao?: string;
   w?: string;
+  /** Losse feitjes [label, tekst], handmatig toegevoegd. */
+  x?: [string, string][];
 }
 
 // Het bestand (±150 kB) laden we pas als iemand een kaas opent; de service worker bewaart het voor offline.

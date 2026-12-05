@@ -150,5 +150,6 @@
   {"id":"graviera-kritis","name":"Graviera Kritis","country":"Griekenland","region":"Kreta","milkAnimal":"schaap","style":"hard","pdo":true},
   {"id":"vasterbottensost","name":"Västerbottensost","country":"Zweden","region":"Västerbotten","milkAnimal":"koe","style":"hard"},
   {"id":"rogue-river-blue","name":"Rogue River Blue","country":"Verenigde Staten","region":"Oregon","milkAnimal":"koe","style":"blauw"},
-  {"id":"harbison","name":"Harbison","country":"Verenigde Staten","region":"Vermont","milkAnimal":"koe","style":"witte-korst"}
+  {"id":"harbison","name":"Harbison","country":"Verenigde Staten","region":"Vermont","milkAnimal":"koe","style":"witte-korst"},
+  {"id":"pindakaas","name":"Pindakaas","country":"Nederland","style":"vers"}
 ]

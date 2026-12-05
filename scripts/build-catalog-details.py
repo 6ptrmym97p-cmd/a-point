@@ -113,6 +113,13 @@ for e in curated:
 
 # Alleen bewaren wat meer zegt dan wat de catalogus al weet.
 out = {k: v for k, v in out.items() if len(v) > 1}
+
+# Handmatig: de enige "kaas" zonder melk. x = extra feitjes [label, tekst].
+out['pindakaas'] = {
+    'q': 'Q147651', 'd': "smeerbaar broodbeleg van fijn gemalen pinda's", 'wp': ['nl', 'Pindakaas'],
+    't': ['broodbeleg', 'geen kaas'], 'm': ["pinda's"],
+    'x': [['Waarom kaas?', 'Pindaboter mocht het niet heten: de Boterwet hield "boter" voor zuivel. Calvé bracht het in 1948 daarom als pindakaas op de markt.']],
+}
 with open('src/data/catalog-details.json', 'w') as fh:
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 print(len(out), 'kazen met extra gegevens;', matched, 'handmatige kazen gekoppeld;',

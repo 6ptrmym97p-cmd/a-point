@@ -23,6 +23,7 @@ export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: stri
     ['Kleur', d.k?.join(', ')],
     ['Maker', d.mk?.join(', ')],
     ['Sinds', d.y !== undefined ? yearLabel(d.y) : undefined],
+    ...(d.x ?? []),
   ];
   const shown = facts.filter((f): f is [string, string] => !!f[1]);
   const long = (wiki?.extract.length ?? 0) > 420;
