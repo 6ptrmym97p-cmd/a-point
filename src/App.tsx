@@ -6,6 +6,8 @@ import CheeseDetail from './pages/CheeseDetail';
 import CheeseForm from './pages/CheeseForm';
 import PurchaseForm from './pages/PurchaseForm';
 import QuickAdd from './pages/QuickAdd';
+import { ShopDetail, ShopForm, ShopList } from './pages/Shops';
+import Wishlist from './pages/Wishlist';
 import TastingForm from './pages/TastingForm';
 import { EmptyState, Page } from './ui/layout';
 
@@ -38,8 +40,11 @@ export default function App() {
         <Route path="/proef/:tastingId" element={<TastingForm />} />
         <Route path="/kaas/:cheeseId/aankoop" element={<PurchaseForm />} />
         <Route path="/aankoop/:purchaseId" element={<PurchaseForm />} />
-        <Route path="/kaasboeren" element={<Soon title="Kaasboeren" />} />
-        <Route path="/verlanglijst" element={<Soon title="Verlanglijst" />} />
+        <Route path="/kaasboeren" element={<ShopList />} />
+        <Route path="/kaasboer/nieuw" element={<ShopForm />} />
+        <Route path="/kaasboer/:id" element={<ShopDetail />} />
+        <Route path="/kaasboer/:id/bewerken" element={<ShopForm />} />
+        <Route path="/verlanglijst" element={<Wishlist />} />
         <Route path="/statistiek" element={<Soon title="Jouw smaak" />} />
         <Route path="/instellingen" element={<Soon title="Instellingen" />} />
         <Route path="*" element={<Board />} />
