@@ -33,8 +33,8 @@ export function StinkertjeSheet({ cheese, rating, onClose }: { cheese: Cheese; r
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-ink/40" onClick={onClose}>
-      <div className="pb-safe mx-auto w-full max-w-xl rounded-t-[1.75rem] bg-cream" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-end bg-ink/40 lg:items-center lg:p-8" onClick={onClose}>
+      <div className="pb-safe mx-auto w-full max-w-xl rounded-t-[1.75rem] bg-cream lg:rounded-[1.75rem]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 pt-4">
           <h2 className="font-serif text-2xl text-crust">Stuur een stinkertje</h2>
           <IconButton label="Sluiten" onClick={onClose}>

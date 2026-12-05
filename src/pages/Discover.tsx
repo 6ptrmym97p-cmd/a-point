@@ -60,7 +60,7 @@ export function DiscoverList() {
       <button
         type="button"
         onClick={() => navigate('/zin')}
-        className="mb-4 flex w-full items-center gap-3 rounded-card bg-crust px-4 py-4 text-left text-paper transition active:scale-[0.99]"
+        className="mb-4 flex w-full items-center gap-3 rounded-card bg-crust px-4 py-4 text-left text-paper transition hover:bg-ink active:scale-[0.99] lg:px-6 lg:py-5"
       >
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-wax">
           <Sparkles size={22} />
@@ -89,7 +89,7 @@ export function DiscoverList() {
       <p className="mt-3 text-sm text-muted">
         {list.length} {list.length === 1 ? 'kaas' : 'kazen'}
       </p>
-      <div className="mt-2 space-y-2">
+      <div className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
         {list.slice(0, limit).map((e) => (
           <CatalogRow key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
         ))}
@@ -168,26 +168,28 @@ export function CatalogDetail() {
         )
       }
     >
+      <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-10">
       {img ? (
-        <figure className="mt-2 mb-5">
+        <figure className="mt-2 mb-5 lg:mb-0">
           <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
           <figcaption>
             <ImageCredit img={img} className="mt-1.5 text-right" />
           </figcaption>
         </figure>
       ) : (
-        <Thumb name={e.name} style={e.style} className="mx-auto mt-2 mb-4 h-24 w-24 rounded-full text-[19px]" />
+        <Thumb name={e.name} style={e.style} className="mx-auto mt-2 mb-4 h-24 w-24 rounded-full text-[19px] lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-card lg:text-[32px]" />
       )}
-      <h1 className="text-center font-serif text-[30px] leading-tight text-crust">{e.name}</h1>
-      <p className="mt-1 text-center text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
-      <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+      <div>
+      <h1 className="text-center font-serif text-[30px] leading-tight text-crust lg:text-left lg:text-[44px] lg:tracking-[-0.02em]">{e.name}</h1>
+      <p className="mt-1 text-center text-muted lg:text-left lg:text-[17px]">{[e.region, e.country].filter(Boolean).join(', ')}</p>
+      <div className="mt-4 flex flex-wrap justify-center gap-1.5 lg:justify-start">
         {e.style && <Pill>{styleLabel(e.style)}</Pill>}
         {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
         {e.pdo && <Pill tone="wax">AOP</Pill>}
         {e.isGouda && <Pill>Goudse kaas</Pill>}
       </div>
       {fromWikidata && (
-        <p className="mt-8 text-center text-sm text-muted">
+        <p className="mt-8 text-center text-sm text-muted lg:text-left">
           Gegevens uit{' '}
           <a className="underline" href={`https://www.wikidata.org/wiki/${e.id.slice(3).toUpperCase()}`} target="_blank" rel="noreferrer">
             Wikidata
@@ -195,6 +197,8 @@ export function CatalogDetail() {
           . Ontbreekt er iets? Na het toevoegen vul je het zelf aan.
         </p>
       )}
+      </div>
+      </div>
     </Page>
   );
 }

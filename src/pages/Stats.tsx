@@ -72,14 +72,15 @@ export default function Stats() {
     .slice(0, 12);
 
   return (
-    <Page title="Jouw smaak">
-      <div className="grid grid-cols-2 gap-3">
+    <Page wide title="Jouw smaak">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Tile value={String(board.summaries.length)} label={board.summaries.length === 1 ? 'kaas op je plank' : 'kazen op je plank'} />
         <Tile value={String(tastings.length)} label={tastings.length === 1 ? 'proefmoment' : 'proefmomenten'} />
         <Tile value={formatRating(average(tastings.map(rating))!)} label="gemiddelde score" />
         <Tile value={sweetSpot?.label ?? '–'} label="jouw lekkerste leeftijd" small />
       </div>
 
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:[&>section]:mt-9">
       {byAge.length > 0 && (
         <Section title="Score per leeftijd">
           <Bars rows={byAge} />
@@ -131,6 +132,7 @@ export default function Stats() {
           </div>
         </Section>
       )}
+      </div>
     </Page>
   );
 }

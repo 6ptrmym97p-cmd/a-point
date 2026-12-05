@@ -1,11 +1,13 @@
-import { ChartColumn, ChevronLeft, Heart, LayoutGrid, Plus, Store } from 'lucide-react';
+import { ChartColumn, ChevronLeft, Heart, LayoutGrid, Plus, Settings, Store } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { IconButton } from './controls';
 
 /**
  * Elk scherm gebruikt Page: dezelfde kop, marges en onderkant.
- * Met `footer` (bv. een Opslaan-knop) verdwijnt de tabbalk en staat de knop in de duimzone.
+ * Op de telefoon: tabbalk onderin, of met `footer` (bv. Opslaan) de knop in de duimzone.
+ * Op desktop: vaste zijbalk links, de footer als balk onder de inhoud.
+ * `wide` voor overzichten (raster, lijsten); formulieren en detail blijven smal en leesbaar.
  */
 export function Page({
   title,
@@ -14,6 +16,7 @@ export function Page({
   footer,
   children,
   hero,
+  wide,
 }: {
   title?: ReactNode;
   back?: boolean;
@@ -21,28 +24,33 @@ export function Page({
   footer?: ReactNode;
   children: ReactNode;
   hero?: ReactNode;
+  wide?: boolean;
 }) {
   const navigate = useNavigate();
+  const width = wide ? 'max-w-xl sm:max-w-3xl lg:max-w-6xl' : 'max-w-xl lg:max-w-3xl';
   return (
-    <div className="mx-auto min-h-dvh max-w-xl">
-      <header className="pt-safe sticky top-0 z-20 bg-cream/90 backdrop-blur-md">
-        <div className="flex h-14 items-center gap-1 px-2">
-          {back ? (
-            <IconButton label="Terug" onClick={() => navigate(-1)}>
-              <ChevronLeft size={28} />
-            </IconButton>
-          ) : (
-            <span className="w-2" />
-          )}
-          <h1 className="min-w-0 flex-1 truncate font-serif text-[22px] text-crust">{title}</h1>
-          <div className="flex items-center">{actions}</div>
-        </div>
-      </header>
-      {hero}
-      <main className={`px-4 pt-2 ${footer ? 'pb-36' : 'pb-nav'}`}>{children}</main>
+    <div className="min-h-dvh lg:pl-64">
+      <SideNav />
+      <div className={`mx-auto ${width}`}>
+        <header className="pt-safe sticky top-0 z-20 bg-cream/90 backdrop-blur-md">
+          <div className="flex h-14 items-center gap-1 px-2 lg:h-20 lg:px-8">
+            {back ? (
+              <IconButton label="Terug" onClick={() => navigate(-1)}>
+                <ChevronLeft size={28} />
+              </IconButton>
+            ) : (
+              <span className="w-2 lg:hidden" />
+            )}
+            <h1 className="min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em]">{title}</h1>
+            <div className="flex items-center">{actions}</div>
+          </div>
+        </header>
+        {hero}
+        <main className={`px-4 pt-2 lg:px-8 ${footer ? 'pb-36 lg:pb-32' : 'pb-nav lg:pb-16'}`}>{children}</main>
+      </div>
       {footer ? (
-        <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-cream/95 backdrop-blur-md">
-          <div className="mx-auto flex max-w-xl gap-3 px-4 py-3">{footer}</div>
+        <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-cream/95 backdrop-blur-md lg:left-64">
+          <div className={`mx-auto flex gap-3 px-4 py-3 lg:justify-end lg:px-8 lg:py-4 ${width} lg:[&>*]:flex-none lg:[&>*]:min-w-44`}>{footer}</div>
         </div>
       ) : (
         <BottomNav />
@@ -69,7 +77,7 @@ export function Card({ children, className = '', onClick }: { children: ReactNod
   return (
     <div
       onClick={onClick}
-      className={`rounded-card border border-line bg-paper shadow-[0_1px_2px_rgba(74,51,34,0.05)] ${onClick ? 'cursor-pointer active:scale-[0.99]' : ''} transition ${className}`}
+      className={`rounded-card border border-line bg-paper shadow-[0_1px_2px_rgba(74,51,34,0.05)] ${onClick ? 'cursor-pointer hover:border-rind/40 active:scale-[0.99]' : ''} transition ${className}`}
     >
       {children}
     </div>
@@ -104,6 +112,55 @@ const NAV = [
   { to: '/statistiek', label: 'Jouw smaak', icon: ChartColumn },
 ];
 
+/** Desktop: merknaam, grote toevoegknop en de vier hoofdplekken. */
+function SideNav() {
+  const navigate = useNavigate();
+  return (
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line bg-paper px-4 py-6 lg:flex">
+      <NavLink to="/" className="flex items-center gap-3 px-3">
+        <img src="favicon.svg" alt="" className="h-10 w-10" />
+        <span className="font-serif text-[28px] leading-none text-crust">à point</span>
+      </NavLink>
+      <button
+        type="button"
+        onClick={() => navigate('/nieuw')}
+        className="mt-8 flex h-12 items-center justify-center gap-2 rounded-full bg-wax text-[16px] font-semibold text-paper transition hover:bg-wax-dark active:scale-[0.98]"
+      >
+        <Plus size={22} strokeWidth={2.4} /> Kaas toevoegen
+      </button>
+      <nav className="mt-6 flex flex-col gap-1">
+        {NAV.map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            end={n.to === '/'}
+            className={({ isActive }) =>
+              `flex h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition ${
+                isActive ? 'bg-curd-soft text-crust' : 'text-muted hover:bg-cream hover:text-crust'
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <n.icon size={22} strokeWidth={1.8} className={isActive ? 'text-wax' : ''} />
+                {n.label}
+              </>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+      <NavLink
+        to="/instellingen"
+        className={({ isActive }) =>
+          `mt-auto flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition ${isActive ? 'bg-curd-soft text-crust' : 'text-muted hover:bg-cream hover:text-crust'}`
+        }
+      >
+        <Settings size={20} strokeWidth={1.8} /> Instellingen
+      </NavLink>
+    </aside>
+  );
+}
+
 function BottomNav() {
   const navigate = useNavigate();
   const item = (n: (typeof NAV)[number]) => (
@@ -120,7 +177,7 @@ function BottomNav() {
     </NavLink>
   );
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-md">
+    <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-md lg:hidden">
       <div className="mx-auto flex h-16 max-w-xl items-start">
         {item(NAV[0])}
         {item(NAV[1])}

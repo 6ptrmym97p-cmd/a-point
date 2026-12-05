@@ -22,6 +22,7 @@ export function ShopList() {
   if (!board) return null;
   return (
     <Page
+      wide
       title="Kaasboeren"
       actions={
         <IconButton label="Kaasboer toevoegen" onClick={() => navigate('/kaasboer/nieuw')}>
@@ -37,7 +38,7 @@ export function ShopList() {
           action={<Button onClick={() => navigate('/kaasboer/nieuw')}>Kaasboer toevoegen</Button>}
         />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2">
           {[...board.shops].sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite)).map((shop) => {
             const { bought, avg } = shopStats(board, shop.id);
             return (

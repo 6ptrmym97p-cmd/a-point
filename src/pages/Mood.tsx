@@ -84,6 +84,7 @@ export default function Mood() {
   return (
     <Page
       back
+      wide
       title="Kaasstress"
       actions={
         Object.keys(answers).length > 0 && (
@@ -122,21 +123,21 @@ export default function Mood() {
           <p className="text-sm text-muted">
             Nog {left.length} {left.length === 1 ? 'kaas' : 'kazen'} · stap {Object.keys(answers).length + 1}
           </p>
-          <h2 className="mt-1 mb-4 font-serif text-[28px] leading-tight text-crust">{next!.step.question}</h2>
-          <div className="space-y-2">
+          <h2 className="mt-1 mb-4 font-serif text-[28px] leading-tight text-crust lg:mb-6 lg:text-[40px] lg:tracking-[-0.02em]">{next!.step.question}</h2>
+          <div className="grid gap-2 lg:grid-cols-2 lg:gap-3">
             {next!.options.map((o) => (
               <button
                 key={o.value}
                 type="button"
                 onClick={() => answer(o.value)}
-                className="flex min-h-14 w-full items-center gap-3 rounded-card border border-line bg-paper px-4 text-left transition active:scale-[0.99] active:bg-curd-soft"
+                className="flex min-h-14 w-full items-center gap-3 rounded-card border border-line bg-paper px-4 text-left transition hover:border-rind/40 active:scale-[0.99] active:bg-curd-soft lg:min-h-16 lg:px-5"
               >
                 <span className="flex-1 text-[17px] text-crust">{o.label}</span>
                 <span className="text-[15px] text-muted tabular-nums">{o.count}</span>
                 <ChevronRight size={18} className="text-muted" />
               </button>
             ))}
-            <button type="button" onClick={() => answer(null)} className="h-12 w-full text-[16px] text-muted underline-offset-4 active:underline">
+            <button type="button" onClick={() => answer(null)} className="h-12 w-full text-[16px] text-muted underline-offset-4 hover:underline active:underline lg:col-span-2 lg:w-auto lg:justify-self-start lg:px-1">
               Maakt niet uit
             </button>
           </div>
@@ -178,7 +179,7 @@ function Results({ items, limit, onMore, onBack }: { items: MoodItem[]; limit: n
           </button>
         )}
       </div>
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 grid gap-2 lg:grid-cols-2 lg:gap-3">
         {sorted.slice(0, limit).map((i) => {
           const img = catalogImage(i.catalogId, i.name);
           const sub = [i.region ?? i.country, styleLabel(i.style), milkLabel(i.milkAnimal)].filter(Boolean).join(' · ');

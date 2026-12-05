@@ -26,6 +26,7 @@ export default function Wishlist() {
 
   return (
     <Page
+      wide
       title="Verlanglijst"
       actions={
         <IconButton label="Toevoegen" onClick={() => setAdding(true)}>
@@ -43,7 +44,7 @@ export default function Wishlist() {
           action={<Button onClick={() => setAdding(true)}>Kaas toevoegen</Button>}
         />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2">
           {open.map((i) => (
             <WishCard key={i.id} item={i}>
               <Button size="md" className="flex-1" onClick={() => addToBoard(i)}>
@@ -59,7 +60,7 @@ export default function Wishlist() {
 
       {done.length > 0 && (
         <Section title="Al geprobeerd">
-          <div className="space-y-3 opacity-70">
+          <div className="grid gap-3 opacity-70 lg:grid-cols-2">
             {done.map((i) => (
               <WishCard key={i.id} item={i}>
                 <Button variant="ghost" size="sm" onClick={() => save(db.wishlist, { ...i, done: false })}>

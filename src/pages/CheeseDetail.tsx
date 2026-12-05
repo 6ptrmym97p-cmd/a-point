@@ -43,6 +43,7 @@ export default function CheeseDetail() {
   return (
     <Page
       back
+      wide
       actions={
         <IconButton label="Bewerken" onClick={() => navigate(`/kaas/${cheese.id}/bewerken`)}>
           <Pencil size={20} />
@@ -59,6 +60,8 @@ export default function CheeseDetail() {
         </>
       }
     >
+      <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
+      <div className="lg:sticky lg:top-24">
       <CheeseHeader cheese={cheese} origin={origin} />
 
       <div className="mt-4 flex flex-wrap gap-1.5">
@@ -105,6 +108,8 @@ export default function CheeseDetail() {
         </Section>
       )}
 
+      </div>
+      <div>
       <Section title="Proefmomenten">
         {tastings.length === 0 ? (
           <p className="text-muted">Proef hem en geef hem sterren.</p>
@@ -145,6 +150,8 @@ export default function CheeseDetail() {
           <p className="whitespace-pre-line text-crust">{cheese.notes}</p>
         </Section>
       )}
+      </div>
+      </div>
 
       {sharing && <StinkertjeSheet cheese={cheese} rating={s.avgRating} onClose={() => setSharing(false)} />}
     </Page>
@@ -199,10 +206,10 @@ function CheeseHeader({ cheese, origin }: { cheese: Cheese; origin: string }) {
   const image = useCheeseImage(cheese, true);
   return (
     <>
-      <div className="flex gap-4">
-        <Thumb key={image.src} name={cheese.name} style={cheese.style} src={image.src} large className="h-28 w-28 shrink-0 rounded-card text-[1.4rem]" />
-        <div className="min-w-0 flex-1 pt-1">
-          <h1 className="font-serif text-[28px] leading-tight text-crust">{cheese.name}</h1>
+      <div className="flex gap-4 lg:flex-col lg:gap-5">
+        <Thumb key={image.src} name={cheese.name} style={cheese.style} src={image.src} large className="h-28 w-28 shrink-0 rounded-card text-[1.4rem] lg:aspect-[4/3] lg:h-auto lg:w-full lg:text-[2.4rem]" />
+        <div className="min-w-0 flex-1 pt-1 lg:pt-0">
+          <h1 className="font-serif text-[28px] leading-tight text-crust lg:text-[40px] lg:tracking-[-0.02em]">{cheese.name}</h1>
           {cheese.maker && <p className="mt-1 text-[15px] text-crust">{cheese.maker}</p>}
           {origin && <p className="text-[15px] text-muted">{origin}</p>}
         </div>

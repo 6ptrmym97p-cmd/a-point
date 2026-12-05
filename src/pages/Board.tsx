@@ -72,14 +72,17 @@ export default function Board() {
 
   return (
     <Page
+      wide
       title="Kaasplank"
       actions={
-        <IconButton label="Instellingen" onClick={() => navigate('/instellingen')}>
-          <Settings size={22} />
-        </IconButton>
+        <span className="lg:hidden">
+          <IconButton label="Instellingen" onClick={() => navigate('/instellingen')}>
+            <Settings size={22} />
+          </IconButton>
+        </span>
       }
     >
-      <div className="mb-4 grid grid-cols-2 rounded-full border border-line bg-paper p-1">
+      <div className="mb-4 grid grid-cols-2 rounded-full border border-line bg-paper p-1 sm:max-w-sm">
         {[
           { key: 'plank', label: `Mijn plank${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
           { key: 'ontdek', label: 'Ontdekken' },
@@ -131,7 +134,7 @@ export default function Board() {
           </div>
 
           {showFilters && (
-            <div className="mt-2 space-y-4 rounded-card border border-line bg-paper p-4">
+            <div className="mt-2 space-y-4 rounded-card border border-line bg-paper p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
               <FilterRow label="Stijl">
                 <ChipSelect scroll options={STYLES} value={filters.style} onChange={(v) => setF('style', v)} />
               </FilterRow>
@@ -181,7 +184,7 @@ export default function Board() {
           </div>
 
           <Section>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4 xl:grid-cols-5">
               {list.map((s) => (
                 <CheeseCard key={s.cheese.id} s={s} onClick={() => navigate(`/kaas/${s.cheese.id}`)} />
               ))}
