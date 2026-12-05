@@ -1,0 +1,6 @@
+SELECT ?item ?nl ?en (SAMPLE(?img) AS ?image) WHERE {
+  ?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q10943 .
+  ?item wdt:P18 ?img .
+  OPTIONAL { ?item rdfs:label ?nl FILTER(LANG(?nl)="nl") }
+  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)="en") }
+} GROUP BY ?item ?nl ?en

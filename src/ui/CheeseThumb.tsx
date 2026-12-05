@@ -1,4 +1,6 @@
-import type { Cheese } from '../db/types';
+import { useState } from 'react';
+import type { Cheese, Style } from '../db/types';
+import { type CatalogImage, catalogImage, imageUrl } from '../lib/catalogImages';
 import { useCoverPhoto, useObjectUrl } from '../lib/images';
 
 const PALETTES: Record<string, string> = {
@@ -10,18 +12,50 @@ const PALETTES: Record<string, string> = {
   vers: 'from-paper to-cream',
 };
 
-/** Beeld van een kaas: omslagfoto als die er is, anders een warm vlak met de beginletter. */
-export function CheeseThumb({ cheese, className = '' }: { cheese: Cheese; className?: string }) {
-  const cover = useCoverPhoto(cheese.id);
-  const url = useObjectUrl(cover?.blob);
-  const palette = PALETTES[cheese.style ?? ''] ?? 'from-curd-soft to-curd';
+/** Vlak met foto, of anders een warm verloop met de beginletter. */
+export function Thumb({
+  name,
+  style,
+  src,
+  className = '',
+  large,
+}: {
+  name: string;
+  style?: Style;
+  src?: string;
+  className?: string;
+  large?: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+  const palette = PALETTES[style ?? ''] ?? 'from-curd-soft to-curd';
   return (
     <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-br ${palette} ${className}`}>
-      {url ? (
-        <img src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      {src && !failed ? (
+        <img
+          src={src}
+          alt=""
+          loading={large ? 'eager' : 'lazy'}
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       ) : (
-        <span className="font-serif text-[2.5em] text-crust/40 select-none">{cheese.name.trim().charAt(0).toUpperCase()}</span>
+        <span className="font-serif text-[2.5em] text-crust/40 select-none">{name.trim().charAt(0).toUpperCase()}</span>
       )}
     </div>
   );
+}
+
+/** Je eigen omslagfoto, anders de catalogusfoto (die dan naamsvermelding nodig heeft). */
+export function useCheeseImage(cheese: Cheese, large?: boolean): { src?: string; credit?: CatalogImage } {
+  const cover = useCoverPhoto(cheese.id);
+  const own = useObjectUrl(cover?.blob);
+  if (own) return { src: own };
+  const img = catalogImage(cheese.catalogId, cheese.name);
+  return img ? { src: imageUrl(img, large ? 640 : 320), credit: img } : {};
+}
+
+export function CheeseThumb({ cheese, className = '', large }: { cheese: Cheese; className?: string; large?: boolean }) {
+  const { src } = useCheeseImage(cheese, large);
+  return <Thumb key={src} name={cheese.name} style={cheese.style} src={src} className={className} large={large} />;
 }

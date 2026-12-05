@@ -2,7 +2,7 @@ import { Pencil, Plus, Send, Utensils } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { tastingAge, useCheese } from '../db/queries';
-import type { Purchase, Shop, Tasting } from '../db/types';
+import type { Cheese, Purchase, Shop, Tasting } from '../db/types';
 import { ageOn, formatStatedAge } from '../lib/age';
 import { average, formatDate, formatEuro, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
@@ -10,7 +10,8 @@ import { PhotoGallery } from '../ui/PhotoGallery';
 import { StinkertjeSheet } from '../ui/StinkertjeSheet';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
-import { CheeseThumb } from '../ui/CheeseThumb';
+import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
+import { ImageCredit } from '../ui/ImageCredit';
 import { Card, EmptyState, Page, Pill, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
 
@@ -58,14 +59,7 @@ export default function CheeseDetail() {
         </>
       }
     >
-      <div className="flex gap-4">
-        <CheeseThumb cheese={cheese} className="h-28 w-28 shrink-0 rounded-card text-[1.4rem]" />
-        <div className="min-w-0 flex-1 pt-1">
-          <h1 className="font-serif text-[28px] leading-tight text-crust">{cheese.name}</h1>
-          {cheese.maker && <p className="mt-1 text-[15px] text-crust">{cheese.maker}</p>}
-          {origin && <p className="text-[15px] text-muted">{origin}</p>}
-        </div>
-      </div>
+      <CheeseHeader cheese={cheese} origin={origin} />
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {cheese.style && <Pill>{styleLabel(cheese.style)}</Pill>}
@@ -199,4 +193,21 @@ function countTags(tastings: Tasting[]): [string, number][] {
   const m = new Map<string, number>();
   for (const t of tastings) for (const tag of t.tags) m.set(tag, (m.get(tag) ?? 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+function CheeseHeader({ cheese, origin }: { cheese: Cheese; origin: string }) {
+  const image = useCheeseImage(cheese, true);
+  return (
+    <>
+      <div className="flex gap-4">
+        <Thumb key={image.src} name={cheese.name} style={cheese.style} src={image.src} large className="h-28 w-28 shrink-0 rounded-card text-[1.4rem]" />
+        <div className="min-w-0 flex-1 pt-1">
+          <h1 className="font-serif text-[28px] leading-tight text-crust">{cheese.name}</h1>
+          {cheese.maker && <p className="mt-1 text-[15px] text-crust">{cheese.maker}</p>}
+          {origin && <p className="text-[15px] text-muted">{origin}</p>}
+        </div>
+      </div>
+      {image.credit && <ImageCredit img={image.credit} className="mt-1.5" />}
+    </>
+  );
 }

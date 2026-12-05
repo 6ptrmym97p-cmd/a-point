@@ -1,0 +1,85 @@
+"""Koppelt Wikidata-foto's (P18, Wikimedia Commons) aan de catalogus, met maker en licentie.
+
+Gebruik: python3 scripts/build-catalog-images.py <wikidata-images.json>
+Schrijft src/data/catalog-images.json: { catalogId: { f: bestandsnaam, a: maker, l: licentie } }.
+"""
+import html, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+
+src = sys.argv[1]
+rows = json.load(open(src))['results']['bindings']
+curated = json.load(open('src/data/catalog.json'))
+wikidata = json.load(open('src/data/catalog-wikidata.json'))
+
+def norm(s):
+    s = unicodedata.normalize('NFD', s)
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    s = re.sub(r'\s*\((cheese|kaas)\)$', '', s.lower())
+    s = re.sub(r'\s+(cheese|pdo|dop|aop|aoc|pat)$', '', s)
+    return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+
+by_qid, by_name = {}, {}
+for r in rows:
+    qid = r['item']['value'].rsplit('/', 1)[1].lower()
+    file = urllib.parse.unquote(r['image']['value'].rsplit('/', 1)[1])
+    by_qid[qid] = file
+    for k in ('nl', 'en'):
+        if k in r:
+            by_name.setdefault(norm(r[k]['value']), file)
+
+files = {}
+for e in wikidata:
+    f = by_qid.get(e['id'][3:])
+    if f:
+        files[e['id']] = f
+def plausible(name, file):
+    """Naam-matches kunnen naast zitten (Herve → Remoudou): eis een gedeeld woord in de bestandsnaam."""
+    words = [w for w in norm(name).split() if len(w) >= 3]
+    return any(w in norm(file) for w in words)
+
+for e in curated:
+    f = by_name.get(norm(e['name']))
+    if f and plausible(e['name'], f):
+        files[e['id']] = f
+print(len(files), 'kazen met een foto;', sum(k in files for k in (e['id'] for e in curated)), 'uit de handmatige lijst')
+
+def strip(s):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s or ''))).strip()
+
+def fetch(query, tries=6):
+    for attempt in range(tries):
+        req = urllib.request.Request('https://commons.wikimedia.org/w/api.php', data=query.encode(),
+                                     headers={'User-Agent': 'a-point-catalog/1.0 (open-source cheese app)'})
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=60))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == tries - 1:
+                raise
+            wait = int(e.headers.get('Retry-After') or 0) or 5 * (attempt + 1)
+            print('even wachten', wait, 's')
+            time.sleep(wait)
+
+meta = {}
+unique = sorted(set(files.values()))
+for i in range(0, len(unique), 50):
+    titles = '|'.join('File:' + f for f in unique[i:i + 50])
+    q = urllib.parse.urlencode({'action': 'query', 'titles': titles, 'prop': 'imageinfo', 'iiprop': 'extmetadata',
+                                'iiextmetadatafilter': 'Artist|LicenseShortName', 'format': 'json', 'formatversion': '2'})
+    data = fetch(q)
+    norm_map = {n['to']: n['from'] for n in data['query'].get('normalized', [])}
+    for p in data['query']['pages']:
+        info = (p.get('imageinfo') or [{}])[0].get('extmetadata', {})
+        lic = strip(info.get('LicenseShortName', {}).get('value'))
+        if not lic:
+            continue
+        title = norm_map.get(p['title'], p['title'])[5:]
+        meta[title.replace(' ', '_')] = {'a': strip(info.get('Artist', {}).get('value'))[:80] or 'onbekend', 'l': lic}
+    time.sleep(2)
+
+out = {}
+for cid, f in files.items():
+    m = meta.get(f.replace(' ', '_'))
+    if m:
+        out[cid] = {'f': f.replace(' ', '_'), **m}
+with open('src/data/catalog-images.json', 'w') as fh:
+    json.dump(out, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+print(len(out), 'foto\'s met licentie opgeslagen')

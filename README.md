@@ -57,7 +57,7 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 ## Wat zit erin
 
 - **Kaasplank**: raster met foto, sterren en leeftijd; zoeken (ook op batchcode) en filteren op stijl, melkdier, land, kaasboer, score en leeftijd.
-- **Ontdekken**: blader door 935 kazen zonder iets toe te voegen; zet ze op je verlanglijst of tik op *Gekocht*.
+- **Ontdekken**: blader door 935 kazen, ruim de helft met foto, zonder iets toe te voegen; zet ze op je verlanglijst of tik op *Gekocht*.
 - **Snel toevoegen** (de rode ＋): naam met autocomplete, batchcode, foto, kaasboer, leeftijd met een slider (1 week tot 5 jaar), rauw of gepasteuriseerd en wat je betaalde. Eén scherm, Opslaan in de duimzone.
 - **Batchcode-geheugen**: typ je een code die je eerder invoerde, dan stelt de app die kaas en productiedatum voor. Een gedeelde database met codes van anderen vraagt een server; die komt later.
 - **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst).
@@ -74,6 +74,7 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 | Grenzen van de rijpingsklassen | `src/config/ripeness.ts` (de gangbare grenzen; nog niet tegen de officiële tekst gecontroleerd) |
 | Catalogus, handmatig (151 kazen) | `src/data/catalog.json`. Velden die niet zeker zijn, zijn weggelaten. |
 | Catalogus uit Wikidata (784 kazen, CC0) | `src/data/catalog-wikidata.json`. Verversen met `scripts/update-wikidata-catalog.sh`. Industriële kaas, smeerkaas en merknamen zijn eruit gefilterd. |
+| Catalogusfoto's (511 kazen) | `src/data/catalog-images.json`: foto's van Wikimedia Commons met maker en licentie, die de app bij elke foto vermeldt. Opnieuw opbouwen met `scripts/wikidata-cheese-images.rq` en `scripts/build-catalog-images.py`. Eenmaal bekeken foto's werken ook offline. |
 | Smaaknoten, textuur, waarbij | `src/lib/labels.ts` |
 | Kleuren en typografie | `@theme` in `src/index.css`. Componenten gebruiken alleen die tokens. |
 | Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |

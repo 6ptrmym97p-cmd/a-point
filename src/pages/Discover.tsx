@@ -5,9 +5,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
 import type { CatalogEntry, MilkAnimal, Style } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
+import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
+import { Thumb } from '../ui/CheeseThumb';
 import { Button, ChipSelect, Input } from '../ui/controls';
+import { ImageCredit } from '../ui/ImageCredit';
 import { Card, EmptyState, Page, Pill } from '../ui/layout';
 
 const PAGE = 60;
@@ -42,8 +45,13 @@ export function DiscoverList() {
     const q = normalize(query);
     return data.catalog
       .filter((e) => (!q || normalize(`${e.name} ${e.region ?? ''} ${e.country ?? ''}`).includes(q)) && (!style || e.style === style) && (!milk || e.milkAnimal === milk) && (!country || e.country === country))
-      // Bekende kazen (eigen en handmatige lijst) eerst, daarna de rest uit Wikidata.
-      .sort((a, b) => Number(a.id.startsWith('wd-')) - Number(b.id.startsWith('wd-')) || a.name.localeCompare(b.name, 'nl'));
+      // Bekende kazen (eigen en handmatige lijst) eerst, daarna de rest uit Wikidata; binnen elke groep die met een foto eerst.
+      .sort(
+        (a, b) =>
+          Number(a.id.startsWith('wd-')) - Number(b.id.startsWith('wd-')) ||
+          Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) ||
+          a.name.localeCompare(b.name, 'nl'),
+      );
   }, [data, query, style, milk, country]);
 
   if (!data) return null;
@@ -83,8 +91,10 @@ export function DiscoverList() {
 
 function CatalogRow({ e, onBoard, wished, onClick }: { e: CatalogEntry; onBoard: boolean; wished: boolean; onClick: () => void }) {
   const sub = [e.region, e.country].filter(Boolean).join(', ');
+  const img = catalogImage(e.id);
   return (
-    <Card className="flex items-center gap-3 px-4 py-3" onClick={onClick}>
+    <Card className="flex items-center gap-3 py-2.5 pr-4 pl-2.5" onClick={onClick}>
+      <Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-14 w-14 shrink-0 rounded-xl text-[11px]" />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[17px] text-crust">{e.name}</div>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
@@ -117,6 +127,7 @@ export function CatalogDetail() {
   const boardId = data.onBoard.get(e.id);
   const wished = justWished || data.wished.has(e.id);
   const fromWikidata = e.id.startsWith('wd-');
+  const img = catalogImage(e.id);
 
   async function wish() {
     await create(db.wishlist, { name: e!.name, catalogId: e!.id });
@@ -143,7 +154,16 @@ export function CatalogDetail() {
         )
       }
     >
-      <div className="mx-auto mt-2 mb-4 grid h-24 w-24 place-items-center rounded-full bg-curd font-serif text-5xl text-crust/50">{e.name.charAt(0)}</div>
+      {img ? (
+        <figure className="mt-2 mb-5">
+          <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
+          <figcaption>
+            <ImageCredit img={img} className="mt-1.5 text-right" />
+          </figcaption>
+        </figure>
+      ) : (
+        <Thumb name={e.name} style={e.style} className="mx-auto mt-2 mb-4 h-24 w-24 rounded-full text-[19px]" />
+      )}
       <h1 className="text-center font-serif text-[30px] leading-tight text-crust">{e.name}</h1>
       <p className="mt-1 text-center text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
       <div className="mt-4 flex flex-wrap justify-center gap-1.5">
