@@ -78,7 +78,7 @@ Dat werkt zonder extra instellingen, omdat de app relatieve paden (`base: './'`)
 | Catalogus uit Wikidata (784 kazen, CC0) | `src/data/catalog-wikidata.json`. Verversen met `scripts/update-wikidata-catalog.sh`. Industriële kaas, smeerkaas en merknamen zijn eruit gefilterd. |
 | Catalogusfoto's (511 kazen) | `src/data/catalog-images.json`: foto's van Wikimedia Commons met maker en licentie, die de app bij elke foto vermeldt. Opnieuw opbouwen met `scripts/wikidata-cheese-images.rq` en `scripts/build-catalog-images.py`. Eenmaal bekeken foto's werken ook offline. |
 | Smaaknoten, textuur, waarbij | `src/lib/labels.ts` |
-| Kleuren en typografie | `@theme` in `src/index.css`. Componenten gebruiken alleen die tokens. |
+| Kleuren en typografie | `@theme` in `src/index.css`: wit, Edammer-rood, Goudse-geel en Schibsted Grotesk (OFL, offline meegeleverd). Componenten gebruiken alleen die tokens. Zonder foto tekent `src/ui/CheeseArt.tsx` een punt kaas per stijl. |
 | Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |
 
 ## Datamodel

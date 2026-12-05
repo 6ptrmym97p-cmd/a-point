@@ -41,7 +41,7 @@ function Thumb({ photo, onClick }: { photo: Photo; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="relative h-28 w-28 shrink-0 overflow-hidden rounded-card border border-line bg-curd-soft">
       {url && <img src={url} alt={kindLabel(photo.kind)} className="h-full w-full object-cover" />}
-      <span className="absolute bottom-1.5 left-1.5 rounded-full bg-ink/60 px-2 py-0.5 text-[11px] font-medium text-paper">{kindLabel(photo.kind)}</span>
+      <span className="absolute bottom-1.5 left-1.5 rounded-full bg-ink/60 px-2 py-0.5 text-[11px] font-medium text-white">{kindLabel(photo.kind)}</span>
     </button>
   );
 }
@@ -56,7 +56,7 @@ function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
   return (
     <div className="pt-safe pb-safe fixed inset-0 z-50 flex flex-col bg-ink/95" onClick={onClose}>
       <div className="flex justify-end p-2">
-        <button type="button" aria-label="Sluiten" className="grid h-12 w-12 place-items-center rounded-full text-paper">
+        <button type="button" aria-label="Sluiten" className="grid h-12 w-12 place-items-center rounded-full text-white">
           <X size={28} />
         </button>
       </div>

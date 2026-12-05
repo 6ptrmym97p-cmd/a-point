@@ -5,7 +5,7 @@ import { formatRating } from '../lib/format';
 function StarShape({ fill, size }: { fill: number; size: number }) {
   return (
     <span className="relative inline-block" style={{ width: size, height: size }}>
-      <Star className="absolute inset-0 text-curd" fill="currentColor" strokeWidth={0} size={size} />
+      <Star className="absolute inset-0 text-line" fill="currentColor" strokeWidth={0} size={size} />
       <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
         <Star className="text-wax" fill="currentColor" strokeWidth={0} size={size} />
       </span>
@@ -21,7 +21,7 @@ export function Stars({ value, size = 18, showNumber }: { value: number; size?: 
           <StarShape key={i} size={size} fill={Math.min(Math.max(value - i, 0), 1)} />
         ))}
       </span>
-      {showNumber && <span className="font-semibold text-crust tabular-nums">{formatRating(value)}</span>}
+      {showNumber && <span className="font-bold text-crust">{formatRating(value)}</span>}
     </span>
   );
 }

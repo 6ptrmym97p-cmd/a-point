@@ -71,12 +71,11 @@ export default function CheeseDetail() {
         {cheese.milkAnimal && <Pill>{milkLabel(cheese.milkAnimal)}</Pill>}
         {cheese.milkTreatment && <Pill tone={cheese.milkTreatment === 'rauw' ? 'herb' : 'curd'}>{treatmentLabel(cheese.milkTreatment)}</Pill>}
         {cheese.pdo && <Pill tone="wax">AOP</Pill>}
-        {cheese.affineur && <Pill tone="line">Affineur: {cheese.affineur}</Pill>}
         {textures[0] && <Pill tone="line">Textuur: {textures[0][0]}</Pill>}
       </div>
 
-      <Card className="mt-5 flex items-center gap-4 p-4">
-        <div className="font-serif text-5xl text-crust tabular-nums">
+      <div className="mt-5 flex items-center gap-4 border-y border-line py-4">
+        <div className="text-[44px] leading-none font-bold tracking-[-0.03em] text-crust">
           {s.avgRating ? s.avgRating.toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : '–'}
         </div>
         <div>
@@ -85,15 +84,15 @@ export default function CheeseDetail() {
             {tastings.length === 0 ? 'Nog niet geproefd' : `${tastings.length} ${tastings.length === 1 ? 'proefmoment' : 'proefmomenten'}`}
           </div>
         </div>
-      </Card>
+      </div>
 
       {profile.length > 0 && (
         <Section title="Smaakprofiel">
-          <Card className="space-y-4 p-4">
+          <div className="space-y-4">
             {profile.map((a) => (
               <ProfileBar key={a.key} left={a.left} right={a.right} value={a.value!} />
             ))}
-          </Card>
+          </div>
         </Section>
       )}
 
@@ -101,7 +100,7 @@ export default function CheeseDetail() {
         <Section title="Smaaknoten">
           <div className="flex flex-wrap gap-2">
             {tagCounts.map(([tag, n]) => (
-              <span key={tag} className="rounded-full border border-line bg-paper px-3 py-1.5 text-[15px] text-crust">
+              <span key={tag} className="rounded-lg bg-paper px-3 py-1.5 text-[15px] text-crust">
                 {tag}
                 {n > 1 && <span className="ml-1 text-muted">×{n}</span>}
               </span>
@@ -111,7 +110,7 @@ export default function CheeseDetail() {
       )}
 
       </div>
-      <div>
+      <div className="max-lg:[&>section:first-child]:mt-7">
       <HouseComparison rows={compareHouses(cheese, data.summaries, shopById)} current={cheese.id} onOpen={(id) => navigate(`/kaas/${id}`)} />
 
       <Section title="Proefmomenten">
@@ -264,7 +263,7 @@ function HouseComparison({ rows, current, onOpen }: { rows: HouseRow[]; current:
             )}
             <div className="shrink-0 text-right">
               {r.avg !== undefined ? (
-                <span className={`font-serif text-[20px] tabular-nums ${r.avg === best ? 'text-wax' : 'text-crust'}`}>
+                <span className={`text-[20px] font-bold tracking-[-0.03em] ${r.avg === best ? 'text-wax' : 'text-crust'}`}>
                   {r.avg.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                 </span>
               ) : (

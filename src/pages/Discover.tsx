@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ChevronRight, Heart, Plus, Search, Sparkles, Star } from 'lucide-react';
+import { Check, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
@@ -8,11 +8,12 @@ import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
+import { CheeseArt } from '../ui/CheeseArt';
 import { Thumb } from '../ui/CheeseThumb';
 import { Button, ChipSelect, Input } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
-import { Card, EmptyState, Page, Pill } from '../ui/layout';
+import { EmptyState, Page, Pill } from '../ui/layout';
 
 const PAGE = 60;
 
@@ -61,16 +62,15 @@ export function DiscoverList() {
       <button
         type="button"
         onClick={() => navigate('/zin')}
-        className="mb-4 flex w-full items-center gap-3 rounded-card bg-crust px-4 py-4 text-left text-paper transition hover:bg-ink active:scale-[0.99] lg:px-6 lg:py-5"
+        className="mb-5 flex w-full items-center gap-2 overflow-hidden rounded-card bg-curd pl-5 text-left text-crust transition hover:brightness-[0.98] active:scale-[0.99] lg:pl-7"
       >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-wax">
-          <Sparkles size={22} />
+        <span className="min-w-0 flex-1 py-4 lg:py-5">
+          <span className="block font-serif text-[24px] leading-tight lg:text-[30px]">Kaasstress?</span>
+          <span className="mt-0.5 flex items-center gap-1 text-[15px] font-medium">
+            Kies wat je wilt, wij strepen weg <ChevronRight size={16} />
+          </span>
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-serif text-[21px] leading-tight">Kaasstress?</span>
-          <span className="block text-[14px] text-paper/75">Waar heb je zin in? Kies tot je kaas overblijft</span>
-        </span>
-        <ChevronRight size={20} className="text-paper/75" />
+        <CheeseArt style="halfhard" className="-mr-3 w-32 shrink-0 translate-y-3 lg:w-40" />
       </button>
       <div className="relative">
         <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
@@ -90,7 +90,7 @@ export function DiscoverList() {
       <p className="mt-3 text-sm text-muted">
         {list.length} {list.length === 1 ? 'kaas' : 'kazen'}
       </p>
-      <div className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
+      <div className="mt-1 grid lg:grid-cols-2 lg:gap-x-8">
         {list.slice(0, limit).map((e) => (
           <CatalogRow key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
         ))}
@@ -105,24 +105,19 @@ export function DiscoverList() {
 }
 
 function CatalogRow({ e, onBoard, wished, onClick }: { e: CatalogEntry; onBoard: boolean; wished: boolean; onClick: () => void }) {
-  const sub = [e.region, e.country].filter(Boolean).join(', ');
+  const sub = [e.region ?? e.country, styleLabel(e.style), milkLabel(e.milkAnimal)].filter(Boolean).join(' · ');
   const img = catalogImage(e.id);
   return (
-    <Card className="flex items-center gap-3 py-2.5 pr-4 pl-2.5" onClick={onClick}>
-      <Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-14 w-14 shrink-0 rounded-xl text-[11px]" />
+    <button type="button" onClick={onClick} className="group flex min-w-0 items-center gap-3 border-b border-line py-3 text-left">
+      <Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-16 w-16 shrink-0 rounded-xl" />
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[17px] text-crust">{e.name}</div>
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
-          {sub && <span>{sub}</span>}
-          {e.style && <span>· {styleLabel(e.style)}</span>}
-          {e.milkAnimal && <span>· {milkLabel(e.milkAnimal)}</span>}
-        </div>
+        <div className="truncate text-[17px] font-semibold text-crust group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">{e.name}</div>
+        {sub && <div className="truncate text-[14px] text-muted">{sub}</div>}
       </div>
-      {onBoard && <Pill tone="wax">op je plank</Pill>}
-      {!onBoard && wished && <Heart size={18} className="text-wax" fill="currentColor" />}
+      {onBoard && <span className="shrink-0 text-[13px] font-semibold text-wax">Op je plank</span>}
+      {!onBoard && wished && <Heart size={18} className="shrink-0 text-wax" fill="currentColor" />}
       {!onBoard && !wished && e.pdo && <Pill tone="line">AOP</Pill>}
-      <ChevronRight size={18} className="shrink-0 text-muted" />
-    </Card>
+    </button>
   );
 }
 
@@ -189,24 +184,23 @@ export function CatalogDetail() {
           </div>
         </figure>
       ) : (
-        <Thumb name={e.name} style={e.style} className="mx-auto mt-2 mb-4 h-24 w-24 rounded-full text-[19px] lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-card lg:text-[32px]" />
+        <Thumb name={e.name} style={e.style} className="mt-2 mb-5 aspect-[4/3] w-full rounded-card lg:mb-0" />
       )}
       <div>
-      <h1 className="text-center font-serif text-[30px] leading-tight text-crust lg:text-left lg:text-[44px] lg:tracking-[-0.02em]">{e.name}</h1>
-      <p className="mt-1 text-center text-muted lg:text-left lg:text-[17px]">{[e.region, e.country].filter(Boolean).join(', ')}</p>
-      <div className="mt-4 flex flex-wrap justify-center gap-1.5 lg:justify-start">
+      <h1 className="font-serif text-[32px] leading-[1.05] text-crust lg:text-[46px]">{e.name}</h1>
+      <p className="mt-1.5 text-[17px] text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
+      <div className="mt-4 flex flex-wrap gap-1.5">
         {e.style && <Pill>{styleLabel(e.style)}</Pill>}
         {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
         {e.pdo && <Pill tone="wax">AOP</Pill>}
         {e.isGouda && <Pill>Goudse kaas</Pill>}
       </div>
       {fromWikidata && (
-        <p className="mt-8 text-center text-sm text-muted lg:text-left">
-          Gegevens uit{' '}
+        <p className="mt-6 text-[13px] text-muted">
+          Bron:{' '}
           <a className="underline" href={`https://www.wikidata.org/wiki/${e.id.slice(3).toUpperCase()}`} target="_blank" rel="noreferrer">
             Wikidata
           </a>
-          . Ontbreekt er iets? Na het toevoegen vul je het zelf aan.
         </p>
       )}
       </div>

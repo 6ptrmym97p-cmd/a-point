@@ -51,7 +51,7 @@ export function NameAutocomplete({
           type="button"
           aria-label="Wis naam"
           onClick={() => onChange('')}
-          className="absolute top-1/2 right-2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-muted active:bg-curd-soft"
+          className="absolute top-1/2 right-2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-muted active:bg-paper"
         >
           <X size={20} />
         </button>
@@ -67,7 +67,7 @@ export function NameAutocomplete({
                   onPick(s);
                   setOpen(false);
                 }}
-                className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-curd-soft"
+                className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-paper"
               >
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[17px] text-ink">{s.kind === 'cheese' ? s.cheese.name : s.entry.name}</div>

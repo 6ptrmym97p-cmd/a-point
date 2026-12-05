@@ -43,7 +43,7 @@ export function ShopList() {
             const { bought, avg } = shopStats(board, shop.id);
             return (
               <Card key={shop.id} className="flex items-center gap-4 p-4" onClick={() => navigate(`/kaasboer/${shop.id}`)}>
-                <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-curd-soft text-rind'}`}>
+                <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-paper text-crust'}`}>
                   {shop.favorite ? <Heart size={22} fill="currentColor" /> : <Store size={22} />}
                 </div>
                 <div className="min-w-0 flex-1">

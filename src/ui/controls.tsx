@@ -11,10 +11,10 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'lg' | 'md' | 'sm';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-wax text-paper shadow-sm active:bg-wax-dark',
-  secondary: 'bg-paper text-crust border border-line active:bg-curd-soft',
-  ghost: 'text-crust active:bg-curd-soft',
-  danger: 'bg-paper text-wax border border-wax/30 active:bg-wax/10',
+  primary: 'bg-wax text-white hover:bg-wax-dark active:bg-wax-dark',
+  secondary: 'bg-white text-crust border border-line hover:border-crust/30 active:bg-paper',
+  ghost: 'text-crust hover:bg-paper active:bg-paper',
+  danger: 'bg-white text-wax border border-wax/30 active:bg-wax/10',
 };
 const SIZES: Record<Size, string> = {
   lg: 'h-14 px-6 text-[17px]',
@@ -32,7 +32,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[0.98] disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition active:scale-[0.98] disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...props}
     />
   );
@@ -48,7 +48,7 @@ export function IconButton({
       type="button"
       aria-label={label}
       title={label}
-      className={`grid h-11 w-11 place-items-center rounded-full text-crust active:bg-curd-soft ${className}`}
+      className={`grid h-11 w-11 place-items-center rounded-full text-crust hover:bg-paper active:bg-paper ${className}`}
       {...props}
     />
   );
@@ -65,7 +65,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
 }
 
 const inputClass =
-  'w-full rounded-xl border border-line bg-paper px-4 text-base text-ink placeholder:text-muted/60 focus:border-rind focus:outline-none focus:ring-2 focus:ring-rind/25';
+  'w-full rounded-xl border border-transparent bg-paper px-4 text-base text-ink placeholder:text-muted/70 focus:border-crust/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-crust/10';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className = '', ...props }, ref) {
@@ -103,7 +103,7 @@ export function Chip({
       aria-pressed={selected}
       className={`shrink-0 select-none rounded-full border font-medium transition active:scale-[0.97] ${
         size === 'lg' ? 'h-12 px-5 text-[16px]' : 'h-10 px-4 text-[15px]'
-      } ${selected ? 'border-crust bg-crust text-paper' : 'border-line bg-paper text-crust'}`}
+      } ${selected ? 'border-crust bg-crust text-white' : 'border-transparent bg-paper text-crust hover:border-line'}`}
     >
       {children}
     </button>
@@ -194,7 +194,7 @@ export function ProfileBar({ left, right, value }: { left: string; right: string
   return (
     <div className="flex items-center gap-3 text-sm">
       <span className="w-14 text-muted">{left}</span>
-      <div className="relative h-2 flex-1 rounded-full bg-curd-soft">
+      <div className="relative h-2 flex-1 rounded-full bg-paper">
         <div
           className="absolute top-1/2 h-4 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-wax"
           style={{ left: `${Math.min(Math.max(pct, 8), 92)}%` }}

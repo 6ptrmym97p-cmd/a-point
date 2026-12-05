@@ -1,24 +1,37 @@
 @import "tailwindcss";
 
-/* Design tokens: één bron voor kleur, type en vorm. Gebruik in componenten alleen deze namen. */
+/*
+ * Design tokens: één bron voor kleur, type en vorm. Gebruik in componenten alleen deze namen.
+ * Richting: de toonbank van de kaasboer, gefotografeerd voor een productapp (Vivino-achtig).
+ * Wit vlak, foto's voorop, Edammer-rood als hoofdkleur, Goudse-geel als tweede, inkt bijna zwart.
+ * De oude namen (cream, paper, curd …) blijven, zodat componenten niet hoeven te veranderen.
+ */
 @theme {
-  --color-cream: #f6efe0;
-  --color-paper: #fffbf2;
-  --color-curd: #f0dca2;
-  --color-curd-soft: #f8eed0;
-  --color-rind: #9a6a35;
-  --color-crust: #4a3322;
-  --color-ink: #2a1f16;
-  --color-muted: #7d6c59;
-  --color-line: #e8dcc4;
-  --color-wax: #b3372a;
-  --color-wax-dark: #922b20;
-  --color-herb: #5e6e33;
+  --color-cream: #ffffff; /* pagina */
+  --color-paper: #f4f1eb; /* gevulde vlakken: tegels, velden, chips */
+  --color-curd: #f2bf2a; /* Goudse korst: grote kleurvlakken */
+  --color-curd-soft: #fcefc2; /* actieve staat, zachte markering */
+  --color-rind: #94601f; /* leeftijd, warme bijzaken */
+  --color-crust: #1b1714; /* koppen */
+  --color-ink: #1b1714;
+  --color-muted: #6c6359;
+  --color-line: #e7e1d7;
+  --color-wax: #c8102e; /* Edammer-rood: knoppen, sterren, score */
+  --color-wax-dark: #a00c24;
+  --color-herb: #3b7647;
 
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  /* Koppen: dezelfde letter, zwaar en strak. (Naam blijft 'serif' voor bestaande klassen.) */
+  --font-serif: "Schibsted Grotesk Variable", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  .font-serif {
+    font-weight: 760;
+    letter-spacing: -0.02em;
+  }
 }
 
 @utility pt-safe {
@@ -42,6 +55,7 @@ body {
 
 body {
   font-family: var(--font-sans);
+  font-feature-settings: "ss01";
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;

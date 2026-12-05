@@ -24,7 +24,7 @@ export function PhotoInput({ onPhoto, compact }: { onPhoto: (img: Compressed) =>
     }
   }
 
-  const btn = `flex flex-1 items-center justify-center gap-2 rounded-card border border-dashed border-rind/50 bg-paper font-semibold text-crust active:bg-curd-soft ${compact ? 'h-12 text-[15px]' : 'h-20 text-[16px]'}`;
+  const btn = `flex flex-1 items-center justify-center gap-2 rounded-card border border-dashed border-crust/20 bg-white font-semibold text-crust active:bg-paper ${compact ? 'h-12 text-[15px]' : 'h-20 text-[16px]'}`;
   return (
     <div>
       <div className="flex gap-3">

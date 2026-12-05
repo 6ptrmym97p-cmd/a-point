@@ -161,12 +161,12 @@ export default function QuickAdd() {
       }
     >
       <NameAutocomplete value={name} onChange={changeName} onPick={pick} picked={!!picked} />
-      {name.trim() && !picked && <p className="mt-2 text-sm text-muted">Nieuwe kaas: hij komt ook in je eigen catalogus.</p>}
+      {name.trim() && !picked && <p className="mt-2 text-[13px] text-muted">Nieuw: komt in je eigen catalogus.</p>}
       {picked?.kind === 'cheese' && (
         <p className="mt-2 text-sm text-muted">
           {maker.trim() && houseOf(picked.cheese) && !sameHouse(picked.cheese, { maker })
-            ? `Ander huis dan je eerdere ${picked.cheese.name} (${houseOf(picked.cheese)}): dit wordt een aparte kaas, zodat je ze kunt vergelijken.`
-            : 'Ligt al op je plank: dit wordt een nieuwe aankoop.'}
+            ? `Ander huis dan je ${picked.cheese.name} van ${houseOf(picked.cheese)}: wordt een aparte kaas.`
+            : 'Al op je plank: nieuwe aankoop.'}
         </p>
       )}
 
@@ -174,7 +174,6 @@ export default function QuickAdd() {
         <Field label="Huis: maker of affineur">
           <Input value={maker} onChange={(e) => setMaker(e.target.value)} placeholder="bv. Marcel Petite, Fromagerie Dongé" autoCapitalize="words" />
         </Field>
-        {!maker.trim() && <p className="mt-1.5 text-[13px] text-muted">Zoals het domaine bij wijn: dezelfde kaas smaakt per huis anders.</p>}
       </div>
 
       <Section>

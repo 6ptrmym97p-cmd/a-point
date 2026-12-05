@@ -2,17 +2,9 @@ import { useState } from 'react';
 import type { Cheese, Style } from '../db/types';
 import { type CatalogImage, catalogImage, imageUrl } from '../lib/catalogImages';
 import { useCoverPhoto, useObjectUrl } from '../lib/images';
+import { CheeseArt } from './CheeseArt';
 
-const PALETTES: Record<string, string> = {
-  hard: 'from-curd to-rind/60',
-  halfhard: 'from-curd-soft to-curd',
-  'witte-korst': 'from-paper to-curd-soft',
-  'gewassen-korst': 'from-curd to-wax/50',
-  blauw: 'from-curd-soft to-[#9aa6a8]',
-  vers: 'from-paper to-cream',
-};
-
-/** Vlak met foto, of anders een warm verloop met de beginletter. */
+/** Vlak met foto, of anders een getekende punt kaas in de stijl van de kaas. */
 export function Thumb({
   name,
   style,
@@ -27,9 +19,8 @@ export function Thumb({
   large?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  const palette = PALETTES[style ?? ''] ?? 'from-curd-soft to-curd';
   return (
-    <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-br ${palette} ${className}`}>
+    <div className={`relative grid place-items-center overflow-hidden bg-paper ${className}`} role="img" aria-label={name}>
       {src && !failed ? (
         <img
           src={src}
@@ -40,7 +31,7 @@ export function Thumb({
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
-        <span className="font-serif text-[2.5em] text-crust/40 select-none">{name.trim().charAt(0).toUpperCase()}</span>
+        <CheeseArt style={style} className="w-[68%] max-w-56" />
       )}
     </div>
   );

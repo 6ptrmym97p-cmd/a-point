@@ -26,11 +26,11 @@ export function SimilarCheeses({ base, catalog }: { base: Traits; catalog?: Cata
               key={e.id}
               type="button"
               onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)}
-              className="w-40 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-paper text-left transition hover:border-rind/40 active:scale-[0.99] lg:w-auto"
+              className="flex w-40 shrink-0 snap-start flex-col text-left transition active:scale-[0.99] lg:w-auto"
             >
-              <Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="aspect-[4/3] w-full text-[13px]" />
-              <div className="p-3">
-                <div className="truncate font-serif text-[17px] text-crust">{e.name}</div>
+              <Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="aspect-[4/3] w-full rounded-xl" />
+              <div className="pt-2">
+                <div className="truncate text-[15px] font-semibold text-crust">{e.name}</div>
                 <div className="truncate text-[13px] text-muted">{[styleLabel(e.style), milkLabel(e.milkAnimal), e.region ?? e.country].filter(Boolean).join(' · ')}</div>
               </div>
             </button>

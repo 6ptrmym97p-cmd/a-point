@@ -16,12 +16,12 @@ export function ImageCredit({ img }: { img: CatalogImage }) {
         aria-label="Fotobron"
         aria-expanded={open}
         onClick={(e) => (e.stopPropagation(), setOpen((v) => !v))}
-        className="absolute right-2 bottom-2 grid h-8 w-8 place-items-center rounded-full bg-ink/40 text-paper backdrop-blur-sm transition hover:bg-ink/60"
+        className="absolute right-2 bottom-2 grid h-8 w-8 place-items-center rounded-full bg-ink/40 text-white backdrop-blur-sm transition hover:bg-ink/60"
       >
         <Info size={16} />
       </button>
       {open && (
-        <p className="absolute top-full left-0 z-10 mt-1.5 w-max max-w-[min(300px,85vw)] rounded-xl bg-ink/85 px-3 py-2 text-[13px] text-paper shadow-lg">
+        <p className="absolute top-full left-0 z-10 mt-1.5 w-max max-w-[min(300px,85vw)] rounded-xl bg-ink/85 px-3 py-2 text-[13px] text-white shadow-lg">
           Foto:{' '}
           <a href={imagePage(img)} target="_blank" rel="noreferrer" className="underline">
             {img.a}

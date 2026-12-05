@@ -1,18 +1,19 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ChevronRight, RotateCcw, Sparkles, X } from 'lucide-react';
+import { RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loadBoard } from '../db/queries';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
-import { formatRating, normalize } from '../lib/format';
+import { normalize } from '../lib/format';
 import { milkLabel, styleLabel } from '../lib/labels';
 import { type Answers, answerLabel, filterItems, type MoodItem, nextStep } from '../lib/mood';
 import { Thumb } from '../ui/CheeseThumb';
 import { Button } from '../ui/controls';
-import { Card, EmptyState, Page } from '../ui/layout';
+import { EmptyState, Page } from '../ui/layout';
+import { ScoreMark } from '../ui/ScoreMark';
 
-const RESULTS_PAGE = 40;
+const RESULTS_PAGE = 24;
 
 /** Catalogus plus je eigen plank: wat je al had, krijgt je score en smaaknoten mee. */
 function useMoodItems() {
@@ -52,7 +53,6 @@ function useMoodItems() {
 export default function Mood() {
   const items = useMoodItems();
   const [answers, setAnswers] = useState<Answers>({});
-  const [showResults, setShowResults] = useState(false);
   const [limit, setLimit] = useState(RESULTS_PAGE);
 
   const left = useMemo(() => (items ? filterItems(items, answers) : []), [items, answers]);
@@ -60,7 +60,7 @@ export default function Mood() {
   if (!items) return null;
 
   const chosen = Object.entries(answers).filter((e): e is [string, string] => e[1] !== null);
-  const results = showResults || !next;
+  const steps = Object.keys(answers).length;
 
   function answer(value: string | null) {
     setAnswers((a) => ({ ...a, [next!.step.id]: value }));
@@ -74,11 +74,7 @@ export default function Mood() {
       keep[k] = v;
     }
     setAnswers(keep);
-    setShowResults(false);
-  }
-  function reset() {
-    setAnswers({});
-    setShowResults(false);
+    setLimit(RESULTS_PAGE);
   }
 
   return (
@@ -87,124 +83,115 @@ export default function Mood() {
       wide
       title="Kaasstress"
       actions={
-        Object.keys(answers).length > 0 && (
-          <button type="button" onClick={reset} className="flex h-11 items-center gap-1.5 px-3 text-[15px] text-crust">
-            <RotateCcw size={18} /> Opnieuw
+        steps > 0 && (
+          <button type="button" onClick={() => undoFrom(Object.keys(answers)[0])} className="flex h-11 items-center gap-1.5 rounded-lg px-3 text-[15px] font-medium text-crust hover:bg-paper">
+            <RotateCcw size={17} /> Opnieuw
           </button>
         )
       }
-      footer={
-        !results && (
-          <Button className="flex-1" variant="secondary" onClick={() => setShowResults(true)}>
-            Toon {left.length} {left.length === 1 ? 'kaas' : 'kazen'}
-          </Button>
-        )
-      }
     >
-      {chosen.length > 0 && (
-        <div className="mb-4 flex flex-wrap gap-1.5">
-          {chosen.map(([k, v]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => undoFrom(k)}
-              className="flex h-9 items-center gap-1 rounded-full bg-crust pr-2.5 pl-3.5 text-[14px] font-medium text-paper"
-              aria-label={`${answerLabel(k, v)} weghalen`}
-            >
-              {answerLabel(k, v)} <X size={15} />
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
+        {/* Keuzes: op desktop blijft dit staan terwijl de lijst ernaast krimpt. */}
+        <div className="lg:sticky lg:top-24">
+          {chosen.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-1.5">
+              {chosen.map(([k, v]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => undoFrom(k)}
+                  className="flex h-9 items-center gap-1 rounded-full bg-crust pr-2.5 pl-3.5 text-[14px] font-medium text-white"
+                  aria-label={`${answerLabel(k, v)} weghalen`}
+                >
+                  {answerLabel(k, v)} <X size={15} />
+                </button>
+              ))}
+            </div>
+          )}
 
-      {!results ? (
-        <>
-          {chosen.length === 0 && Object.keys(answers).length === 0 && <p className="mb-3 text-[16px] text-crust">Waar heb je zin in? Kies stap voor stap; er vallen steeds meer kazen af.</p>}
-          <p className="text-sm text-muted">
-            Nog {left.length} {left.length === 1 ? 'kaas' : 'kazen'} · stap {Object.keys(answers).length + 1}
-          </p>
-          <h2 className="mt-1 mb-4 font-serif text-[28px] leading-tight text-crust lg:mb-6 lg:text-[40px] lg:tracking-[-0.02em]">{next!.step.question}</h2>
-          <div className="grid gap-2 lg:grid-cols-2 lg:gap-3">
-            {next!.options.map((o) => (
-              <button
-                key={o.value}
-                type="button"
-                onClick={() => answer(o.value)}
-                className="flex min-h-14 w-full items-center gap-3 rounded-card border border-line bg-paper px-4 text-left transition hover:border-rind/40 active:scale-[0.99] active:bg-curd-soft lg:min-h-16 lg:px-5"
-              >
-                <span className="flex-1 text-[17px] text-crust">{o.label}</span>
-                <span className="text-[15px] text-muted tabular-nums">{o.count}</span>
-                <ChevronRight size={18} className="text-muted" />
+          {next ? (
+            <>
+              <h2 className="font-serif text-[30px] leading-[1.05] text-crust lg:text-[40px]">{next.step.question}</h2>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {next.options.map((o) => (
+                  <button
+                    key={o.value}
+                    type="button"
+                    onClick={() => answer(o.value)}
+                    className="flex min-h-14 min-w-0 items-center justify-between gap-2 rounded-xl bg-paper px-4 text-left transition hover:bg-[#ece7de] active:scale-[0.98]"
+                  >
+                    <span className="truncate text-[16px] font-semibold text-crust">{o.label}</span>
+                    <span className="shrink-0 text-[14px] text-muted tabular-nums">{o.count}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" onClick={() => answer(null)} className="mt-2 h-11 px-1 text-[15px] font-medium text-muted hover:text-crust">
+                Maakt niet uit →
               </button>
-            ))}
-            <button type="button" onClick={() => answer(null)} className="h-12 w-full text-[16px] text-muted underline-offset-4 hover:underline active:underline lg:col-span-2 lg:w-auto lg:justify-self-start lg:px-1">
-              Maakt niet uit
-            </button>
-          </div>
-          <p className="mt-6 text-[13px] text-muted">
-            Kazen waarvan we iets niet weten, vallen af zodra je daarop kiest. Smaak komt uit je eigen proefnotities.
-          </p>
-        </>
-      ) : (
-        <Results items={left} limit={limit} onMore={() => setLimit((l) => l + RESULTS_PAGE)} onBack={next ? () => setShowResults(false) : undefined} />
-      )}
+            </>
+          ) : (
+            <h2 className="font-serif text-[30px] leading-[1.05] text-crust lg:text-[40px]">
+              {left.length === 0 ? 'Niets meer over' : left.length === 1 ? 'Deze is het' : 'Kies maar uit'}
+            </h2>
+          )}
+        </div>
+
+        <Results items={left} total={items.length} limit={limit} onMore={() => setLimit((l) => l + RESULTS_PAGE)} />
+      </div>
     </Page>
   );
 }
 
-function Results({ items, limit, onMore, onBack }: { items: MoodItem[]; limit: number; onMore: () => void; onBack?: () => void }) {
+/** De lijst onder de keuzes: krimpt bij elke keuze, met een balk die laat zien hoeveel er nog over is. */
+function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: number; limit: number; onMore: () => void }) {
   const navigate = useNavigate();
   const sorted = useMemo(
     () =>
       [...items].sort(
         (a, b) =>
           (b.rating ?? 0) - (a.rating ?? 0) ||
-          Number(!!a.catalogId?.startsWith('wd-')) - Number(!!b.catalogId?.startsWith('wd-')) ||
           Number(!catalogImage(a.catalogId, a.name)) - Number(!catalogImage(b.catalogId, b.name)) ||
+          Number(!!a.catalogId?.startsWith('wd-')) - Number(!!b.catalogId?.startsWith('wd-')) ||
           a.name.localeCompare(b.name, 'nl'),
       ),
     [items],
   );
-  if (items.length === 0)
-    return <EmptyState icon={<Sparkles />} title="Geen kaas gevonden" text="Haal een keuze weg om weer meer kazen te zien." />;
   return (
-    <>
-      <div className="flex items-baseline justify-between">
-        <h2 className="font-serif text-[24px] text-crust">
-          {items.length} {items.length === 1 ? 'kaas' : 'kazen'} voor jou
-        </h2>
-        {onBack && (
-          <button type="button" onClick={onBack} className="h-11 px-1 text-[15px] text-wax">
-            Verder kiezen
-          </button>
-        )}
+    <section className="mt-8 lg:mt-0" aria-live="polite">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-[15px] text-crust">
+          <span className="text-[22px] font-bold tabular-nums">{items.length}</span> {items.length === 1 ? 'kaas' : 'kazen'} over
+        </p>
+        <p className="text-[13px] text-muted tabular-nums">van {total}</p>
       </div>
-      <div className="mt-3 grid gap-2 lg:grid-cols-2 lg:gap-3">
-        {sorted.slice(0, limit).map((i) => {
-          const img = catalogImage(i.catalogId, i.name);
-          const sub = [i.region ?? i.country, styleLabel(i.style), milkLabel(i.milkAnimal)].filter(Boolean).join(' · ');
-          return (
-            <Card key={i.key} className="flex items-center gap-3 py-2.5 pr-4 pl-2.5" onClick={() => navigate(i.href)}>
-              <Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="h-14 w-14 shrink-0 rounded-xl text-[11px]" />
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-[17px] text-crust">{i.name}</div>
-                {sub && <div className="truncate text-[13px] text-muted">{sub}</div>}
-              </div>
-              {i.rating !== undefined ? (
-                <span className="font-serif text-[18px] text-wax tabular-nums">{formatRating(i.rating)}</span>
-              ) : (
-                i.onBoard && <span className="text-[13px] text-wax">op je plank</span>
-              )}
-              <ChevronRight size={18} className="shrink-0 text-muted" />
-            </Card>
-          );
-        })}
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper">
+        <div className="h-full rounded-full bg-wax transition-[width] duration-500 ease-out" style={{ width: `${Math.max((items.length / total) * 100, items.length ? 1 : 0)}%` }} />
       </div>
+
+      {items.length === 0 ? (
+        <EmptyState icon={<X />} title="Geen kaas gevonden" text="Haal een keuze weg om weer meer kazen te zien." />
+      ) : (
+        <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:gap-x-4">
+          {sorted.slice(0, limit).map((i) => {
+            const img = catalogImage(i.catalogId, i.name);
+            return (
+              <button key={i.key} type="button" onClick={() => navigate(i.href)} className="group flex min-w-0 flex-col text-left">
+                <div className="relative">
+                  <Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="aspect-[4/3] w-full rounded-xl transition group-hover:brightness-[0.97]" />
+                  {i.rating !== undefined && <ScoreMark value={i.rating} className="absolute bottom-1.5 left-1.5" />}
+                </div>
+                <div className="mt-2 truncate text-[15px] font-semibold text-crust">{i.name}</div>
+                <div className="truncate text-[13px] text-muted">{[i.region ?? i.country, styleLabel(i.style), milkLabel(i.milkAnimal)].filter(Boolean).join(' · ')}</div>
+              </button>
+            );
+          })}
+        </div>
+      )}
       {items.length > limit && (
-        <Button variant="secondary" className="mt-4 w-full" onClick={onMore}>
+        <Button variant="secondary" className="mt-6 w-full" onClick={onMore}>
           Meer tonen ({items.length - limit})
         </Button>
       )}
-    </>
+    </section>
   );
 }

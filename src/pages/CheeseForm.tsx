@@ -75,9 +75,7 @@ export default function CheeseForm() {
             {entry.pdo && <Pill tone="wax">AOP</Pill>}
             {entry.isGouda && <Pill>Goudse kaas</Pill>}
           </div>
-          <p className="mt-3 text-sm text-muted">
-            Uit de kaasdatabase; deze gegevens liggen vast. Je vult hieronder je eigen gegevens in, en wat de database nog niet weet.
-          </p>
+          <p className="mt-3 text-[13px] text-muted">Uit de kaasdatabase. Deze gegevens liggen vast.</p>
         </Card>
       )}
       <div className="space-y-4">
@@ -133,7 +131,6 @@ export default function CheeseForm() {
             </Chip>
           )}
         </div>
-        <p className="mt-2 text-sm text-muted">Bij Goudse kaas en boerenkaas toon ik de rijpingsklasse (jong, belegen, oud…).</p>
       </Section>
       )}
       <Section title="Notitie">

@@ -11,7 +11,7 @@ import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { EmptyState, Page, Section } from '../ui/layout';
-import { Stars } from '../ui/Stars';
+import { ScoreMark } from '../ui/ScoreMark';
 
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
@@ -83,7 +83,7 @@ export default function Board() {
         </span>
       }
     >
-      <div className="mb-4 grid grid-cols-2 rounded-full border border-line bg-paper p-1 sm:max-w-sm">
+      <div className="mb-4 flex gap-6 border-b border-line">
         {[
           { key: 'plank', label: `Mijn plank${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
           { key: 'ontdek', label: 'Ontdekken' },
@@ -92,7 +92,7 @@ export default function Board() {
             key={t.key}
             type="button"
             onClick={() => setParams({ tab: t.key }, { replace: true })}
-            className={`h-10 rounded-full text-[15px] font-semibold transition ${tab === t.key ? 'bg-crust text-paper' : 'text-crust'}`}
+            className={`-mb-px h-11 border-b-2 text-[16px] font-semibold transition ${tab === t.key ? 'border-wax text-crust' : 'border-transparent text-muted hover:text-crust'}`}
           >
             {t.label}
           </button>
@@ -125,17 +125,17 @@ export default function Board() {
               type="button"
               aria-label="Filters"
               onClick={() => setShowFilters((v) => !v)}
-              className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl border ${showFilters || activeFilters ? 'border-crust bg-crust text-paper' : 'border-line bg-paper text-crust'}`}
+              className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl ${showFilters || activeFilters ? 'bg-crust text-white' : 'bg-paper text-crust'}`}
             >
               <SlidersHorizontal size={20} />
               {activeFilters > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 grid h-5 w-5 place-items-center rounded-full bg-wax text-[11px] font-bold text-paper">{activeFilters}</span>
+                <span className="absolute -top-1.5 -right-1.5 grid h-5 w-5 place-items-center rounded-full bg-wax text-[11px] font-bold text-white">{activeFilters}</span>
               )}
             </button>
           </div>
 
           {showFilters && (
-            <div className="mt-2 space-y-4 rounded-card border border-line bg-paper p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
+            <div className="mt-2 space-y-4 rounded-card bg-paper p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
               <FilterRow label="Stijl">
                 <ChipSelect scroll options={STYLES} value={filters.style} onChange={(v) => setF('style', v)} />
               </FilterRow>
@@ -176,7 +176,7 @@ export default function Board() {
                   key={s.value}
                   type="button"
                   onClick={() => setSort(s.value)}
-                  className={`h-8 rounded-full px-3 text-sm font-medium ${sort === s.value ? 'bg-curd-soft text-crust' : 'text-muted'}`}
+                  className={`h-8 rounded-lg px-3 text-sm font-medium ${sort === s.value ? 'bg-paper text-crust' : 'text-muted hover:text-crust'}`}
                 >
                   {s.label}
                 </button>
@@ -185,7 +185,7 @@ export default function Board() {
           </div>
 
           <Section>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4 xl:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-5 xl:grid-cols-5">
               {list.map((s) => (
                 <CheeseCard key={s.cheese.id} s={s} onClick={() => navigate(`/kaas/${s.cheese.id}`)} />
               ))}
@@ -209,16 +209,18 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
 
 function CheeseCard({ s, onClick }: { s: CheeseSummary; onClick: () => void }) {
   const house = houseOf(s.cheese);
-  const sub = house || [s.cheese.region, s.cheese.country].filter(Boolean).join(', ');
+  const origin = [s.cheese.region, s.cheese.country].filter(Boolean).join(', ');
   return (
-    <button type="button" onClick={onClick} className="overflow-hidden rounded-card border border-line bg-paper text-left shadow-[0_1px_2px_rgba(74,51,34,0.05)] transition active:scale-[0.98]">
-      <CheeseThumb cheese={s.cheese} className="aspect-square w-full" />
-      <div className="p-3">
-        <div className="line-clamp-2 font-serif text-[17px] leading-snug text-crust">{s.cheese.name}</div>
-        {sub && <div className={`mt-0.5 truncate text-[13px] ${house ? 'font-medium text-crust' : 'text-muted'}`}>{sub}</div>}
-        {s.lastAge && <div className="mt-0.5 text-[13px] text-rind">{formatAge(s.lastAge.days)}</div>}
-        <div className="mt-2">
-          {s.avgRating ? <Stars value={s.avgRating} size={14} showNumber /> : <span className="text-[13px] text-muted">Nog niet geproefd</span>}
+    <button type="button" onClick={onClick} className="group flex min-w-0 flex-col text-left">
+      <div className="relative">
+        <CheeseThumb cheese={s.cheese} className="aspect-square w-full rounded-card transition group-hover:brightness-[0.97]" />
+        {s.avgRating !== undefined && <ScoreMark value={s.avgRating} className="absolute bottom-2 left-2" />}
+      </div>
+      <div className="pt-2.5 pr-1">
+        <div className="line-clamp-2 text-[16px] leading-snug font-semibold text-crust">{s.cheese.name}</div>
+        {house && <div className="truncate text-[14px] text-crust">{house}</div>}
+        <div className="truncate text-[13px] text-muted">
+          {[s.lastAge && formatAge(s.lastAge.days), !house && origin].filter(Boolean).join(' · ') || (s.avgRating === undefined ? 'Nog niet geproefd' : '')}
         </div>
       </div>
     </button>

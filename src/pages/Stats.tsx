@@ -86,9 +86,8 @@ export default function Stats() {
 
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:[&>section]:mt-9">
       {byAge.length > 0 && (
-        <Section title="Score per leeftijd">
+        <Section title="Score per leeftijd bij het eten">
           <Bars rows={byAge} />
-          <p className="mt-2 text-sm text-muted">Leeftijd op het moment van eten.</p>
         </Section>
       )}
       {byMilk.length > 0 && (
@@ -104,7 +103,6 @@ export default function Stats() {
       {byHouse.length > 0 && (
         <Section title="Score per huis">
           <Bars rows={byHouse} />
-          <p className="mt-2 text-sm text-muted">Maker of affineur, zoals het domaine bij wijn.</p>
         </Section>
       )}
       {byShop.length > 0 && (
@@ -135,7 +133,7 @@ export default function Stats() {
         <Section title="Wat je proeft">
           <div className="flex flex-wrap gap-2">
             {tagCounts.map(([tag, n]) => (
-              <span key={tag} className="rounded-full border border-line bg-paper px-3 py-1.5 text-[15px] text-crust">
+              <span key={tag} className="rounded-lg bg-paper px-3 py-1.5 text-[15px] text-crust">
                 {tag} <span className="text-muted">×{n}</span>
               </span>
             ))}
@@ -197,17 +195,17 @@ function Tile({ value, label, small }: { value: string; label: string; small?: b
 /** Gemiddelde score (0–5) als dunne balk, met het getal en het aantal proefmomenten als tekst. */
 function Bars({ rows }: { rows: Row[] }) {
   return (
-    <Card className="space-y-3 p-4">
+    <div className="space-y-3">
       {rows.map((r) => (
         <div key={r.key} className="flex items-center gap-3" title={`${r.label}: ${formatRating(r.avg)} gemiddeld uit ${r.n} ${r.n === 1 ? 'proefmoment' : 'proefmomenten'}`}>
           <span className="w-24 shrink-0 truncate text-[15px] text-crust">{r.label}</span>
-          <div className="relative h-2.5 flex-1 rounded-full bg-curd-soft">
+          <div className="relative h-2 flex-1 rounded-full bg-paper">
             <div className="absolute inset-y-0 left-0 rounded-full bg-wax" style={{ width: `${(r.avg / 5) * 100}%` }} />
           </div>
           <span className="w-9 text-right font-semibold text-crust tabular-nums">{formatRating(r.avg)}</span>
           <span className="w-8 text-right text-[13px] text-muted tabular-nums">×{r.n}</span>
         </div>
       ))}
-    </Card>
+    </div>
   );
 }
