@@ -47,6 +47,10 @@ lists = {e['id'] for e in json.load(open('src/data/catalog-lists.json'))}
 for cid, x in json.load(open('scripts/data/catalog-lists-extra.json')).items():
     if 'img' in x and cid in lists and cid not in files:
         files[cid] = x['img']
+# Sommige Wikidata-items tonen het klooster of de streek in plaats van de kaas.
+NOT_CHEESE = re.compile(r'abbaye|abbey|abdij|church|eglise|portal|contour|counties|\.svg$', re.I)
+files = {cid: f for cid, f in files.items() if not NOT_CHEESE.search(norm(f).replace(' ', '.') + ('.svg' if f.lower().endswith('.svg') else ''))
+         or re.search(r'fromage|cheese|kaas', f, re.I)}
 print(len(files), 'kazen met een foto;', sum(k in files for k in (e['id'] for e in curated)), 'uit de handmatige lijst')
 
 def strip(s):

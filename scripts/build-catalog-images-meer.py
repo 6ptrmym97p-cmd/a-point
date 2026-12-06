@@ -46,7 +46,19 @@ BAD = re.compile(r'(map|locator|location|karte|carte|mapa|kaart|comuni|logo|flag
                  r'stemma|escudo|wapen|icon|symbol|emblem|seal|signature|church|kerk|eglise|chiesa|iglesia|kirche|castle|kasteel|chateau|'
                  r'castello|abbaye|abbey|abdij|abtei|kloster|monaster|panorama|skyline|town.hall|rathaus|mairie|municipio|aerial|luchtfoto|'
                  r'nessuna.immagine|no.image|placeholder|recipe|manuscript|bundesarchiv|supermar|market|mercado|markt|advert|aviso|'
-                 r'landscape|plateau|reserve|rezervat|street|straat)', re.I)
+                 r'landscape|plateau|reserve|rezervat|street|straat|geograph|headquarters|\btower\b|\broad\b|\blane\b|place.du|'
+                 # Schilderijen, gerechten en dingen die geen kaas zijn
+                 r'still.life|claesz|bonvin|decamps|painting|schilderij|salad|sandwich|nachos|gnocchi|galette|\btarta?\b|soft.serve|'
+                 r'cake|\broast|\bsnack|trophy|trofee|display|counter|logitip|logotip|erinnerungstafel|gedenk|plaque|\bgala\b)', re.I)
+# Met de hand nagekeken en afgekeurd: wel 'kaas' in naam of categorie, maar niet de bedoelde kaas.
+AFGEKEURD = {
+    'Bolle_med_ost_(4737603955).jpg', 'Malga_Mondifrà_-_Spressa_-_Preparant_el_foc.JPG', 'Cheese_head_with_moose_(6711826565).jpg',
+    'A_Goat_Milk_Cheeses_at_City_Super_in_Causeway_Bay.jpg', 'Forme_siciliane_in_vimini_per_formaggi_pecorini.jpg',
+    'Sýr_s_bílou_plísní.jpg', 'Cauliflower-cheese.jpg', 'Cheese_24_bg_051306.jpg', 'Passendale_-_Stichters_Kaasmakerij.jpg',
+    'Cheeses._Gorgonzola_Double_Gloucester_Koboko_Parmesan_Dutch_Roquefort_Sc',  # begin van een lange naam: algemene kaasplank
+}
+# Foto van een verwante kaas onder een andere naam: alleen voor die andere kaas goed.
+NIET_VOOR = {('pecorino di picinisco', 'Pecorino_Rosso_Volterrano_one_Quarter_on_whole_TOTAL.jpg')}
 GOOD_EXT = re.compile(r'\.(jpe?g|png|webp)$', re.I)
 CHEESE = re.compile(r'chees|fromag|formagg|queso|queij|formatge|kase|kaese|kaas|sajt|juust|\bost\b|\bsir\b|\bser\b|\bsyr|peynir|tyri|'
                     r'brinza|bryndza|ricotta|mozzarell|pecorino|caciocavallo|tomme|brie\b|feta\b|paneer|curd|wrongel|latticin|lacteo|dairy')
@@ -57,7 +69,10 @@ GENERIC = set('cheese kaas queso fromage formaggio formatge queijo kase ser sir 
 
 
 def usable(file):
-    return bool(file) and bool(GOOD_EXT.search(file)) and not BAD.search(norm(file).replace(' ', '.'))
+    if not file or not GOOD_EXT.search(file) or BAD.search(norm(file).replace(' ', '.')):
+        return False
+    f = file.replace(' ', '_')
+    return not any(f == x or f.startswith(x) for x in AFGEKEURD)
 
 
 def name_words(name):
@@ -77,7 +92,7 @@ cands = {}  # catalogId -> [(rang, bestand, bron)]
 
 
 def add(cid, rank, file, route):
-    if usable(file):
+    if usable(file) and (norm(names[cid]), file.replace(' ', '_')) not in NIET_VOOR:
         cands.setdefault(cid, []).append((rank, file.replace(' ', '_'), route))
 
 
