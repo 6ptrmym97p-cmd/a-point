@@ -5,6 +5,7 @@ Gebruik: python3 scripts/build-catalog-images.py <wikidata-images.json>
 Schrijft src/data/catalog-images.json: { catalogId: { f: bestandsnaam, a: maker, l: licentie } }.
 """
 import html, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from fotomakers import naam_maker  # noqa: E402 (scripts/fotomakers.py)
 
 src = sys.argv[1]
 add_only = src == '--aanvullen'
@@ -83,7 +84,7 @@ for i in range(0, len(unique), 50):
         if not lic:
             continue
         title = norm_map.get(p['title'], p['title'])[5:]
-        meta[title.replace(' ', '_')] = {'a': strip(info.get('Artist', {}).get('value'))[:80] or 'onbekend', 'l': lic}
+        meta[title.replace(' ', '_')] = {'a': naam_maker(strip(info.get('Artist', {}).get('value'))), 'l': lic}
     time.sleep(2)
 
 out = json.load(open('src/data/catalog-images.json')) if add_only else {}

@@ -1,8 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
-import { alive, create, db } from '../db/db';
+import { alive, db } from '../db/db';
 import { Button, Chip, Input } from './controls';
+import { compareNl } from '../lib/format';
 
 /** Kaasboeren als chips, de laatst gebruikte eerst. Een nieuwe kaasboer typ je er direct bij. */
 export function ShopPicker({
@@ -20,7 +21,7 @@ export function ShopPicker({
     const [all, purchases] = await Promise.all([db.shops.toArray(), db.purchases.orderBy('date').reverse().toArray()]);
     const order = new Map<string, number>();
     alive(purchases).forEach((p, i) => p.shopId && !order.has(p.shopId) && order.set(p.shopId, i));
-    return alive(all).sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9) || a.name.localeCompare(b.name, 'nl'));
+    return alive(all).sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9) || compareNl(a.name, b.name));
   }, []);
   const [adding, setAdding] = useState(false);
 
@@ -64,12 +65,4 @@ export function ShopPicker({
       )}
     </div>
   );
-}
-
-export async function resolveShop(shopId: string | undefined, newName: string): Promise<string | undefined> {
-  const name = newName.trim();
-  if (!name) return shopId;
-  const existing = alive(await db.shops.toArray()).find((s) => s.name.toLowerCase() === name.toLowerCase());
-  if (existing) return existing.id;
-  return (await create(db.shops, { name })).id;
 }

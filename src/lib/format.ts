@@ -40,3 +40,7 @@ export function normalize(s: string): string {
     .toLowerCase()
     .trim();
 }
+
+const collator = new Intl.Collator('nl');
+/** Alfabetisch op z'n Nederlands; veel sneller dan localeCompare(…, 'nl') bij het sorteren van de hele catalogus. */
+export const compareNl = (a: string, b: string): number => collator.compare(a, b);

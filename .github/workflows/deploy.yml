@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Eerst dezelfde controle als bij elke andere push: lint, typen, tests, schermtests. Faalt die, dan gaat er niets live.
+  controle:
+    uses: ./.github/workflows/ci.yml
+
   build:
+    needs: controle
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,13 +28,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm test
       - run: npm run build
         env:
+          # Het adres van de site (ook een eigen domein), voor het deelvoorbeeld in berichtenapps.
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           # Gedeelde catalogus (zie README). Leeg = uit; de app werkt dan zonder backend.
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          # Foutmonitoring (zie README). Leeg = uit.
+          VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          # Contact op de pagina Over: standaard de issues van deze repository.
+          VITE_CONTACT_URL: ${{ vars.CONTACT_URL || format('{0}/{1}/issues', github.server_url, github.repository) }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

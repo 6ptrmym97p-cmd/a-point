@@ -1,0 +1,36 @@
+à point
+Copyright © 2026 de maker van à point. Alle rechten voorbehouden.
+(All rights reserved.)
+
+DE APP
+De broncode, vormgeving, teksten en afbeeldingen van à point (alles in deze repository,
+tenzij hieronder anders staat) zijn auteursrechtelijk beschermd. De code is openbaar
+zichtbaar, maar je mag haar niet kopiëren, aanpassen, verspreiden of in eigen werk of
+diensten gebruiken zonder schriftelijke toestemming van de maker. Bekijken en lezen
+op GitHub mag, net als het forken binnen GitHub zoals de gebruiksvoorwaarden van
+GitHub dat toestaan.
+
+GEGEVENS VAN DERDEN
+De catalogusgegevens komen uit open bronnen en houden hun eigen licentie. Die gaat
+voor op het bovenstaande:
+
+- src/data/catalog-wikidata.json, src/data/catalog-details.json en gegevens uit
+  Wikidata in andere bestanden: Wikidata, CC0 1.0 (publiek domein).
+  https://creativecommons.org/publicdomain/zero/1.0/
+- src/data/catalog-lists.json en de Wikipedia-inleidingen die de app ophaalt:
+  Wikipedia-bijdragers, CC BY-SA 4.0. Bij elke kaas staat het bronartikel of de lijst.
+  https://creativecommons.org/licenses/by-sa/4.0/
+- src/data/makers.json bevat gegevens uit OpenStreetMap: © OpenStreetMap-bijdragers.
+  Dit bestand valt als afgeleide database onder de Open Database License (ODbL) 1.0.
+  https://opendatacommons.org/licenses/odbl/1-0/
+  https://www.openstreetmap.org/copyright
+- Plaats en provincie van sommige makers: open data van het Kadaster (PDOK Locatieserver).
+- src/data/catalog-images.json verwijst naar foto's op Wikimedia Commons. Elke foto
+  heeft de licentie en maker die in dat bestand en in de app bij de foto staan.
+- Aanvullingen van gebruikers in de gedeelde catalogus: CC0 1.0.
+
+SOFTWARE EN LETTERTYPE VAN DERDEN
+- Lettertype Schibsted Grotesk: SIL Open Font License 1.1.
+- Pictogrammen van Lucide: ISC-licentie.
+- Bibliotheken in package.json houden hun eigen licentie (onder meer MIT en Apache 2.0);
+  zie de map node_modules na npm install.

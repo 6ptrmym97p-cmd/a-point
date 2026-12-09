@@ -7,7 +7,7 @@ import { loadBoard } from '../db/queries';
 import type { CatalogEntry, Maker, Shop } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
-import { average, formatRating, normalize } from '../lib/format';
+import { average, compareNl, formatRating, normalize } from '../lib/format';
 import { catalogRank } from '../lib/rank';
 import { cheesesOfMaker, KIND_LABEL, makerById, makerOfCheese, makerOfEntry, makerPlace, MAKERS } from '../lib/makers';
 import { CatalogTile } from '../ui/CatalogTile';
@@ -80,7 +80,7 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
     if (!data || q.length < 2) return [];
     return data.catalog
       .filter((e) => normalize(e.name).includes(q) && (!country || e.country === country))
-      .sort((a, b) => Number(!makerOfEntry(a)) - Number(!makerOfEntry(b)) || catalogRank(a.id) - catalogRank(b.id) || Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) || a.name.localeCompare(b.name, 'nl'));
+      .sort((a, b) => Number(!makerOfEntry(a)) - Number(!makerOfEntry(b)) || catalogRank(a.id) - catalogRank(b.id) || Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) || compareNl(a.name, b.name));
   }, [data, q, country]);
   const viaCheese = useMemo(() => {
     const m = new Map<string, string[]>();
@@ -103,7 +103,7 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
         (data?.ratings.has(b.id) ? 1 : 0) - (data?.ratings.has(a.id) ? 1 : 0) ||
         (b.country === 'Nederland' ? 1 : 0) - (a.country === 'Nederland' ? 1 : 0) ||
         (data?.byMaker.get(b.id)?.length ?? 0) - (data?.byMaker.get(a.id)?.length ?? 0) ||
-        a.name.localeCompare(b.name, 'nl'),
+        compareNl(a.name, b.name),
     );
     // MAKERS groeit mee met data (gedeelde catalogus).
     // eslint-disable-next-line react-hooks/exhaustive-deps

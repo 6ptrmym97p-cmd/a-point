@@ -7,7 +7,7 @@ import type { Cheese, MilkAnimal, Style } from '../db/types';
 import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
-import { normalize } from '../lib/format';
+import { compareNl, normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
 import { CheeseArt } from '../ui/CheeseArt';
@@ -99,7 +99,7 @@ function CheeseList({ initialQuery }: { initialQuery: string }) {
         (a, b) =>
           catalogRank(a.id) - catalogRank(b.id) ||
           Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) ||
-          a.name.localeCompare(b.name, 'nl'),
+          compareNl(a.name, b.name),
       );
   }, [data, query, style, milk, country]);
 

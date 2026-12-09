@@ -7,10 +7,13 @@ import './index.css';
 import { loadCatalog } from './lib/catalog';
 import { communityEnabled, startCommunitySync } from './lib/community';
 import { consumeLoginRedirect } from './lib/community/backend';
+import { startMonitoring } from './lib/monitoring';
 import { requestPersistence } from './lib/storage';
 
-requestPersistence();
+// Eerst de inlogsleutels uit het adres halen, dan pas foutmonitoring starten: zo komen ze nooit in een foutrapport.
 if (communityEnabled) consumeLoginRedirect();
+startMonitoring();
+requestPersistence();
 
 function render() {
   createRoot(document.getElementById('root')!).render(

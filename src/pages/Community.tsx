@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Inbox, LogOut, ShieldCheck, Users } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../db/db';
 import type { CatalogEntry } from '../db/types';
@@ -9,7 +9,8 @@ import { community, communityEnabled, refreshMine, syncCommunity, withdrawContri
 import type { Contribution, ContributionStatus } from '../lib/community/merge';
 import { formatDate } from '../lib/format';
 import { makerById } from '../lib/makers';
-import { FIELD_LABEL, showValue, StatusPill } from '../ui/Community';
+import { FIELD_LABEL, showValue } from '../lib/community/labels';
+import { StatusPill } from '../ui/Community';
 import { Button, Field, Input } from '../ui/controls';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 
@@ -107,6 +108,17 @@ export function MyContributions() {
 
 type State = 'laden' | 'inloggen' | 'geen-beheerder' | 'beheer';
 
+/** Ben je ingelogd met een mail, en ben je dan beheerder? */
+async function adminState(): Promise<{ state: State; error?: string }> {
+  try {
+    const account = community?.account();
+    if (!account || account.anonymous) return { state: 'inloggen' };
+    return { state: (await community!.isAdmin()) ? 'beheer' : 'geen-beheerder' };
+  } catch (err) {
+    return { state: 'inloggen', error: (err as Error).message };
+  }
+}
+
 /** Nakijken: alleen voor beheerders (tabel admins in Supabase). */
 export function Review() {
   const [state, setState] = useState<State>('laden');
@@ -116,19 +128,17 @@ export function Review() {
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
-  const check = useCallback(async () => {
-    try {
-      const account = community?.account();
-      if (!account || account.anonymous) return setState('inloggen');
-      setState((await community!.isAdmin()) ? 'beheer' : 'geen-beheerder');
-    } catch (err) {
-      setError((err as Error).message);
-      setState('inloggen');
-    }
-  }, []);
   useEffect(() => {
-    check();
-  }, [check]);
+    let live = true;
+    adminState().then((r) => {
+      if (!live) return;
+      setState(r.state);
+      if (r.error) setError(r.error);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   async function run(fn: () => Promise<void>) {
     setBusy(true);
@@ -168,7 +178,9 @@ export function Review() {
                 setSent(true);
               } else {
                 await community!.verifyLogin(email.trim(), code);
-                await check();
+                const r = await adminState();
+                setState(r.state);
+                if (r.error) throw new Error(r.error);
               }
             });
           }}
@@ -199,23 +211,23 @@ export function Review() {
 function Queue() {
   const [items, setItems] = useState<{ queue: Contribution[]; done: Contribution[]; catalog: CatalogEntry[] }>();
   const [error, setError] = useState<string>();
-  const load = useCallback(async () => {
-    try {
-      const [queue, done, catalog] = await Promise.all([community!.queue(), community!.reviewed(), loadCatalog()]);
-      setItems({ queue, done, catalog });
-    } catch (err) {
-      setError((err as Error).message);
-    }
-  }, []);
+  const [version, setVersion] = useState(0);
   useEffect(() => {
-    load();
-  }, [load]);
+    let live = true;
+    Promise.all([community!.queue(), community!.reviewed(), loadCatalog()]).then(
+      ([queue, done, catalog]) => live && setItems({ queue, done, catalog }),
+      (err) => live && setError((err as Error).message),
+    );
+    return () => {
+      live = false;
+    };
+  }, [version]);
 
   async function review(id: string, status: ContributionStatus, note?: string) {
     try {
       await community!.review(id, status, note);
       await syncCommunity(true);
-      await load();
+      setVersion((v) => v + 1);
     } catch (err) {
       setError((err as Error).message);
     }

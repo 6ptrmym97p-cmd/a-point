@@ -39,11 +39,8 @@ export default function TastingForm() {
   }, [draft.cheeseId]);
 
   // Een nieuw proefmoment hoort standaard bij het laatst gekochte stuk.
-  useEffect(() => {
-    if (!tastingId && pieces?.length && draft.purchaseId === undefined) setDraft((d) => ({ ...d, purchaseId: pieces[0].p.id }));
-  }, [pieces, tastingId, draft.purchaseId]);
-
-  const piece = pieces?.find((x) => x.p.id === draft.purchaseId)?.p;
+  const purchaseId = !tastingId && draft.purchaseId === undefined ? pieces?.[0]?.p.id : draft.purchaseId;
+  const piece = pieces?.find((x) => x.p.id === purchaseId)?.p;
   const age = piece ? ageOn(piece, draft.date) : undefined;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
@@ -59,8 +56,9 @@ export default function TastingForm() {
   }
 
   async function submit() {
-    if (original) await save(db.tastings, { ...original, ...draft });
-    else await create(db.tastings, draft);
+    const row = purchaseId ? { ...draft, purchaseId } : draft;
+    if (original) await save(db.tastings, { ...original, ...row });
+    else await create(db.tastings, row);
     navigate(-1);
   }
 
@@ -93,7 +91,7 @@ export default function TastingForm() {
           {pieces.length > 1 && (
             <div className="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
               {pieces.map(({ p, label }) => (
-                <Chip key={p.id} selected={draft.purchaseId === p.id} onClick={() => set('purchaseId', p.id)}>
+                <Chip key={p.id} selected={purchaseId === p.id} onClick={() => set('purchaseId', p.id)}>
                   {label}
                 </Chip>
               ))}

@@ -1,15 +1,10 @@
-import { useLiveQuery } from 'dexie-react-hooks';
 import { Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { alive, db } from '../db/db';
-import { loadCatalog, type Suggestion, suggest } from '../lib/catalog';
+import { type Suggestion, suggest } from '../lib/catalog';
+import { useCatalogData } from './hooks';
 import { styleLabel } from '../lib/labels';
 import { Input } from './controls';
 import { Pill } from './layout';
-
-export function useCatalogData() {
-  return useLiveQuery(async () => ({ cheeses: alive(await db.cheeses.toArray()), catalog: await loadCatalog() }), []);
-}
 
 export function NameAutocomplete({
   value,

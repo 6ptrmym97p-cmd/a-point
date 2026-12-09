@@ -17,7 +17,8 @@ import { MILK_TREATMENTS } from '../lib/labels';
 import { Page, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
 import { PhotoInput } from '../ui/PhotoInput';
-import { ShopPicker, resolveShop } from '../ui/ShopPicker';
+import { resolveShop } from '../lib/shops';
+import { ShopPicker } from '../ui/ShopPicker';
 
 /** Snel toevoegen bij de kaasboer: alles op één scherm, Opslaan in de duimzone. */
 export default function QuickAdd() {

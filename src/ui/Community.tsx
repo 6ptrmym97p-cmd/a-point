@@ -3,12 +3,10 @@ import { ChevronRight, PencilLine, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../db/db';
-import type { Cheese, MakerKind, MilkAnimal, Style } from '../db/types';
+import type { Cheese } from '../db/types';
 import { communityEnabled } from '../lib/community';
 import { resolveCatalogId } from '../lib/details';
 import type { ContributionStatus } from '../lib/community/merge';
-import { milkLabel, styleLabel } from '../lib/labels';
-import { KIND_LABEL, makerById } from '../lib/makers';
 import { Pill } from './layout';
 
 /** Een rustige link naar aanvullen; alleen als de gedeelde catalogus aanstaat. */
@@ -57,33 +55,6 @@ export function ShareCheeseCard({ cheese }: { cheese: Cheese }) {
       <ChevronRight size={20} className="shrink-0" />
     </button>
   );
-}
-
-export const FIELD_LABEL: Record<string, string> = {
-  name: 'Naam',
-  makerId: 'Maker',
-  kind: 'Soort huis',
-  place: 'Plaats',
-  region: 'Streek of provincie',
-  country: 'Land',
-  web: 'Website',
-  milkAnimal: 'Melk',
-  style: 'Soort kaas',
-  raw: 'Rauwe melk',
-  pdo: 'Beschermde naam (BOB/AOP)',
-  isGouda: 'Goudse kaas',
-  soort: 'Versie van',
-};
-
-/** Een veldwaarde zoals een mens hem leest. */
-export function showValue(field: string, v: unknown): string {
-  if (v === null || v === undefined || v === '') return 'leeg';
-  if (typeof v === 'boolean') return v ? 'ja' : 'nee';
-  if (field === 'milkAnimal') return milkLabel(v as MilkAnimal) ?? String(v);
-  if (field === 'style') return styleLabel(v as Style) ?? String(v);
-  if (field === 'kind') return KIND_LABEL[v as MakerKind] ?? String(v);
-  if (field === 'makerId') return makerById(String(v))?.name ?? (String(v).startsWith('c:') ? 'nieuwe maker (wacht ook op nakijken)' : String(v));
-  return String(v);
 }
 
 export function StatusPill({ status }: { status: ContributionStatus }) {
