@@ -1,6 +1,6 @@
 import { Search, Settings, SlidersHorizontal, SquareCheck, Trash2, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { DiscoverList } from './Discover';
 import { type CheeseSummary, useBoard } from '../db/queries';
 import { supabase } from '../lib/community';
@@ -11,11 +11,11 @@ import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
-import { EmptyState, Page, Section } from '../ui/layout';
+import { EmptyState, Page, Section, Tabs } from '../ui/layout';
 import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
 
-// De tab Volgend (recensies van wie je volgt) laadt pas als je hem opent.
-const FollowingTab = lazy(() => import('./Following'));
+// De tab Kaasboeren laadt pas als je hem opent.
+const ShopsTab = lazy(() => import('./Shops').then((m) => ({ default: m.ShopsTab })));
 
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
@@ -72,6 +72,8 @@ export default function Board() {
     return rows.sort(by[sort]);
   }, [board, query, filters, sort]);
 
+  // Volgend was eerst een tab hier; oude links gaan naar Proevers.
+  if (params.get('tab') === 'volgend') return <Navigate to="/proevers?tab=volgend" replace />;
   if (!board) return null;
   const tab = params.get('tab') ?? (board.summaries.length ? 'plank' : 'ontdek');
   const activeFilters = Object.values(filters).filter(Boolean).length;
@@ -115,27 +117,21 @@ export default function Board() {
         </span>
       }
     >
-      <div className="mb-4 flex gap-6 border-b border-line">
-        {[
+      <Tabs
+        tabs={[
           { key: 'plank', label: `Mijn plank${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
           { key: 'ontdek', label: 'Ontdekken' },
-          ...(supabase ? [{ key: 'volgend', label: 'Volgend' }] : []),
-        ].map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setParams({ tab: t.key }, { replace: true })}
-            className={`-mb-px h-11 border-b-2 text-[16px] font-semibold transition ${tab === t.key ? 'border-wax text-crust' : 'border-transparent text-muted hover:text-crust'}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+          // Met gedeelde recensies staat Proevers in de tabbalk op de plek van Kaasboeren; die staan dan hier.
+          ...(supabase ? [{ key: 'kaasboeren', label: 'Kaasboeren' }] : []),
+        ]}
+        value={tab}
+        onChange={(key) => setParams({ tab: key }, { replace: true })}
+      />
       {tab === 'ontdek' ? (
         <DiscoverList />
-      ) : tab === 'volgend' && supabase ? (
+      ) : tab === 'kaasboeren' && supabase ? (
         <Suspense fallback={<p className="mt-6 text-center text-muted">Laden…</p>}>
-          <FollowingTab />
+          <ShopsTab />
         </Suspense>
       ) : board.summaries.length === 0 ? (
         <EmptyState

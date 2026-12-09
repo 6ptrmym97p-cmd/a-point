@@ -96,17 +96,22 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   await expect(page.getByRole('button', { name: /Mijn plank \(1\)/ })).toBeVisible();
 });
 
-test('proevers zoeken en volgen; hun recensies staan dan in de tab Volgend', async ({ page }) => {
+test('Proevers staat in de tabbalk; volgen, en hun recensies staan dan onder Volgend', async ({ page }) => {
   const fake = new FakeSupabase().seed();
   await fake.install(page);
 
-  // Zonder account: rondkijken mag, volgen vraagt om inloggen.
-  await page.goto('#/?tab=volgend');
+  // Zonder account: rondkijken mag, volgen vraagt om inloggen. Proevers staat op de plek van Kaasboeren in de tabbalk.
+  await page.goto('#/');
+  await page.getByRole('link', { name: 'Proevers' }).click();
+  await expect(page).toHaveURL(/#\/proevers$/);
   await expect(page.getByText('Volg andere kaasliefhebbers')).toBeVisible();
   await expect(page.getByRole('button', { name: /Kaasliefhebber.*2 recensies · 0 volgers/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kaasboeren' })).toHaveCount(0);
 
+  // Oude links naar de tab Volgend op de kaasplank komen hier uit.
   await login(page);
   await page.goto('#/?tab=volgend');
+  await expect(page).toHaveURL(/#\/proevers\?tab=volgend$/);
   await expect(page.getByRole('heading', { name: 'Je volgt nog niemand' })).toBeVisible();
   await page.getByRole('button', { name: 'Volgen Kaasliefhebber' }).click();
   expect(fake.follows.map((f) => f.followee)).toEqual(['00000000-0000-4000-8000-00000000000b']);
@@ -115,8 +120,14 @@ test('proevers zoeken en volgen; hun recensies staan dan in de tab Volgend', asy
   await expect(page.getByText('Diep nootachtig, met kristallen.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Comté' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Je volgt 1 proever' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Volgend (1)' })).toBeVisible();
 
-  // Zoeken op naam.
+  // Wie iemand volgt, komt voortaan meteen op Volgend uit.
+  await page.goto('#/proevers');
+  await expect(page.getByText('Diep nootachtig, met kristallen.')).toBeVisible();
+
+  // Zoeken op naam, bij Alle proevers.
+  await page.getByRole('button', { name: 'Alle proevers', exact: true }).click();
   await page.getByLabel('Zoek proevers op naam').fill('liefhebber');
   await expect(page.getByRole('button', { name: /^Volgend\W+tik om Kaasliefhebber te ontvolgen/i })).toBeVisible();
 
@@ -133,11 +144,11 @@ test('alle proevers in een lijst, ook wie nog niets deelde; wie niet zichtbaar w
   await fake.install(page);
   await login(page);
 
-  // Vanaf de tab Volgend: een voorproefje van de lijst, en door naar alle proevers.
-  await page.goto('#/?tab=volgend');
-  await expect(page.getByRole('heading', { name: 'Alle proevers' })).toBeVisible();
-  await page.getByRole('link', { name: 'Alle proevers bekijken' }).click();
-  await expect(page).toHaveURL(/#\/proevers$/);
+  // Onder Volgend: een voorproefje van de lijst, en door naar alle proevers.
+  await page.goto('#/proevers?tab=volgend');
+  await expect(page.getByRole('heading', { name: 'Proevers om te volgen' })).toBeVisible();
+  await page.getByRole('button', { name: 'Alle proevers bekijken' }).click();
+  await expect(page).toHaveURL(/#\/proevers\?tab=alle$/);
   await expect(page.getByRole('button', { name: /Kaasliefhebber.*2 recensies/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /Nieuwe Proever.*0 recensies/ })).toBeVisible();
   await expect(page.getByText('Stille Genieter')).toHaveCount(0);
@@ -146,6 +157,10 @@ test('alle proevers in een lijst, ook wie nog niets deelde; wie niet zichtbaar w
   await page.getByRole('button', { name: 'Volgen Nieuwe Proever' }).click();
   await expect.poll(() => fake.follows.map((f) => f.followee)).toEqual(['00000000-0000-4000-8000-00000000000c']);
 
+  // Je eigen profiel staat rechtsboven.
+  await page.getByRole('button', { name: 'Mijn profiel' }).click();
+  await expect(page).toHaveURL(new RegExp(`#/proever/${fake.me.id}$`));
+
   // Zelf onzichtbaar worden en weer zichtbaar.
   await page.goto('#/account');
   const listed = page.getByRole('switch', { name: 'Zichtbaar in de lijst met proevers' });
@@ -153,8 +168,18 @@ test('alle proevers in een lijst, ook wie nog niets deelde; wie niet zichtbaar w
   await listed.click();
   await expect(listed).toHaveAttribute('aria-checked', 'false');
   expect(fake.profiles.get(fake.me.id)?.listed).toBe(false);
-  await page.goto('#/proevers');
+  await page.goto('#/proevers?tab=alle');
   await expect(page.getByText('Jij staat zelf niet in deze lijst.')).toBeVisible();
+});
+
+test('kaasboeren staan als tab op de kaasplank', async ({ page }) => {
+  const fake = new FakeSupabase().seed();
+  await fake.install(page);
+  await page.goto('#/');
+  await page.getByRole('button', { name: 'Kaasboeren' }).click();
+  await expect(page).toHaveURL(/#\/\?tab=kaasboeren$/);
+  await expect(page.getByRole('heading', { name: 'Waar jij koopt' })).toBeVisible();
+  await expect(page.getByLabel(/Zoek in \d+ kaasboeren/)).toBeVisible();
 });
 
 test('bij het kiezen van een naam kun je meteen kiezen om niet in de lijst te staan', async ({ page }) => {
