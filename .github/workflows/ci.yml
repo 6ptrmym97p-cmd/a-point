@@ -1,0 +1,47 @@
+name: Controle
+
+# Bij elke push naar een andere branch dan main en bij elke pull request; de deploy-workflow roept dezelfde controle aan.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint (waarschuwingen tellen als fout)
+        run: npm run lint
+      - name: Typen controleren
+        run: npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: Bouwen
+        run: npx vite build
+      - name: Browser voor schermtests
+        run: npx playwright install --with-deps chromium
+      - name: Schermtests
+        run: npm run test:e2e
+        env:
+          CI: true
+      - name: Rapport bij een mislukte schermtest
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-rapport
+          path: test-results/
+          retention-days: 7

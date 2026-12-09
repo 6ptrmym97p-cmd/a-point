@@ -167,7 +167,7 @@ export function ProfileSlider({
   onChange: (v: number | undefined) => void;
 }) {
   return (
-    <div className={value === undefined ? 'opacity-50' : ''}>
+    <div>
       <div className="mb-1 flex justify-between text-sm text-muted">
         <span>{left}</span>
         <span>{right}</span>
@@ -181,7 +181,7 @@ export function ProfileSlider({
         onChange={(e) => onChange(Number(e.target.value))}
         onPointerDown={() => value === undefined && onChange(3)}
         onDoubleClick={() => onChange(undefined)}
-        className="h-8 w-full"
+        className={`h-8 w-full ${value === undefined ? 'opacity-40' : ''}`}
         aria-label={`${left} tot ${right}`}
       />
     </div>

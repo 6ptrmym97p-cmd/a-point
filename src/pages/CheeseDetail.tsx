@@ -1,4 +1,4 @@
-import { ChevronRight, Pencil, Plus, Send, Utensils } from 'lucide-react';
+import { ChevronRight, Pencil, Plus, Send, Users, Utensils } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { tastingAge, useCheese } from '../db/queries';
@@ -12,13 +12,16 @@ import { compareHouses, type HouseRow, houseOf } from '../lib/house';
 import { makerOfCheese } from '../lib/makers';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
-import { Thumb, useCheeseImage } from '../ui/CheeseThumb';
+import { Thumb } from '../ui/CheeseThumb';
+import { useCheeseImage } from '../ui/hooks';
 import { ImageCredit } from '../ui/ImageCredit';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { CheeseInfo } from '../ui/CheeseInfo';
 import { ShareCheeseCard } from '../ui/Community';
 import { Card, EmptyState, Page, Pill, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
+import { cheeseKeyOf } from '../lib/social/review';
+import { CommunityReviews } from '../ui/Social';
 
 export default function CheeseDetail() {
   const { id } = useParams();
@@ -128,6 +131,8 @@ export default function CheeseDetail() {
         )}
       </Section>
 
+      <CommunityReviews cheeseKey={cheeseKeyOf(cheese)} />
+
       <Section
         title="Aankopen"
         action={
@@ -188,12 +193,19 @@ function PurchaseCard({ p, shop, gouda, onClick }: { p: Purchase; shop?: Shop; g
 
 function TastingCard({ t, gouda, purchases, onClick }: { t: Tasting; gouda?: boolean; purchases: Purchase[]; onClick: () => void }) {
   const age = tastingAge(t, purchases);
-  const extras = [t.texture, ...t.pairing, t.company && `met ${t.company}`].filter(Boolean).join(' · ');
+  const extras = [t.texture, ...t.pairing, t.drink, t.company && `met ${t.company}`].filter(Boolean).join(' · ');
   return (
     <Card className="p-4" onClick={onClick}>
       <div className="flex items-center justify-between">
         <Stars value={t.rating} showNumber />
-        <span className="text-sm text-muted">{formatDate(t.date)}</span>
+        <span className="flex items-center gap-2 text-sm text-muted">
+          {t.shared && (
+            <span className="inline-flex items-center gap-1" title="Gedeeld met iedereen">
+              <Users size={14} aria-hidden /> gedeeld
+            </span>
+          )}
+          {formatDate(t.date)}
+        </span>
       </div>
       {age && (
         <div className="mt-2">

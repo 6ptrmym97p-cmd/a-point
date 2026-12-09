@@ -1,11 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Download, RefreshCw, ShieldCheck, ShieldAlert, Upload, Users } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ChevronRight, Download, Info, RefreshCw, ShieldCheck, ShieldAlert, Upload, UserRound, Users } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { db, getSetting, setSetting } from '../db/db';
 import { communityEnabled, syncCommunity } from '../lib/community';
 import { exportBackup, importBackup, saveBackup } from '../lib/backup';
 import { requestPersistence, storageStatus } from '../lib/storage';
+import { VERSION } from '../lib/version';
+import { useAccount } from '../lib/social';
+import { Avatar } from '../ui/Social';
 import { Button, Field, Input } from '../ui/controls';
 import { Card, Page, Section } from '../ui/layout';
 
@@ -53,6 +56,8 @@ export default function Settings() {
 
   return (
     <Page back title="Instellingen">
+      <AccountLink />
+
       <Section title="Opslag">
         <Card className="flex items-start gap-3 p-4">
           {status?.persisted ? <ShieldCheck className="mt-0.5 shrink-0 text-herb" /> : <ShieldAlert className="mt-0.5 shrink-0 text-wax" />}
@@ -94,8 +99,36 @@ export default function Settings() {
         </Field>
       </Section>
 
-      <p className="mt-10 text-center font-serif text-muted">à point · je kaasplank</p>
+      <Section title="Over">
+        <Link to="/over" className="flex items-center gap-3 rounded-card bg-paper p-4 transition hover:bg-[#ece7de]">
+          <Info className="shrink-0 text-crust" />
+          <div className="flex-1">
+            <div className="font-medium text-crust">Over à point</div>
+            <div className="text-sm text-muted">Versie {VERSION} · wat is nieuw, bronnen en privacy</div>
+          </div>
+          <ChevronRight size={20} className="shrink-0 text-muted" />
+        </Link>
+      </Section>
     </Page>
+  );
+}
+
+/** Inloggen voor recensies; alleen als delen aanstaat. */
+function AccountLink() {
+  const account = useAccount();
+  if (account.status === 'uit') return null;
+  const member = account.status === 'lid' ? account.profile : undefined;
+  return (
+    <Section title="Account">
+      <Link to="/account" className="flex items-center gap-3 rounded-card bg-paper p-4 transition hover:bg-[#ece7de]">
+        {member ? <Avatar name={member.name} /> : <UserRound className="shrink-0 text-crust" />}
+        <div className="min-w-0 flex-1">
+          <div className="truncate font-medium text-crust">{member ? member.name : account.status === 'naam-kiezen' ? 'Kies een naam' : 'Inloggen met Google'}</div>
+          <div className="text-sm text-muted">{member ? 'Je recensies, delen en uitloggen' : 'Deel je proefnotities en lees die van anderen'}</div>
+        </div>
+        <ChevronRight size={20} className="shrink-0 text-muted" />
+      </Link>
+    </Section>
   );
 }
 

@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { Contribution } from '../lib/community/merge';
+import type { CheeseReviews } from '../lib/social/api';
 import type {
   Base,
   Cheese,
@@ -25,6 +26,10 @@ export class KaasDB extends Dexie {
   community!: Table<Contribution, string>;
   /** Je eigen voorstellen aan de gedeelde catalogus, met hun stand. */
   myContributions!: Table<Contribution & { label: string; cheeseId?: string }, string>;
+  /** Recensies per kaas zoals laatst opgehaald, om ze ook offline te tonen. */
+  reviewCache!: Table<{ key: string; data: CheeseReviews; fetchedAt: number }, string>;
+  /** Welke proefmomenten als recensie gedeeld zijn, en welke versie (updatedAt) er online staat. */
+  sharedReviews!: Table<{ id: string; syncedAt: number }, string>;
 
   constructor() {
     super('a-point');
@@ -42,12 +47,16 @@ export class KaasDB extends Dexie {
       community: 'id',
       myContributions: 'id, createdAt',
     });
+    this.version(3).stores({
+      reviewCache: 'key',
+      sharedReviews: 'id',
+    });
   }
 }
 
 export const db = new KaasDB();
 
-export type SyncTable = Exclude<keyof KaasDB, keyof Dexie | 'settings' | 'community' | 'myContributions'>;
+export type SyncTable = Exclude<keyof KaasDB, keyof Dexie | 'settings' | 'community' | 'myContributions' | 'reviewCache' | 'sharedReviews'>;
 export const SYNC_TABLES = [
   'cheeses',
   'purchases',

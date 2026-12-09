@@ -6,7 +6,7 @@ import { loadBoard } from '../db/queries';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
-import { normalize } from '../lib/format';
+import { compareNl, normalize } from '../lib/format';
 import { type Answers, answerLabel, filterItems, type MoodItem, nextStep } from '../lib/mood';
 import { Thumb } from '../ui/CheeseThumb';
 import { EmptyState, Page } from '../ui/layout';
@@ -152,7 +152,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
           (b.rating ?? 0) - (a.rating ?? 0) ||
           Number(!catalogImage(a.catalogId, a.name)) - Number(!catalogImage(b.catalogId, b.name)) ||
           catalogRank(a.catalogId) - catalogRank(b.catalogId) ||
-          a.name.localeCompare(b.name, 'nl'),
+          compareNl(a.name, b.name),
       ),
     [items],
   );

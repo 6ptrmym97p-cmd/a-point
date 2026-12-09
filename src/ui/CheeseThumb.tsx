@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { Cheese, Style } from '../db/types';
-import { type CatalogImage, catalogImage, imageUrl } from '../lib/catalogImages';
-import { useCoverPhoto, useObjectUrl } from '../lib/images';
 import { CheeseArt } from './CheeseArt';
+import { useCheeseImage } from './hooks';
 
 /** Vlak met foto, of anders een getekende punt kaas in de stijl van de kaas. */
 export function Thumb({
@@ -35,15 +34,6 @@ export function Thumb({
       )}
     </div>
   );
-}
-
-/** Je eigen omslagfoto, anders de catalogusfoto (die dan naamsvermelding nodig heeft). */
-export function useCheeseImage(cheese: Cheese, large?: boolean): { src?: string; credit?: CatalogImage } {
-  const cover = useCoverPhoto(cheese.id);
-  const own = useObjectUrl(cover?.blob);
-  if (own) return { src: own };
-  const img = catalogImage(cheese.catalogId, cheese.name);
-  return img ? { src: imageUrl(img, large ? 640 : 320), credit: img } : {};
 }
 
 export function CheeseThumb({ cheese, className = '', large }: { cheese: Cheese; className?: string; large?: boolean }) {

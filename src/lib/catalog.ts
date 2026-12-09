@@ -5,7 +5,7 @@ import wikidata from '../data/catalog-wikidata.json';
 import { alive, create, db, save } from '../db/db';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
 import { mergeCommunity } from './community/merge';
-import { normalize } from './format';
+import { compareNl, normalize } from './format';
 import { BASE_MAKERS, makerOfEntry, setMakers } from './makers';
 
 /** Eerst de handmatig gecontroleerde lijst en de kazen van bekende makers, dan Wikidata, dan de Wikipedia-lijsten. */
@@ -64,7 +64,7 @@ export function suggest(query: string, cheeses: Cheese[], catalog: CatalogEntry[
   const cat = catalog
     .map((e) => ({ s: score(e.name, q), e }))
     .filter((x) => x.s >= 0)
-    .sort((a, b) => a.s - b.s || a.e.name.localeCompare(b.e.name, 'nl'))
+    .sort((a, b) => a.s - b.s || compareNl(a.e.name, b.e.name))
     .map((x): Suggestion => ({ kind: 'catalog', entry: x.e, own: x.e.id.startsWith(USER_PREFIX) }));
   return [...own, ...cat].slice(0, limit);
 }

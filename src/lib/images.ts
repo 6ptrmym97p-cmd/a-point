@@ -56,14 +56,16 @@ export async function addPhoto(cheeseId: string, kind: PhotoKind, img: Compresse
 }
 
 export function useObjectUrl(blob?: Blob): string | undefined {
-  const [url, setUrl] = useState<string>();
+  const [made, setMade] = useState<{ blob: Blob; url: string }>();
   useEffect(() => {
-    if (!blob) return setUrl(undefined);
-    const u = URL.createObjectURL(blob);
-    setUrl(u);
-    return () => URL.revokeObjectURL(u);
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    // Een object-URL is een bron buiten React: maken en weer vrijgeven hoort in een effect.
+    // oxlint-disable-next-line react/set-state-in-effect
+    setMade({ blob, url });
+    return () => URL.revokeObjectURL(url);
   }, [blob]);
-  return url;
+  return blob && made?.blob === blob ? made.url : undefined;
 }
 
 export function usePhotos(ownerId?: string): Photo[] | undefined {

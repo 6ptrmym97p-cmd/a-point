@@ -41,7 +41,7 @@ export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: A
             <IconButton label="Jonger" onClick={() => setIndex((index ?? 1) - 1)} disabled={index === 0}>
               <Minus size={22} />
             </IconButton>
-            <div className={`text-center font-serif text-[26px] tabular-nums ${value.statedAge ? 'text-crust' : 'text-muted/70'}`}>
+            <div className={`text-center font-serif text-[26px] tabular-nums ${value.statedAge ? 'text-crust' : 'text-muted'}`}>
               {value.statedAge ? formatStatedAge(value.statedAge) : 'Schuif naar de leeftijd'}
             </div>
             <IconButton label="Ouder" onClick={() => setIndex((index ?? -1) + 1)} disabled={index === LAST}>

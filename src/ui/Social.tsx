@@ -1,0 +1,276 @@
+import { Flag, MessageSquareText, Users, Wine } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import type { Cheese } from '../db/types';
+import { formatAge } from '../lib/age';
+import { formatDate, formatRating, reviewCount } from '../lib/format';
+import { cachedReviews, fetchReviews, onReviewsChanged, social, socialEnabled, useAccount } from '../lib/social';
+import type { CheeseReviews, Review } from '../lib/social/api';
+import { cheeseKeyOf } from '../lib/social/review';
+import { Button } from './controls';
+import { Card, Pill, Section } from './layout';
+import { Stars } from './Stars';
+
+/** Aan/uit-schakelaar met een label elders op de pagina. */
+export function Switch({ checked, onChange, labelledBy, describedBy }: { checked: boolean; onChange: (v: boolean) => void; labelledBy: string; describedBy?: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      onClick={() => onChange(!checked)}
+      className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? 'bg-herb' : 'bg-line'}`}
+    >
+      <span className={`absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-6' : ''}`} />
+    </button>
+  );
+}
+
+/** Een rondje met de eerste letter van de weergavenaam. */
+export function Avatar({ name, large }: { name: string; large?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`grid shrink-0 place-items-center rounded-full bg-curd-soft font-semibold text-crust ${large ? 'h-16 w-16 text-[26px]' : 'h-9 w-9 text-[15px]'}`}
+    >
+      {[...name.trim()][0]?.toUpperCase() ?? '?'}
+    </span>
+  );
+}
+
+
+/** In het proefformulier: delen met iedereen, of uitleg waarom (nog) niet. */
+export function ShareCard({ cheese, value, onChange }: { cheese?: Cheese; value: boolean; onChange: (v: boolean) => void }) {
+  const account = useAccount();
+  if (account.status === 'uit' || account.status === 'bezig' || !cheese) return null;
+  const key = cheeseKeyOf(cheese);
+  if (account.status !== 'lid')
+    return (
+      <Card className="flex items-start gap-3 p-4">
+        <Users className="mt-0.5 shrink-0 text-crust" />
+        <div className="text-[15px]">
+          <div className="font-medium text-crust">Delen met andere kaasliefhebbers?</div>
+          <p className="mt-0.5 text-muted">
+            {account.status === 'naam-kiezen' ? 'Kies eerst een weergavenaam' : 'Log in met Google'} onder Instellingen → Account. Daarna kun je dit
+            proefmoment hier alsnog delen.
+          </p>
+        </div>
+      </Card>
+    );
+  if (!key)
+    return (
+      <p className="flex items-start gap-2 text-[15px] text-muted">
+        <Users size={18} className="mt-0.5 shrink-0" /> Deze kaas staat niet in de catalogus, dus delen kan nog niet. Zet hem er eerst in via de
+        kaaspagina.
+      </p>
+    );
+  return (
+    <Card className="p-4">
+      <div className="flex items-start gap-4">
+        <div className="min-w-0 flex-1">
+          <div id="delen-label" className="font-medium text-crust">
+            Deel met iedereen
+          </div>
+          <p id="delen-uitleg" className="mt-0.5 text-[15px] text-muted">
+            Als <span className="font-medium text-crust">{account.profile.name}</span> op de pagina van {cheese.name}: je sterren, smaak, notities en
+            wat je erbij dronk. Met wie je at en waar je kocht blijven privé.
+          </p>
+        </div>
+        <Switch checked={value} onChange={onChange} labelledBy="delen-label" describedBy="delen-uitleg" />
+      </div>
+    </Card>
+  );
+}
+
+type Loaded = { key: string; data?: CheeseReviews; fetchedAt?: number; error?: string; loading: boolean };
+
+/** Recensies van een kaas: eerst de bewaarde kopie (ook offline), dan vers van de server. */
+function useCheeseReviews(key?: string): [Loaded | undefined, () => void] {
+  const [state, setState] = useState<Loaded>();
+  const [version, setVersion] = useState(0);
+  useEffect(() => onReviewsChanged((k) => k === key && setVersion((v) => v + 1)), [key]);
+  useEffect(() => {
+    if (!key || !socialEnabled) return;
+    let live = true;
+    cachedReviews(key).then((c) => {
+      if (live && c) setState((s) => (s?.key === key && s.data ? s : { key, data: c.data, fetchedAt: c.fetchedAt, loading: true }));
+    });
+    fetchReviews(key).then(
+      (data) => live && setState({ key, data, fetchedAt: Date.now(), loading: false }),
+      (err: Error) =>
+        live && setState((s) => ({ key, data: s?.key === key ? s.data : undefined, fetchedAt: s?.key === key ? s.fetchedAt : undefined, error: err.message, loading: false })),
+    );
+    return () => {
+      live = false;
+    };
+  }, [key, version]);
+  return [state?.key === key ? state : undefined, () => setVersion((v) => v + 1)];
+}
+
+const SHOWN = 3;
+
+/** Op de kaaspagina: wat anderen ervan vinden. Alleen als delen aanstaat en de kaas in de catalogus staat. */
+export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
+  const account = useAccount();
+  const [state, reload] = useCheeseReviews(cheeseKey);
+  const [all, setAll] = useState(false);
+  if (!socialEnabled || !cheeseKey) return null;
+  const me = account.status === 'lid' ? account.profile.userId : undefined;
+  const data = state?.data;
+
+  return (
+    <Section title="Recensies">
+      {!state ? (
+        <p className="text-[15px] text-muted">Recensies laden…</p>
+      ) : !data ? (
+        <div className="text-[15px] text-muted">
+          Recensies laden lukt nu niet.{' '}
+          <button type="button" className="font-medium text-crust underline underline-offset-4" onClick={reload}>
+            Opnieuw
+          </button>
+        </div>
+      ) : data.count === 0 ? (
+        <p className="text-[15px] text-muted">
+          Nog niemand deelde een recensie van deze kaas. Proef hem en deel je notities als eerste
+          {account.status === 'gast' && (
+            <>
+              {' '}
+              (<Link to="/account" className="font-medium text-crust underline underline-offset-4">log in met Google</Link>)
+            </>
+          )}
+          .
+        </p>
+      ) : (
+        <>
+          <Summary data={data} />
+          <div className="mt-4 space-y-3">
+            {(all ? data.reviews : data.reviews.slice(0, SHOWN)).map((r) => (
+              <ReviewCard key={r.id} r={r} own={r.userId === me} canReport={account.status === 'lid'} />
+            ))}
+          </div>
+          {!all && data.reviews.length > SHOWN && (
+            <Button variant="secondary" size="md" className="mt-3 w-full" onClick={() => setAll(true)}>
+              Alle {reviewCount(data.count)}
+            </Button>
+          )}
+        </>
+      )}
+      {data && state?.error && state.fetchedAt && (
+        <p className="mt-3 text-[13px] text-muted">
+          Zonder verbinding: zoals op {new Date(state.fetchedAt).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.
+        </p>
+      )}
+    </Section>
+  );
+}
+
+/** Gemiddelde, aantal en de verdeling over 5 tot 1 sterren. */
+function Summary({ data }: { data: CheeseReviews }) {
+  const max = Math.max(1, ...data.distribution);
+  return (
+    <div className="flex items-center gap-5 rounded-card bg-paper p-4">
+      <div className="text-center">
+        <div className="text-[40px] leading-none font-bold tracking-[-0.03em] text-crust">{data.average !== null ? formatRating(data.average) : '–'}</div>
+        <div className="mt-1.5">
+          <Stars value={data.average ?? 0} size={16} />
+        </div>
+        <div className="mt-1 text-[13px] text-muted">{reviewCount(data.count)}</div>
+      </div>
+      <div className="min-w-0 flex-1 space-y-1" aria-label="Verdeling van de sterren">
+        {[5, 4, 3, 2, 1].map((s) => {
+          const n = data.distribution[s - 1] ?? 0;
+          return (
+            <div key={s} className="flex items-center gap-2 text-[13px] text-muted" title={`${s} sterren: ${n}`}>
+              <span className="w-3 text-right tabular-nums">{s}</span>
+              <div className="h-2 flex-1 rounded-full bg-white">
+                <div className="h-full rounded-full bg-wax" style={{ width: `${(n / max) * 100}%` }} />
+              </div>
+              <span className="w-6 tabular-nums">{n}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Eén recensie: op de kaaspagina met de proever, op de pagina van een proever met de kaas. */
+export function ReviewCard({ r, own, canReport, showCheese }: { r: Review; own?: boolean; canReport?: boolean; showCheese?: boolean }) {
+  const navigate = useNavigate();
+  const [reported, setReported] = useState<string>();
+  const extras = [r.texture, ...r.pairing].filter(Boolean).join(' · ');
+
+  async function report() {
+    const reason = prompt('Waarom meld je deze recensie? Bijvoorbeeld reclame, beledigend of niet over kaas. (Mag leeg.)');
+    if (reason === null) return;
+    try {
+      await social!.report(r.id, reason);
+      setReported('Gemeld. Dank je; een beheerder kijkt ernaar.');
+    } catch (err) {
+      setReported((err as Error).message);
+    }
+  }
+
+  return (
+    <Card className="p-4">
+      {showCheese ? (
+        <button
+          type="button"
+          onClick={() => navigate(`/catalogus/${encodeURIComponent(r.cheeseKey)}`)}
+          className="text-left text-[17px] font-semibold text-crust underline decoration-line underline-offset-4 hover:decoration-crust"
+        >
+          {r.cheeseName}
+        </button>
+      ) : (
+        <div className="flex items-center gap-3">
+          <Avatar name={r.author} />
+          <button type="button" onClick={() => navigate(`/proever/${r.userId}`)} className="min-w-0 flex-1 text-left">
+            <span className="block truncate font-semibold text-crust">
+              {r.author} {own && <Pill tone="herb">Jij</Pill>}
+            </span>
+            {r.authorCount !== undefined && <span className="block text-[13px] text-muted">{reviewCount(r.authorCount)}</span>}
+          </button>
+        </div>
+      )}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <Stars value={r.rating} showNumber />
+        <span className="text-sm text-muted">
+          {formatDate(r.tastedOn)}
+          {r.ageDays !== undefined && ` · ${formatAge(r.ageDays)} oud`}
+        </span>
+      </div>
+      {r.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{r.tags.join(', ')}</p>}
+      {r.notes && <p className="mt-2 text-[15px] whitespace-pre-line text-crust">{r.notes}</p>}
+      {r.drink && (
+        <p className="mt-2 flex items-start gap-1.5 text-[15px] text-crust">
+          <Wine size={17} className="mt-0.5 shrink-0 text-wax" aria-hidden />
+          <span>
+            <span className="text-muted">Gedronken: </span>
+            {r.drink}
+          </span>
+        </p>
+      )}
+      {extras && <p className="mt-1 text-sm text-muted">{extras}</p>}
+      {!own && canReport && !reported && (
+        <div className="mt-2 flex justify-end">
+          <button type="button" onClick={report} className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-crust">
+            <Flag size={13} aria-hidden /> Melden
+          </button>
+        </div>
+      )}
+      {reported && <p className="mt-2 text-[13px] text-muted">{reported}</p>}
+    </Card>
+  );
+}
+
+/** Voor in een lijst zonder recensies: een rustige uitnodiging. */
+export function NoReviews({ text }: { text: string }) {
+  return (
+    <div className="flex flex-col items-center px-6 py-10 text-center text-muted">
+      <MessageSquareText className="mb-2 h-7 w-7" />
+      <p>{text}</p>
+    </div>
+  );
+}

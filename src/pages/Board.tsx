@@ -5,7 +5,7 @@ import { DiscoverList } from './Discover';
 import { type CheeseSummary, useBoard } from '../db/queries';
 import type { MilkAnimal, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
-import { normalize } from '../lib/format';
+import { compareNl, normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
@@ -61,7 +61,7 @@ export default function Board() {
     const by: Record<Sort, (a: CheeseSummary, b: CheeseSummary) => number> = {
       recent: (a, b) => b.lastActivity.localeCompare(a.lastActivity) || b.cheese.createdAt - a.cheese.createdAt,
       score: (a, b) => (b.avgRating ?? 0) - (a.avgRating ?? 0),
-      naam: (a, b) => a.cheese.name.localeCompare(b.cheese.name, 'nl'),
+      naam: (a, b) => compareNl(a.cheese.name, b.cheese.name),
     };
     return rows.sort(by[sort]);
   }, [board, query, filters, sort]);

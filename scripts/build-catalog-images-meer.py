@@ -13,6 +13,7 @@ bij 4 alle woorden. Kaarten, logo's, vlaggen, gebouwen, markten en gerechten-van
 IMAGES_LOG=pad.json schrijft per kaas het gekozen bestand en de bron weg, om na te lopen.
 """
 import html, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from fotomakers import naam_maker  # noqa: E402 (scripts/fotomakers.py)
 
 UA = {'User-Agent': 'a-point-catalog/1.0 (open-source cheese app)'}
 SEARCH = '--zoeken' in sys.argv
@@ -201,7 +202,7 @@ for i in range(0, len(unique), 50):
         info = (p.get('imageinfo') or [{}])[0].get('extmetadata', {})
         lic = strip(info.get('LicenseShortName', {}).get('value'))
         if lic and not re.search(r'fair use|non-free', lic, re.I):
-            meta[title] = {'a': strip(info.get('Artist', {}).get('value'))[:80] or 'onbekend', 'l': lic}
+            meta[title] = {'a': naam_maker(strip(info.get('Artist', {}).get('value'))), 'l': lic}
         cats.setdefault(title, []).extend(norm(c['title'][9:]) for c in p.get('categories', []))
     time.sleep(1)
 

@@ -1,7 +1,7 @@
 import type { CatalogEntry } from '../db/types';
 import { catalogImage } from './catalogImages';
 import { catalogRank } from './rank';
-import { normalize } from './format';
+import { compareNl, normalize } from './format';
 
 type Traits = Pick<CatalogEntry, 'style' | 'milkAnimal' | 'country' | 'region' | 'pdo'> & { id?: string; name?: string };
 
@@ -33,7 +33,7 @@ export function similarCheeses(base: Traits, catalog: CatalogEntry[], limit = 8)
         y.score - x.score ||
         catalogRank(x.e.id) - catalogRank(y.e.id) ||
         Number(!catalogImage(x.e.id)) - Number(!catalogImage(y.e.id)) ||
-        x.e.name.localeCompare(y.e.name, 'nl'),
+        compareNl(x.e.name, y.e.name),
     )
     .slice(0, limit)
     .map((x) => x.e);

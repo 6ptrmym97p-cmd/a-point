@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { type Age, ageOn } from '../lib/age';
-import { average } from '../lib/format';
+import { average, compareNl } from '../lib/format';
 import { alive, db } from './db';
 import type { Cheese, Purchase, Shop, Tasting } from './types';
 
@@ -53,7 +53,7 @@ export async function loadBoard(): Promise<Board> {
       lastAge: ct[0] ? tastingAge(ct[0], cp) : undefined,
     };
   });
-  const liveShops = alive(shops).sort((a, b) => a.name.localeCompare(b.name, 'nl'));
+  const liveShops = alive(shops).sort((a, b) => compareNl(a.name, b.name));
   return { summaries, shops: liveShops, shopById: new Map(liveShops.map((s) => [s.id, s])) };
 }
 

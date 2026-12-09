@@ -4,3 +4,7 @@ dev-dist
 .DS_Store
 *.local
 certs
+test-results
+playwright-report
+__pycache__
+dist-sociaal

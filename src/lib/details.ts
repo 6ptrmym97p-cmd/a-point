@@ -42,16 +42,16 @@ export function resolveCatalogId(catalogId?: string, name?: string): string | un
 
 export function useDetails(catalogId?: string, name?: string): CheeseDetails | undefined {
   const id = resolveCatalogId(catalogId, name);
-  const [details, setDetails] = useState<CheeseDetails>();
+  const [loaded, setLoaded] = useState<{ id: string; details?: CheeseDetails }>();
   useEffect(() => {
+    if (!id) return;
     let live = true;
-    setDetails(undefined);
-    if (id) loadAll().then((d) => live && setDetails(d[id]));
+    loadAll().then((d) => live && setLoaded({ id, details: d[id] }));
     return () => {
       live = false;
     };
   }, [id]);
-  return details;
+  return id && loaded?.id === id ? loaded.details : undefined;
 }
 
 export interface WikiSummary {
@@ -62,28 +62,28 @@ export interface WikiSummary {
 
 /** Inleiding van het Wikipedia-artikel (CC BY-SA), alleen online op te halen; daarna uit de cache. */
 export function useWikipedia(wp?: [string, string]): WikiSummary | undefined | null {
-  const [summary, setSummary] = useState<WikiSummary | null>();
+  const [loaded, setLoaded] = useState<{ key: string; summary: WikiSummary | null }>();
   const key = wp?.join(':');
   useEffect(() => {
-    if (!wp) return setSummary(null);
+    if (!wp || !key) return;
     let live = true;
-    setSummary(undefined);
+    const setSummary = (summary: WikiSummary | null) => live && setLoaded({ key, summary });
     const [lang, title] = wp;
     fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
-        if (!live) return;
         const extract = typeof j?.extract === 'string' ? j.extract.trim() : '';
         const url = typeof j?.content_urls?.desktop?.page === 'string' ? j.content_urls.desktop.page : `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`;
         setSummary(extract ? { extract, url, lang } : null);
       })
-      .catch(() => live && setSummary(null));
+      .catch(() => setSummary(null));
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return summary;
+  if (!key) return null;
+  return loaded?.key === key ? loaded.summary : undefined;
 }
 
 /** Keurmerken kort en in het Nederlands; dubbelingen (AOP/BOB in drie talen) vallen samen. */

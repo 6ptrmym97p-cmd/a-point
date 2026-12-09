@@ -7,7 +7,8 @@ import { formatDate, today } from '../lib/format';
 import { AgeInput } from '../ui/AgeInput';
 import { Button, Field, Input, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
-import { ShopPicker, resolveShop } from '../ui/ShopPicker';
+import { resolveShop } from '../lib/shops';
+import { ShopPicker } from '../ui/ShopPicker';
 
 type Draft = Omit<Purchase, 'id' | 'createdAt' | 'updatedAt'>;
 

@@ -1,5 +1,6 @@
 import type { MilkAnimal, Style } from '../db/types';
 import { MILK_ANIMALS, STYLES, TAG_GROUPS } from './labels';
+import { compareNl } from './format';
 
 /** Een kaas om uit te kiezen: uit de catalogus, eventueel aangevuld met wat je er zelf van vond. */
 export interface MoodItem {
@@ -124,7 +125,7 @@ export function optionsFor(step: Step, items: MoodItem[]): MoodOption[] {
   for (const item of items) for (const v of new Set(step.values(item))) counts.set(v, (counts.get(v) ?? 0) + 1);
   const options = step.labels
     ? step.labels.filter((l) => counts.has(l.value)).map((l) => ({ ...l, count: counts.get(l.value)! }))
-    : [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'nl')).map(([value, count]) => ({ value, label: value, count }));
+    : [...counts.entries()].sort((a, b) => b[1] - a[1] || compareNl(a[0], b[0])).map(([value, count]) => ({ value, label: value, count }));
   return step.max ? options.slice(0, step.max) : options;
 }
 
