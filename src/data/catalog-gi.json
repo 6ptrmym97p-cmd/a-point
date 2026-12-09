@@ -1,0 +1,1390 @@
+{
+ "_bron": "eAmbrosia, het register van beschermde benamingen van de Europese Commissie (scripts/build-gi-catalog.py)",
+ "bijwerken": {
+  "abondance": {
+   "bob": true,
+   "nr": "PDO-FR-0105"
+  },
+  "allgauer-bergkase": {
+   "bob": true,
+   "nr": "PDO-DE-0460"
+  },
+  "allgauer-emmentaler": {
+   "bob": true,
+   "nr": "PDO-DE-0459"
+  },
+  "altenburger-ziegenkase": {
+   "bob": true,
+   "nr": "PDO-DE-0461"
+  },
+  "asiago": {
+   "bob": true,
+   "nr": "PDO-IT-0001"
+  },
+  "banon": {
+   "bob": true,
+   "nr": "PDO-FR-0290"
+  },
+  "beaufort": {
+   "bob": true,
+   "nr": "PDO-FR-0106"
+  },
+  "bitto": {
+   "bob": true,
+   "nr": "PDO-IT-1502"
+  },
+  "bleu-d-auvergne": {
+   "bob": true,
+   "nr": "PDO-FR-0107"
+  },
+  "bleu-de-gex": {
+   "bob": true,
+   "nr": "PDO-FR-0109"
+  },
+  "bleu-des-causses": {
+   "bob": true,
+   "nr": "PDO-FR-0108"
+  },
+  "bleu-du-vercors-sassenage": {
+   "bob": true,
+   "nr": "PDO-FR-0077"
+  },
+  "blue-stilton": {
+   "bob": true,
+   "nr": "PDO-GB-0277"
+  },
+  "boeren-leidse-met-sleutels": {
+   "bob": true,
+   "nr": "PDO-NL-0316"
+  },
+  "bra": {
+   "bob": true,
+   "nr": "PDO-IT-0002"
+  },
+  "brie-de-meaux": {
+   "bob": true,
+   "nr": "PDO-FR-9110"
+  },
+  "brie-de-melun": {
+   "bob": true,
+   "nr": "PDO-FR-0111"
+  },
+  "brillat-savarin": {
+   "bga": true,
+   "nr": "PGI-FR-02102"
+  },
+  "brocciu": {
+   "bob": true,
+   "nr": "PDO-FR-0136",
+   "milkAnimal": "schaap"
+  },
+  "cabrales": {
+   "bob": true,
+   "nr": "PDO-ES-0081"
+  },
+  "caciocavallo-silano": {
+   "bob": true,
+   "nr": "PDO-IT-0003"
+  },
+  "camembert-de-normandie": {
+   "bob": true,
+   "nr": "PDO-FR-0112"
+  },
+  "cantal": {
+   "bob": true,
+   "nr": "PDO-FR-0113"
+  },
+  "castelmagno": {
+   "bob": true,
+   "nr": "PDO-IT-0006"
+  },
+  "chabichou-du-poitou": {
+   "bob": true,
+   "nr": "PDO-FR-0115"
+  },
+  "chaource": {
+   "bob": true,
+   "nr": "PDO-FR-0114"
+  },
+  "charolais": {
+   "bob": true,
+   "nr": "PDO-FR-0838"
+  },
+  "chevrotin": {
+   "bob": true,
+   "nr": "PDO-FR-0246"
+  },
+  "comte": {
+   "bob": true,
+   "nr": "PDO-FR-0116"
+  },
+  "crottin-de-chavignol": {
+   "bob": true,
+   "nr": "PDO-FR-0117"
+  },
+  "epoisses": {
+   "bob": true,
+   "nr": "PDO-FR-0118"
+  },
+  "feta": {
+   "bob": true,
+   "nr": "PDO-GR-0427"
+  },
+  "fiore-sardo": {
+   "bob": true,
+   "nr": "PDO-IT-0007"
+  },
+  "fontina": {
+   "bob": true,
+   "nr": "PDO-IT-0008"
+  },
+  "fourme-d-ambert": {
+   "bob": true,
+   "nr": "PDO-FR-0119"
+  },
+  "fourme-de-montbrison": {
+   "bob": true,
+   "nr": "PDO-FR-0542"
+  },
+  "garrotxa": {
+   "bga": true,
+   "nr": "PGI-ES-02876"
+  },
+  "gorgonzola": {
+   "bob": true,
+   "nr": "PDO-IT-0010"
+  },
+  "gouda-holland": {
+   "bga": true,
+   "nr": "PGI-NL-0328"
+  },
+  "grana-padano": {
+   "bob": true,
+   "nr": "PDO-IT-0011"
+  },
+  "graviera-kritis": {
+   "bob": true,
+   "nr": "PDO-GR-0451"
+  },
+  "herve": {
+   "bob": true,
+   "nr": "PDO-BE-0312"
+  },
+  "hollandse-geitenkaas": {
+   "bga": true,
+   "nr": "PGI-NL-1176"
+  },
+  "idiazabal": {
+   "bob": true,
+   "nr": "PDO-ES-0082"
+  },
+  "kanterkaas": {
+   "bob": true,
+   "nr": "PDO-NL-0059"
+  },
+  "laguiole": {
+   "bob": true,
+   "nr": "PDO-FR-0120"
+  },
+  "langres": {
+   "bob": true,
+   "nr": "PDO-FR-0121"
+  },
+  "livarot": {
+   "bob": true,
+   "nr": "PDO-FR-0122"
+  },
+  "maconnais": {
+   "bob": true,
+   "nr": "PDO-FR-0553"
+  },
+  "mahon-menorca": {
+   "bob": true,
+   "nr": "PDO-ES-9083"
+  },
+  "majorero": {
+   "bob": true,
+   "nr": "PDO-ES-0045"
+  },
+  "manchego": {
+   "bob": true,
+   "nr": "PDO-ES-0087"
+  },
+  "maroilles": {
+   "bob": true,
+   "nr": "PDO-FR-0123"
+  },
+  "mont-d-or-vacherin-du-haut-doubs": {
+   "bob": true,
+   "nr": "PDO-FR-0124"
+  },
+  "montasio": {
+   "bob": true,
+   "nr": "PDO-IT-0012"
+  },
+  "monte-veronese": {
+   "bob": true,
+   "nr": "PDO-IT-0013"
+  },
+  "morbier": {
+   "bob": true,
+   "nr": "PDO-FR-0179"
+  },
+  "mozzarella-di-bufala-campana": {
+   "bob": true,
+   "nr": "PDO-IT-0014"
+  },
+  "munster": {
+   "bob": true,
+   "nr": "PDO-FR-0125"
+  },
+  "neufchatel": {
+   "bob": true,
+   "nr": "PDO-FR-0126"
+  },
+  "noord-hollandse-edammer": {
+   "bob": true,
+   "nr": "PDO-NL-0315"
+  },
+  "noord-hollandse-gouda": {
+   "bob": true,
+   "nr": "PDO-NL-0314"
+  },
+  "ossau-iraty": {
+   "bob": true,
+   "nr": "PDO-FR-0127"
+  },
+  "parmigiano-reggiano": {
+   "bob": true,
+   "nr": "PDO-IT-0016"
+  },
+  "pecorino-romano": {
+   "bob": true,
+   "nr": "PDO-IT-0017"
+  },
+  "pecorino-sardo": {
+   "bob": true,
+   "nr": "PDO-IT-0018"
+  },
+  "pecorino-siciliano": {
+   "bob": true,
+   "nr": "PDO-IT-0019"
+  },
+  "pecorino-toscano": {
+   "bob": true,
+   "nr": "PDO-IT-0020"
+  },
+  "pelardon": {
+   "bob": true,
+   "nr": "PDO-FR-9140"
+  },
+  "piave": {
+   "bob": true,
+   "nr": "PDO-IT-0686"
+  },
+  "picodon": {
+   "bob": true,
+   "nr": "PDO-FR-0298"
+  },
+  "picon-bejes-tresviso": {
+   "bob": true,
+   "nr": "PDO-ES-0084"
+  },
+  "pont-l-eveque": {
+   "bob": true,
+   "nr": "PDO-FR-0129"
+  },
+  "pouligny-saint-pierre": {
+   "bob": true,
+   "nr": "PDO-FR-0128"
+  },
+  "provolone-valpadana": {
+   "bob": true,
+   "nr": "PDO-IT-0021"
+  },
+  "puzzone-di-moena": {
+   "bob": true,
+   "nr": "PDO-IT-0950"
+  },
+  "quartirolo-lombardo": {
+   "bob": true,
+   "nr": "PDO-IT-0022"
+  },
+  "queijo-de-azeitao": {
+   "bob": true,
+   "nr": "PDO-PT-0217"
+  },
+  "queijo-de-nisa": {
+   "bob": true,
+   "nr": "PDO-PT-0210"
+  },
+  "queso-de-la-serena": {
+   "bob": true,
+   "nr": "PDO-ES-0086"
+  },
+  "queso-de-murcia-al-vino": {
+   "bob": true,
+   "nr": "PDO-ES-0204"
+  },
+  "raclette-de-savoie": {
+   "bga": true,
+   "nr": "PGI-FR-02095"
+  },
+  "ragusano": {
+   "bob": true,
+   "nr": "PDO-IT-1505"
+  },
+  "raschera": {
+   "bob": true,
+   "nr": "PDO-IT-0023"
+  },
+  "reblochon": {
+   "bob": true,
+   "nr": "PDO-FR-0130"
+  },
+  "rigotte-de-condrieu": {
+   "bob": true,
+   "nr": "PDO-FR-0782"
+  },
+  "robiola-di-roccaverano": {
+   "bob": true,
+   "nr": "PDO-IT-0024"
+  },
+  "rocamadour": {
+   "bob": true,
+   "nr": "PDO-FR-0026"
+  },
+  "roncal": {
+   "bob": true,
+   "nr": "PDO-ES-0091"
+  },
+  "roquefort": {
+   "bob": true,
+   "nr": "PDO-FR-0131"
+  },
+  "saint-marcellin": {
+   "bga": true,
+   "nr": "PGI-FR-0832"
+  },
+  "saint-nectaire": {
+   "bob": true,
+   "nr": "PDO-FR-0132"
+  },
+  "sainte-maure-de-touraine": {
+   "bob": true,
+   "nr": "PDO-FR-0133"
+  },
+  "salers": {
+   "bob": true,
+   "nr": "PDO-FR-0134"
+  },
+  "san-simon-da-costa": {
+   "bob": true,
+   "nr": "PDO-ES-0359"
+  },
+  "sao-jorge": {
+   "bob": true,
+   "nr": "PDO-PT-0267"
+  },
+  "selles-sur-cher": {
+   "bob": true,
+   "nr": "PDO-FR-0135"
+  },
+  "serra-da-estrela": {
+   "bob": true,
+   "nr": "PDO-PT-0213"
+  },
+  "single-gloucester": {
+   "bob": true,
+   "nr": "PDO-GB-0281"
+  },
+  "soumaintrain": {
+   "bga": true,
+   "nr": "PGI-FR-01298"
+  },
+  "taleggio": {
+   "bob": true,
+   "nr": "PDO-IT-0025"
+  },
+  "tetilla": {
+   "bob": true,
+   "nr": "PDO-ES-0088"
+  },
+  "tiroler-graukase": {
+   "bob": true,
+   "nr": "PDO-AT-1435"
+  },
+  "toma-piemontese": {
+   "bob": true,
+   "nr": "PDO-IT-0026"
+  },
+  "tomme-de-savoie": {
+   "bga": true,
+   "nr": "PGI-FR-0177"
+  },
+  "torta-del-casar": {
+   "bob": true,
+   "nr": "PDO-ES-0213"
+  },
+  "valencay": {
+   "bob": true,
+   "nr": "PDO-FR-0076"
+  },
+  "valtellina-casera": {
+   "bob": true,
+   "nr": "PDO-IT-1503"
+  },
+  "vorarlberger-alpkase": {
+   "bob": true,
+   "nr": "PDO-AT-1413"
+  },
+  "vorarlberger-bergkase": {
+   "bob": true,
+   "nr": "PDO-AT-1419"
+  },
+  "wd-q1046941": {
+   "bob": true,
+   "nr": "PDO-IT-0005"
+  },
+  "wd-q1061508": {
+   "bob": true,
+   "nr": "PDO-IT-0252"
+  },
+  "wd-q109378339": {
+   "bob": true,
+   "nr": "PDO-IT-0859"
+  },
+  "wd-q11001474": {
+   "bob": true,
+   "nr": "PDO-ES-0718"
+  },
+  "wd-q113988259": {
+   "bob": true,
+   "nr": "PDO-IT-02384"
+  },
+  "wd-q11689160": {
+   "bga": true,
+   "nr": "PGI-LT-0868",
+   "country": "Litouwen"
+  },
+  "wd-q11701587": {
+   "bob": true,
+   "nr": "PDO-ES-02621"
+  },
+  "wd-q118819222": {
+   "bob": true,
+   "nr": "PDO-IT-1166"
+  },
+  "wd-q11922605": {
+   "region": "Catalonië"
+  },
+  "wd-q1193831": {
+   "bga": true,
+   "nr": "PGI-SK-0485"
+  },
+  "wd-q1217008": {
+   "bob": true,
+   "nr": "PDO-ES-0443"
+  },
+  "wd-q1223811": {
+   "bob": true,
+   "nr": "PDO-GR-0433"
+  },
+  "wd-q1224461": {
+   "bob": true,
+   "nr": "PDO-IT-1504"
+  },
+  "wd-q1227853": {
+   "bga": true,
+   "nr": "PGI-FR-0176"
+  },
+  "wd-q1227882": {
+   "bga": true,
+   "nr": "PGI-GB-0002"
+  },
+  "wd-q1231562": {
+   "bob": true,
+   "nr": "PDO-ES-0261"
+  },
+  "wd-q1232535": {
+   "bob": true,
+   "nr": "PDO-GR-0444"
+  },
+  "wd-q123351949": {
+   "bga": true,
+   "nr": "PGI-ES-02307"
+  },
+  "wd-q123566135": {
+   "bga": true,
+   "nr": "PGI-LT-02372"
+  },
+  "wd-q1238105": {
+   "bob": true,
+   "nr": "PDO-IT-0015"
+  },
+  "wd-q12391503": {
+   "bga": true,
+   "nr": "PGI-HU-02844"
+  },
+  "wd-q1243153": {
+   "bob": true,
+   "nr": "PDO-GB-0354"
+  },
+  "wd-q1246800": {
+   "bob": true,
+   "nr": "PDO-ES-0307"
+  },
+  "wd-q1246813": {
+   "bga": true,
+   "nr": "PGI-ES-0267"
+  },
+  "wd-q1247863": {
+   "bob": true,
+   "nr": "PDO-ES-0168"
+  },
+  "wd-q1266163": {
+   "bga": true,
+   "nr": "PGI-GB-0889"
+  },
+  "wd-q12796945": {
+   "bob": true,
+   "nr": "PDO-SI-0424"
+  },
+  "wd-q1283428": {
+   "bob": true,
+   "nr": "PDO-HR-02397"
+  },
+  "wd-q12899215": {
+   "bob": true,
+   "nr": "PDO-IT-0348"
+  },
+  "wd-q12900106": {
+   "bob": true,
+   "nr": "PDO-GR-0434"
+  },
+  "wd-q12900108": {
+   "bob": true,
+   "nr": "PDO-GR-0449"
+  },
+  "wd-q12900595": {
+   "bga": true,
+   "nr": "PGI-CZ-0405"
+  },
+  "wd-q134885329": {
+   "region": "Split"
+  },
+  "wd-q135153": {
+   "bob": true,
+   "nr": "PDO-GR-0435"
+  },
+  "wd-q135178": {
+   "bob": true,
+   "nr": "PDO-GB-0284"
+  },
+  "wd-q135412379": {
+   "bob": true,
+   "nr": "PDO-GR-0731",
+   "name": "Xygalo Siteias"
+  },
+  "wd-q140642146": {
+   "bga": true,
+   "nr": "PGI-IT-02807",
+   "name": "Caciottone di Norcia"
+  },
+  "wd-q140642404": {
+   "bob": true,
+   "nr": "PDO-IT-0639"
+  },
+  "wd-q140645917": {
+   "milkAnimal": "koe"
+  },
+  "wd-q1471649": {
+   "bob": true,
+   "nr": "PDO-PT-0035"
+  },
+  "wd-q1591487": {
+   "bga": true,
+   "nr": "PGI-DK-00831"
+  },
+  "wd-q1790730": {
+   "bga": true,
+   "nr": "PGI-RO-02473"
+  },
+  "wd-q1972540": {
+   "bga": true,
+   "nr": "PGI-GB-0652"
+  },
+  "wd-q1995784": {
+   "bga": true,
+   "nr": "PGI-FR-03053"
+  },
+  "wd-q20009675": {
+   "bob": true,
+   "nr": "PDO-IT-0524"
+  },
+  "wd-q20009815": {
+   "bob": true,
+   "nr": "PDO-IT-0794"
+  },
+  "wd-q2048709": {
+   "bob": true,
+   "nr": "PDO-PT-0260",
+   "pdo": true
+  },
+  "wd-q21029475": {
+   "bob": true,
+   "nr": "PDO-IT-1252"
+  },
+  "wd-q2122957": {
+   "bga": true,
+   "nr": "PGI-ES-0806"
+  },
+  "wd-q21272237": {
+   "bob": true,
+   "nr": "PDO-IT-0580"
+  },
+  "wd-q22694615": {
+   "bga": true,
+   "nr": "PGI-PL-0551"
+  },
+  "wd-q24636822": {
+   "bob": true,
+   "nr": "PDO-DE-00897"
+  },
+  "wd-q2557248": {
+   "bob": true,
+   "nr": "PDO-DE-0986"
+  },
+  "wd-q2579432": {
+   "bga": true,
+   "nr": "PGI-DK-00830"
+  },
+  "wd-q25999115": {
+   "bga": true,
+   "nr": "PGI-SK-0549"
+  },
+  "wd-q283430": {
+   "bga": true,
+   "nr": "PGI-DE-0530"
+  },
+  "wd-q2838035": {
+   "bob": true,
+   "nr": "PDO-PL-0450"
+  },
+  "wd-q28771802": {
+   "bob": true,
+   "nr": "PDO-SI-0422"
+  },
+  "wd-q28771803": {
+   "bob": true,
+   "nr": "PDO-SI-0421"
+  },
+  "wd-q3038270": {
+   "bob": true,
+   "nr": "PDO-GB-0300"
+  },
+  "wd-q3325139": {
+   "bob": true,
+   "nr": "PDO-FR-03397"
+  },
+  "wd-q3353366": {
+   "bga": true,
+   "nr": "PGI-SE-1561"
+  },
+  "wd-q3414061": {
+   "bob": true,
+   "nr": "PDO-PT-0251"
+  },
+  "wd-q3555005": {
+   "bob": true,
+   "nr": "PDO-IT-0661"
+  },
+  "wd-q3655318": {
+   "bga": true,
+   "nr": "PGI-IT-0487"
+  },
+  "wd-q3841973": {
+   "region": "Lombardije"
+  },
+  "wd-q3878649": {
+   "bob": true,
+   "nr": "PDO-IT-0823"
+  },
+  "wd-q3886850": {
+   "bob": true,
+   "nr": "PDO-IT-02093"
+  },
+  "wd-q3898541": {
+   "bob": true,
+   "nr": "PDO-IT-1111"
+  },
+  "wd-q3898549": {
+   "bob": true,
+   "nr": "PDO-IT-0279"
+  },
+  "wd-q3924727": {
+   "bob": true,
+   "nr": "PDO-IT-02394"
+  },
+  "wd-q3924731": {
+   "bob": true,
+   "nr": "PDO-IT-0466"
+  },
+  "wd-q3974593": {
+   "bob": true,
+   "nr": "PDO-IT-1047"
+  },
+  "wd-q4845303": {
+   "bob": true,
+   "nr": "PDO-ES-0497"
+  },
+  "wd-q524966": {
+   "bob": true,
+   "nr": "PDO-FR-0254"
+  },
+  "wd-q532726": {
+   "bob": true,
+   "nr": "PDO-GR-0440"
+  },
+  "wd-q542046": {
+   "bob": true,
+   "nr": "PDO-FR-02424"
+  },
+  "wd-q5460249": {
+   "bob": true,
+   "nr": "PDO-ES-0605"
+  },
+  "wd-q5479342": {
+   "bob": true,
+   "nr": "PDO-GR-0432"
+  },
+  "wd-q5489566": {
+   "bob": true,
+   "nr": "PDO-GR-0436"
+  },
+  "wd-q5492100": {
+   "bob": true,
+   "nr": "PDO-AT-1425"
+  },
+  "wd-q5555631": {
+   "bob": true,
+   "nr": "PDO-GR-0447"
+  },
+  "wd-q55753739": {
+   "bob": true,
+   "nr": "PDO-GR-2323"
+  },
+  "wd-q5996951": {
+   "bob": true,
+   "nr": "PDO-TR-02889"
+  },
+  "wd-q6005710": {
+   "bob": true,
+   "nr": "PDO-IE-0070"
+  },
+  "wd-q60838883": {
+   "bob": true,
+   "nr": "PDO-RO-01182"
+  },
+  "wd-q6094554": {
+   "bob": true,
+   "nr": "PDO-ES-0767"
+  },
+  "wd-q61780994": {
+   "name": "Bloderkäse"
+  },
+  "wd-q63524591": {
+   "bga": true,
+   "nr": "PGI-IT-01393"
+  },
+  "wd-q659517": {
+   "bob": true,
+   "nr": "PDO-GR-0445"
+  },
+  "wd-q698632": {
+   "bga": true,
+   "nr": "PGI-SK-0427"
+  },
+  "wd-q72447": {
+   "bob": true,
+   "nr": "PDO-PL-0451"
+  },
+  "wd-q7306542": {
+   "bob": true,
+   "nr": "PDO-PL-0588"
+  },
+  "wd-q770481": {
+   "bga": true,
+   "nr": "PGI-DK-0329"
+  },
+  "wd-q7707149": {
+   "bga": true,
+   "nr": "PGI-GB-0285"
+  },
+  "wd-q774085": {
+   "bob": true,
+   "nr": "PDO-ES-0308"
+  },
+  "wd-q780050": {
+   "bob": true,
+   "nr": "PDO-AT-1416"
+  },
+  "wd-q8079998": {
+   "bob": true,
+   "nr": "PDO-MT-02973"
+  },
+  "wd-q8199534": {
+   "bob": true,
+   "nr": "PDO-GR-0438"
+  },
+  "wd-q8245118": {
+   "bob": true,
+   "nr": "PDO-GB-0280"
+  },
+  "wd-q848380": {
+   "bob": true,
+   "nr": "PDO-IT-0009"
+  },
+  "wd-q9017323": {
+   "bob": true,
+   "nr": "PDO-GR-0452"
+  },
+  "wd-q9059385": {
+   "bob": true,
+   "nr": "PDO-GR-0429"
+  },
+  "wd-q9065151": {
+   "bob": true,
+   "nr": "PDO-PT-0214"
+  },
+  "wd-q9065235": {
+   "bob": true,
+   "nr": "PDO-ES-0172",
+   "name": "Queso Palmero"
+  },
+  "wd-q9079780": {
+   "bob": true,
+   "nr": "PDO-IT-0255",
+   "pdo": true
+  },
+  "wd-q9087832": {
+   "bob": true,
+   "nr": "PDO-AT-1436",
+   "pdo": true
+  },
+  "wd-q927281": {
+   "bga": true,
+   "nr": "PGI-PL-0835"
+  },
+  "wd-q932214": {
+   "bga": true,
+   "nr": "PGI-FR-9180"
+  },
+  "wd-q94011": {
+   "bob": true,
+   "nr": "PDO-GB-0282"
+  },
+  "wd-q94021": {
+   "bob": true,
+   "nr": "PDO-GB-0287"
+  },
+  "wd-q94606": {
+   "bob": true,
+   "nr": "PDO-GR-0441"
+  },
+  "wd-q97649599": {
+   "bob": true,
+   "nr": "PDO-IT-02420"
+  },
+  "west-country-farmhouse-cheddar": {
+   "bob": true,
+   "nr": "PDO-GB-0279"
+  },
+  "wp-bovski-sir": {
+   "bob": true,
+   "nr": "PDO-SI-0423"
+  },
+  "wp-burgos": {
+   "bga": true,
+   "nr": "PGI-ES-02920"
+  },
+  "wp-canestrato-pugliese": {
+   "bob": true,
+   "nr": "PDO-IT-0004"
+  },
+  "wp-danablu": {
+   "bga": true,
+   "nr": "PGI-DK-0328"
+  },
+  "wp-emmental-de-savoie": {
+   "bga": true,
+   "nr": "PGI-FR-0179"
+  },
+  "wp-exmoor-blue": {
+   "bga": true,
+   "nr": "PGI-GB-0001"
+  },
+  "wp-galotyri": {
+   "bob": true,
+   "nr": "PDO-GR-0443",
+   "name": "Galotyri"
+  },
+  "wp-halloumi-hellim": {
+   "bob": true,
+   "nr": "PDO-CY-01243",
+   "name": "Halloumi"
+  },
+  "wp-hessischer-handkase-hessischer-handkas": {
+   "bga": true,
+   "nr": "PGI-DE-0618",
+   "name": "Hessischer Handkäse"
+  },
+  "wp-jihoceska-zlata-niva": {
+   "bga": true,
+   "nr": "PGI-CZ-0406"
+  },
+  "wp-kopanisti": {
+   "bob": true,
+   "nr": "PDO-GR-0450"
+  },
+  "wp-l-alt-urgell-y-la-cerdanya": {
+   "bob": true,
+   "nr": "PDO-ES-0094"
+  },
+  "wp-lietuviskas-varskes-suris": {
+   "bga": true,
+   "nr": "PGI-LT-0853"
+  },
+  "wp-matusc": {
+   "region": "Lombardije"
+  },
+  "wp-nata-de-cantabria-d-o-p": {
+   "bob": true,
+   "nr": "PDO-ES-0085",
+   "name": "Queso Nata de Cantabria"
+  },
+  "wp-odenwalder-fruhstuckskase": {
+   "bob": true,
+   "nr": "PDO-DE-0462"
+  },
+  "wp-oravsky-korbacik": {
+   "bga": true,
+   "nr": "PGI-SK-0774"
+  },
+  "wp-orkney-scottish-island-cheddar": {
+   "bga": true,
+   "nr": "PGI-GB-0908"
+  },
+  "wp-piacentinu-ennese": {
+   "bob": true,
+   "nr": "PDO-IT-0646"
+  },
+  "wp-queijo-mestico-de-tolosa": {
+   "bga": true,
+   "nr": "PGI-PT-0078"
+  },
+  "wp-queijo-rabacal": {
+   "bob": true,
+   "nr": "PDO-PT-0221"
+  },
+  "wp-queijo-terrincho": {
+   "bob": true,
+   "nr": "PDO-PT-0218"
+  },
+  "wp-quesucos-de-liebana": {
+   "bob": true,
+   "nr": "PDO-ES-0090"
+  },
+  "wp-skripavac": {
+   "bga": true,
+   "nr": "PGI-HR-02600"
+  },
+  "wp-tekovsky-salamovy-syr": {
+   "bga": true,
+   "nr": "PGI-SK-0693"
+  },
+  "wp-trefle": {},
+  "wp-tsalafouti": {
+   "bob": true,
+   "nr": "PDO-GR-02909",
+   "name": "Tsalafouti"
+  },
+  "wp-urda-izvara": {
+   "name": "Urdă"
+  },
+  "wp-xynomyzithra": {
+   "bob": true,
+   "nr": "PDO-GR-0448"
+  },
+  "wp-zazrivsky-korbacik": {
+   "bga": true,
+   "nr": "PGI-SK-0656"
+  },
+  "wp-zlatna-kap-tesanj": {
+   "name": "Zlatna kap"
+  },
+  "zamorano": {
+   "bob": true,
+   "nr": "PDO-ES-0089"
+  }
+ },
+ "nieuw": [
+  {
+   "id": "gi-bjelovarski-kvargl",
+   "name": "Bjelovarski kvargl",
+   "country": "Kroatië",
+   "region": "Bjelovar",
+   "milkAnimal": "koe",
+   "style": "vers",
+   "bga": true,
+   "nr": "PGI-HR-02382"
+  },
+  {
+   "id": "gi-branza-de-burduf-de-ibanesti",
+   "name": "Brânză de burduf de Ibănești",
+   "country": "Roemenië",
+   "milkAnimal": "schaap"
+  },
+  {
+   "id": "gi-branza-framantata-de-teaca",
+   "name": "Brânză frământată de Teaca",
+   "country": "Roemenië",
+   "bga": true,
+   "nr": "PGI-RO-03380"
+  },
+  {
+   "id": "gi-bulgarsko-byalo-salamureno-sirene",
+   "name": "Bulgarsko byalo salamureno sirene",
+   "country": "Bulgarije",
+   "bob": true,
+   "nr": "PDO-BG-02656"
+  },
+  {
+   "id": "gi-cascaval-de-saveni",
+   "name": "Caşcaval de Săveni",
+   "country": "Roemenië",
+   "region": "Săveni",
+   "milkAnimal": "koe",
+   "style": "halfhard",
+   "bga": true,
+   "nr": "PGI-RO-02361"
+  },
+  {
+   "id": "gi-edam-holland",
+   "name": "Edam Holland",
+   "country": "Nederland",
+   "region": "Noord-Holland",
+   "milkAnimal": "koe",
+   "style": "halfhard",
+   "bga": true,
+   "nr": "PGI-NL-0329"
+  },
+  {
+   "id": "gi-ennstaler-steirerkas",
+   "name": "Ennstaler Steirerkas",
+   "country": "Oostenrijk",
+   "region": "Stiermarken",
+   "milkAnimal": "koe",
+   "bob": true,
+   "nr": "PDO-AT-02588"
+  },
+  {
+   "id": "gi-erzincan-tulum-peyniri",
+   "name": "Erzincan Tulum Peyniri",
+   "country": "Turkije",
+   "region": "Erzincan",
+   "milkAnimal": "schaap",
+   "bob": true,
+   "nr": "PDO-TR-03056"
+  },
+  {
+   "id": "gi-erzurum-civil-peyniri",
+   "name": "Erzurum Civil Peyniri",
+   "country": "Turkije",
+   "region": "Erzurum",
+   "milkAnimal": "koe"
+  },
+  {
+   "id": "gi-fior-di-latte-molisano",
+   "name": "Fior di latte molisano",
+   "country": "Italië",
+   "region": "Molise",
+   "milkAnimal": "koe",
+   "style": "vers",
+   "bob": true,
+   "nr": "PDO-IT-03355"
+  },
+  {
+   "id": "gi-formaella-arachovas-parnassou",
+   "name": "Formaella Arachovas Parnassou",
+   "country": "Griekenland",
+   "region": "Parnassos",
+   "style": "hard",
+   "bob": true,
+   "nr": "PDO-GR-0430"
+  },
+  {
+   "id": "gi-franse-gruyere",
+   "name": "Franse Gruyère",
+   "country": "Frankrijk",
+   "milkAnimal": "koe",
+   "style": "hard",
+   "bga": true,
+   "nr": "PGI-FR-0612"
+  },
+  {
+   "id": "gi-gyor-moson-sopron-megyei-csemege-sajt",
+   "name": "Győr-Moson-Sopron megyei Csemege sajt",
+   "country": "Hongarije",
+   "region": "Győr-Moson-Sopron",
+   "milkAnimal": "koe",
+   "style": "halfhard",
+   "bga": true,
+   "nr": "PGI-HU-02303"
+  },
+  {
+   "id": "gi-halitzia-tillirias",
+   "name": "Halitzia Tillirias",
+   "country": "Cyprus",
+   "bga": true,
+   "nr": "PGI-CY-02872"
+  },
+  {
+   "id": "gi-holsteiner-tilsiter",
+   "name": "Holsteiner Tilsiter",
+   "country": "Duitsland",
+   "region": "Sleeswijk-Holstein",
+   "milkAnimal": "koe",
+   "style": "halfhard",
+   "bga": true,
+   "nr": "PGI-DE-0807"
+  },
+  {
+   "id": "gi-istarski-ovcji-sir",
+   "name": "Istarski ovčji sir",
+   "country": "Kroatië",
+   "region": "Istrië",
+   "milkAnimal": "schaap",
+   "style": "hard",
+   "bob": true,
+   "nr": "PDO-HR+SI-02859"
+  },
+  {
+   "id": "gi-kaffeost",
+   "name": "Kaffeost",
+   "country": "Zweden",
+   "region": "Tornedalen",
+   "milkAnimal": "koe",
+   "bob": true,
+   "nr": "PDO-SE-03014"
+  },
+  {
+   "id": "gi-kainuun-juustoleipa",
+   "name": "Kainuun juustoleipä",
+   "country": "Finland",
+   "region": "Kainuu",
+   "milkAnimal": "koe"
+  },
+  {
+   "id": "gi-kashkavali-pindou",
+   "name": "Kashkavali Pindou",
+   "country": "Griekenland",
+   "region": "Pindos",
+   "milkAnimal": "schaap",
+   "style": "halfhard",
+   "bga": true,
+   "nr": "PGI-GR-02821"
+  },
+  {
+   "id": "gi-klenovecky-syrec",
+   "name": "Klenovecký syrec",
+   "country": "Slowakije",
+   "region": "Klenovec",
+   "bga": true,
+   "nr": "PGI-SK-1008"
+  },
+  {
+   "id": "gi-krasotiri-ko",
+   "name": "Krasotiri Ko",
+   "country": "Griekenland",
+   "region": "Kos",
+   "bga": true,
+   "nr": "PGI-GR-02387"
+  },
+  {
+   "id": "gi-latgales-paksa-siers",
+   "name": "Latgales pakša siers",
+   "country": "Letland",
+   "region": "Latgale",
+   "milkAnimal": "koe",
+   "style": "vers"
+  },
+  {
+   "id": "gi-latvijas-siers",
+   "name": "Latvijas siers",
+   "country": "Letland",
+   "milkAnimal": "koe",
+   "style": "halfhard"
+  },
+  {
+   "id": "gi-liptovska-bryndza",
+   "name": "Liptovská bryndza",
+   "country": "Slowakije",
+   "region": "Liptov",
+   "milkAnimal": "schaap",
+   "style": "vers",
+   "bob": true,
+   "nr": "PDO-SK-03316"
+  },
+  {
+   "id": "gi-livanjski-sir",
+   "name": "Livanjski sir",
+   "country": "Bosnië en Herzegovina",
+   "region": "Livno",
+   "style": "hard",
+   "bga": true,
+   "nr": "PGI-BA-2881"
+  },
+  {
+   "id": "gi-olomoucke-tvaruzky",
+   "name": "Olomoucké tvarůžky",
+   "country": "Tsjechië",
+   "region": "Olomouc",
+   "milkAnimal": "koe",
+   "bga": true,
+   "nr": "PGI-CZ-0399"
+  },
+  {
+   "id": "gi-pohjalainen-leipajuusto",
+   "name": "Pohjalainen leipäjuusto",
+   "country": "Finland",
+   "region": "Österbotten",
+   "milkAnimal": "koe"
+  },
+  {
+   "id": "gi-queijo-de-cabra-transmontano",
+   "name": "Queijo de Cabra Transmontano",
+   "country": "Portugal",
+   "region": "Trás-os-Montes",
+   "milkAnimal": "geit",
+   "style": "hard",
+   "bob": true,
+   "nr": "PDO-PT-0226"
+  },
+  {
+   "id": "gi-sormlands-adel",
+   "name": "Sörmlands Ädel",
+   "country": "Zweden",
+   "region": "Södermanland",
+   "milkAnimal": "koe",
+   "style": "blauw",
+   "bga": true,
+   "nr": "PGI-SE-02629"
+  },
+  {
+   "id": "gi-swaledale-ewes-cheese",
+   "name": "Swaledale Ewes' Cheese",
+   "country": "Verenigd Koninkrijk",
+   "region": "Yorkshire",
+   "milkAnimal": "schaap",
+   "bob": true,
+   "nr": "PDO-GB-0283"
+  },
+  {
+   "id": "gi-tome-fraiche-de-laubrac",
+   "name": "Tome fraîche de l’Aubrac",
+   "country": "Frankrijk",
+   "region": "Aubrac",
+   "milkAnimal": "koe",
+   "style": "vers",
+   "bga": true,
+   "nr": "PGI-FR-02839"
+  },
+  {
+   "id": "gi-traditional-welsh-caerphilly",
+   "name": "Traditional Welsh Caerphilly",
+   "country": "Verenigd Koninkrijk",
+   "region": "Wales",
+   "milkAnimal": "koe",
+   "style": "halfhard",
+   "bga": true,
+   "nr": "PGI-GB-02090"
+  },
+  {
+   "id": "gi-travnicki-sir",
+   "name": "Travnički sir",
+   "country": "Bosnië en Herzegovina",
+   "region": "Travnik"
+  },
+  {
+   "id": "gi-white-stilton",
+   "name": "White Stilton",
+   "country": "Verenigd Koninkrijk",
+   "region": "Engeland",
+   "milkAnimal": "koe",
+   "bob": true,
+   "nr": "PDO-GB-0277"
+  },
+  {
+   "id": "gi-wrangebacksost",
+   "name": "Wrångebäcksost",
+   "country": "Zweden",
+   "region": "Värmland",
+   "milkAnimal": "koe",
+   "style": "hard",
+   "bob": true,
+   "nr": "PDO-SE-02413"
+  },
+  {
+   "id": "gi-zazrivske-vojky",
+   "name": "Zázrivské vojky",
+   "country": "Slowakije",
+   "region": "Zázrivá",
+   "milkAnimal": "koe",
+   "bga": true,
+   "nr": "PGI-SK-1026"
+  }
+ ],
+ "samen": {
+  "wd-q1246822": "cabrales",
+  "wd-q140642144": "wd-q63524591",
+  "wd-q140642371": "puzzone-di-moena",
+  "wd-q140642420": "wd-q9079780",
+  "wd-q530307": "queso-de-la-serena",
+  "wd-q761524": "brocciu",
+  "wp-bleu-du-quercy": "wd-q2906497",
+  "wp-casu-axedu-o-frue": "wd-q140655384",
+  "wp-cebreiro-voor-d-o-p-voorgedragen": "wd-q1217008",
+  "wp-flor-de-guia-of-guia-d-o-p": "wd-q5460249",
+  "wp-fourme-de-cantal": "cantal",
+  "wp-guia-of-flor-de-guia-d-o-p": "wd-q5460249",
+  "wp-l-alt-urgell-y-la-cerdanya-d-o-p": "wp-l-alt-urgell-y-la-cerdanya",
+  "wp-la-garrotxa": "garrotxa",
+  "wp-lecevacki-sir": "wd-q134885329",
+  "wp-liliputas": "wd-q11689160",
+  "wp-maccagno-o-toma-maccagno": "wd-q3841973",
+  "wp-mahon-menorca-d-o-p": "mahon-menorca",
+  "wp-majorero-d-o-p": "majorero",
+  "wp-matusc-o-magro-di-latteria": "wp-matusc",
+  "wp-murcia-al-vino-d-o-p": "queso-de-murcia-al-vino",
+  "wp-nanoski": "wd-q28771803",
+  "wp-palmero-d-o-p": "wd-q9065235",
+  "wp-queijo-serpa": "wd-q2048709",
+  "wp-quesucos-de-liebana-d-o-p": "wp-quesucos-de-liebana",
+  "wp-roncal-d-o-p": "roncal",
+  "wp-san-simon-da-costa-voor-d-o-p-voorgedragen": "san-simon-da-costa",
+  "wp-scuete-fumade-o-ricotta-affumicata": "wp-scuete-fumade",
+  "wp-semitenero-loiano": "wp-semitenero-di-loiano",
+  "wp-serrat": "wd-q11922605",
+  "wp-stelvio-stilfser": "wd-q9079780",
+  "wp-tetilla-d-o-p": "tetilla",
+  "wp-tiroler-almkase-tiroler-alpkase": "wd-q9087832",
+  "wp-toma-di-capra-o-crava": "wp-toma-di-capra",
+  "wp-toma-of-gressoney": "wd-q140645917",
+  "wp-tomino-di-talucco": "wp-tomino-del-talucco",
+  "wp-zamorano-d-o-p": "zamorano"
+ },
+ "weg": [
+  "wp-other-pdo-cheeses"
+ ]
+}

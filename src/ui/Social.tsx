@@ -1,5 +1,5 @@
 import { Check, Flag, MessageSquareText, ThumbsUp, UserPlus, Users, Wine } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Cheese } from '../db/types';
 import { formatAge } from '../lib/age';
@@ -8,6 +8,7 @@ import { cachedReviews, fetchReviews, onReviewsChanged, setFollow, social, socia
 import type { CheeseReviews, Person, Review } from '../lib/social/api';
 import { useCheer, toggleCheer } from '../lib/social/ratings';
 import { cheeseKeyOf } from '../lib/social/review';
+import { tasteSummary } from '../lib/social/taste';
 import { useRequireMember } from './member';
 import { Button } from './controls';
 import { Card, Pill, Section } from './layout';
@@ -160,6 +161,7 @@ export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
       ) : (
         <>
           <Summary data={data} />
+          <TasteNotes reviews={data.reviews} />
           <div className="mt-4 space-y-3">
             {(all ? data.reviews : data.reviews.slice(0, SHOWN)).map((r) => (
               <ReviewCard key={r.id} r={r} own={r.userId === me} canReport={account.status === 'lid'} />
@@ -207,6 +209,46 @@ function Summary({ data }: { data: CheeseReviews }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Wat proevers samen proeven: de smaaknoten, gerechten en drankjes die het vaakst terugkomen (zoals bij Vivino).
+ * Pas vanaf twee recensies; bij één staat hetzelfde al in die recensie.
+ */
+function TasteNotes({ reviews }: { reviews: Review[] }) {
+  const s = useMemo(() => tasteSummary(reviews), [reviews]);
+  if (reviews.length < 2) return null;
+  if (!s.tags.length && !s.pairing.length && !s.drink.length) return null;
+  return (
+    <div role="group" className="mt-4 space-y-2.5" aria-label="Wat proevers proeven">
+      {s.tags.length > 0 && (
+        <div>
+          <h3 className="text-[14px] font-semibold text-crust">Proevers proeven</h3>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {s.tags.map((t) => (
+              <Pill key={t.label}>
+                {t.label}
+                <span className="ml-1.5 tabular-nums text-muted">{t.count}</span>
+              </Pill>
+            ))}
+          </div>
+        </div>
+      )}
+      {s.pairing.length > 0 && (
+        <p className="text-[15px] text-crust">
+          <span className="text-muted">Lekker bij </span>
+          {s.pairing.map((p) => p.label).join(', ')}
+        </p>
+      )}
+      {s.drink.length > 0 && (
+        <p className="flex min-w-0 items-center gap-1.5 text-[15px] text-crust">
+          <Wine size={15} className="shrink-0 text-wax" aria-hidden />
+          <span className="text-muted">Gedronken met</span>
+          <span className="truncate">{s.drink.map((d) => d.label).join(', ')}</span>
+        </p>
+      )}
     </div>
   );
 }

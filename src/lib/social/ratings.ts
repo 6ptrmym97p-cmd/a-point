@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { supabase } from '../community';
+import { canonicalId } from '../catalogOverlay';
 import { SupabaseError } from '../supabase';
 import type { Review } from './api';
 import { onReviewsChanged, social } from './index';
@@ -20,8 +21,21 @@ export type Ratings = ReadonlyMap<string, Rating>;
 const RATINGS_KEY = 'a-point.sterren';
 const FRESH = 10 * 60 * 1000;
 
+/** Recensies onder een kaas die later met een andere is samengevoegd, tellen mee bij die andere. */
 function parse(raw: Record<string, [number, number, number]>): Ratings {
-  return new Map(Object.entries(raw).map(([k, [count, average, recent]]) => [k, { count: Number(count), average: Number(average), recent: Number(recent) }]));
+  const out = new Map<string, Rating>();
+  for (const [k, [c, a, r]] of Object.entries(raw)) {
+    const key = canonicalId(k);
+    const [count, average, recent] = [Number(c), Number(a), Number(r)];
+    const had = out.get(key);
+    out.set(
+      key,
+      had
+        ? { count: had.count + count, average: (had.average * had.count + average * count) / (had.count + count), recent: had.recent + recent }
+        : { count, average, recent },
+    );
+  }
+  return out;
 }
 
 let ratings: { data: Ratings; at: number } | undefined = (() => {

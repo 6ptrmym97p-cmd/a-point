@@ -1,10 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
 import type { Cheese, MilkAnimal, Style } from '../db/types';
 import { fromCatalog, loadCatalog } from '../lib/catalog';
+import { canonicalId } from '../lib/catalogOverlay';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
 import { compareNl, formatRating, normalize } from '../lib/format';
@@ -13,7 +14,7 @@ import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/ma
 import { Thumb } from '../ui/CheeseThumb';
 import { CatalogTile } from '../ui/CatalogTile';
 import { TILE_GRID } from '../ui/CheeseTile';
-import { Button, ChipSelect, Input } from '../ui/controls';
+import { Button, Chip, ChipSelect, Input } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
 import { CheeseInfo } from '../ui/CheeseInfo';
@@ -80,14 +81,20 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
   const [style, setStyle] = useState<Style>();
   const [milk, setMilk] = useState<MilkAnimal>();
   const [country, setCountry] = useState<string>();
+  const [guarded, setGuarded] = useState(false);
   const [sort, setSort] = useState<'aanbevolen' | 'sterren' | 'az'>('aanbevolen');
   const [limit, setLimit] = useState(PAGE);
   const scores = useMemo(() => new Map(ratings ? rankByRating(ratings, 1).map((x) => [x.key, x.score]) : []), [ratings]);
 
-  const countries = useMemo(() => {
+  // De landen met de meeste kazen als knoppen; alle landen (zoals op cheese.com) in de keuzelijst ervoor.
+  const { countries, allCountries } = useMemo(() => {
     const counts = new Map<string, number>();
     data?.catalog.forEach((e) => e.country && counts.set(e.country, (counts.get(e.country) ?? 0) + 1));
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c]) => ({ value: c, label: c }));
+    const byCount = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    return {
+      countries: byCount.slice(0, 12).map(([c]) => ({ value: c, label: c })),
+      allCountries: byCount.sort((a, b) => compareNl(a[0], b[0])),
+    };
   }, [data]);
 
   const list = useMemo(() => {
@@ -99,7 +106,8 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
           (!q || normalize(`${e.name} ${e.region ?? ''} ${e.country ?? ''} ${makerOfEntry(e)?.name ?? ''}`).includes(q)) &&
           (!style || e.style === style) &&
           (!milk || e.milkAnimal === milk) &&
-          (!country || e.country === country),
+          (!country || e.country === country) &&
+          (!guarded || e.pdo || e.pgi),
       )
       // Aanbevolen: bekende kazen (eigen, handmatig en van bekende makers) eerst, dan Wikidata, dan de lijsten; binnen elke
       // groep die met een foto eerst. Best beoordeeld: zoals proevers ze waarderen (zie rankByRating), de rest daarna.
@@ -111,7 +119,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
           Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) ||
           compareNl(a.name, b.name),
       );
-  }, [data, query, style, milk, country, sort, scores]);
+  }, [data, query, style, milk, country, guarded, sort, scores]);
 
   if (!data) return null;
   return (
@@ -136,24 +144,57 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
       <div className="mt-3 space-y-2">
         <ChipSelect scroll options={STYLES} value={style} onChange={(v) => (setStyle(v), setLimit(PAGE))} />
         <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
-        <ChipSelect scroll options={countries} value={country} onChange={(v) => (setCountry(v), setLimit(PAGE))} />
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+          {/* Een gewone keuzelijst is zo breed als de langste landnaam; deze knop is zo breed als wat er gekozen is. */}
+          <label
+            className={`relative inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border pr-3 pl-4 text-[15px] font-medium transition ${
+              country ? 'border-crust bg-crust text-white' : 'border-transparent bg-paper text-crust hover:border-line'
+            }`}
+          >
+            {country ?? `Alle ${allCountries.length} landen`}
+            <ChevronDown size={16} className={country ? 'text-white' : 'text-muted'} aria-hidden />
+            <select
+              aria-label="Land"
+              value={country ?? ''}
+              onChange={(ev) => (setCountry(ev.target.value || undefined), setLimit(PAGE))}
+              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+            >
+              <option value="">Alle landen</option>
+              {allCountries.map(([c, n]) => (
+                <option key={c} value={c}>
+                  {c} ({n.toLocaleString('nl-NL')})
+                </option>
+              ))}
+            </select>
+          </label>
+          {countries.map((c) => (
+            <Chip key={c.value} selected={country === c.value} onClick={() => (setCountry(country === c.value ? undefined : c.value), setLimit(PAGE))}>
+              {c.label}
+            </Chip>
+          ))}
+        </div>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-2">
         <p className="text-sm text-muted">
           {list.length.toLocaleString('nl-NL')} {list.length === 1 ? 'kaas' : 'kazen'}
         </p>
-        <label className="flex items-center gap-2 text-sm text-muted">
-          Sorteer
-          <select
-            value={sort}
-            onChange={(e) => (setSort(e.target.value as typeof sort), setLimit(PAGE))}
-            className="h-9 rounded-lg border border-line bg-white px-2 text-[15px] font-medium text-crust"
-          >
-            <option value="aanbevolen">Aanbevolen</option>
-            {scores.size > 0 && <option value="sterren">Best beoordeeld</option>}
-            <option value="az">A–Z</option>
-          </select>
-        </label>
+        <div className="flex items-center gap-2">
+          <Chip selected={guarded} onClick={() => (setGuarded((g) => !g), setLimit(PAGE))}>
+            <span title="Beschermde naam in de EU: AOP (BOB) of IGP (BGA)">Beschermd</span>
+          </Chip>
+          <label className="flex items-center gap-2 text-sm text-muted">
+            <span className="max-sm:sr-only">Sorteer</span>
+            <select
+              value={sort}
+              onChange={(e) => (setSort(e.target.value as typeof sort), setLimit(PAGE))}
+              className="h-10 rounded-lg border border-line bg-white px-2 text-[15px] font-medium text-crust"
+            >
+              <option value="aanbevolen">Aanbevolen</option>
+              {scores.size > 0 && <option value="sterren">Best beoordeeld</option>}
+              <option value="az">A–Z</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div className={`mt-3 ${TILE_GRID}`}>
         {list.slice(0, limit).map((e) => (
@@ -207,7 +248,7 @@ export function CatalogDetail() {
   const requireMember = useRequireMember();
   const ratings = useCheeseRatings();
   if (!data) return null;
-  const e = data.catalog.find((x) => x.id === id);
+  const e = id ? data.catalog.find((x) => x.id === canonicalId(id)) : undefined;
   if (!e)
     return (
       <Page back title="Kaas">
@@ -280,8 +321,14 @@ export function CatalogDetail() {
             {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
             {e.raw && <Pill>Rauwe melk</Pill>}
             {e.pdo && <Pill tone="wax">AOP</Pill>}
+            {e.pgi && <Pill tone="wax">IGP</Pill>}
             {e.isGouda && <Pill>Goudse kaas</Pill>}
           </div>
+          {e.gi && (
+            <p className="mt-2 text-[14px] text-muted">
+              {e.pdo ? 'Beschermde oorsprongsbenaming (BOB)' : 'Beschermde geografische aanduiding (BGA)'} in de EU, dossier <span className="whitespace-nowrap">{e.gi}</span>
+            </p>
+          )}
           {maker && (
             <button
               type="button"
