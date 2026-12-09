@@ -70,6 +70,10 @@ export interface Tasting extends Base {
   notes?: string;
   company?: string;
   pairing: string[];
+  /** Wat je erbij dronk, in eigen woorden (bv. 'Chablis 2022'). */
+  drink?: string;
+  /** Gedeeld als recensie met iedereen (src/lib/social). Met wie en waar gekocht blijven altijd privé. */
+  shared?: boolean;
 }
 
 export interface Shop extends Base {

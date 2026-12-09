@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
 import type { Cheese, MilkAnimal, Style } from '../db/types';
@@ -24,6 +24,8 @@ import { EmptyState, Page, Pill, Section } from '../ui/layout';
 import { MakerList } from './Makers';
 
 const PAGE = 63;
+// Recensies laden pas mee als je een kaas opent; de kaasplank zelf heeft ze niet nodig.
+const CommunityReviews = lazy(() => import('../ui/Social').then((m) => ({ default: m.CommunityReviews })));
 
 function useDiscoverData() {
   return useLiveQuery(async () => {
@@ -274,7 +276,10 @@ export function CatalogDetail() {
           </div>
         </Section>
       )}
-      <div className="lg:max-w-3xl">
+      <div className="lg:max-w-3xl [&>section:first-child]:mt-7">
+        <Suspense fallback={null}>
+          <CommunityReviews cheeseKey={e.id} />
+        </Suspense>
         <CheeseInfo catalogId={e.id} name={e.name} />
       </div>
       <SimilarCheeses base={e} catalog={data.catalog} />

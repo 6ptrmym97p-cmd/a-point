@@ -14,6 +14,16 @@ export interface Release {
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.10.0',
+    date: '2026-12-09',
+    items: [
+      'Recensies: op elke kaaspagina zie je wat anderen ervan vinden, met hun sterren, notities en wat ze erbij dronken.',
+      'Log in met Google, kies een weergavenaam en deel je proefmomenten, per proefmoment. Met wie je at en waar je kocht blijven privé.',
+      'Tik op een proever om te zien wat die nog meer proefde.',
+      'Bij een proefmoment kun je nu invullen wat je erbij dronk.',
+    ],
+  },
+  {
     version: '0.9.0',
     date: '2026-12-09',
     items: [

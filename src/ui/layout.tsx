@@ -41,7 +41,11 @@ export function Page({
             ) : (
               <span className="w-2 lg:hidden" />
             )}
-            <h1 className="min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em]">{title}</h1>
+            {title ? (
+              <h1 className="min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em]">{title}</h1>
+            ) : (
+              <span className="flex-1" />
+            )}
             <div className="flex items-center">{actions}</div>
           </div>
         </header>

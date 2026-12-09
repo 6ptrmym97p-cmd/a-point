@@ -44,3 +44,8 @@ export function normalize(s: string): string {
 const collator = new Intl.Collator('nl');
 /** Alfabetisch op z'n Nederlands; veel sneller dan localeCompare(…, 'nl') bij het sorteren van de hele catalogus. */
 export const compareNl = (a: string, b: string): number => collator.compare(a, b);
+
+/** '1 recensie', '12 recensies'. */
+export function reviewCount(n: number): string {
+  return `${n.toLocaleString('nl-NL')} ${n === 1 ? 'recensie' : 'recensies'}`;
+}

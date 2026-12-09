@@ -3,16 +3,18 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { communityEnabled } from '../lib/community';
 import { monitoringEnabled } from '../lib/monitoring';
+import { socialEnabled } from '../lib/social';
 import { CHANGELOG, COMMIT, VERSION } from '../lib/version';
 import { Card, Page, Section } from '../ui/layout';
 
 const CONTACT = import.meta.env.VITE_CONTACT_URL;
 
-/** Over à point, met de subpagina's Bronnen & licenties en Privacy (#/over/bronnen, #/over/privacy). */
+/** Over à point, met de subpagina's Bronnen & licenties, Privacy en Spelregels (#/over/bronnen, …). */
 export default function About() {
   const { part } = useParams();
   if (part === 'bronnen') return <Sources />;
   if (part === 'privacy') return <Privacy />;
+  if (part === 'spelregels') return <Rules />;
   return <Overview />;
 }
 
@@ -69,6 +71,7 @@ function Overview() {
         <Card className="px-3">
           <Row to="/over/bronnen" title="Bronnen en licenties" text="Waar de catalogus, foto's en het lettertype vandaan komen" />
           <Row to="/over/privacy" title="Privacy" text="Wat er op je toestel blijft en wat de app verstuurt" />
+          {socialEnabled && <Row to="/over/spelregels" title="Spelregels" text="Wat wel en niet in een recensie hoort" />}
         </Card>
       </Section>
 
@@ -117,6 +120,7 @@ function Sources() {
             <li>Plaats en provincie van sommige makers: open data van het Kadaster, via de PDOK Locatieserver.</li>
             <li>Nederlandse makers die met de hand zijn toegevoegd, met de bron bij elke maker.</li>
             <li>Aanvullingen van gebruikers in de gedeelde catalogus: vrij te gebruiken (CC0), net als Wikidata.</li>
+            {socialEnabled && <li>Recensies: van de proevers die ze schreven. Zij geven à point toestemming om ze te tonen zolang ze gedeeld zijn.</li>}
           </ul>
         </Prose>
       </Section>
@@ -159,7 +163,9 @@ function Privacy() {
       <Section>
         <Prose>
           <p className="text-[17px] text-crust">
-            à point heeft geen account, geen cookies, geen advertenties en volgt je niet. Je kaasplank staat op je eigen toestel.
+            {socialEnabled
+              ? 'à point heeft geen cookies en geen advertenties en volgt je niet. Je kaasplank staat op je eigen toestel. Een account is alleen nodig als je recensies wilt delen.'
+              : 'à point heeft geen account, geen cookies, geen advertenties en volgt je niet. Je kaasplank staat op je eigen toestel.'}
           </p>
         </Prose>
       </Section>
@@ -208,6 +214,36 @@ function Privacy() {
         </Prose>
       </Section>
 
+      {socialEnabled && (
+        <Section title="Account en recensies">
+          <Prose>
+            <p>Lezen kan iedereen, zonder account. Alleen wie recensies wil delen, logt in met Google en kiest een weergavenaam.</p>
+            <ul>
+              <li>
+                <strong>Inloggen.</strong> Google geeft je naam, e-mailadres en een link naar je profielfoto door aan de databasedienst Supabase, waar à point
+                draait. Die gegevens zijn via de app voor niemand te zien, ook niet voor andere gebruikers; alleen de beheerder van à point kan ze in het
+                beheerscherm van Supabase inzien. Je inlog blijft in de opslag van je browser bewaard tot je uitlogt. Zie ook het privacybeleid van{' '}
+                <Ext href="https://policies.google.com/privacy?hl=nl">Google</Ext> en <Ext href="https://supabase.com/privacy">Supabase</Ext>.
+              </li>
+              <li>
+                <strong>Openbaar.</strong> Je weergavenaam, sinds wanneer je meedoet, en van elke recensie die je deelt: de kaas, je sterren, de datum, smaaknoten,
+                textuur, smaakprofiel, notities, wat je erbij dronk en at, en de leeftijd van de kaas. Iedereen kan dat lezen, ook zonder account.
+              </li>
+              <li>
+                <strong>Nooit gedeeld.</strong> Met wie je at, bij welke kaasboer je kocht, wat je betaalde, je foto's en de rest van je kaasplank.
+              </li>
+              <li>
+                <strong>Jij bepaalt.</strong> Delen staat de eerste keer uit en gaat per proefmoment. Zet je het uit of verwijder je het proefmoment, dan verdwijnt de
+                recensie ook online. Onder Instellingen → Account verwijder je je account: dan gaan je profiel, je recensies en je inlog weg.
+              </li>
+              <li>
+                <strong>Melden.</strong> Meld je een recensie, dan bewaren we wie meldde en waarom, alleen voor de beheerder. De schrijver ziet niet wie meldde.
+              </li>
+            </ul>
+          </Prose>
+        </Section>
+      )}
+
       {CONTACT && (
         <Section title="Vragen">
           <Prose>
@@ -218,6 +254,51 @@ function Privacy() {
         </Section>
       )}
 
+      <p className="mt-10 text-center text-sm text-muted">Laatst bijgewerkt: 9 december 2026</p>
+    </Page>
+  );
+}
+
+/** Huisregels voor recensies. Kort en in gewone taal. */
+function Rules() {
+  return (
+    <Page back title="Spelregels">
+      <Section>
+        <Prose>
+          <p className="text-[17px] text-crust">Recensies op à point zijn van kaasliefhebbers voor kaasliefhebbers. Een paar afspraken houden het leuk en eerlijk.</p>
+        </Prose>
+      </Section>
+      <Section title="Wat erin hoort">
+        <Prose>
+          <ul>
+            <li>Je eigen ervaring met de kaas: hoe hij smaakte, hoe oud hij was, wat je erbij dronk en at.</li>
+            <li>Eerlijk en vriendelijk, ook als je een kaas niet lekker vond.</li>
+          </ul>
+        </Prose>
+      </Section>
+      <Section title="Wat er niet in hoort">
+        <Prose>
+          <ul>
+            <li>Reclame, links, webwinkels of iets te koop aanbieden.</li>
+            <li>Beledigingen, discriminatie, haat of bedreigingen.</li>
+            <li>Namen of andere gegevens van anderen.</li>
+            <li>Nep-recensies, of je eigen kaas aanprijzen als maker of verkoper zonder dat te zeggen.</li>
+            <li>Een weergavenaam die zich voordoet als iemand anders, een bedrijf of de app.</li>
+          </ul>
+        </Prose>
+      </Section>
+      <Section title="Wat er gebeurt">
+        <Prose>
+          <p>
+            Zie je een recensie die niet past? Tik op <strong>Melden</strong>. Een beheerder kijkt ernaar en kan een recensie verbergen. Wie zich herhaaldelijk
+            niet aan de afspraken houdt, kan niet meer delen.
+          </p>
+          <p>
+            Je recensie blijft van jou. Door te delen geef je à point toestemming hem te tonen zolang hij gedeeld is. Je kunt hem altijd intrekken of je account
+            verwijderen.
+          </p>
+        </Prose>
+      </Section>
       <p className="mt-10 text-center text-sm text-muted">Laatst bijgewerkt: 9 december 2026</p>
     </Page>
   );

@@ -15,7 +15,7 @@ function StarShape({ fill, size }: { fill: number; size: number }) {
 
 export function Stars({ value, size = 18, showNumber }: { value: number; size?: number; showNumber?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5" aria-label={`${formatRating(value)} van 5 sterren`}>
+    <span role="img" className="inline-flex items-center gap-1.5" aria-label={`${formatRating(value)} van 5 sterren`}>
       <span className="inline-flex">
         {[0, 1, 2, 3, 4].map((i) => (
           <StarShape key={i} size={size} fill={Math.min(Math.max(value - i, 0), 1)} />

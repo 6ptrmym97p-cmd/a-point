@@ -2,7 +2,7 @@
 
 Een persoonlijke kaasplank voor speciaalkazen: Vivino, maar dan voor kaas. Je legt bij de kaasboer in een paar tikken een kaas vast (naam met autocomplete, kaasboer, opgegeven leeftijd en een foto). Later voeg je proefmomenten met sterren toe, en de app laat zien hoe oud de kaas was toen je hem at.
 
-Mobile-first PWA: je zet hem op je beginscherm en hij werkt zonder internet. Je eigen data (kazen, scores, notities, foto's) staat alleen lokaal in IndexedDB, zonder account. Alleen de catalogus kan gedeeld worden: gebruikers vullen kazen en makers aan, en na nakijken ziet iedereen ze (zie *Gedeelde catalogus*). Zonder die instelling werkt de app helemaal zonder backend.
+Mobile-first PWA: je zet hem op je beginscherm en hij werkt zonder internet. Je eigen data (kazen, scores, notities, foto's) staat alleen lokaal in IndexedDB, zonder account. Gedeeld wordt alleen wat je zelf deelt: aanvullingen op de catalogus (zie *Gedeelde catalogus*) en, als je inlogt met Google, proefmomenten als recensie op de kaaspagina (zie *Recensies*). Zonder Supabase werkt de app helemaal zonder backend.
 
 ## Lokaal draaien
 
@@ -99,7 +99,7 @@ Een foutrapport bevat de foutmelding, het scherm zonder zoekgegevens (de inhoud 
 - **Huis**: een kaas op je plank is een kaas van één huis (maker of affineur), zoals een wijn van één domaine. Dezelfde kaas van een ander huis wordt een aparte kaas; op de kaaspagina zie je alle versies naast elkaar per huis en kaasboer, en in Jouw smaak je score per huis. Logica en tests in `src/lib/house.ts`.
 - **Makers** (zoals de wijnhuizen bij Vivino): een makerpagina met plaats, website, bron, kaartlink, al zijn kazen en jouw gemiddelde voor dit huis. Een kaas uit de catalogus kan van één maker zijn (*Texelse schapenkaas* van Wezenspyk) en hoort dan bij een soort (*Texelse schapenkaas*), die laat zien wie hem maakt. Bij toevoegen stelt het huis-veld bekende makers voor en legt een vaste koppeling. Logica in `src/lib/makers.ts`.
 - **Kaaspagina**: kenmerken, gemiddelde score, smaakprofiel, smaaknoten, proefmomenten, aankopen en foto's (kaas, etiket, korst). Onder *Over deze kaas* staan de inleiding van het Wikipedia-artikel, kenmerken uit Wikidata (soort, melk, herkomst, keurmerk, vorm, sinds wanneer) en links naar TasteAtlas, het EU-register en INAO, als die er zijn.
-- **Proefmoment**: halve sterren, smaakprofiel-schuiven, smaaknoten in groepen, textuur, waarbij, met wie.
+- **Proefmoment**: halve sterren, smaakprofiel-schuiven, smaaknoten in groepen, textuur, waarbij, wat je erbij dronk, met wie, en of je het deelt.
 - **Leeftijd bij het eten**: exact (productiedatum) of afgeleid (opgegeven leeftijd + dagen sinds aankoop). Bij Goudse kaas en boerenkaas zie je ook de rijpingsklasse.
 - **Kaasboeren**: bovenaan je eigen kaasboeren (waar je koopt, met favorieten), daaronder alle bekende kaasboeren en makers met een paar van hun kazen. Zoeken werkt op kaasboer, plaats én kaas: *Texelse* toont de Texelse kazen en wie ze maakt. Op een makerpagina met veel kazen zoek je binnen zijn kazen.
 - **Verlanglijst**, **Jouw smaak** (statistieken, favoriete kaasboeren en top 10).
@@ -108,6 +108,8 @@ Een foutrapport bevat de foutmelding, het scherm zonder zoekgegevens (de inhoud 
 - **Over à point** (*Instellingen › Over*): versie, alle wijzigingen, contact, *Bronnen en licenties* en *Privacy*. De privacytekst past zich aan: de alinea's over de gedeelde catalogus en foutmonitoring staan er alleen als die aanstaan.
 - **Wat is nieuw**: na een update ziet wie de app al gebruikte één keer wat er veranderd is; nieuwe gebruikers krijgen niets te zien.
 - **Foutscherm**: loopt een scherm vast, dan zie je geen wit scherm maar een uitleg met *Opnieuw laden*, *Back-up maken* en *Naar de kaasplank*. Ontbreekt na een update een oud schermbestand, dan herlaadt de app zichzelf één keer.
+
+- **Recensies** (zoals bij Vivino): op elke kaaspagina het gemiddelde, de verdeling over de sterren en de recensies van anderen, met hun naam, hoeveel ze al deelden, sterren, smaaknoten, notities, leeftijd van de kaas en wat ze erbij dronken. Tik op een naam voor alles wat die proever deelde. Delen doe je per proefmoment (*Deel met iedereen*); de eerste keer staat het uit, daarna onthoudt de app je keuze. Met wie je at, waar je kocht en wat je betaalde gaan nooit mee. Inloggen gaat met Google; je kiest zelf een weergavenaam. Recensies blijven offline leesbaar zoals je ze laatst zag, en wat je deelt zonder verbinding gaat later vanzelf online. Iedereen met een account kan een recensie melden; een beheerder verbergt hem zo nodig (*Nakijken*). Code in `src/lib/social/` en `src/lib/supabase.ts`, schema in `supabase/migrations/20261209000000_recensies.sql`.
 
 - **Gedeelde catalogus**: mis je een kaas of maker, of klopt er iets niet? Via *Vul aan* op een kaas- of makerpagina, *Kaas niet gevonden?* onder de lijst, of de kaart *Zet deze kaas in de catalogus* bij een eigen kaas stuur je een voorstel in, zonder account of e-mail. Een beheerder kijkt het na (*Instellingen → Nakijken*); daarna staat het bij iedereen in de catalogus, ook offline. Je scores en notities gaan nooit mee. Code in `src/lib/community/`, schema in `supabase/migrations/`.
 
@@ -131,6 +133,21 @@ Nakijken doe je in de app via *Instellingen → Gedeelde catalogus → Nakijken*
 
 Aanvullingen zijn vrij te gebruiken (CC0), net als Wikidata. Wie iets voorstelt is anoniem: de database bewaart alleen een willekeurig account-id, en dat is via de API voor niemand te lezen. Oude anonieme accounts kun je opruimen met `delete from auth.users where is_anonymous and created_at < now() - interval '90 days';`; goedgekeurde aanvullingen blijven dan staan.
 
+## Recensies aanzetten (inloggen met Google, gratis)
+
+Bouwt voort op de gedeelde catalogus: doe eerst de stappen hierboven (project, *URL Configuration*, sleutels en de GitHub-variabelen). Zonder deze stappen zie je geen recensies en geen *Account* in Instellingen.
+
+1. **Supabase → SQL Editor**: plak de inhoud van `supabase/migrations/20261209000000_recensies.sql` en klik *Run*. Dat maakt profielen (een unieke weergavenaam), recensies en meldingen, met de toegangsregels: iedereen leest, alleen wie met Google inlogde deelt, en alleen de eigen recensies; hooguit 100 nieuwe recensies per dag per account.
+2. **Google Cloud Console** ([console.cloud.google.com](https://console.cloud.google.com)): maak een project. Ga naar *Google Auth Platform → Branding* (vroeger *OAuth consent screen*): app-naam *à point*, je e-mailadres als contact, en bij *Audience* kies je *External* en zet je de app *In production*. Bij *Data access* volstaan `openid`, `…/auth/userinfo.email` en `…/auth/userinfo.profile`; daarvoor hoeft Google de app niet te keuren.
+3. **Google → Clients → Create client → Web application**. Bij *Authorized JavaScript origins* het adres van de app zonder pad (bijvoorbeeld `https://<gebruiker>.github.io`). Bij *Authorized redirect URIs* het terugadres van Supabase: `https://<project>.supabase.co/auth/v1/callback` (Supabase toont het precies bij de Google-provider). Kopieer *Client ID* en *Client secret*.
+4. **Supabase → Authentication → Sign In / Providers → Google**: zet aan, plak Client ID en Client secret, en sla op.
+5. **Supabase → Authentication → URL Configuration**: controleer dat het adres van de app (met `/` aan het eind, bijvoorbeeld `https://<gebruiker>.github.io/a-point/`) bij *Redirect URLs* staat. Lokaal testen? Zet er ook `http://localhost:5173/` bij.
+6. Start de deploy opnieuw en open *Instellingen → Account → Inloggen met Google*.
+
+Beheer: gemelde recensies staan bovenaan *Nakijken*, met *Verbergen* en *Niets aan de hand*. Je kunt daar ook met Google inloggen; maak dat account beheerder met `insert into public.admins (user_id) select id from auth.users where email = 'jij@gmail.com';`. Iemand die de spelregels blijft overtreden blokkeer je in *Authentication → Users → … → Ban user*.
+
+Privacy: Google geeft naam, e-mailadres en een link naar de profielfoto door; Supabase bewaart die in `auth.users`, die via de API voor niemand leesbaar is. Openbaar zijn alleen de weergavenaam en de gedeelde recensies. *Account verwijderen* in de app wist profiel, recensies, meldingen en de inlog zelf (`delete_my_account`). Zou Supabase dat laatste ooit weigeren, dan meldt de app dat en verwijder je de gebruiker met de hand in *Authentication → Users*.
+
 ## Aanpassen
 
 | Wat | Waar |
@@ -148,20 +165,20 @@ Aanvullingen zijn vrij te gebruiken (CC0), net als Wikidata. Wie iets voorstelt 
 | Kleuren en typografie | `@theme` in `src/index.css`: wit, Edammer-rood, Goudse-geel en Schibsted Grotesk (OFL, offline meegeleverd). Componenten gebruiken alleen die tokens. Zonder foto tekent `src/ui/CheeseArt.tsx` een punt kaas per stijl. |
 | Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |
 | Versie en *Wat is nieuw* | Verhoog `version` in `package.json` en zet bovenaan `CHANGELOG` in `src/lib/version.ts` wat gebruikers merken. Een test controleert dat die twee gelijk zijn. |
-| Teksten Over, Bronnen, Privacy | `src/pages/About.tsx`. Pas de datum onder de privacytekst aan als je iets verandert. |
+| Teksten Over, Bronnen, Privacy, Spelregels | `src/pages/About.tsx`. Pas de datum onder de privacytekst aan als je iets verandert. |
 | Deelplaatje (1200 × 630) | `public/og-image.png` |
 | Content-Security-Policy | `htmlHead` in `vite.config.ts`. Een nieuwe externe dienst? Zet zijn adres erbij, anders blokkeert de browser hem (de schermtests merken dat). |
 | Namen van fotomakers | `scripts/fotomakers.py` maakt ze leesbaar (geen wiki-handtekeningen of `User:`); de fotoscripts gebruiken het, en los draaien schoont `src/data/catalog-images.json` op. |
 
 ## Datamodel
 
-`cheeses` → `purchases` (een stuk, met kaasboer, leeftijd en kaasmerk) → `tastings`. Daarnaast `shops`, `wishlist`, `userCatalog` (je eigen catalogus) en `photos` (blobs). Van de gedeelde catalogus bewaart de app `community` (goedgekeurde aanvullingen, voor offline) en `myContributions` (je eigen voorstellen en hun stand); die gaan niet mee in de back-up.
+`cheeses` → `purchases` (een stuk, met kaasboer, leeftijd en kaasmerk) → `tastings`. Daarnaast `shops`, `wishlist`, `userCatalog` (je eigen catalogus) en `photos` (blobs). Van de gedeelde catalogus bewaart de app `community` (goedgekeurde aanvullingen, voor offline) en `myContributions` (je eigen voorstellen en hun stand); voor recensies `reviewCache` (recensies per kaas, voor offline) en `sharedReviews` (welke versie van een gedeeld proefmoment online staat). Die gaan niet mee in de back-up. Een proefmoment heeft `shared: true` als je het deelt; de recensie online heeft hetzelfde id.
 
 Elke rij heeft een UUID, `createdAt`, `updatedAt` en `deletedAt` (zacht verwijderen). Synchroniseren, bijvoorbeeld met Supabase, kan later met een simpele "laatste schrijver wint" op `updatedAt`.
 
 ## Stack
 
-Vite, React, TypeScript, Tailwind CSS v4, Dexie (IndexedDB), vite-plugin-pwa (Workbox), Vitest en Playwright. Schermen laden pas als je ze opent (`React.lazy`); React, Dexie en de catalogus staan elk in een eigen bestand, zodat een update van de app die niet opnieuw laat ophalen. Optioneel: Sentry voor foutmonitoring. Voor de gedeelde catalogus: Supabase (Postgres met row level security), aangesproken via de REST-API zonder extra bibliotheek, en PGlite om het schema te testen.
+Vite, React, TypeScript, Tailwind CSS v4, Dexie (IndexedDB), vite-plugin-pwa (Workbox), Vitest en Playwright. Schermen laden pas als je ze opent (`React.lazy`); React, Dexie en de catalogus staan elk in een eigen bestand, zodat een update van de app die niet opnieuw laat ophalen. Optioneel: Sentry voor foutmonitoring. Voor de gedeelde catalogus en recensies: Supabase (Postgres met row level security, inloggen met Google via PKCE), aangesproken via de REST-API zonder extra bibliotheek, en PGlite om het schema te testen.
 
 ## Licentie
 

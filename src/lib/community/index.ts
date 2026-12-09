@@ -1,4 +1,5 @@
 import { db, getSetting, setSetting } from '../../db/db';
+import { createSupabase, type Supabase } from '../supabase';
 import { localBackend, supabaseBackend, type Backend, type NewContribution } from './backend';
 import type { Contribution } from './merge';
 
@@ -7,10 +8,12 @@ import type { Contribution } from './merge';
  * Zonder instelling werkt alles zoals altijd en verschijnen de knoppen voor aanvullen niet.
  */
 const env = import.meta.env;
-export const community: Backend | undefined =
-  env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY
-    ? supabaseBackend(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY)
-    : env.DEV && env.VITE_COMMUNITY === 'lokaal'
+/** De verbinding met Supabase, als die is ingesteld; ook voor inloggen en recensies (src/lib/social). */
+export const supabase: Supabase | undefined =
+  env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY ? createSupabase(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY) : undefined;
+export const community: Backend | undefined = supabase
+  ? supabaseBackend(supabase)
+  : env.DEV && env.VITE_COMMUNITY === 'lokaal'
       ? localBackend()
       : undefined;
 export const communityEnabled = !!community;

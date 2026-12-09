@@ -10,6 +10,9 @@ import { PAIRINGS, PROFILE_AXES, TAG_GROUPS, TEXTURES } from '../lib/labels';
 import { Button, Chip, ChipMulti, ChipSelect, Field, Input, ProfileSlider, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
 import { StarInput } from '../ui/Stars';
+import { setShareDefault, shareDefault, syncReviews, useAccount } from '../lib/social';
+import { cheeseKeyOf } from '../lib/social/review';
+import { ShareCard } from '../ui/Social';
 
 type Draft = Omit<Tasting, 'id' | 'createdAt' | 'updatedAt'>;
 
@@ -19,9 +22,14 @@ export default function TastingForm() {
   const [original, setOriginal] = useState<Tasting>();
   const [draft, setDraft] = useState<Draft>({ cheeseId: cheeseId ?? '', date: today(), rating: 0, tags: [], pairing: [] });
   const [customTag, setCustomTag] = useState('');
+  const account = useAccount();
 
   useEffect(() => {
-    if (!tastingId) return;
+    if (!tastingId) {
+      // Een nieuw proefmoment deel je zoals de vorige keer; de allereerste keer staat delen uit.
+      shareDefault().then((v) => setDraft((d) => (d.shared === undefined ? { ...d, shared: !!v } : d)));
+      return;
+    }
     db.tastings.get(tastingId).then((t) => {
       if (!t) return;
       setOriginal(t);
@@ -55,16 +63,24 @@ export default function TastingForm() {
     setCustomTag('');
   }
 
+  // Delen kan alleen met een naam en voor een kaas uit de catalogus; dan staat de schakelaar in beeld.
+  const canShare = account.status === 'lid' && !!cheese && !!cheeseKeyOf(cheese);
+
   async function submit() {
-    const row = purchaseId ? { ...draft, purchaseId } : draft;
+    // Zonder schakelaar in beeld verandert er niets aan delen.
+    const shared = canShare ? !!draft.shared : original?.shared;
+    const row = { ...draft, ...(purchaseId ? { purchaseId } : {}), shared };
     if (original) await save(db.tastings, { ...original, ...row });
     else await create(db.tastings, row);
+    if (canShare && !original) await setShareDefault(!!draft.shared);
+    if (row.shared || original?.shared) syncReviews();
     navigate(-1);
   }
 
   async function remove() {
-    if (!original || !confirm('Dit proefmoment verwijderen?')) return;
+    if (!original || !confirm(original.shared ? 'Dit proefmoment verwijderen? De gedeelde recensie verdwijnt dan ook.' : 'Dit proefmoment verwijderen?')) return;
     await softDelete(db.tastings, original.id);
+    if (original.shared) syncReviews();
     navigate(-1);
   }
 
@@ -145,6 +161,11 @@ export default function TastingForm() {
 
       <Section title="Waarbij">
         <ChipMulti options={PAIRINGS} value={draft.pairing} onChange={(v) => set('pairing', v)} />
+        <div className="mt-4">
+          <Field label="Erbij gedronken">
+            <Input value={draft.drink ?? ''} onChange={(e) => set('drink', e.target.value || undefined)} placeholder="bv. Chablis 2022 of een tripel" maxLength={120} />
+          </Field>
+        </div>
       </Section>
 
       <Section>
@@ -157,6 +178,10 @@ export default function TastingForm() {
           </Field>
         </div>
       </Section>
+
+      <div className="mt-7 empty:hidden">
+        <ShareCard cheese={cheese} value={!!draft.shared} onChange={(v) => set('shared', v)} />
+      </div>
 
       {original && (
         <Section>

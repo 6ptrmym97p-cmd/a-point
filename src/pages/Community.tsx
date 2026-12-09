@@ -1,11 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Inbox, LogOut, ShieldCheck, Users } from 'lucide-react';
+import { Flag, Inbox, LogIn, LogOut, ShieldCheck, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../db/db';
 import type { CatalogEntry } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
-import { community, communityEnabled, refreshMine, syncCommunity, withdrawContribution } from '../lib/community';
+import { community, communityEnabled, refreshMine, supabase, syncCommunity, withdrawContribution } from '../lib/community';
+import { social } from '../lib/social';
+import type { ReportedReview } from '../lib/social/api';
+import { ReviewCard as PublicReview } from '../ui/Social';
 import type { Contribution, ContributionStatus } from '../lib/community/merge';
 import { formatDate } from '../lib/format';
 import { makerById } from '../lib/makers';
@@ -111,6 +114,8 @@ type State = 'laden' | 'inloggen' | 'geen-beheerder' | 'beheer';
 /** Ben je ingelogd met een mail, en ben je dan beheerder? */
 async function adminState(): Promise<{ state: State; error?: string }> {
   try {
+    // Net terug van Google? Dan eerst de inlog afronden.
+    await supabase?.token().catch(() => undefined);
     const account = community?.account();
     if (!account || account.anonymous) return { state: 'inloggen' };
     return { state: (await community!.isAdmin()) ? 'beheer' : 'geen-beheerder' };
@@ -198,12 +203,22 @@ export function Review() {
           <Button type="submit" className="w-full" disabled={busy}>
             {sent ? 'Inloggen' : 'Stuur inlogmail'}
           </Button>
+          {supabase && !sent && (
+            <Button variant="secondary" className="w-full" onClick={() => supabase!.signInWithGoogle('#/beheer')}>
+              <LogIn size={20} /> Of log in met Google
+            </Button>
+          )}
         </form>
       )}
       {state === 'geen-beheerder' && (
         <EmptyState icon={<ShieldCheck />} title="Dit account is geen beheerder" text="Voeg het toe aan de tabel admins in Supabase (zie README)." />
       )}
-      {state === 'beheer' && <Queue />}
+      {state === 'beheer' && (
+        <>
+          {social && <Reported />}
+          <Queue />
+        </>
+      )}
     </Page>
   );
 }
@@ -311,5 +326,56 @@ function ReviewCard({ c, catalog, onReview }: { c: Contribution; catalog: Catalo
         </div>
       )}
     </Card>
+  );
+}
+
+/** Gemelde recensies: verbergen, of de melding afhandelen als er niets aan de hand is. */
+function Reported() {
+  const [items, setItems] = useState<ReportedReview[]>();
+  const [error, setError] = useState<string>();
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    let live = true;
+    social!.reported().then(
+      (r) => live && setItems(r),
+      (err: Error) => live && setError(err.message),
+    );
+    return () => {
+      live = false;
+    };
+  }, [version]);
+
+  async function act(fn: () => Promise<void>) {
+    try {
+      await fn();
+      setVersion((v) => v + 1);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  if (error) return <p className="mt-4 text-[15px] font-medium text-wax">{error}</p>;
+  if (!items?.length) return null;
+  return (
+    <Section title={`Gemelde recensies (${items.length})`}>
+      <div className="space-y-3">
+        {items.map((r) => (
+          <div key={r.id}>
+            <PublicReview r={r} />
+            <div className="mt-2 flex flex-wrap items-center gap-2 px-1">
+              <span className="mr-auto flex items-center gap-1.5 text-[13px] text-muted">
+                <Flag size={13} /> {r.reports}× gemeld{r.reasons.length > 0 && `: ${r.reasons.map((x) => `“${x}”`).join(', ')}`}
+              </span>
+              <Button variant="danger" size="sm" onClick={() => act(() => social!.hide(r.id))}>
+                Verbergen
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => act(() => social!.dismissReports(r.id))}>
+                Niets aan de hand
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
   );
 }
