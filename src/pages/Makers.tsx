@@ -401,6 +401,8 @@ export function MakerDetail() {
       <p className="mt-6 text-[13px] text-muted">
         {m.src === 'osm'
           ? 'Gegevens: © OpenStreetMap-bijdragers (ODbL).'
+          : m.src === 'cokz'
+            ? `Erkend zuivelbedrijf volgens het openbare register van het COKZ${m.cokz ? ` (erkenningsnummer ${m.cokz})` : ''}.`
           : m.src === 'wikipedia'
             ? 'Gegevens uit een Wikipedia-lijst (CC BY-SA).'
             : m.src === 'wikidata'
