@@ -11,7 +11,8 @@ export const test = base.extend<{ cspViolations: string[] }>({
       page.on('console', (m) => {
         if (/Content Security Policy/i.test(m.text())) violations.push(m.text());
       });
-      await page.route(/wikimedia\.org|wikipedia\.org/, (route) => route.abort());
+      // Op de context, niet op de pagina: dan gaan ook verzoeken van de service worker niet naar buiten.
+      await page.context().route(/wikimedia\.org|wikipedia\.org/, (route) => route.abort());
       await use(violations);
       expect(violations, 'overtredingen van de Content-Security-Policy').toEqual([]);
     },

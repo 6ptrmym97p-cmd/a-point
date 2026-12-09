@@ -36,8 +36,8 @@ function htmlHead(env: Record<string, string>): Plugin {
     "'self'",
     'data:', // back-up importeren leest foto's uit data-URL's
     'https://*.wikipedia.org',
-    'https://commons.wikimedia.org',
-    'https://upload.wikimedia.org',
+    // Commons stuurt foto's door naar wisselende servers (upload., thumb.); daarom alle van Wikimedia.
+    'https://*.wikimedia.org',
     origin(env.VITE_SUPABASE_URL),
     origin(env.VITE_SENTRY_DSN),
   ].filter(Boolean);
@@ -45,7 +45,7 @@ function htmlHead(env: Record<string, string>): Plugin {
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org",
+    "img-src 'self' data: blob: https://*.wikimedia.org",
     "font-src 'self'",
     `connect-src ${connect.join(' ')}`,
     "worker-src 'self'",
@@ -136,7 +136,7 @@ export default defineConfig(({ mode }) => {
           // Catalogusfoto's van Wikimedia Commons: eenmaal bekeken, daarna ook offline.
           runtimeCaching: [
             {
-              urlPattern: ({ url }) => url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org',
+              urlPattern: ({ url }) => url.hostname.endsWith('.wikimedia.org'),
               handler: 'CacheFirst',
               options: {
                 cacheName: 'kaasfotos',

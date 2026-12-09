@@ -21,6 +21,7 @@ export const CHANGELOG: Release[] = [
       'Log in met Google, kies een weergavenaam en deel je proefmomenten, per proefmoment. Met wie je at en waar je kocht blijven privé.',
       'Tik op een proever om te zien wat die nog meer proefde.',
       'Bij een proefmoment kun je nu invullen wat je erbij dronk.',
+      'Catalogusfoto’s laden weer: Wikimedia levert ze tegenwoordig vanaf een andere server, en die werd tegengehouden.',
     ],
   },
   {
