@@ -117,6 +117,10 @@ function Sources() {
               <Ext href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</Ext>. De makerslijst die deze gegevens bevat valt daarom
               ook onder de ODbL.
             </li>
+            <li>
+              <Ext href="https://cokz.nl/zuivel/register/">COKZ</Ext>: de openbare registers van erkende zuivelbedrijven in Nederland. Daaruit komen kaasboerderijen
+              en kaasmakerijen die zelf kaas maken; alleen naam en woonplaats, geen adres.
+            </li>
             <li>Plaats en provincie van sommige makers: open data van het Kadaster, via de PDOK Locatieserver.</li>
             <li>Nederlandse makers die met de hand zijn toegevoegd, met de bron bij elke maker.</li>
             <li>Aanvullingen van gebruikers in de gedeelde catalogus: vrij te gebruiken (CC0), net als Wikidata.</li>

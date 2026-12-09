@@ -5,6 +5,8 @@ Bronnen:
 - scripts/data/makers-nl.json: handmatige Nederlandse makers en hun kazen, elk met bron.
 - src/data/catalog-lists.json + scripts/data/catalog-lists-extra.json: kazen uit de Wikipedia-lijsten; hun maker wordt 'makerId'.
 - src/data/catalog-details.json: de fabrikant volgens Wikidata (P176) koppelt bekende kazen aan hun huis.
+- scripts/data/cokz-makers.json: kaasmakers uit de openbare registers van erkende zuivelbedrijven van het COKZ
+  (scripts/cokz-makers.py), voor wie nog niet in de handmatige lijst of OpenStreetMap staat.
 - osm.json (optioneel): uitkomst van scripts/osm-kaasmakers.overpass; die wordt bewaard in scripts/data/osm-makers.json
   (© OpenStreetMap-bijdragers, ODbL), zodat het script ook zonder nieuwe download werkt.
   Zonder provincie in de uitkomst: eerst scripts/osm-provincies.py (PDOK), dat 'addr:province' toevoegt.
@@ -99,6 +101,20 @@ for m in osm:
     if k in seen_osm: continue
     seen_osm.add(k)
     add_maker({f: v for f, v in m.items() if v})
+
+# 2b. COKZ-registers: erkende Nederlandse kaasmakers die nog niet bekend waren. Bestaat de naam al, dan vult het register
+# hooguit een lege plaats of provincie aan; de bron van die maker blijft dezelfde.
+try:
+    cokz = json.load(open('scripts/data/cokz-makers.json'))['makers']
+except FileNotFoundError:
+    cokz = []
+for m in cokz:
+    if key(m['name']) in by_key:
+        old = by_key[key(m['name'])]
+        for f in ('place', 'region'):
+            if not old.get(f): old[f] = m[f]
+        continue
+    add_maker({**m, 'country': 'Nederland', 'src': 'cokz'})
 
 # 3. Makers uit de Wikipedia-lijsten (vooral Ierland en het Verenigd Koninkrijk)
 for e in lists:
