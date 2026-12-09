@@ -57,8 +57,9 @@ function Overview() {
           </div>
         </div>
         <p className="mt-4 text-[15px] text-ink">
-          Je persoonlijke kaasplank: leg speciaalkazen vast bij de kaasboer, beoordeel ze en zie op welke leeftijd ze het lekkerst zijn. Alles staat op je eigen
-          toestel en werkt ook zonder internet.
+          {socialEnabled
+            ? 'Ontdek kazen en kaasmakers uit de hele wereld, houd bij wat je proeft en lees wat andere proevers ervan vinden. Zoals een wijnapp, maar dan voor kaas: met sterren, proefnotities, wat je erbij dronk en op welke leeftijd een kaas het lekkerst is.'
+            : 'Ontdek kazen en kaasmakers uit de hele wereld, houd bij wat je proeft en zie op welke leeftijd een kaas het lekkerst is.'}
         </p>
         {CONTACT && (
           <p className="mt-3 text-[15px] text-ink">
@@ -70,7 +71,7 @@ function Overview() {
       <Section>
         <Card className="px-3">
           <Row to="/over/bronnen" title="Bronnen en licenties" text="Waar de catalogus, foto's en het lettertype vandaan komen" />
-          <Row to="/over/privacy" title="Privacy" text="Wat er op je toestel en in je account staat, en wat de app verstuurt" />
+          <Row to="/over/privacy" title="Privacy" text={socialEnabled ? 'Wat er in je account staat en wat de app verstuurt' : 'Wat er op je toestel staat en wat de app verstuurt'} />
           {socialEnabled && <Row to="/over/spelregels" title="Spelregels" text="Wat wel en niet in een recensie hoort" />}
         </Card>
       </Section>
@@ -138,7 +139,7 @@ function Sources() {
         <Prose>
           <p>
             Catalogusfoto's komen van <Ext href="https://commons.wikimedia.org">Wikimedia Commons</Ext>. Bij elke foto staan de maker en de licentie (bijvoorbeeld
-            CC BY-SA of publiek domein). Foto's die je zelf maakt, blijven van jou en staan alleen op je toestel.
+            CC BY-SA of publiek domein). Foto's die je zelf maakt, blijven van jou{socialEnabled ? ' en staan privé in je account' : ' en staan alleen op je toestel'}.
           </p>
         </Prose>
       </Section>
@@ -173,7 +174,7 @@ function Privacy() {
         <Prose>
           <p className="text-[17px] text-crust">
             {socialEnabled
-              ? 'à point heeft geen cookies en geen advertenties en volgt je niet. Zonder account staat je kaasplank alleen op je toestel. Log je in met Google, dan bewaren we hem privé in je account, zodat je hem op al je apparaten hebt.'
+              ? 'à point heeft geen cookies en geen advertenties en volgt je niet. Rondkijken en recensies lezen kan zonder account. Je eigen kaasplank bewaar je privé in je account, zodat je hem op al je apparaten hebt.'
               : 'à point heeft geen account, geen cookies, geen advertenties en volgt je niet. Je kaasplank staat op je eigen toestel.'}
           </p>
         </Prose>
@@ -182,10 +183,9 @@ function Privacy() {
       <Section title="Je kaasplank">
         <Prose>
           <p>
-            Je kazen, scores, notities, foto's, kaasboeren en verlanglijst staan in de opslag van je browser op dit toestel.
             {socialEnabled
-              ? ' Ben je ingelogd, dan staat een kopie privé in je account bij de databasedienst Supabase (je foto’s in een afgeschermde map), zodat je hem op al je apparaten hebt en niets kwijtraakt als je toestel stukgaat. Via de app kan alleen jij erbij; technisch kan alleen de beheerder van à point er via het beheerscherm van Supabase bij. Zonder account blijft alles op dit toestel: wis je dan de websitegegevens, dan is het weg.'
-              : ' Niemand anders kan erbij, ook de maker van de app niet. Wis je de websitegegevens in je browser, dan is alles weg.'}
+              ? 'Je kazen, scores, notities, foto’s, kaasboeren en verlanglijst staan privé in je account bij de databasedienst Supabase (je foto’s in een afgeschermde map), zodat je ze op al je apparaten hebt en niets kwijtraakt als een toestel stukgaat. Via de app kan alleen jij erbij; technisch kan alleen de beheerder van à point er via het beheerscherm van Supabase bij. Zodat de app snel is en ook zonder internet werkt, staat zolang je bent ingelogd een kopie in de opslag van je browser. Bij uitloggen halen we die weg.'
+              : 'Je kazen, scores, notities, foto’s, kaasboeren en verlanglijst staan in de opslag van je browser op dit toestel. Niemand anders kan erbij, ook de maker van de app niet. Wis je de websitegegevens in je browser, dan is alles weg.'}
           </p>
           <p>
             Een stinkertje is een link met de kaas, je score, je notitie en {socialEnabled ? 'je weergavenaam (als je bent ingelogd)' : 'je naam'} erin: wie de
@@ -229,7 +229,7 @@ function Privacy() {
       {socialEnabled && (
         <Section title="Account en recensies">
           <Prose>
-            <p>Lezen kan iedereen, zonder account. Alleen wie recensies wil delen, logt in met Google en kiest een weergavenaam.</p>
+            <p>Lezen kan iedereen, zonder account. Voor je eigen kaasplank, volgen, proosten en delen log je in met Google; om mee te doen kies je een weergavenaam.</p>
             <ul>
               <li>
                 <strong>Inloggen.</strong> Google geeft je naam, e-mailadres en een link naar je profielfoto door aan de databasedienst Supabase, waar à point
@@ -240,11 +240,11 @@ function Privacy() {
               <li>
                 <strong>Openbaar.</strong> Je weergavenaam, sinds wanneer je meedoet, en van elke recensie die je deelt: de kaas, je sterren, de datum, smaaknoten,
                 textuur, smaakprofiel, notities, wat je erbij dronk en at, en de leeftijd van de kaas. Ook wie je volgt en wie jou volgen is openbaar, net als
-                bij andere sociale apps. Iedereen kan dat lezen, ook zonder account.
+                bij andere sociale apps. Hoeveel proosts een recensie kreeg is openbaar, wie er proostte niet. Iedereen kan dat lezen, ook zonder account.
               </li>
               <li>
                 <strong>In de lijst met proevers.</strong> Standaard sta je met je weergavenaam in de lijst met proevers, zodat anderen je vanaf het begin kunnen
-                vinden en volgen. Wil je dat niet, zet het dan uit onder Account (of meteen bij het kiezen van je naam). Dan zien anderen je alleen nog bij
+                vinden en volgen. Wil je dat niet, zet het dan uit onder Profiel › Account en privacy (of meteen bij het kiezen van je naam). Dan zien anderen je alleen nog bij
                 recensies die je zelf deelt.
               </li>
               <li>
@@ -253,9 +253,9 @@ function Privacy() {
               </li>
               <li>
                 <strong>Jij bepaalt.</strong> Delen staat de eerste keer uit en gaat per proefmoment. Zet je het uit of verwijder je het proefmoment, dan verdwijnt de
-                recensie ook online, net als wanneer je de kaas van je plank haalt. Volgen en ontvolgen kan altijd. Bij uitloggen kies je of je kaasplank op het
-                toestel blijft. Onder Instellingen → Account verwijder je je account: dan gaan je profiel, je recensies, wie je volgt, je bewaarde kaasplank met
-                foto's en je inlog weg.
+                recensie ook online, net als wanneer je de kaas van je plank haalt. Volgen, ontvolgen en een proost intrekken kan altijd. Bij uitloggen halen we je
+                kaasplank van het toestel; hij blijft in je account. Onder Profiel › Account en privacy verwijder je je account: dan gaan je profiel, je
+                recensies, je proosts, wie je volgt, je kaasplank met foto's en je inlog weg, online en op het toestel.
               </li>
               <li>
                 <strong>Melden.</strong> Meld je een recensie, dan bewaren we wie meldde en waarom, alleen voor de beheerder. De schrijver ziet niet wie meldde.

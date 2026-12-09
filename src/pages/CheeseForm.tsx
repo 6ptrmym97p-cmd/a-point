@@ -62,7 +62,7 @@ export default function CheeseForm() {
   }
 
   async function remove() {
-    if (original && (await removeCheese(original))) navigate('/?tab=plank', { replace: true });
+    if (original && (await removeCheese(original))) navigate('/plank', { replace: true });
   }
 
   return (

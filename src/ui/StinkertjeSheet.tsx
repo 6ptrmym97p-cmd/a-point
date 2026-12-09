@@ -58,7 +58,7 @@ export function StinkertjeSheet({ cheese, rating, onClose }: { cheese: Cheese; r
               <p className="mt-1 text-[15px] text-muted">
                 Iemand.{' '}
                 {account.status !== 'uit' && (
-                  <Link to="/account" className="font-medium text-crust underline underline-offset-4">
+                  <Link to="/profiel" className="font-medium text-crust underline underline-offset-4">
                     Log in, dan staat je naam erbij.
                   </Link>
                 )}

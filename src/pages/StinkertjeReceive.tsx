@@ -6,6 +6,7 @@ import { decodeStinkertje } from '../lib/stinkertje';
 import { milkLabel, styleLabel } from '../lib/labels';
 import { Button } from '../ui/controls';
 import { Card, EmptyState, Page, Pill } from '../ui/layout';
+import { useRequireMember } from '../ui/member';
 import { Stars } from '../ui/Stars';
 
 export default function StinkertjeReceive() {
@@ -13,6 +14,7 @@ export default function StinkertjeReceive() {
   const navigate = useNavigate();
   const s = decodeStinkertje(params.get('d') ?? '');
   const [saved, setSaved] = useState(false);
+  const requireMember = useRequireMember();
 
   if (!s)
     return (
@@ -22,6 +24,7 @@ export default function StinkertjeReceive() {
     );
 
   async function keep() {
+    if (!requireMember('Log in om dit stinkertje op je verlanglijst te zetten.')) return;
     await create(db.wishlist, { name: s!.name, maker: s!.maker, tippedBy: s!.from, note: s!.note, rating: s!.rating });
     setSaved(true);
   }
@@ -32,7 +35,7 @@ export default function StinkertjeReceive() {
       title="Stinkertje"
       footer={
         saved ? (
-          <Button className="flex-1" onClick={() => navigate('/verlanglijst', { replace: true })}>
+          <Button className="flex-1" onClick={() => navigate('/plank?tab=verlanglijst', { replace: true })}>
             Naar je verlanglijst
           </Button>
         ) : (

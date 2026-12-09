@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
 import type { Cheese, MilkAnimal, Style } from '../db/types';
@@ -20,6 +20,8 @@ import { CheeseInfo } from '../ui/CheeseInfo';
 import { CommunityCredit, SuggestLink } from '../ui/Community';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { EmptyState, Page, Pill, Section } from '../ui/layout';
+import { rankByRating, useCheeseRatings } from '../lib/social/ratings';
+import { useRequireMember } from '../ui/member';
 import { MakerList } from './Makers';
 
 const PAGE = 63;
@@ -35,8 +37,8 @@ function useDiscoverData() {
   }, []);
 }
 
-/** Ontdekken: alle kazen of alle makers, zonder iets toe te voegen. */
-export function DiscoverList() {
+/** Ontdekken: alle kazen of alle makers, zonder iets toe te voegen. `top` staat onder het zoekveld zolang je niet zoekt. */
+export function DiscoverList({ top }: { top?: ReactNode }) {
   const [params, setParams] = useSearchParams();
   const makers = params.get('wat') === 'makers';
   const setMode = (m: 'kazen' | 'makers') =>
@@ -64,19 +66,22 @@ export function DiscoverList() {
           </button>
         ))}
       </div>
-      {makers ? <MakerList /> : <CheeseList initialQuery={params.get('q') ?? ''} />}
+      {makers ? <MakerList /> : <CheeseList initialQuery={params.get('q') ?? ''} top={top} />}
     </>
   );
 }
 
-function CheeseList({ initialQuery }: { initialQuery: string }) {
+function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNode }) {
   const data = useDiscoverData();
+  const ratings = useCheeseRatings();
   const navigate = useNavigate();
   const [query, setQuery] = useState(initialQuery);
   const [style, setStyle] = useState<Style>();
   const [milk, setMilk] = useState<MilkAnimal>();
   const [country, setCountry] = useState<string>();
+  const [sort, setSort] = useState<'aanbevolen' | 'sterren' | 'az'>('aanbevolen');
   const [limit, setLimit] = useState(PAGE);
+  const scores = useMemo(() => new Map(ratings ? rankByRating(ratings, 1).map((x) => [x.key, x.score]) : []), [ratings]);
 
   const countries = useMemo(() => {
     const counts = new Map<string, number>();
@@ -95,14 +100,17 @@ function CheeseList({ initialQuery }: { initialQuery: string }) {
           (!milk || e.milkAnimal === milk) &&
           (!country || e.country === country),
       )
-      // Bekende kazen (eigen, handmatig en van bekende makers) eerst, dan Wikidata, dan de lijsten; binnen elke groep die met een foto eerst.
+      // Aanbevolen: bekende kazen (eigen, handmatig en van bekende makers) eerst, dan Wikidata, dan de lijsten; binnen elke
+      // groep die met een foto eerst. Best beoordeeld: zoals proevers ze waarderen (zie rankByRating), de rest daarna.
       .sort(
         (a, b) =>
+          (sort === 'sterren' ? (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0) : 0) ||
+          (sort === 'az' ? compareNl(a.name, b.name) : 0) ||
           catalogRank(a.id) - catalogRank(b.id) ||
           Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) ||
           compareNl(a.name, b.name),
       );
-  }, [data, query, style, milk, country]);
+  }, [data, query, style, milk, country, sort, scores]);
 
   if (!data) return null;
   return (
@@ -113,21 +121,49 @@ function CheeseList({ initialQuery }: { initialQuery: string }) {
           type="search"
           value={query}
           onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
-          placeholder={`Zoek in ${data.catalog.length} kazen of op maker`}
+          placeholder={`Zoek in ${data.catalog.length.toLocaleString('nl-NL')} kazen of op maker`}
+          aria-label="Zoek kazen"
           className="pl-11"
         />
       </div>
+      {top && !query.trim() && (
+        <>
+          <div className="mt-8">{top}</div>
+          <h2 className="mt-10 font-serif text-[22px] leading-tight text-crust lg:text-[26px]">Alle kazen</h2>
+        </>
+      )}
       <div className="mt-3 space-y-2">
         <ChipSelect scroll options={STYLES} value={style} onChange={(v) => (setStyle(v), setLimit(PAGE))} />
         <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
         <ChipSelect scroll options={countries} value={country} onChange={(v) => (setCountry(v), setLimit(PAGE))} />
       </div>
-      <p className="mt-3 text-sm text-muted">
-        {list.length} {list.length === 1 ? 'kaas' : 'kazen'}
-      </p>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <p className="text-sm text-muted">
+          {list.length.toLocaleString('nl-NL')} {list.length === 1 ? 'kaas' : 'kazen'}
+        </p>
+        <label className="flex items-center gap-2 text-sm text-muted">
+          Sorteer
+          <select
+            value={sort}
+            onChange={(e) => (setSort(e.target.value as typeof sort), setLimit(PAGE))}
+            className="h-9 rounded-lg border border-line bg-white px-2 text-[15px] font-medium text-crust"
+          >
+            <option value="aanbevolen">Aanbevolen</option>
+            {scores.size > 0 && <option value="sterren">Best beoordeeld</option>}
+            <option value="az">A–Z</option>
+          </select>
+        </label>
+      </div>
       <div className={`mt-3 ${TILE_GRID}`}>
         {list.slice(0, limit).map((e) => (
-          <CatalogTile key={e.id} e={e} onBoard={data.onBoard.has(e.id)} wished={data.wished.has(e.id)} onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)} />
+          <CatalogTile
+            key={e.id}
+            e={e}
+            onBoard={data.onBoard.has(e.id)}
+            wished={data.wished.has(e.id)}
+            rating={ratings?.get(e.id)}
+            onClick={() => navigate(`/catalogus/${encodeURIComponent(e.id)}`)}
+          />
         ))}
       </div>
       {list.length > limit ? (
@@ -148,6 +184,7 @@ export function CatalogDetail() {
   const navigate = useNavigate();
   const data = useDiscoverData();
   const [justWished, setJustWished] = useState(false);
+  const requireMember = useRequireMember();
   if (!data) return null;
   const e = data.catalog.find((x) => x.id === id);
   if (!e)
@@ -165,11 +202,13 @@ export function CatalogDetail() {
 
   /** Beoordelen zonder aankoop: de kaas komt op je plank en je gaat meteen naar het proefmoment. */
   async function rate() {
+    if (!requireMember('Log in om deze kaas te beoordelen en op je kaasplank te zetten.')) return;
     const cheese = await create(db.cheeses, { ...fromCatalog(e!) } as Parameters<typeof create<Cheese>>[1]);
     navigate(`/kaas/${cheese.id}/proef`, { replace: true });
   }
 
   async function wish() {
+    if (!requireMember('Log in om kazen op je verlanglijst te zetten.')) return;
     await create(db.wishlist, { name: e!.name, catalogId: e!.id, maker: maker?.name });
     setJustWished(true);
   }
@@ -181,7 +220,7 @@ export function CatalogDetail() {
       footer={
         boardId ? (
           <Button className="flex-1" onClick={() => navigate(`/kaas/${boardId}`)}>
-            Bekijk op je kaasplank
+            Bekijk in Mijn kazen
           </Button>
         ) : (
           <>
@@ -189,7 +228,7 @@ export function CatalogDetail() {
               {wished ? <Check size={20} /> : <Heart size={20} />}
               <span className="hidden sm:inline">{wished ? 'Op verlanglijst' : 'Verlanglijst'}</span>
             </Button>
-            <Button variant="secondary" onClick={() => navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)} className="shrink-0 px-5!">
+            <Button variant="secondary" onClick={() => requireMember('Log in om bij te houden wat je kocht.') && navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)} className="shrink-0 px-5!">
               <Plus size={20} className="hidden sm:block" /> Gekocht
             </Button>
             <Button className="min-w-0 flex-1" onClick={rate}>
