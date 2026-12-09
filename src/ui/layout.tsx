@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/community';
 import { IconButton } from './controls';
+import { Wordmark } from './Logo';
 
 /**
  * Elk scherm gebruikt Page: dezelfde kop, marges en onderkant.
@@ -18,7 +19,10 @@ export function Page({
   children,
   hero,
   wide,
+  brand,
 }: {
+  /** Op de telefoon het logo in de kopbalk; de titel is er dan alleen voor schermlezers (op desktop staat het logo links). */
+  brand?: boolean;
   title?: ReactNode;
   back?: boolean;
   actions?: ReactNode;
@@ -42,8 +46,17 @@ export function Page({
             ) : (
               <span className="w-2 lg:hidden" />
             )}
+            {brand && (
+              <Link to="/" aria-label="à point" className="mr-auto px-1 lg:hidden">
+                <Wordmark />
+              </Link>
+            )}
             {title ? (
-              <h1 className="min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em]">{title}</h1>
+              <h1
+                className={`min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em] ${brand ? 'max-lg:sr-only' : ''}`}
+              >
+                {title}
+              </h1>
             ) : (
               <span className="flex-1" />
             )}
@@ -157,9 +170,8 @@ function SideNav() {
   const section = useSection();
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line bg-white px-4 py-6 lg:flex">
-      <NavLink to="/" className="flex items-center gap-3 px-3">
-        <img src="favicon.svg" alt="" className="h-10 w-10" />
-        <span className="font-serif text-[26px] leading-none text-crust">à point</span>
+      <NavLink to="/" aria-label="à point" className="px-3">
+        <Wordmark size="lg" />
       </NavLink>
       <button
         type="button"

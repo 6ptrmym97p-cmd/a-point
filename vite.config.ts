@@ -6,7 +6,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 
-const DESCRIPTION = 'Je kaasplank: leg speciaalkazen vast, beoordeel ze en zie op welke leeftijd ze het lekkerst zijn.';
+const DESCRIPTION = 'Ontdek kazen en kaasmakers uit de hele wereld, beoordeel wat je proeft en zie wat andere proevers ervan vinden.';
 
 function commit(): string {
   if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
@@ -70,7 +70,7 @@ function htmlHead(env: Record<string, string>): Plugin {
           meta({ property: 'og:image', content: `${site}og-image.png` }),
           meta({ property: 'og:image:width', content: '1200' }),
           meta({ property: 'og:image:height', content: '630' }),
-          meta({ property: 'og:image:alt', content: 'à point: je kaasplank' }),
+          meta({ property: 'og:image:alt', content: 'à point: ontdek, proef en beoordeel kaas' }),
           meta({ name: 'twitter:image', content: `${site}og-image.png` }),
           `<link rel="canonical" href="${site}" />`,
         );

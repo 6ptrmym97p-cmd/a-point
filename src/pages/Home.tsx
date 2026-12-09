@@ -22,7 +22,7 @@ export default function Home() {
   const legacy = LEGACY[params.get('tab') ?? ''];
   if (legacy) return <Navigate to={legacy} replace />;
   return (
-    <Page title="Ontdekken" wide>
+    <Page title="Ontdekken" brand wide>
       <DiscoverList
         top={
           <>

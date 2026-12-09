@@ -7,7 +7,7 @@ import type { Cheese, MilkAnimal, Style } from '../db/types';
 import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
-import { compareNl, normalize } from '../lib/format';
+import { compareNl, formatRating, normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
 import { Thumb } from '../ui/CheeseThumb';
@@ -19,6 +19,7 @@ import { LoadOnScroll } from '../ui/LoadOnScroll';
 import { CheeseInfo } from '../ui/CheeseInfo';
 import { CommunityCredit, SuggestLink } from '../ui/Community';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
+import { Stars } from '../ui/Stars';
 import { EmptyState, Page, Pill, Section } from '../ui/layout';
 import { rankByRating, useCheeseRatings } from '../lib/social/ratings';
 import { useRequireMember } from '../ui/member';
@@ -179,12 +180,32 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
   );
 }
 
+/** Wat alle proevers samen vinden, direct onder de naam; tik om naar de recensies te gaan. */
+function RatingSummary({ average, count }: { average: number; count: number }) {
+  return (
+    <button
+      type="button"
+      onClick={() => document.getElementById('recensies')?.scrollIntoView({ behavior: 'smooth' })}
+      className="mt-3 flex items-center gap-2.5 text-left"
+    >
+      <span className="font-serif text-[30px] leading-none text-crust">{formatRating(average)}</span>
+      <span className="flex flex-col gap-0.5">
+        <Stars value={average} size={17} />
+        <span className="text-[14px] text-muted underline-offset-4 hover:underline">
+          {count} {count === 1 ? 'recensie' : 'recensies'} van proevers
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export function CatalogDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const data = useDiscoverData();
   const [justWished, setJustWished] = useState(false);
   const requireMember = useRequireMember();
+  const ratings = useCheeseRatings();
   if (!data) return null;
   const e = data.catalog.find((x) => x.id === id);
   if (!e)
@@ -198,6 +219,7 @@ export function CatalogDetail() {
   const img = catalogImage(e.id);
   const maker = makerOfEntry(e);
   const soort = e.soort ? data.catalog.find((x) => x.id === e.soort) : undefined;
+  const rating = ratings?.get(e.id);
   const versions = versionsOfSoort(e.id, data.catalog);
 
   /** Beoordelen zonder aankoop: de kaas komt op je plank en je gaat meteen naar het proefmoment. */
@@ -252,6 +274,7 @@ export function CatalogDetail() {
         <div>
           <h1 className="font-serif text-[32px] leading-[1.05] text-crust lg:text-[46px]">{e.name}</h1>
           <p className="mt-1.5 text-[17px] text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
+          {rating && <RatingSummary average={rating.average} count={rating.count} />}
           <div className="mt-4 flex flex-wrap gap-1.5">
             {e.style && <Pill>{styleLabel(e.style)}</Pill>}
             {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
@@ -301,7 +324,7 @@ export function CatalogDetail() {
           </div>
         </Section>
       )}
-      <div className="lg:max-w-3xl [&>section:first-child]:mt-7">
+      <div id="recensies" className="scroll-mt-20 lg:max-w-3xl lg:scroll-mt-24 [&>section:first-child]:mt-7">
         <Suspense fallback={null}>
           <CommunityReviews cheeseKey={e.id} />
         </Suspense>

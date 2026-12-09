@@ -7,6 +7,7 @@ import { refreshProfile, signOut, useAccount } from '../lib/social';
 import { VERSION } from '../lib/version';
 import { Button, IconButton } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
+import { useMember } from '../ui/member';
 import { ChooseName, Proposals, SignIn } from './Account';
 import { ReviewerView } from './Reviewer';
 
@@ -15,6 +16,7 @@ export default function Profile() {
   const account = useAccount();
   const navigate = useNavigate();
   const member = account.status === 'lid' ? account.profile : undefined;
+  const { needsLogin } = useMember();
   return (
     <Page
       title="Profiel"
@@ -46,7 +48,7 @@ export default function Profile() {
 
       <Section title="Jij en kaas">
         <div className="space-y-2">
-          <TasteLink />
+          {!needsLogin && <TasteLink />}
           {member && (
             <RowLink to="/account" icon={<Settings className="text-crust" />} title="Account en privacy">
               Naam, zichtbaarheid, delen en uitloggen
