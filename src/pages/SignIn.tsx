@@ -15,7 +15,7 @@ export default function SignInPage() {
   if (!needsLogin) return <Navigate to={back} replace />;
   return (
     <Page back title="Inloggen">
-      <SignInPrompt title="Log in om mee te doen" text={params.get('waarom') ?? 'Houd je eigen kaasplank bij, volg proevers en deel je recensies.'} back={back}>
+      <SignInPrompt title="Doe mee met à point" text={params.get('waarom') ?? 'Houd je eigen kaasplank bij, volg proevers en deel je recensies.'} back={back}>
         <Button variant="ghost" className="mt-2 w-full" onClick={() => navigate(-1)}>
           Niet nu
         </Button>

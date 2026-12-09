@@ -324,7 +324,7 @@ function CheerButton({ id, own }: { id: string; own?: boolean }) {
   );
 }
 
-/** Volgen of ontvolgen. Zonder account brengt hij je naar Account; je eigen profiel krijgt geen knop. */
+/** Volgen of ontvolgen. Zonder account brengt hij je naar het inlogscherm; je eigen profiel krijgt geen knop. */
 export function FollowButton({ userId, name, onChange }: { userId: string; name: string; onChange?: (on: boolean) => void }) {
   const account = useAccount();
   const following = useFollowing();

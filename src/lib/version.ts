@@ -1,4 +1,4 @@
-/** Versie en wijzigingen, voor Instellingen, de pagina Over en de melding na een update. */
+/** Versie en wijzigingen, voor Profiel, de pagina Over en de melding na een update. */
 export const VERSION = __APP_VERSION__;
 export const COMMIT = __APP_COMMIT__;
 
@@ -14,17 +14,19 @@ export interface Release {
  */
 export const CHANGELOG: Release[] = [
   {
-    version: '0.11.0',
-    date: '2026-12-09',
+    version: '0.12.0',
+    date: '2026-12-10',
     items: [
-      'Je kaasplank in je account: log in met Google en je kazen, proefnotities, aankopen, verlanglijst en foto’s staan op al je apparaten. Niets meer kwijt als je telefoon stukgaat.',
-      'Proevers staat nu vooraan, met een eigen plek in de tabbalk: onder Volgend de nieuwste recensies van wie je volgt, onder Alle proevers iedereen, ook wie nog niets deelde. Liever niet in die lijst? Zet het uit onder Account. Kaasboeren vind je op de telefoon als tab op de kaasplank.',
-      'De rode plus is nu Nieuwe proefnotitie: kies de kaas en proef meteen. Aankoopgegevens zijn vrijwillig.',
-      'Kaasmakers kies je uit de lijst. Staat hij er niet tussen, stel hem dan voor; een beheerder kijkt ernaar.',
-      'Ruim 2.100 kaasmakers in plaats van 218: erkende kaasboerderijen en kaasmakerijen uit de officiële registers van zuivelbedrijven, in Nederland van het COKZ en in de rest van de EU uit TRACES van de Europese Commissie. Filter op land en regio onder Kaasboeren.',
-      'Een kaas van je plank halen gaat met de prullenbak op de kaaspagina, of meerdere tegelijk met Kiezen.',
-      'Kaasstress staat nu bovenaan je Verlanglijst, en een stinkertje stuur je onder je eigen weergavenaam.',
-      'Voelt meer als een app: niet meer zijwaarts schuiven of per ongeluk inzoomen. Instellingen zijn opgeruimd.',
+      'Een nieuw gezicht: een eigen logo (een à met een kaaspuntje als accent) en vijf vaste plekken: Ontdekken, Proevers, de rode plus voor een nieuwe proefnotitie, Mijn kazen en Profiel.',
+      'Ontdekken: zoek in alle kazen en makers, zie wat proevers net proefden, welke kazen het best beoordeeld zijn en wat deze maand populair is. Elke kaas toont de gemiddelde score van alle proevers.',
+      'Proevers: volg andere kaasliefhebbers. Onder Volgend de recensies van wie je volgt, onder Iedereen alle nieuwe recensies en onder Proevers iedereen die zichtbaar wil zijn.',
+      'Proost op een recensie die je goed vindt. Hoeveel proosts een recensie kreeg ziet iedereen, wie er proostte niet.',
+      'Je kaasplank staat in je account: log in met Google en je kazen, proefnotities, aankopen, verlanglijst, kaasboeren en foto’s staan op al je apparaten. Log je uit, dan gaat hij van het apparaat af.',
+      'Profiel is je eigen proeverspagina, met je recensies, volgers en wie je volgt. Daaronder Jouw smaak en Account en privacy.',
+      'Ruim 2.400 kaasmakers uit 36 landen: erkende kaasboerderijen, kaasmakerijen en affineurs uit de officiële registers van zuivelbedrijven, van het COKZ in Nederland en van de Europese Commissie (TRACES) voor de rest van Europa, het Verenigd Koninkrijk, de Verenigde Staten, Canada en meer. Filter op land en regio onder Ontdekken › Makers.',
+      'De rode plus is Nieuwe proefnotitie: kies de kaas en proef meteen; aankoopgegevens zijn vrijwillig. Kaasmakers kies je uit de lijst, en staat hij er niet tussen, dan stel je hem voor.',
+      'Een kaas van je plank halen gaat met de prullenbak op de kaaspagina, of meerdere tegelijk met Kiezen. Een stinkertje stuur je onder je eigen weergavenaam.',
+      'Voelt meer als een app: niet meer zijwaarts schuiven of per ongeluk inzoomen.',
     ],
   },
   {

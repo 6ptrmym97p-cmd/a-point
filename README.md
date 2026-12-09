@@ -175,7 +175,7 @@ Privacy: Google geeft naam, e-mailadres en een link naar de profielfoto door; Su
 | Kaasmerkcode → productiedatum | `src/decoders/index.ts`. Voeg per maker een decoder toe. Er staan bewust nog geen regels in. |
 | Versie en *Wat is nieuw* | Verhoog `version` in `package.json` en zet bovenaan `CHANGELOG` in `src/lib/version.ts` wat gebruikers merken. Een test controleert dat die twee gelijk zijn. |
 | Teksten Over, Bronnen, Privacy, Spelregels | `src/pages/About.tsx`. Pas de datum onder de privacytekst aan als je iets verandert. |
-| Deelplaatje (1200 × 630) | `public/og-image.png` |
+| Logo, app-iconen en deelplaatje | Het logo is een kleine letter à in wit op Edammer-rood, met als accent een geel kaaspuntje (à point: precies rijp). `scripts/logo.py` tekent `public/favicon.svg` en `public/icon.svg`; `node scripts/logo-png.mjs` maakt daaruit met Playwright `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` en het deelplaatje `og-image.png` (1200 × 630). In de app staat het logo via `Wordmark` in `src/ui/Logo.tsx`. |
 | Content-Security-Policy | `htmlHead` in `vite.config.ts`. Een nieuwe externe dienst? Zet zijn adres erbij, anders blokkeert de browser hem (de schermtests merken dat). |
 | Namen van fotomakers | `scripts/fotomakers.py` maakt ze leesbaar (geen wiki-handtekeningen of `User:`); de fotoscripts gebruiken het, en los draaien schoont `src/data/catalog-images.json` op. |
 

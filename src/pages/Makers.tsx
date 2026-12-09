@@ -211,7 +211,15 @@ function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: Cata
       {shown.length > 0 && (
         <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
           {shown.map((e) => (
-            <img key={e.id} src={imageUrl(catalogImage(e.id)!)} alt="" loading="lazy" className="h-8 w-8 rounded-full border-2 border-white bg-paper object-cover" />
+            <img
+              key={e.id}
+              src={imageUrl(catalogImage(e.id)!)}
+              alt=""
+              loading="lazy"
+              // Laadt een foto niet (offline, of de fotobron is even weg), dan geen kapot plaatje.
+              onError={(ev) => (ev.currentTarget.style.display = 'none')}
+              className="h-8 w-8 rounded-full border-2 border-white bg-paper object-cover"
+            />
           ))}
         </span>
       )}
