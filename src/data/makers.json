@@ -205,7 +205,7 @@
   {"name":"'t Piepertje","kind":"boerderij","place":"Hazerswoude-Dorp","region":"Zuid-Holland","country":"Nederland","web":"http://streekshoppen.nl/streekshops/bekijk/boerderijwinkel-t-piepertje","osm":"node/2695644977","src":"osm","id":"t-piepertje"},
   {"name":"Terre de fromages","kind":"kaasmakerij","country":"België","src":"wikidata","id":"terre-de-fromages","cat":["wd-q136804195"]},
   {"name":"The Lost Valley Dairy & Creamery","kind":"kaasmakerij","country":"Ierland","src":"wikipedia","id":"the-lost-valley-dairy-creamery"},
-  {"name":"Ticklemore Cheese Company","kind":"kaasmakerij","country":"Verenigd Koninkrijk","src":"wikipedia","id":"ticklemore-cheese-company"},
+  {"name":"Ticklemore Cheese Company","kind":"kaasmakerij","region":"Devon","country":"Verenigd Koninkrijk","src":"wikipedia","id":"ticklemore-cheese-company","place":"Totnes","erk":"TO 012"},
   {"name":"Tine","kind":"zuivelbedrijf","country":"Noorwegen","src":"wikidata","id":"tine","cat":["wd-q19921286"]},
   {"name":"Triskel Cheese","kind":"kaasmakerij","country":"Ierland","src":"wikipedia","id":"triskel-cheese"},
   {"id":"van-der-heiden-kaas","name":"Van der Heiden Kaas","kind":"affineur","web":"https://vanderheidenkaas.nl","bron":"https://vanderheidenkaas.nl/onze-merken/","country":"Nederland","src":"handmatig"},
