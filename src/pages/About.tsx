@@ -124,8 +124,9 @@ function Sources() {
             </li>
             <li>
               <Ext href="https://webgate.ec.europa.eu/tracesnt/directory/publication/establishment/index">TRACES</Ext> (Europese Commissie): de lijsten van
-              erkende zuivelbedrijven die de andere EU-landen publiceren. Daaruit komen kaasmakerijen, kaasboerderijen en affineurs in Europa; alleen naam,
-              woonplaats, regio en erkenningsnummer, geen adres.
+              erkende zuivelbedrijven van de andere EU-landen, de EER-landen en Zwitserland, en van de bedrijven die van daarbuiten zuivel naar de EU
+              mogen leveren, zoals in het Verenigd Koninkrijk, de Verenigde Staten en Canada. Daaruit komen kaasmakerijen, kaasboerderijen en affineurs;
+              alleen naam, woonplaats, regio en erkenningsnummer, geen adres.
             </li>
             <li>Plaats en provincie van sommige makers: open data van het Kadaster, via de PDOK Locatieserver.</li>
             <li>Nederlandse makers die met de hand zijn toegevoegd, met de bron bij elke maker.</li>

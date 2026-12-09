@@ -1,4 +1,9 @@
-"""Kiest de kaasmakers uit de EU-lijsten van erkende zuivelbedrijven (TRACES, Europese Commissie).
+"""Kiest de kaasmakers uit de lijsten van erkende zuivelbedrijven in TRACES (Europese Commissie).
+
+De lijsten gaan over de EU-lidstaten, de EER-landen en Zwitserland (zelfde regels als in de EU) en over de landen
+buiten Europa die zuivel naar de EU mogen leveren (Verenigd Koninkrijk, Verenigde Staten, Canada, Australië,
+Nieuw-Zeeland, Oekraïne, Bosnië en Herzegovina). In die laatste groep staan vooral grote exporteurs, en dus alleen
+de kaasmakers onder hen.
 
 Gebruik: python3 scripts/eu-makers.py <cachemap>   (de cache maakt scripts/traces-zuivel.py)
 Schrijft scripts/data/eu-makers.json; scripts/build-makers.py zet die makers in src/data/makers-eu.json; wie daar al
@@ -11,6 +16,8 @@ Hoe er gekozen wordt
   kaas maakt maar 'GAEC du Mont' heet, valt af. Liever een kortere lijst die klopt dan een lange die raadt.
 - Grote zuivelconcerns, groothandels, ijsmakers en dergelijke vallen af (UIT), net als losse uitzonderingen (NIET).
 - Nederland staat er niet in: daarvoor is het register van het COKZ preciezer (scripts/cokz-makers.py).
+- Buiten de EU staan bekende kaasmakers zonder kaaswoord in de naam er met naam bij (Neal's Yard Dairy, Rogue Creamery);
+  'dairy' of 'creamery' alleen zegt te weinig, want daaronder vallen ook melk-, room- en ijsmakers.
 
 Wat er per maker overblijft: de naam zonder rechtsvorm en zonder eigenaarsnamen waar dat kan, de woonplaats, de regio
 (Nederlandse naam waar die gangbaar is), het land en het erkenningsnummer. Geen adressen.
@@ -25,7 +32,13 @@ LAND = {'AT': 'Oostenrijk', 'BE': 'België', 'BG': 'Bulgarije', 'HR': 'Kroatië'
         'DK': 'Denemarken', 'EE': 'Estland', 'FI': 'Finland', 'FR': 'Frankrijk', 'DE': 'Duitsland', 'GR': 'Griekenland',
         'HU': 'Hongarije', 'IE': 'Ierland', 'IT': 'Italië', 'LV': 'Letland', 'LT': 'Litouwen', 'LU': 'Luxemburg',
         'MT': 'Malta', 'PL': 'Polen', 'PT': 'Portugal', 'RO': 'Roemenië', 'SK': 'Slowakije', 'SI': 'Slovenië',
-        'ES': 'Spanje', 'SE': 'Zweden'}
+        'ES': 'Spanje', 'SE': 'Zweden',
+        # Buiten de EU: de EER-landen en Zwitserland (zelfde regels), en landen die zuivel naar de EU mogen leveren.
+        'CH': 'Zwitserland', 'NO': 'Noorwegen', 'IS': 'IJsland', 'LI': 'Liechtenstein', 'GB': 'Verenigd Koninkrijk',
+        'XI': 'Verenigd Koninkrijk', 'US': 'Verenigde Staten', 'CA': 'Canada', 'AU': 'Australië', 'NZ': 'Nieuw-Zeeland',
+        'UA': 'Oekraïne', 'BA': 'Bosnië en Herzegovina'}
+EU = {'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'PL', 'PT',
+      'RO', 'SK', 'SI', 'ES', 'SE'}
 
 
 def fold(s):
@@ -65,6 +78,24 @@ KAAS = {
     'LT': r'\bsur(is|io|ine|iai|ines)\b|surine|suriai',
     'IE': r'chees|farmhouse',
     'MT': r'gbejn|cheese',
+    # Buiten de EU. Waar een bekende kaasmaker geen kaaswoord in de naam heeft ('Neal's Yard Dairy', 'Rogue Creamery'),
+    # staat hij er met naam bij; 'dairy' of 'creamery' alleen zegt te weinig (melk, room, ijs).
+    'CH': DUITS + r'|fromag|laiteri|laitiere|caseific|formagg|cheese|alpage|gourmino|lustenberger|walo von muhlenen|\bjumi\b',
+    'LI': DUITS + r'|\balpe?\b',
+    'NO': r'ysteri|ystepik|\bost\b|ost\b|ostegard|gardsmeieri|munkeby|aalan gard|myrdal gard|synn.ve finden',
+    'IS': r'mjolkursamlag|mjolkursamsalan',
+    'GB': r'chees|fromag|cheddar|stilton|\bbrie\b|pecorino|halloumi|\bfeta\b|\bcurds\b|appleby creamery|balcombe dairy'
+          r'|brinkworth dairy|colston bassett|cropwell bishop|wensleydale creamery|hartington creamery|high weald dairy'
+          r'|katy rodger|kingcott dairy|loch arthur|long clawson|neal\W?s yard|nettlebed creamery|stichelton|trethowan'
+          r'|courtyard dairy|south caernarfon|connage|dunlop dairy|holden farm dairy',
+    'XI': r'chees|ballylisk',
+    'US': r'chees|fromag|\bqueso|formagg|farmstead|rogue creamery|vermont creamery|tulip tree creamery|laclare creamery'
+          r'|tillamook|ellsworth cooperative creamery',
+    'CA': r'chees|fromag',
+    'AU': r'chees|fromag|formagg|meredith dairy|yarra valley dairy',
+    'NZ': r'chees|fromag',
+    'UA': r'chees|syr',
+    'BA': r'kaas|\bsir\b|-sir\b|sirana|sirar',
 }
 
 # Geen kaasmaker in de zin van deze lijst: concerns, handel, ijs, horeca. Op de opgeschoonde én de oorspronkelijke naam.
@@ -76,11 +107,18 @@ UIT = (r'lactalis|savencia|fromageries? bel\b|\bbel (portugal|syry|slovensko|ces
        r'|carrefour|auchan|leclerc|intermarche|mercadona|conad|esselunga|kaufland|edeka|delhaize|colruyt|\bmetro\b|makro'
        r'|sligro|bidfood|transgourmet|surgel|congel|frozen|bakery|boulanger|patisser|panific|pasticc|voutyr|yogur|yaourt'
        r'|joghurt|jogurt|marche des fromagers|specialiste du fromage|fromages et detail|groupe odeon|\bkebab|restaura'
-       r'|grattugi|\bgrated|reibekase|schmelzk|processed cheese|tavola calda|richesmonts|boursin|kaseservice|ingrosso|consorzio (per la )?tutela')
+       r'|grattugi|\bgrated|reibekase|schmelzk|processed cheese|tavola calda|richesmonts|boursin|kaseservice|ingrosso|consorzio (per la )?tutela'
+       # buiten de EU: verpakkers, snijderijen, handel en concerns
+       r'|packaging|\bpacking|slicing|conversion|cheesecake|merchants|solutions|ingredient|nutrition|pharma|laborator(y|ies)'
+       r'|sargento|great lakes chees|leprino|hilmar|marathon chees|lakeview chees|pacific chees|q-meieriene|\btine sa\b')
 
 # Losse uitzonderingen, per land en erkenningsnummer: geen kaasmaker (NIET) of een naam die de regels niet goed krijgen (NAAM).
 NIET = {
     'DK:5335', 'DK:5713',  # opslag (ostelager) van Thise Mejeri, geen eigen maker
+    'IS:A017', 'IS:A014', 'IS:A015',  # Mjólkursamsalan: alleen de kaasmakerij in Búðardalur
+    'US:3003779908',  # Tillamook: de kaasmakerij in Tillamook zelf, niet de fabriek in Boardman
+    # Verenigd Koninkrijk: snijden, verpakken, raspen of groothandel, geen eigen kaas
+    'GB:TF 041', 'GB:CQ 568', 'GB:AX 088', 'GB:AX 036', 'GB:VY 262', 'GB:LB 032', 'GB:YE 032', 'GB:DM 030', 'GB:BG 011',
 }
 NAAM = {
     'FR:42.003.001': 'Mons Fromager-Affineur', 'IT:19 60': 'Caseificio Madonna delle Grazie',
@@ -95,6 +133,17 @@ NAAM = {
     'EE:T64': 'Andre Juustufarm', 'BE:M392': 'HNA Kaasmakerij', 'AT:AT 80405 EG': 'Sulzberger Käserebellen',
     'GR:33.2771': 'Tyrokomikes Epicheiriseis D. Santziliotis', 'GR:33. 290': 'Tyrokomikes Epicheiriseis D. Santziliotis',
     'GR:30.3.828': 'Tyrokomikes Epicheiriseis Agios Dimitrios', 'SI:SI M-421': 'Družinska kmetija Štemberger',
+    # buiten de EU
+    'CH:50411119': 'Froval Laiterie Moderne', 'CH:A65197703': 'Coopérative laitière Vollèges-Bagnes-Sembrancher',
+    'CH:92962271': 'Jumi', 'LI:6237': 'Alpe Sücka', 'LI:6239': 'Alp Pradamee',
+    'NO:1507': 'Aalan Gård', 'NO:M526': 'Myrdal Gård', 'NO:1528': 'Tingvollost', 'NO:M904': 'Synnøve Finden',
+    'NO:M913': 'Synnøve Finden', 'IS:A013': 'Mjólkursamlag KS',
+    'NO:1463': 'Lega Ost og Bakst', 'NO:2507': 'Snertingdal Ysteri', 'GB:WY 026': 'Homewood Cheeses',
+    'GB:KO 008': 'The Fine Cheese Co.', 'GB:RS 002': 'Wensleydale Creamery', 'GB:SW 049': 'Borough Cheese Company', 'XI:ZU 045': 'Ballylisk of Armagh',
+    'AU:3405': 'Warrnambool Cheese and Butter',
+    'UA:a-UA-03-13-05-IX-CC- PP': 'Rozhyshchensky Syrzavod', 'UA:06-01-10 MP': 'Andrushivskyi Maslosyrzavod',
+    'UA:a-UA-53-02-94-IX-PP': 'Hlobynskyi Maslosyrzavod', 'UA:23-07-41 MP': 'Cheese Club',
+    'UA:a-UA-16-18-01-IX-PP': 'Piryatin Cheese Factory', 'UA:23 -08-41 MP': 'Syrorob', 'UA:a-UA-25-11-12-IX-CC-PP': 'Mena Cheese',
 }
 
 # Rechtsvormen en dergelijke: weg uit de naam.
@@ -127,6 +176,10 @@ VORM = [
     r"\b(ike|epe|mike|avee|monoprosopi|oe|ee|ae)(?=\s|$|,)", r"\bo[uü]\b", r"\bosa[uü]hing\b",
     r"\b(single member private company)", r"\b(bvba|nv|cvba|sprl|scrl|srl|vof)\b", r"\bs\.?\s?à\s?r\.?\s?l\.?",
     r"\bspolka (z ograniczona odpowiedzialnoscia|jawna|komandytowa)",
+]
+VORM_BUITEN = [  # buiten de EU
+    r"\b(inc|llc|l\.l\.c|corp|corporation|incorporated|pty|plc|ehf|ulc|s\.e\.c|lt[eé]e|limit[eé]e|holdings)\b\.?",
+    r"\bl\.\s?p\b\.?", r"\s+(sa|da|ans|ba)$",
 ]
 
 KLEIN = set('de del dela della delle dei degli dal dalla dallo di da do dos das du des la le les lo el et e y en sur aux au a à '
@@ -209,6 +262,9 @@ def zonder_vorm(s, cc):
     if cc == 'IT':
         for v in VORM_IT:
             s = re.sub(v, ' ', s, flags=re.I)
+    if cc not in EU:
+        for v in VORM_BUITEN:
+            s = re.sub(v, ' ', s, flags=re.I)
     return re.sub(r'\s+', ' ', s).strip(" ,.-&'")
 
 
@@ -228,9 +284,12 @@ def opschonen(naam, cc, kaas, plaats):
     s = re.sub(r'\s*-\s*[A-Z]\d{8}\s*$', '', s)  # Spaanse CIF
     s = re.sub(r'\s+', ' ', s).strip()
     s = re.sub(r'\b(A/S|I/S|ApS|a\.?m\.?b\.?a\.?)(?=\s|$|,)', ' ', s, flags=re.I)  # vóór het splitsen op '/'
-    # 'Jan Jansen T/A Gubbeen Cheese' → het handelsdeel
-    if re.search(r'\bT/A\b', s, re.I):
-        s = re.split(r'\bT/A\b', s, flags=re.I)[-1]
+    # 'Jan Jansen T/A Gubbeen Cheese', 'Babler Inc d/b/a Cascade Cheese Co.' → het handelsdeel
+    handel = r'\bT/A\b' if cc in EU else r'\b(?:T/A|d/b/a|dba)\b'
+    if re.search(handel, s, re.I):
+        s = re.split(handel, s, flags=re.I)[-1]
+    if cc == 'NO':  # 'TINE SA AVD BERGEN' (afdeling), 'Strandli Gårdsysteri v/ Siri og Tor' (eigenaars)
+        s = re.sub(r'\s+(avd\.?|v/)\s*.*$', '', s, flags=re.I)
     # Delen gescheiden door ' - ', ' / ', ', ' of tussen haakjes: kies het deel met het kaaswoord.
     s = re.sub(r'\(([^)]*)\)', lambda m: ' - ' + m.group(1) + ' - ', s)
     delen = [d.strip(' ,.-') for d in re.split(r'\s+[-–/]\s+|\s*/\s*|,\s+|\s+-{2,}\s*', s) if d.strip(' ,.-')]
@@ -286,6 +345,8 @@ def opschonen(naam, cc, kaas, plaats):
             if m:
                 s = s[:m.start()] + p + s[m.end():]
     s = re.sub(r'\s+', ' ', s).strip(" ,.-&'")
+    if cc not in EU:
+        s = re.sub(r'\s+Co$', ' Company', s)  # 'Swaledale Cheese Co Ltd': na 'Ltd' staat 'Co' achteraan
     if s and not onderscheidend(s, kaas) and plaats:
         s = f'{s} {plaats}'
     return s[:1].upper() + s[1:] if s else s
@@ -436,6 +497,12 @@ REGIO = {
     # Overige
     'HR-18': 'Istrië', 'HR-01': 'Zagreb', 'HR-21': 'Zagreb', 'CY-05': 'Pafos', 'PT-20': 'Azoren', 'PT-30': 'Madeira',
     'RO-B': 'Boekarest', 'BG-22': 'Sofia', 'BG-23': 'Sofia', 'SE-W': 'Dalarna', 'FI-01': 'Åland',
+    # Buiten de EU
+    'UA-07': 'Wolynië', 'UA-18': 'Zjytomyr', 'UA-53': 'Poltava', 'UA-71': 'Tsjerkasy', 'UA-74': 'Tsjernihiv',
+    'BA-SRP': 'Republika Srpska', 'BA-BIH': 'Federatie van Bosnië en Herzegovina', 'CH-VS': 'Wallis', 'CH-GE': 'Genève',
+    'CH-ZH': 'Zürich', 'CH-GR': 'Graubünden', 'NO-09': 'Aust-Agder', 'NO-10': 'Vest-Agder',
+    'AU-SA': 'Zuid-Australië', 'AU-NSW': 'Nieuw-Zuid-Wales', 'AU-TAS': 'Tasmanië', 'AU-WA': 'West-Australië',
+    'CA-BC': 'Brits-Columbia', 'US-CA': 'Californië',
 }
 REGIO_NAAM = {  # zonder code in TRACES
     'Centro': 'Centro', 'Alentejo': 'Alentejo', 'Área Metropolitana de Lisboa': 'Lissabon', 'North': 'Noord-Portugal',
@@ -445,6 +512,21 @@ REGIO_NAAM = {  # zonder code in TRACES
     'Central Sava Statistical Region': 'Zasavska',
     'Peloponnese, West Greece and Ionian Sea': None, 'Thessaly - Central Greece': None, 'Attica': 'Attika',
     'Macedonia - Thrace': None, 'Crete': 'Kreta', 'Luxembourg': None, 'Metropolitan France': None,
+    'Valais/Wallis': 'Wallis', 'East Agder': 'Aust-Agder', 'West Agder': 'Vest-Agder', 'Capital Region': 'Reykjavík',
+    'Southern Region': 'Zuid-IJsland', 'Western Region': 'West-IJsland', 'Northwestern Region': 'Noordwest-IJsland',
+    'Northeastern Region': 'Noordoost-IJsland', 'Eastern Region': 'Oost-IJsland',
+}
+# Verenigd Koninkrijk: het graafschap, zoals bij Ierland. Steden en bestuursgebieden onder hun graafschap; waar TRACES
+# alleen de Engelse regio geeft, die regio.
+GRAAFSCHAP = {
+    'City of Bristol': 'Bristol', 'West Midlands Combined Authority': 'West Midlands', 'Cheshire East': 'Cheshire',
+    'Cheshire West and Chester': 'Cheshire', 'Bath and North East Somerset': 'Somerset', 'City of Edinburgh': 'Edinburgh',
+    'Blackburn with Darwen': 'Lancashire', 'Telford and Wrekin': 'Shropshire', 'Brighton and Hove': 'East Sussex',
+    'Nottingham': 'Nottinghamshire', 'Bedford': 'Bedfordshire', 'Swindon': 'Wiltshire', 'Reading': 'Berkshire',
+    'South Gloucestershire': 'Gloucestershire', 'London': 'Londen', 'Greater London': 'Londen', 'Orkney Islands': 'Orkney',
+    'Yorkshire and the Humber': 'Yorkshire', 'North East England': 'Noordoost-Engeland', 'North West England': 'Noordwest-Engeland',
+    'South West England': 'Zuidwest-Engeland', 'South East': 'Zuidoost-Engeland', 'East of England': 'Oost-Engeland',
+    'England': 'Engeland', 'Scotland': 'Schotland', 'Northern Ireland': 'Noord-Ierland',
 }
 FI = {'South Ostrobothnia': 'Etelä-Pohjanmaa', 'Northern Ostrobothnia': 'Pohjois-Pohjanmaa', 'Finland Proper': 'Varsinais-Suomi',
       'Northern Savonia': 'Pohjois-Savo', 'Central Finland': 'Keski-Suomi', 'Tavastia Proper': 'Kanta-Häme',
@@ -458,6 +540,13 @@ def regio(r, cc):
         for n, k in paren:
             if n and n.startswith('County '):
                 return n[7:]
+    if cc in ('GB', 'XI'):
+        for n, k in paren:
+            if n and n.startswith('County '):
+                return n[7:]
+        if cc == 'XI' and re.match(r'^County ', r.get('plaats') or ''):
+            return r['plaats'][7:]
+        return GRAAFSCHAP.get(paren[0][0], paren[0][0]) if paren else None
     if cc == 'BE':
         for n, k in paren:
             if k and re.match(r'BE-(V|W)\w\w$|BE-BRU', k) and k in REGIO:
@@ -498,8 +587,8 @@ EXONIEM = {'Munich': 'München', 'Ghent': 'Gent', 'Antwerp': 'Antwerpen', 'Bruss
            'Milan': 'Milaan', 'Turin': 'Turijn', 'Naples': 'Napels', 'Venice': 'Venetië', 'Rome': 'Rome', 'Lisbon': 'Lissabon',
            'Vienna': 'Wenen', 'Cologne': 'Keulen', 'Prague': 'Praag', 'Warsaw': 'Warschau', 'Bucharest': 'Boekarest',
            'Florence': 'Florence', 'Genoa': 'Genua', 'Nicosia': 'Nicosia', 'Copenhagen': 'Kopenhagen', 'Seville': 'Sevilla',
-           'Gothenburg': 'Göteborg', 'Thessaloniki': 'Thessaloniki', 'Heraklion': 'Heraklion'}
-LATIJN = {'GR', 'CY', 'BG', 'AT', 'BE', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'HR'}
+           'Gothenburg': 'Göteborg', 'Thessaloniki': 'Thessaloniki', 'Heraklion': 'Heraklion', 'London': 'Londen'}
+LATIJN = {'CH', 'NO', 'IS', 'LI', 'GB', 'XI', 'US', 'CA', 'AU', 'NZ', 'UA', 'BA', 'GR', 'CY', 'BG', 'AT', 'BE', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'HR'}
 
 
 def plaats(r, cc):
@@ -510,6 +599,13 @@ def plaats(r, cc):
     p = re.sub(r'\s+[A-Z]\d{2}\s?[A-Z0-9]{4}$', '', p)  # Ierse Eircode
     if cc == 'IE' and re.match(r'^(Co\.?|County) ', p):  # 'Co. Cork': alleen het graafschap, dat al de regio is
         return None
+    if cc in ('GB', 'XI'):  # 'Orkney Islands', 'Cheshire East', 'County Down': geen plaats maar het graafschap
+        if p.startswith('London Borough of'):
+            return 'Londen'
+        if p in r['regio'] or p.startswith('County ') or GRAAFSCHAP.get(p) in r['regio'] + [regio(r, cc)]:
+            return None
+    if cc == 'CH':
+        p = re.sub(r'\s+[A-Z]{2}$', '', p)  # 'Oberriet SG' → kantonsafkorting weg
     p = re.sub(r'\s*\((Kernort|.*Ortsteil.*)\)$', '', p)
     p = re.sub(r'^(Gemeinde|Marktgemeinde|Stadtgemeinde|Stadt|Statutarstadt) ', '', p)
     if '/' in p and cc == 'IT':  # Sardijnse tweetalige namen: 'Bonolva/Bonorva' → de Italiaanse
@@ -532,13 +628,17 @@ BEDRIJF = (r'societe (fromagere|industrielle)|compagnie|cooperativ|coop\b|genoss
 BOER = (r'\bhoeve|\bferme|\bfarm(?!acia)|bauernhof|hofkas|\bhof\b|bergerie|chevrerie|kaasboerderij|agricol|agrituris|\bmalga'
         r'|\balpe?\b|\balm\b|granja|cortijo|quinta|\bgard|gardsmejeri|gardmejeri|\btila\b|tilajuust|kotijuust|\btalu|gospodarstw'
         r'|farma\b|\bfarma |salas\b|kmetij|fattoria|cascina|masseria|podere|tenuta|\bhaff\b|scheiferei|ovile|\bmas\b')
-AFFINEUR = r'affin|stagionat|\bcaves?\b|cuevas|kasekeller|ostelager|cheesemonger|kaashandel|kasehandel|reiferei|\bcave\b'
+AFFINEUR = (r'affin|stagionat|\bcaves?\b|cuevas|kasekeller|ostelager|cheesemonger|kaashandel|kasehandel|reiferei|\bcave\b'
+            r"|neal's yard dairy|courtyard dairy|fine cheese co|mellis chees")
+FABRIEK = r'plant\b|factory|zavod|manufactur|industr|cooperativ|co-?op\b|association|creameries|\bbega\b|warrnambool|mjolkur'
 
 
-def soort(schoon, orig):
+def soort(schoon, orig, cc):
     f, o = fold(schoon), fold(orig)
     if re.search(AFFINEUR, f):
         return 'affineur'
+    if cc not in EU and re.search(FABRIEK, f):
+        return 'zuivelbedrijf'
     if re.search(BOER, f) or re.search(r'\b(gaec|earl|scea)\b', o):
         return 'boerderij'
     if re.search(BEDRIJF, f) or re.search(r'\bs\.?p\.?a\b', o):
@@ -578,7 +678,7 @@ def main():
             naam = NAAM.get(f'{cc}:{r["nr"]}') or opschonen(orig, cc, kaas, p)
             if len(naam) < 3 or re.search(UIT, fold(naam)) or not onderscheidend(naam, kaas):
                 continue
-            k = (sleutel(naam), cc)
+            k = (re.sub(r' (company|co)$', '', sleutel(naam)), cc)  # 'First Milk Cheese' = 'First Milk Cheese Company'
             if k in gezien:
                 # Dezelfde naam op een andere plek is meestal een tweede vestiging (Fromageries Occitanes, Latteria Soresina).
                 # In Italië staat de eigenaar in de officiële naam: verschilt die, dan is het een ander bedrijf
@@ -587,20 +687,20 @@ def main():
                 if cc != 'IT' or not p or p == eerste_plaats or fold(p) in fold(naam) or ruw(orig, cc) == eerste_ruw:
                     continue
                 naam = f'{naam} ({p})'
-                k = (sleutel(naam), cc)
+                k = (re.sub(r' (company|co)$', '', sleutel(naam)), cc)
                 if k in gezien:
                     continue
             gezien[k] = (p, ruw(orig, cc))
-            m = {'name': naam, 'kind': soort(naam, orig), 'place': p, 'region': regio(r, cc), 'country': LAND[cc], 'erk': r['nr']}
+            m = {'name': naam, 'kind': soort(naam, orig, cc), 'place': p, 'region': regio(r, cc), 'country': LAND[cc], 'erk': r['nr']}
             uit.append({f: v for f, v in m.items() if v})
             n += 1
-        per_land[LAND[cc]] = n
+        per_land[LAND[cc]] = per_land.get(LAND[cc], 0) + n
     uit.sort(key=lambda m: (m['country'], sleutel(m['name'])))
     with open(OUT, 'w') as f:
         f.write('{\n"_uitleg": ' + json.dumps(
-            'Kaasmakers uit de EU-lijsten van erkende zuivelbedrijven (sectie IX, rauwe melk en zuivelproducten) zoals de lidstaten '
-            'ze in TRACES (Europese Commissie) publiceren; gekozen en opgeschoond met scripts/eu-makers.py. Alleen naam, woonplaats, '
-            'regio en erkenningsnummer, geen adressen.', ensure_ascii=False) +
+            'Kaasmakers uit de lijsten van erkende zuivelbedrijven (sectie IX, rauwe melk en zuivelproducten) zoals de EU-lidstaten, '
+            'de EER-landen, Zwitserland en de landen die zuivel naar de EU mogen leveren ze in TRACES (Europese Commissie) publiceren; '
+            'gekozen en opgeschoond met scripts/eu-makers.py. Alleen naam, woonplaats, regio en erkenningsnummer, geen adressen.', ensure_ascii=False) +
             ',\n"bron": ' + json.dumps(BRON) + ',\n"makers": [\n' +
             ',\n'.join('  ' + json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in uit) + '\n]\n}\n')
     for land, n in sorted(per_land.items(), key=lambda x: -x[1]):

@@ -7,8 +7,9 @@ Bronnen:
 - src/data/catalog-details.json: de fabrikant volgens Wikidata (P176) koppelt bekende kazen aan hun huis.
 - scripts/data/cokz-makers.json: kaasmakers uit de openbare registers van erkende zuivelbedrijven van het COKZ
   (scripts/cokz-makers.py), voor wie nog niet in de handmatige lijst of OpenStreetMap staat.
-- scripts/data/eu-makers.json: kaasmakers uit de EU-lijsten van erkende zuivelbedrijven in TRACES (Europese Commissie),
-  gekozen met scripts/traces-zuivel.py en scripts/eu-makers.py; alle EU-landen behalve Nederland.
+- scripts/data/eu-makers.json: kaasmakers uit de lijsten van erkende zuivelbedrijven in TRACES (Europese Commissie),
+  gekozen met scripts/traces-zuivel.py en scripts/eu-makers.py: alle EU-landen behalve Nederland, de EER-landen,
+  Zwitserland en de kaasmakers onder de bedrijven die van buiten Europa zuivel naar de EU mogen leveren.
 - osm.json (optioneel): uitkomst van scripts/osm-kaasmakers.overpass; die wordt bewaard in scripts/data/osm-makers.json
   (© OpenStreetMap-bijdragers, ODbL), zodat het script ook zonder nieuwe download werkt.
   Zonder provincie in de uitkomst: eerst scripts/osm-provincies.py (PDOK), dat 'addr:province' toevoegt.
@@ -145,7 +146,7 @@ for cid, d in sorted(details.items()):
     if cid not in m.setdefault('cat', []):
         m['cat'].append(cid)
 
-# 5. EU-lijsten van erkende zuivelbedrijven (TRACES): kaasmakers in de andere EU-landen. Een huis dat al bekend is uit
+# 5. Lijsten van erkende zuivelbedrijven (TRACES): kaasmakers in de andere EU-landen en daarbuiten. Een huis dat al bekend is uit
 # hetzelfde land (of zonder land) krijgt hooguit plaats, regio en erkenningsnummer erbij; zijn bron blijft dezelfde.
 # Een gelijke naam uit een ander land is een ander huis.
 try:

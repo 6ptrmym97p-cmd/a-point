@@ -130,7 +130,7 @@ test('kazen van je plank halen: één vanaf de kaaspagina, of meerdere tegelijk'
   await expect(page.getByText('Nog geen kazen geproefd')).toBeVisible();
 });
 
-test('kaasmakers uit de hele EU: kies een land en een regio, en zie waar de maker vandaan komt', async ({ page }) => {
+test('kaasmakers uit heel Europa en daarbuiten: kies een land en een regio, en zie waar de maker vandaan komt', async ({ page }) => {
   await page.goto('./#/');
   await page.getByRole('tab', { name: 'Makers' }).click();
   await expect(page).toHaveURL(/#\/\?wat=makers$/);
@@ -144,6 +144,14 @@ test('kaasmakers uit de hele EU: kies een land en een regio, en zie waar de make
   await expect(page.getByText('Modena, Emilia-Romagna, Italië')).toBeVisible();
   await expect(page.getByText(/EU-lijst van erkende zuivelbedrijven in TRACES \(Europese Commissie\), erkenningsnummer 08 261/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'EU-lijst' })).toHaveAttribute('href', /webgate\.ec\.europa\.eu\/tracesnt/);
+
+  // Ook van buiten de EU: een Engelse cheddarmaker, onder zijn graafschap.
+  await page.goto('./#/?wat=makers');
+  await page.getByRole('button', { name: 'Verenigd Koninkrijk', exact: true }).click();
+  await page.getByRole('button', { name: 'Somerset', exact: true }).click();
+  await page.getByRole('button', { name: /Keen's Cheddar/ }).click();
+  await expect(page.getByRole('heading', { name: "Keen's Cheddar" })).toBeVisible();
+  await expect(page.getByText('Wincanton, Somerset, Verenigd Koninkrijk')).toBeVisible();
 
   // Rechtstreeks naar de makerpagina, vers geladen: ook dan is hij bekend.
   await page.goto('./#/maker/4-madonne-caseificio-dell-emilia');
