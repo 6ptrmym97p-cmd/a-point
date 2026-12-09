@@ -42,7 +42,9 @@ test('recensies lezen kan zonder account, met naam, aantal en wat iemand dronk',
   await page.goto('#/catalogus/comte');
   const review = page.getByText('Diep nootachtig, met kristallen.');
   await expect(review).toBeVisible();
-  await expect(page.getByText('Vin jaune')).toBeVisible();
+  await expect(page.getByText('Gedronken: Vin jaune')).toBeVisible();
+  // Wat proevers samen proeven komt pas bij twee recensies; bij één staat het al in die recensie.
+  await expect(page.getByRole('group', { name: 'Wat proevers proeven' })).toHaveCount(0);
   await expect(page.getByText('18 maanden oud', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: /Kaasliefhebber.*2 recensies/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Melden' })).toHaveCount(0);
@@ -86,6 +88,7 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   await stars.focus();
   for (let i = 0; i < 8; i++) await stars.press('ArrowRight');
   await page.getByLabel('Erbij gedronken').fill('Chablis 2022');
+  await page.getByRole('button', { name: 'nootachtig', exact: true }).click();
   await page.getByLabel('Met wie').fill('Anna en Sem');
   const share = page.getByRole('switch', { name: 'Deel met iedereen' });
   await expect(share).toHaveAttribute('aria-checked', 'false');
@@ -98,6 +101,10 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
 
   await page.goto('#/catalogus/comte');
   await expect(page.getByRole('button', { name: /Proever Piet\s*Jij/ })).toBeVisible();
+  // Nu twee proevers nootachtig proefden, staat dat bij wat proevers proeven (de rest noemde maar één).
+  const taste = page.getByRole('group', { name: 'Wat proevers proeven' });
+  await expect(taste).toContainText('nootachtig2');
+  await expect(taste).not.toContainText('karamel');
 
   // Proosten en melden kan bij een ander, niet bij jezelf.
   await page.getByRole('button', { name: 'Proost' }).click();

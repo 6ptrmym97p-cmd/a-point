@@ -1,0 +1,3478 @@
+{
+ "bron": "https://webgate.ec.europa.eu/eambrosia-api/api/geographical-indications",
+ "kazen": [
+  {
+   "nr": "PDO-AT-02588",
+   "id": "EUGI00000017177",
+   "type": "PDO",
+   "namen": [
+    "Ennstaler Steirerkas"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-AT-1413",
+   "id": "EUGI00000013362",
+   "type": "PDO",
+   "namen": [
+    "Vorarlberger Alpkäse"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-AT-1416",
+   "id": "EUGI00000013363",
+   "type": "PDO",
+   "namen": [
+    "Tiroler Bergkäse"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-AT-1419",
+   "id": "EUGI00000013364",
+   "type": "PDO",
+   "namen": [
+    "Vorarlberger Bergkäse"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-AT-1425",
+   "id": "EUGI00000013365",
+   "type": "PDO",
+   "namen": [
+    "Gailtaler Almkäse"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-AT-1435",
+   "id": "EUGI00000013366",
+   "type": "PDO",
+   "namen": [
+    "Tiroler Graukäse"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-AT-1436",
+   "id": "EUGI00000013367",
+   "type": "PDO",
+   "namen": [
+    "Tiroler Almkäse",
+    "Tiroler Alpkäse"
+   ],
+   "landen": [
+    "at"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-BE-0312",
+   "id": "EUGI00000013133",
+   "type": "PDO",
+   "namen": [
+    "Fromage de Herve"
+   ],
+   "landen": [
+    "be"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-BG-02656",
+   "id": "EUGI00000017826",
+   "type": "PDO",
+   "namen": [
+    "Българско бяло саламурено сирене",
+    "Bulgarsko byalo salamureno sirene"
+   ],
+   "landen": [
+    "bg"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-CY-01243",
+   "id": "EUGI00000015984",
+   "type": "PDO",
+   "namen": [
+    "Χαλλούμι",
+    "Halloumi",
+    "Hellim"
+   ],
+   "landen": [
+    "cy"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-DE-00897",
+   "id": "EUGI00000015928",
+   "type": "PDO",
+   "namen": [
+    "Allgäuer Sennalpkäse"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-DE-0459",
+   "id": "EUGI00000013262",
+   "type": "PDO",
+   "namen": [
+    "Allgäuer Emmentaler"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-DE-0460",
+   "id": "EUGI00000013263",
+   "type": "PDO",
+   "namen": [
+    "Allgäuer Bergkäse"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-DE-0461",
+   "id": "EUGI00000013264",
+   "type": "PDO",
+   "namen": [
+    "Altenburger Ziegenkäse"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-DE-0462",
+   "id": "EUGI00000013265",
+   "type": "PDO",
+   "namen": [
+    "Odenwälder Frühstückskäse"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-DE-0986",
+   "id": "EUGI00000014374",
+   "type": "PDO",
+   "namen": [
+    "Weißlacker",
+    "Allgäuer Weißlacker"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0045",
+   "id": "EUGI00000013442",
+   "type": "PDO",
+   "namen": [
+    "Queso Majorero"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0081",
+   "id": "EUGI00000012957",
+   "type": "PDO",
+   "namen": [
+    "Cabrales"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0082",
+   "id": "EUGI00000012958",
+   "type": "PDO",
+   "namen": [
+    "Idiazabal"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0084",
+   "id": "EUGI00000012960",
+   "type": "PDO",
+   "namen": [
+    "Picón Bejes-Tresviso"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0085",
+   "id": "EUGI00000012961",
+   "type": "PDO",
+   "namen": [
+    "Queso Nata de Cantabria"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0086",
+   "id": "EUGI00000012962",
+   "type": "PDO",
+   "namen": [
+    "Queso de La Serena"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0087",
+   "id": "EUGI00000012963",
+   "type": "PDO",
+   "namen": [
+    "Queso Manchego"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0088",
+   "id": "EUGI00000012964",
+   "type": "PDO",
+   "namen": [
+    "Queso Tetilla",
+    "Queixo Tetilla"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0089",
+   "id": "EUGI00000012965",
+   "type": "PDO",
+   "namen": [
+    "Queso Zamorano"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0090",
+   "id": "EUGI00000012966",
+   "type": "PDO",
+   "namen": [
+    "Quesucos de Liébana"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0091",
+   "id": "EUGI00000012967",
+   "type": "PDO",
+   "namen": [
+    "Roncal"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0094",
+   "id": "EUGI00000013305",
+   "type": "PDO",
+   "namen": [
+    "Queso de l'Alt Urgell y la Cerdanya"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0168",
+   "id": "EUGI00000013484",
+   "type": "PDO",
+   "namen": [
+    "Queso de Murcia"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0172",
+   "id": "EUGI00000013488",
+   "type": "PDO",
+   "namen": [
+    "Queso Palmero",
+    "Queso de la Palma"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0204",
+   "id": "EUGI00000013513",
+   "type": "PDO",
+   "namen": [
+    "Queso de Murcia al vino"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0213",
+   "id": "EUGI00000013522",
+   "type": "PDO",
+   "namen": [
+    "Torta del Casar"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0261",
+   "id": "EUGI00000013563",
+   "type": "PDO",
+   "namen": [
+    "Queso Ibores"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-02621",
+   "id": "EUGI00000017472",
+   "type": "PDO",
+   "namen": [
+    "Queso de Acehúche"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0307",
+   "id": "EUGI00000013465",
+   "type": "PDO",
+   "namen": [
+    "Afuega'l Pitu"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0308",
+   "id": "EUGI00000013466",
+   "type": "PDO",
+   "namen": [
+    "Gamonéu"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0359",
+   "id": "EUGI00000013718",
+   "type": "PDO",
+   "namen": [
+    "San Simón da Costa"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0443",
+   "id": "EUGI00000013679",
+   "type": "PDO",
+   "namen": [
+    "Cebreiro"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0497",
+   "id": "EUGI00000013653",
+   "type": "PDO",
+   "namen": [
+    "Arzúa-Ulloa"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0605",
+   "id": "EUGI00000013918",
+   "type": "PDO",
+   "namen": [
+    "Queso de Flor de Guía",
+    "Queso de Media Flor de Guía",
+    "Queso de Guía"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0718",
+   "id": "EUGI00000013884",
+   "type": "PDO",
+   "namen": [
+    "Queso Casín"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-0767",
+   "id": "EUGI00000014020",
+   "type": "PDO",
+   "namen": [
+    "Queso Camerano"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-ES-9083",
+   "id": "EUGI00000012959",
+   "type": "PDO",
+   "namen": [
+    "Mahón-Menorca"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0026",
+   "id": "EUGI00000013429",
+   "type": "PDO",
+   "namen": [
+    "Rocamadour"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0076",
+   "id": "EUGI00000013290",
+   "type": "PDO",
+   "namen": [
+    "Valençay"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0077",
+   "id": "EUGI00000013291",
+   "type": "PDO",
+   "namen": [
+    "Bleu du Vercors-Sassenage"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0105",
+   "id": "EUGI00000012979",
+   "type": "PDO",
+   "namen": [
+    "Abondance"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0106",
+   "id": "EUGI00000012980",
+   "type": "PDO",
+   "namen": [
+    "Beaufort"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0107",
+   "id": "EUGI00000012981",
+   "type": "PDO",
+   "namen": [
+    "Bleu d'Auvergne"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0108",
+   "id": "EUGI00000012982",
+   "type": "PDO",
+   "namen": [
+    "Bleu des Causses"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0109",
+   "id": "EUGI00000012892",
+   "type": "PDO",
+   "namen": [
+    "Bleu de Gex Haut-Jura",
+    "Bleu de Septmoncel"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0111",
+   "id": "EUGI00000012894",
+   "type": "PDO",
+   "namen": [
+    "Brie de Melun"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0112",
+   "id": "EUGI00000012895",
+   "type": "PDO",
+   "namen": [
+    "Camembert de Normandie"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0113",
+   "id": "EUGI00000012896",
+   "type": "PDO",
+   "namen": [
+    "Cantal",
+    "fourme de Cantal",
+    "cantalet"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0114",
+   "id": "EUGI00000012897",
+   "type": "PDO",
+   "namen": [
+    "Chaource"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0115",
+   "id": "EUGI00000012898",
+   "type": "PDO",
+   "namen": [
+    "Chabichou du Poitou"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0116",
+   "id": "EUGI00000012899",
+   "type": "PDO",
+   "namen": [
+    "Comté"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0117",
+   "id": "EUGI00000012900",
+   "type": "PDO",
+   "namen": [
+    "Crottin de Chavignol",
+    "Chavignol"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0118",
+   "id": "EUGI00000012901",
+   "type": "PDO",
+   "namen": [
+    "Époisses"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0119",
+   "id": "EUGI00000012902",
+   "type": "PDO",
+   "namen": [
+    "Fourme d'Ambert"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0120",
+   "id": "EUGI00000012903",
+   "type": "PDO",
+   "namen": [
+    "Laguiole"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0121",
+   "id": "EUGI00000012904",
+   "type": "PDO",
+   "namen": [
+    "Langres"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0122",
+   "id": "EUGI00000012905",
+   "type": "PDO",
+   "namen": [
+    "Livarot"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0123",
+   "id": "EUGI00000012906",
+   "type": "PDO",
+   "namen": [
+    "Maroilles",
+    "Marolles"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0124",
+   "id": "EUGI00000012907",
+   "type": "PDO",
+   "namen": [
+    "Mont d'Or",
+    "Vacherin du Haut-Doubs"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0125",
+   "id": "EUGI00000012908",
+   "type": "PDO",
+   "namen": [
+    "Munster",
+    "Munster-Géromé"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0126",
+   "id": "EUGI00000012909",
+   "type": "PDO",
+   "namen": [
+    "Neufchâtel"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0127",
+   "id": "EUGI00000012910",
+   "type": "PDO",
+   "namen": [
+    "Ossau-Iraty"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0128",
+   "id": "EUGI00000012911",
+   "type": "PDO",
+   "namen": [
+    "Pouligny-Saint-Pierre"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0129",
+   "id": "EUGI00000012912",
+   "type": "PDO",
+   "namen": [
+    "Pont-l'Évêque"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0130",
+   "id": "EUGI00000012913",
+   "type": "PDO",
+   "namen": [
+    "Reblochon",
+    "Reblochon de Savoie"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0131",
+   "id": "EUGI00000012914",
+   "type": "PDO",
+   "namen": [
+    "Roquefort"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0132",
+   "id": "EUGI00000012915",
+   "type": "PDO",
+   "namen": [
+    "Saint-Nectaire"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0133",
+   "id": "EUGI00000012916",
+   "type": "PDO",
+   "namen": [
+    "Sainte-Maure de Touraine"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0134",
+   "id": "EUGI00000012917",
+   "type": "PDO",
+   "namen": [
+    "Salers"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0135",
+   "id": "EUGI00000012918",
+   "type": "PDO",
+   "namen": [
+    "Selles-sur-Cher"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0136",
+   "id": "EUGI00000012919",
+   "type": "PDO",
+   "namen": [
+    "Brocciu Corse",
+    "Brocciu"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0179",
+   "id": "EUGI00000013494",
+   "type": "PDO",
+   "namen": [
+    "Morbier"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-02424",
+   "id": "EUGI00000016625",
+   "type": "PDO",
+   "namen": [
+    "Brousse du Rove"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0246",
+   "id": "EUGI00000013551",
+   "type": "PDO",
+   "namen": [
+    "Chevrotin"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0254",
+   "id": "EUGI00000013557",
+   "type": "PDO",
+   "namen": [
+    "Tome des Bauges"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0290",
+   "id": "EUGI00000013629",
+   "type": "PDO",
+   "namen": [
+    "Banon"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0298",
+   "id": "EUGI00000013124",
+   "type": "PDO",
+   "namen": [
+    "Picodon"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-03397",
+   "id": "EUGI00000019879",
+   "type": "PDO",
+   "namen": [
+    "Mothais sur feuille"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0542",
+   "id": "EUGI00000013928",
+   "type": "PDO",
+   "namen": [
+    "Fourme de Montbrison"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0553",
+   "id": "EUGI00000013910",
+   "type": "PDO",
+   "namen": [
+    "Mâconnais"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0782",
+   "id": "EUGI00000014295",
+   "type": "PDO",
+   "namen": [
+    "Rigotte de Condrieu"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-0838",
+   "id": "EUGI00000014300",
+   "type": "PDO",
+   "namen": [
+    "Charolais"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-9110",
+   "id": "EUGI00000012893",
+   "type": "PDO",
+   "namen": [
+    "Brie de Meaux"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-FR-9140",
+   "id": "EUGI00000013589",
+   "type": "PDO",
+   "namen": [
+    "Pélardon"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0277",
+   "id": "EUGI00000013112",
+   "type": "PDO",
+   "namen": [
+    "White Stilton cheese",
+    "Blue Stilton cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0279",
+   "id": "EUGI00000013113",
+   "type": "PDO",
+   "namen": [
+    "West Country farmhouse Cheddar cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0280",
+   "id": "EUGI00000013114",
+   "type": "PDO",
+   "namen": [
+    "Beacon Fell traditional Lancashire cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0281",
+   "id": "EUGI00000013115",
+   "type": "PDO",
+   "namen": [
+    "Single Gloucester"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0282",
+   "id": "EUGI00000013116",
+   "type": "PDO",
+   "namen": [
+    "Swaledale cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0283",
+   "id": "EUGI00000013999",
+   "type": "PDO",
+   "namen": [
+    "Swaledale ewes' cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0284",
+   "id": "EUGI00000013117",
+   "type": "PDO",
+   "namen": [
+    "Bonchester cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0287",
+   "id": "EUGI00000013119",
+   "type": "PDO",
+   "namen": [
+    "Buxton blue"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0300",
+   "id": "EUGI00000013126",
+   "type": "PDO",
+   "namen": [
+    "Dovedale cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GB-0354",
+   "id": "EUGI00000013714",
+   "type": "PDO",
+   "namen": [
+    "Staffordshire Cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-02909",
+   "id": "EUGI00000019323",
+   "type": "PDO",
+   "namen": [
+    "ΤΣΑΛΑΦΟΥΤΙ",
+    "TSALAFOUTI"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0427",
+   "id": "EUGI00000013179",
+   "type": "PDO",
+   "namen": [
+    "Φέτα",
+    "Feta"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0429",
+   "id": "EUGI00000013180",
+   "type": "PDO",
+   "namen": [
+    "Πηχτόγαλο Χανίων",
+    "Pichtogalo Chanion"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0430",
+   "id": "EUGI00000013181",
+   "type": "PDO",
+   "namen": [
+    "Φορμαέλλα Αράχωβας Παρνασσού",
+    "Formaella Arachovas Parnassou"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0432",
+   "id": "EUGI00000013182",
+   "type": "PDO",
+   "namen": [
+    "Σαν Μιχάλη",
+    "San Michali"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0433",
+   "id": "EUGI00000013183",
+   "type": "PDO",
+   "namen": [
+    "Μετσοβόνε",
+    "Metsovone"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0434",
+   "id": "EUGI00000013184",
+   "type": "PDO",
+   "namen": [
+    "Γραβιέρα Νάξου",
+    "Graviera Naxou"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0435",
+   "id": "EUGI00000013185",
+   "type": "PDO",
+   "namen": [
+    "Καλαθάκι Λήμνου",
+    "Kalathaki Limnou"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0436",
+   "id": "EUGI00000013246",
+   "type": "PDO",
+   "namen": [
+    "Σφέλα",
+    "Sfela"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0438",
+   "id": "EUGI00000013247",
+   "type": "PDO",
+   "namen": [
+    "Ανεβατό",
+    "Anevato"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0440",
+   "id": "EUGI00000013248",
+   "type": "PDO",
+   "namen": [
+    "Κασέρι",
+    "Kasseri"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0441",
+   "id": "EUGI00000013249",
+   "type": "PDO",
+   "namen": [
+    "Μανούρι",
+    "Manouri"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0443",
+   "id": "EUGI00000013250",
+   "type": "PDO",
+   "namen": [
+    "Γαλοτύρι",
+    "Galotyri"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0444",
+   "id": "EUGI00000013251",
+   "type": "PDO",
+   "namen": [
+    "Κεφαλογραβιέρα",
+    "Kefalograviera"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0445",
+   "id": "EUGI00000013252",
+   "type": "PDO",
+   "namen": [
+    "Λαδοτύρι Μυτιλήνης",
+    "Ladotyri Mytilinis"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0447",
+   "id": "EUGI00000013254",
+   "type": "PDO",
+   "namen": [
+    "Μπάτζος",
+    "Batzos"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0448",
+   "id": "EUGI00000013255",
+   "type": "PDO",
+   "namen": [
+    "Ξυνομυζήθρα Κρήτης",
+    "Xynomyzithra Kritis"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0449",
+   "id": "EUGI00000013256",
+   "type": "PDO",
+   "namen": [
+    "Γραβιέρα Αγράφων",
+    "Graviera Agrafon"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0450",
+   "id": "EUGI00000013257",
+   "type": "PDO",
+   "namen": [
+    "Κοπανιστή",
+    "Kopanisti"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0451",
+   "id": "EUGI00000013258",
+   "type": "PDO",
+   "namen": [
+    "Γραβιέρα Κρήτης",
+    "Graviera Kritis"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0452",
+   "id": "EUGI00000013259",
+   "type": "PDO",
+   "namen": [
+    "Κατίκι Δομοκού",
+    "Katiki Domokou"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-0731",
+   "id": "EUGI00000013878",
+   "type": "PDO",
+   "namen": [
+    "Ξύγαλο Σητείας",
+    "Ξίγαλο Σητείας",
+    "Xygalo Siteias",
+    "Xigalo Siteias"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-GR-2323",
+   "id": "EUGI00000016975",
+   "type": "PDO",
+   "namen": [
+    "Αρσενικό Νάξου",
+    "Arseniko Naxou"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-HR+SI-02859",
+   "id": "EUGI00000018746",
+   "type": "PDO",
+   "namen": [
+    "Istarski ovčji sir",
+    "Istrski ovčji sir"
+   ],
+   "landen": [
+    "hr",
+    "si"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-HR-02397",
+   "id": "EUGI00000016179",
+   "type": "PDO",
+   "namen": [
+    "Paški sir"
+   ],
+   "landen": [
+    "hr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IE-0070",
+   "id": "EUGI00000013286",
+   "type": "PDO",
+   "namen": [
+    "Imokilly Regato"
+   ],
+   "landen": [
+    "ie"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0001",
+   "id": "EUGI00000012983",
+   "type": "PDO",
+   "namen": [
+    "Asiago"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0002",
+   "id": "EUGI00000012984",
+   "type": "PDO",
+   "namen": [
+    "Bra"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0003",
+   "id": "EUGI00000012985",
+   "type": "PDO",
+   "namen": [
+    "Caciocavallo Silano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0004",
+   "id": "EUGI00000012986",
+   "type": "PDO",
+   "namen": [
+    "Canestrato Pugliese"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0005",
+   "id": "EUGI00000012987",
+   "type": "PDO",
+   "namen": [
+    "Casciotta d'Urbino"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0006",
+   "id": "EUGI00000012988",
+   "type": "PDO",
+   "namen": [
+    "Castelmagno"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0007",
+   "id": "EUGI00000012989",
+   "type": "PDO",
+   "namen": [
+    "Fiore Sardo"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0008",
+   "id": "EUGI00000012990",
+   "type": "PDO",
+   "namen": [
+    "Fontina"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0009",
+   "id": "EUGI00000012991",
+   "type": "PDO",
+   "namen": [
+    "Formai de Mut dell'Alta Valle Brembana"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0010",
+   "id": "EUGI00000012992",
+   "type": "PDO",
+   "namen": [
+    "Gorgonzola"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0011",
+   "id": "EUGI00000012993",
+   "type": "PDO",
+   "namen": [
+    "Grana Padano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0012",
+   "id": "EUGI00000012994",
+   "type": "PDO",
+   "namen": [
+    "Montasio"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0013",
+   "id": "EUGI00000012995",
+   "type": "PDO",
+   "namen": [
+    "Monte Veronese"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0014",
+   "id": "EUGI00000012996",
+   "type": "PDO",
+   "namen": [
+    "Mozzarella di Bufala Campana"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0015",
+   "id": "EUGI00000012997",
+   "type": "PDO",
+   "namen": [
+    "Murazzano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0016",
+   "id": "EUGI00000012998",
+   "type": "PDO",
+   "namen": [
+    "Parmigiano Reggiano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0017",
+   "id": "EUGI00000012999",
+   "type": "PDO",
+   "namen": [
+    "Pecorino Romano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0018",
+   "id": "EUGI00000013000",
+   "type": "PDO",
+   "namen": [
+    "Pecorino Sardo"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0019",
+   "id": "EUGI00000013001",
+   "type": "PDO",
+   "namen": [
+    "Pecorino Siciliano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0020",
+   "id": "EUGI00000013002",
+   "type": "PDO",
+   "namen": [
+    "Pecorino Toscano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0021",
+   "id": "EUGI00000013003",
+   "type": "PDO",
+   "namen": [
+    "Provolone Valpadana"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0022",
+   "id": "EUGI00000013004",
+   "type": "PDO",
+   "namen": [
+    "Quartirolo Lombardo"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0023",
+   "id": "EUGI00000013005",
+   "type": "PDO",
+   "namen": [
+    "Raschera"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0024",
+   "id": "EUGI00000013006",
+   "type": "PDO",
+   "namen": [
+    "Robiola di Roccaverano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0025",
+   "id": "EUGI00000013007",
+   "type": "PDO",
+   "namen": [
+    "Taleggio"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0026",
+   "id": "EUGI00000013008",
+   "type": "PDO",
+   "namen": [
+    "Toma Piemontese"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-02093",
+   "id": "EUGI00000015870",
+   "type": "PDO",
+   "namen": [
+    "Ossolano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-02384",
+   "id": "EUGI00000016033",
+   "type": "PDO",
+   "namen": [
+    "Mozzarella di Gioia del Colle"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-02394",
+   "id": "EUGI00000016176",
+   "type": "PDO",
+   "namen": [
+    "Provola dei Nebrodi"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-02420",
+   "id": "EUGI00000016178",
+   "type": "PDO",
+   "namen": [
+    "Pecorino del Monte Poro"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0252",
+   "id": "EUGI00000013556",
+   "type": "PDO",
+   "namen": [
+    "Spressa delle Giudicarie"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0255",
+   "id": "EUGI00000013558",
+   "type": "PDO",
+   "namen": [
+    "Stelvio",
+    "Stilfser"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0279",
+   "id": "EUGI00000013624",
+   "type": "PDO",
+   "namen": [
+    "Pecorino di Filiano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-03355",
+   "id": "EUGI00000020679",
+   "type": "PDO",
+   "namen": [
+    "Fior di latte molisano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0348",
+   "id": "EUGI00000013713",
+   "type": "PDO",
+   "namen": [
+    "Casatella Trevigiana"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0466",
+   "id": "EUGI00000013658",
+   "type": "PDO",
+   "namen": [
+    "Provolone del Monaco"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0524",
+   "id": "EUGI00000013850",
+   "type": "PDO",
+   "namen": [
+    "Formaggella del Luinese"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0580",
+   "id": "EUGI00000013648",
+   "type": "PDO",
+   "namen": [
+    "Formaggio di Fossa di Sogliano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0639",
+   "id": "EUGI00000013950",
+   "type": "PDO",
+   "namen": [
+    "Salva Cremasco"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0646",
+   "id": "EUGI00000013836",
+   "type": "PDO",
+   "namen": [
+    "Piacentinu Ennese"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0661",
+   "id": "EUGI00000013806",
+   "type": "PDO",
+   "namen": [
+    "Vastedda della valle del Belìce"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0686",
+   "id": "EUGI00000013897",
+   "type": "PDO",
+   "namen": [
+    "Piave"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0794",
+   "id": "EUGI00000013991",
+   "type": "PDO",
+   "namen": [
+    "Squacquerone di Romagna"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0823",
+   "id": "EUGI00000013988",
+   "type": "PDO",
+   "namen": [
+    "Nostrano Valtrompia"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0859",
+   "id": "EUGI00000014296",
+   "type": "PDO",
+   "namen": [
+    "Pecorino di Picinisco"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-0950",
+   "id": "EUGI00000014297",
+   "type": "PDO",
+   "namen": [
+    "Puzzone di Moena",
+    "Spretz Tzaorì"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1047",
+   "id": "EUGI00000014299",
+   "type": "PDO",
+   "namen": [
+    "Strachitunt"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1111",
+   "id": "EUGI00000014301",
+   "type": "PDO",
+   "namen": [
+    "Pecorino Crotonese"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1166",
+   "id": "EUGI00000014302",
+   "type": "PDO",
+   "namen": [
+    "Pecorino delle Balze Volterrane"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1252",
+   "id": "EUGI00000014559",
+   "type": "PDO",
+   "namen": [
+    "Silter"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1502",
+   "id": "EUGI00000013382",
+   "type": "PDO",
+   "namen": [
+    "Bitto"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1503",
+   "id": "EUGI00000013383",
+   "type": "PDO",
+   "namen": [
+    "Valtellina Casera"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1504",
+   "id": "EUGI00000013384",
+   "type": "PDO",
+   "namen": [
+    "Valle d'Aosta Fromadzo"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-IT-1505",
+   "id": "EUGI00000013385",
+   "type": "PDO",
+   "namen": [
+    "Ragusano"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-MT-02973",
+   "id": "EUGI00000019527",
+   "type": "PDO",
+   "namen": [
+    "Ġbejna tan-nagħaġ"
+   ],
+   "landen": [
+    "mt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-NL-0059",
+   "id": "EUGI00000013276",
+   "type": "PDO",
+   "namen": [
+    "Kanterkaas",
+    "Kanternagelkaas",
+    "Kanterkomijnekaas"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-NL-0314",
+   "id": "EUGI00000013135",
+   "type": "PDO",
+   "namen": [
+    "Noord-Hollandse Gouda"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-NL-0315",
+   "id": "EUGI00000013136",
+   "type": "PDO",
+   "namen": [
+    "Noord-Hollandse Edammer"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-NL-0316",
+   "id": "EUGI00000013137",
+   "type": "PDO",
+   "namen": [
+    "Boeren-Leidse met sleutels"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PL-0450",
+   "id": "EUGI00000013685",
+   "type": "PDO",
+   "namen": [
+    "Bryndza Podhalańska"
+   ],
+   "landen": [
+    "pl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PL-0451",
+   "id": "EUGI00000013686",
+   "type": "PDO",
+   "namen": [
+    "Oscypek"
+   ],
+   "landen": [
+    "pl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PL-0588",
+   "id": "EUGI00000013644",
+   "type": "PDO",
+   "namen": [
+    "Redykołka"
+   ],
+   "landen": [
+    "pl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0035",
+   "id": "EUGI00000013436",
+   "type": "PDO",
+   "namen": [
+    "Queijo do Pico"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0210",
+   "id": "EUGI00000013220",
+   "type": "PDO",
+   "namen": [
+    "Queijo de Nisa"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0213",
+   "id": "EUGI00000013223",
+   "type": "PDO",
+   "namen": [
+    "Queijo Serra da Estrela"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0214",
+   "id": "EUGI00000013224",
+   "type": "PDO",
+   "namen": [
+    "Queijos da Beira Baixa (Queijo de Castelo Branco",
+    "Queijo Amarelo da Beira Baixa",
+    "Queijo Picante da Beira Baixa)"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0217",
+   "id": "EUGI00000013227",
+   "type": "PDO",
+   "namen": [
+    "Queijo de Azeitão"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0218",
+   "id": "EUGI00000013228",
+   "type": "PDO",
+   "namen": [
+    "Queijo Terrincho"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0221",
+   "id": "EUGI00000013231",
+   "type": "PDO",
+   "namen": [
+    "Queijo Rabaçal"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0226",
+   "id": "EUGI00000013236",
+   "type": "PDO",
+   "namen": [
+    "Queijo de Cabra Transmontano",
+    "Queijo de Cabra Transmontano Velho"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0251",
+   "id": "EUGI00000013087",
+   "type": "PDO",
+   "namen": [
+    "Queijo de Évora"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0260",
+   "id": "EUGI00000013095",
+   "type": "PDO",
+   "namen": [
+    "Queijo Serpa"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-PT-0267",
+   "id": "EUGI00000013102",
+   "type": "PDO",
+   "namen": [
+    "Queijo S. Jorge"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-RO-01182",
+   "id": "EUGI00000015940",
+   "type": "PDO",
+   "namen": [
+    "Telemea de Ibăneşti"
+   ],
+   "landen": [
+    "ro"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SE-02413",
+   "id": "EUGI00000016095",
+   "type": "PDO",
+   "namen": [
+    "Wrångebäcksost"
+   ],
+   "landen": [
+    "se"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SE-03014",
+   "id": "EUGI00000019853",
+   "type": "PDO",
+   "namen": [
+    "Kaffeost"
+   ],
+   "landen": [
+    "se"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SI-0421",
+   "id": "EUGI00000013885",
+   "type": "PDO",
+   "namen": [
+    "Nanoški sir"
+   ],
+   "landen": [
+    "si"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SI-0422",
+   "id": "EUGI00000013793",
+   "type": "PDO",
+   "namen": [
+    "Tolminc"
+   ],
+   "landen": [
+    "si"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SI-0423",
+   "id": "EUGI00000013997",
+   "type": "PDO",
+   "namen": [
+    "Bovški sir"
+   ],
+   "landen": [
+    "si"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SI-0424",
+   "id": "EUGI00000014298",
+   "type": "PDO",
+   "namen": [
+    "Mohant"
+   ],
+   "landen": [
+    "si"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-SK-03316",
+   "id": "EUGI00000020565",
+   "type": "PDO",
+   "namen": [
+    "Liptovská bryndza"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-TR-02889",
+   "id": "EUGI00000019106",
+   "type": "PDO",
+   "namen": [
+    "Ezine Peyniri"
+   ],
+   "landen": [
+    "tr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PDO-TR-03056",
+   "id": "EUGI00000020078",
+   "type": "PDO",
+   "namen": [
+    "Erzincan Tulum Peyniri"
+   ],
+   "landen": [
+    "tr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-BA-03464",
+   "id": "EUGI00000022127",
+   "type": "PGI",
+   "namen": [
+    "Travnički sir"
+   ],
+   "landen": [
+    "ba"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-BA-2881",
+   "id": "EUGI00000019080",
+   "type": "PGI",
+   "namen": [
+    "Livanjski sir"
+   ],
+   "landen": [
+    "ba"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-CY-02872",
+   "id": "EUGI00000018870",
+   "type": "PGI",
+   "namen": [
+    "Χαλίτζια Τηλλυρίας",
+    "Halitzia Tillirias"
+   ],
+   "landen": [
+    "cy"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-CZ-0399",
+   "id": "EUGI00000013913",
+   "type": "PGI",
+   "namen": [
+    "Olomoucké tvarůžky"
+   ],
+   "landen": [
+    "cz"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-CZ-0405",
+   "id": "EUGI00000013655",
+   "type": "PGI",
+   "namen": [
+    "Jihočeská Niva"
+   ],
+   "landen": [
+    "cz"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-CZ-0406",
+   "id": "EUGI00000013657",
+   "type": "PGI",
+   "namen": [
+    "Jihočeská Zlatá Niva"
+   ],
+   "landen": [
+    "cz"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DE-0530",
+   "id": "EUGI00000013892",
+   "type": "PGI",
+   "namen": [
+    "Nieheimer Käse"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DE-0618",
+   "id": "EUGI00000013919",
+   "type": "PGI",
+   "namen": [
+    "Hessischer Handkäse",
+    "Hessischer Handkäs"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DE-0807",
+   "id": "EUGI00000014342",
+   "type": "PGI",
+   "namen": [
+    "Holsteiner Tilsiter"
+   ],
+   "landen": [
+    "de"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DK-00830",
+   "id": "EUGI00000015882",
+   "type": "PGI",
+   "namen": [
+    "Danbo"
+   ],
+   "landen": [
+    "dk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DK-00831",
+   "id": "EUGI00000015985",
+   "type": "PGI",
+   "namen": [
+    "Havarti"
+   ],
+   "landen": [
+    "dk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DK-0328",
+   "id": "EUGI00000013142",
+   "type": "PGI",
+   "namen": [
+    "Danablu"
+   ],
+   "landen": [
+    "dk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-DK-0329",
+   "id": "EUGI00000013143",
+   "type": "PGI",
+   "namen": [
+    "Esrom"
+   ],
+   "landen": [
+    "dk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-ES-02307",
+   "id": "EUGI00000016864",
+   "type": "PGI",
+   "namen": [
+    "Queso Castellano"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-ES-0267",
+   "id": "EUGI00000013612",
+   "type": "PGI",
+   "namen": [
+    "Queso de Valdeón"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-ES-02876",
+   "id": "EUGI00000018931",
+   "type": "PGI",
+   "namen": [
+    "Formatge Garrotxa",
+    "Queso Garrotxa"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-ES-02920",
+   "id": "EUGI00000019335",
+   "type": "PGI",
+   "namen": [
+    "Queso de Burgos"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-ES-0806",
+   "id": "EUGI00000014338",
+   "type": "PGI",
+   "namen": [
+    "Queso Los Beyos"
+   ],
+   "landen": [
+    "es"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FI-03211",
+   "id": "EUGI00000020242",
+   "type": "PGI",
+   "namen": [
+    "Kainuun juustoleipä",
+    "Kainuulainen juustoleipä"
+   ],
+   "landen": [
+    "fi"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-FI-03212",
+   "id": "EUGI00000020243",
+   "type": "PGI",
+   "namen": [
+    "Pohjalainen leipäjuusto"
+   ],
+   "landen": [
+    "fi"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-FR-01298",
+   "id": "EUGI00000015932",
+   "type": "PGI",
+   "namen": [
+    "Soumaintrain"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-0176",
+   "id": "EUGI00000013192",
+   "type": "PGI",
+   "namen": [
+    "Tomme des Pyrénées"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-0177",
+   "id": "EUGI00000013193",
+   "type": "PGI",
+   "namen": [
+    "Tomme de Savoie"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-0179",
+   "id": "EUGI00000013195",
+   "type": "PGI",
+   "namen": [
+    "Emmental de Savoie"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-02095",
+   "id": "EUGI00000015863",
+   "type": "PGI",
+   "namen": [
+    "Raclette de Savoie"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-02102",
+   "id": "EUGI00000015861",
+   "type": "PGI",
+   "namen": [
+    "Brillat-Savarin"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-02839",
+   "id": "EUGI00000018564",
+   "type": "PGI",
+   "namen": [
+    "Tome fraîche de l’Aubrac"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-03053",
+   "id": "EUGI00000019668",
+   "type": "PGI",
+   "namen": [
+    "Pérail"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-03521",
+   "id": "EUGI00000021917",
+   "type": "PGI",
+   "namen": [
+    "Trèfle du Perche"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-FR-0612",
+   "id": "EUGI00000014024",
+   "type": "PGI",
+   "namen": [
+    "Gruyère"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-0832",
+   "id": "EUGI00000014341",
+   "type": "PGI",
+   "namen": [
+    "Saint-Marcellin"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-FR-9180",
+   "id": "EUGI00000013196",
+   "type": "PGI",
+   "namen": [
+    "Emmental français est-central"
+   ],
+   "landen": [
+    "fr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-0001",
+   "id": "EUGI00000013349",
+   "type": "PGI",
+   "namen": [
+    "Exmoor Blue Cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-0002",
+   "id": "EUGI00000013412",
+   "type": "PGI",
+   "namen": [
+    "Dorset Blue Cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-02090",
+   "id": "EUGI00000014524",
+   "type": "PGI",
+   "namen": [
+    "Traditional Welsh Caerphilly",
+    "Traditional Welsh Caerffili"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-0285",
+   "id": "EUGI00000013118",
+   "type": "PGI",
+   "namen": [
+    "Teviotdale Cheese"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-0652",
+   "id": "EUGI00000014343",
+   "type": "PGI",
+   "namen": [
+    "Yorkshire Wensleydale"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-0889",
+   "id": "EUGI00000014528",
+   "type": "PGI",
+   "namen": [
+    "Traditional Ayrshire Dunlop"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GB-0908",
+   "id": "EUGI00000014340",
+   "type": "PGI",
+   "namen": [
+    "Orkney Scottish Island Cheddar"
+   ],
+   "landen": [
+    "gb"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GR-02387",
+   "id": "EUGI00000016098",
+   "type": "PGI",
+   "namen": [
+    "Κρασοτύρι Κω",
+    "Krasotiri Ko",
+    "Τυρί της Πόσιας",
+    "Tiri tis Possias"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-GR-02821",
+   "id": "EUGI00000018358",
+   "type": "PGI",
+   "namen": [
+    "Κασκαβάλι Πίνδου",
+    "Kashkavali Pindou",
+    "Κασκαβάλ Πίνδου",
+    "Kashkaval Pindou"
+   ],
+   "landen": [
+    "gr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-HR-02382",
+   "id": "EUGI00000016035",
+   "type": "PGI",
+   "namen": [
+    "Bjelovarski kvargl"
+   ],
+   "landen": [
+    "hr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-HR-02600",
+   "id": "EUGI00000017282",
+   "type": "PGI",
+   "namen": [
+    "Lički škripavac"
+   ],
+   "landen": [
+    "hr"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-HU-02303",
+   "id": "EUGI00000015488",
+   "type": "PGI",
+   "namen": [
+    "Győr-Moson-Sopron megyei Csemege sajt"
+   ],
+   "landen": [
+    "hu"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-HU-02844",
+   "id": "EUGI00000018574",
+   "type": "PGI",
+   "namen": [
+    "Lajta sajt"
+   ],
+   "landen": [
+    "hu"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-IT-01393",
+   "id": "EUGI00000015902",
+   "type": "PGI",
+   "namen": [
+    "Burrata di Andria"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-IT-02807",
+   "id": "EUGI00000018291",
+   "type": "PGI",
+   "namen": [
+    "Caciottone di Norcia"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-IT-0487",
+   "id": "EUGI00000013895",
+   "type": "PGI",
+   "namen": [
+    "Canestrato di Moliterno"
+   ],
+   "landen": [
+    "it"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-LT-02372",
+   "id": "EUGI00000015841",
+   "type": "PGI",
+   "namen": [
+    "Džiugas"
+   ],
+   "landen": [
+    "lt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-LT-0853",
+   "id": "EUGI00000014339",
+   "type": "PGI",
+   "namen": [
+    "Lietuviškas varškės sūris"
+   ],
+   "landen": [
+    "lt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-LT-0868",
+   "id": "EUGI00000014373",
+   "type": "PGI",
+   "namen": [
+    "Liliputas"
+   ],
+   "landen": [
+    "lt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-LV-03407",
+   "id": "EUGI00000021066",
+   "type": "PGI",
+   "namen": [
+    "Latvijas siers"
+   ],
+   "landen": [
+    "lv"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-LV-03539",
+   "id": "EUGI00000023023",
+   "type": "PGI",
+   "namen": [
+    "Latgales pakša siers",
+    "Latgolys pakša sīrs"
+   ],
+   "landen": [
+    "lv"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-NL-0328",
+   "id": "EUGI00000013824",
+   "type": "PGI",
+   "namen": [
+    "Gouda Holland"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-NL-0329",
+   "id": "EUGI00000013823",
+   "type": "PGI",
+   "namen": [
+    "Edam Holland"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-NL-1176",
+   "id": "EUGI00000014537",
+   "type": "PGI",
+   "namen": [
+    "Hollandse geitenkaas"
+   ],
+   "landen": [
+    "nl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-PL-0551",
+   "id": "EUGI00000013766",
+   "type": "PGI",
+   "namen": [
+    "Wielkopolski ser smażony"
+   ],
+   "landen": [
+    "pl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-PL-0835",
+   "id": "EUGI00000013995",
+   "type": "PGI",
+   "namen": [
+    "Ser koryciński swojski"
+   ],
+   "landen": [
+    "pl"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-PT-0078",
+   "id": "EUGI00000013292",
+   "type": "PGI",
+   "namen": [
+    "Queijo mestiço de Tolosa"
+   ],
+   "landen": [
+    "pt"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-RO-02361",
+   "id": "EUGI00000015508",
+   "type": "PGI",
+   "namen": [
+    "Caşcaval de Săveni"
+   ],
+   "landen": [
+    "ro"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-RO-02473",
+   "id": "EUGI00000016169",
+   "type": "PGI",
+   "namen": [
+    "Telemea de Sibiu"
+   ],
+   "landen": [
+    "ro"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-RO-03380",
+   "id": "EUGI00000020946",
+   "type": "PGI",
+   "namen": [
+    "Brânză frământată de Teaca "
+   ],
+   "landen": [
+    "ro"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-RO-03544",
+   "id": "EUGI00000023087",
+   "type": "PGI",
+   "namen": [
+    "Brânză de burduf de Ibăneşti "
+   ],
+   "landen": [
+    "ro"
+   ],
+   "status": "APPLIED"
+  },
+  {
+   "nr": "PGI-SE-02629",
+   "id": "EUGI00000017564",
+   "type": "PGI",
+   "namen": [
+    "Sörmlands Ädel"
+   ],
+   "landen": [
+    "se"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SE-02934",
+   "id": "EUGI00000019378",
+   "type": "PGI",
+   "namen": [
+    "Hälsingeostkaka"
+   ],
+   "landen": [
+    "se"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SE-1561",
+   "id": "EUGI00000013340",
+   "type": "PGI",
+   "namen": [
+    "Svecia"
+   ],
+   "landen": [
+    "se"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-0427",
+   "id": "EUGI00000013738",
+   "type": "PGI",
+   "namen": [
+    "Slovenská bryndza"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-0485",
+   "id": "EUGI00000013743",
+   "type": "PGI",
+   "namen": [
+    "Slovenská parenica"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-0549",
+   "id": "EUGI00000013750",
+   "type": "PGI",
+   "namen": [
+    "Slovenský oštiepok"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-0656",
+   "id": "EUGI00000013839",
+   "type": "PGI",
+   "namen": [
+    "Zázrivský korbáčik"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-0693",
+   "id": "EUGI00000013840",
+   "type": "PGI",
+   "namen": [
+    "Tekovský salámový syr"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-0774",
+   "id": "EUGI00000013844",
+   "type": "PGI",
+   "namen": [
+    "Oravský korbáčik"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-1008",
+   "id": "EUGI00000014345",
+   "type": "PGI",
+   "namen": [
+    "Klenovecký syrec"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-SK-1026",
+   "id": "EUGI00000014344",
+   "type": "PGI",
+   "namen": [
+    "Zázrivské vojky"
+   ],
+   "landen": [
+    "sk"
+   ],
+   "status": "REGISTERED"
+  },
+  {
+   "nr": "PGI-TR-03195",
+   "id": "EUGI00000020207",
+   "type": "PGI",
+   "namen": [
+    "Erzurum Civil Peyniri"
+   ],
+   "landen": [
+    "tr"
+   ],
+   "status": "APPLIED"
+  }
+ ]
+}

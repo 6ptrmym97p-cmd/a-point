@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BUILT_IN } from './catalog';
+import { canonicalId, mergedInto } from './catalogOverlay';
 import { normalize } from './format';
 
 /** Extra kenmerken uit Wikidata (CC0); zie scripts/build-catalog-details.py. */
@@ -33,7 +34,7 @@ const loadAll = () => (all ??= import('../data/catalog-details.json').then((m) =
 let byName: Map<string, string> | undefined;
 /** Catalogus-id van een kaas; zonder (of met een eigen 'u:') koppeling zoeken we op exact dezelfde naam. */
 export function resolveCatalogId(catalogId?: string, name?: string): string | undefined {
-  if (catalogId && !catalogId.startsWith('u:')) return catalogId;
+  if (catalogId && !catalogId.startsWith('u:')) return canonicalId(catalogId);
   if (!name) return undefined;
   // Bij dubbele namen wint de eerste (handmatig) in de catalogus.
   byName ??= new Map([...BUILT_IN].reverse().map((e) => [normalize(e.name), e.id] as const));
@@ -46,7 +47,7 @@ export function useDetails(catalogId?: string, name?: string): CheeseDetails | u
   useEffect(() => {
     if (!id) return;
     let live = true;
-    loadAll().then((d) => live && setLoaded({ id, details: d[id] }));
+    loadAll().then((d) => live && setLoaded({ id, details: d[id] ?? mergedInto(id).map((m) => d[m]).find(Boolean) }));
     return () => {
       live = false;
     };

@@ -171,6 +171,27 @@ test('kaasmakers uit heel Europa en daarbuiten: kies een land en een regio, en z
   await expect(page.getByText(/erkenningsnummer 08 261/)).toBeVisible();
 });
 
+test('beschermde kazen uit het EU-register: filteren, alle landen, en oude links naar dubbele kazen', async ({ page }) => {
+  await page.goto('./#/');
+  // Alle landen staan in de keuzelijst, ook die zonder eigen knop.
+  const land = page.getByRole('combobox', { name: 'Land' });
+  await land.selectOption('Zweden');
+  await page.getByRole('button', { name: 'Beschermd', exact: true }).click();
+  await page.getByRole('button', { name: /^Kaffeost/ }).click();
+  await expect(page.getByRole('heading', { name: 'Kaffeost' })).toBeVisible();
+  await expect(page.getByText('Zweden', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText('Beschermde oorsprongsbenaming (BOB) in de EU, dossier PDO-SE-03014')).toBeVisible();
+
+  // Een BGA heet ook zo, met IGP als label.
+  await page.goto('./#/catalogus/gi-edam-holland');
+  await expect(page.getByRole('heading', { name: 'Edam Holland' })).toBeVisible();
+  await expect(page.getByText('Beschermde geografische aanduiding (BGA) in de EU, dossier PGI-NL-0329')).toBeVisible();
+
+  // Stond een kaas dubbel, dan komt het oude adres uit bij de kaas die bleef.
+  await page.goto('./#/catalogus/wp-roncal-d-o-p');
+  await expect(page.getByRole('heading', { name: 'Roncal', exact: true })).toBeVisible();
+});
+
 test('de navigatie: Ontdekken, Mijn kazen en Profiel; oude adressen komen goed uit', async ({ page }) => {
   await page.goto('./#/');
   await expect(page.getByRole('heading', { name: 'Ontdekken' })).toBeVisible();

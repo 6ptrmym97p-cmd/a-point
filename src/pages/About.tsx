@@ -128,6 +128,11 @@ function Sources() {
               mogen leveren, zoals in het Verenigd Koninkrijk, de Verenigde Staten en Canada. Daaruit komen kaasmakerijen, kaasboerderijen en affineurs;
               alleen naam, woonplaats, regio en erkenningsnummer, geen adres.
             </li>
+            <li>
+              <Ext href="https://webgate.ec.europa.eu/eambrosia-api/">eAmbrosia</Ext> (Europese Commissie): het register van beschermde benamingen. Daaruit
+              komt welke kazen een beschermde oorsprongsbenaming (BOB, AOP) of geografische aanduiding (BGA, IGP) hebben, met hun officiële naam, en de
+              beschermde kazen die nog niet in de catalogus stonden. Hergebruik met bronvermelding (besluit 2011/833/EU).
+            </li>
             <li>Plaats en provincie van sommige makers: open data van het Kadaster, via de PDOK Locatieserver.</li>
             <li>Nederlandse makers die met de hand zijn toegevoegd, met de bron bij elke maker.</li>
             <li>Aanvullingen van gebruikers in de gedeelde catalogus: vrij te gebruiken (CC0), net als Wikidata.</li>

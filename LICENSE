@@ -31,6 +31,10 @@ voor op het bovenstaande:
   zijn alleen naam, woonplaats, regio en erkenningsnummer, met bronvermelding.
   https://cokz.nl/zuivel/register/
   https://webgate.ec.europa.eu/tracesnt/directory/publication/establishment/index
+- src/data/catalog-gi.json: uit eAmbrosia, het register van beschermde benamingen van
+  de Europese Commissie (namen, land en soort bescherming). Hergebruik met bronvermelding
+  volgens besluit 2011/833/EU.
+  https://webgate.ec.europa.eu/eambrosia-api/
 - src/data/catalog-images.json verwijst naar foto's op Wikimedia Commons. Elke foto
   heeft de licentie en maker die in dat bestand en in de app bij de foto staan.
 - Aanvullingen van gebruikers in de gedeelde catalogus: CC0 1.0.
