@@ -27,6 +27,8 @@ const Mood = lazy(() => import('./pages/Mood'));
 const StinkertjeReceive = lazy(() => import('./pages/StinkertjeReceive'));
 const Account = lazy(() => import('./pages/Account'));
 const Reviewer = lazy(() => import('./pages/Reviewer'));
+const FollowList = lazy(() => import('./pages/Following').then((m) => ({ default: m.FollowList })));
+const People = lazy(() => import('./pages/Following').then((m) => ({ default: m.People })));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -69,7 +71,9 @@ export default function App() {
             <Route path="/zin" element={<Mood />} />
             <Route path="/stinkertje" element={<StinkertjeReceive />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/proevers" element={<People />} />
             <Route path="/proever/:id" element={<Reviewer />} />
+            <Route path="/proever/:id/:kind" element={<FollowList />} />
             <Route path="*" element={<Board />} />
           </Routes>
         </Suspense>

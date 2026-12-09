@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ScoreMark } from './ScoreMark';
 
@@ -11,6 +12,7 @@ export function CheeseTile({
   sub,
   score,
   marker,
+  selected,
   onClick,
 }: {
   image: ReactNode;
@@ -18,14 +20,32 @@ export function CheeseTile({
   sub?: string;
   score?: number;
   marker?: ReactNode;
+  /** In de kiesmodus: aangevinkt of niet (undefined: geen kiesmodus). */
+  selected?: boolean;
   onClick: () => void;
 }) {
   return (
-    <button type="button" onClick={onClick} className="group flex min-w-0 flex-col text-left" title={sub ? `${name} · ${sub}` : name}>
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl transition group-hover:brightness-[0.96] group-active:scale-[0.98]">
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className="group flex min-w-0 flex-col text-left"
+      title={sub ? `${name} · ${sub}` : name}
+    >
+      <div
+        className={`relative aspect-square w-full overflow-hidden rounded-xl transition group-hover:brightness-[0.96] group-active:scale-[0.98] ${selected ? 'ring-3 ring-wax ring-offset-2' : ''} ${selected === false ? 'opacity-70' : ''}`}
+      >
         {image}
         {score !== undefined && <ScoreMark value={score} size="xs" className="absolute bottom-1.5 left-1.5" />}
         {marker && <span className="absolute top-1.5 right-1.5">{marker}</span>}
+        {selected !== undefined && (
+          <span
+            aria-hidden
+            className={`absolute top-1.5 right-1.5 grid h-6 w-6 place-items-center rounded-full border-2 border-white shadow ${selected ? 'bg-wax text-white' : 'bg-black/25'}`}
+          >
+            {selected && <Check size={14} strokeWidth={3} />}
+          </span>
+        )}
       </div>
       <div className="mt-1.5 line-clamp-2 text-[13px] leading-tight font-semibold text-crust lg:text-[14px]">{name}</div>
       {sub && <div className="truncate text-[12px] leading-tight text-muted lg:text-[13px]">{sub}</div>}

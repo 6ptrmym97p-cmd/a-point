@@ -70,7 +70,7 @@ function Overview() {
       <Section>
         <Card className="px-3">
           <Row to="/over/bronnen" title="Bronnen en licenties" text="Waar de catalogus, foto's en het lettertype vandaan komen" />
-          <Row to="/over/privacy" title="Privacy" text="Wat er op je toestel blijft en wat de app verstuurt" />
+          <Row to="/over/privacy" title="Privacy" text="Wat er op je toestel en in je account staat, en wat de app verstuurt" />
           {socialEnabled && <Row to="/over/spelregels" title="Spelregels" text="Wat wel en niet in een recensie hoort" />}
         </Card>
       </Section>
@@ -164,21 +164,23 @@ function Privacy() {
         <Prose>
           <p className="text-[17px] text-crust">
             {socialEnabled
-              ? 'à point heeft geen cookies en geen advertenties en volgt je niet. Je kaasplank staat op je eigen toestel. Een account is alleen nodig als je recensies wilt delen.'
+              ? 'à point heeft geen cookies en geen advertenties en volgt je niet. Zonder account staat je kaasplank alleen op je toestel. Log je in met Google, dan bewaren we hem privé in je account, zodat je hem op al je apparaten hebt.'
               : 'à point heeft geen account, geen cookies, geen advertenties en volgt je niet. Je kaasplank staat op je eigen toestel.'}
           </p>
         </Prose>
       </Section>
 
-      <Section title="Wat op je toestel blijft">
+      <Section title="Je kaasplank">
         <Prose>
           <p>
-            Je kazen, scores, notities, foto's, kaasboeren en verlanglijst staan alleen in de opslag van je browser op dit toestel. Niemand anders kan erbij, ook
-            de maker van de app niet. Wis je de app of de websitegegevens in je browser, dan is alles weg; maak daarom af en toe een back-up (Instellingen).
+            Je kazen, scores, notities, foto's, kaasboeren en verlanglijst staan in de opslag van je browser op dit toestel.
+            {socialEnabled
+              ? ' Ben je ingelogd, dan staat een kopie privé in je account bij de databasedienst Supabase (je foto’s in een afgeschermde map), zodat je hem op al je apparaten hebt en niets kwijtraakt als je toestel stukgaat. Via de app kan alleen jij erbij; technisch kan alleen de beheerder van à point er via het beheerscherm van Supabase bij. Zonder account blijft alles op dit toestel: wis je dan de websitegegevens, dan is het weg.'
+              : ' Niemand anders kan erbij, ook de maker van de app niet. Wis je de websitegegevens in je browser, dan is alles weg.'}
           </p>
           <p>
-            Een back-up is een bestand dat je zelf bewaart. Een stinkertje is een link met de kaas, je score, je notitie en je naam erin: wie de link krijgt, kan
-            dat lezen. Er gaat niets via een server van à point.
+            Een stinkertje is een link met de kaas, je score, je notitie en {socialEnabled ? 'je weergavenaam (als je bent ingelogd)' : 'je naam'} erin: wie de
+            link krijgt, kan dat lezen. Er gaat niets via een server van à point.
           </p>
         </Prose>
       </Section>
@@ -199,9 +201,10 @@ function Privacy() {
             </li>
             {communityEnabled && (
               <li>
-                <strong>De gedeelde catalogus.</strong> Stel je een kaas of maker voor, dan krijg je bij de databasedienst Supabase een anoniem account, zonder naam
-                of e-mailadres. Bewaard worden je voorstel, de tijd en een willekeurig account-id dat via de app voor niemand te lezen is. Je scores en notities gaan
-                nooit mee. Goedgekeurde aanvullingen zijn openbaar en vrij te gebruiken (CC0). Beheerders loggen in met hun e-mailadres.
+                <strong>Voorstellen voor de catalogus.</strong> Kaasmakers voeg je niet zelf toe: je stelt ze voor (of een kaas, of een verbetering). Bij de
+                databasedienst Supabase worden dan je voorstel, de tijd en je account-id bewaard (ben je niet ingelogd, dan een anoniem account zonder naam of
+                e-mailadres). De beheerders krijgen het voorstel te zien en per e-mail toegestuurd via de maildienst Resend, zonder je naam of e-mailadres. Je
+                scores en notities gaan nooit mee. Goedgekeurde aanvullingen zijn openbaar en vrij te gebruiken (CC0).
               </li>
             )}
             {monitoringEnabled && (
@@ -227,14 +230,23 @@ function Privacy() {
               </li>
               <li>
                 <strong>Openbaar.</strong> Je weergavenaam, sinds wanneer je meedoet, en van elke recensie die je deelt: de kaas, je sterren, de datum, smaaknoten,
-                textuur, smaakprofiel, notities, wat je erbij dronk en at, en de leeftijd van de kaas. Iedereen kan dat lezen, ook zonder account.
+                textuur, smaakprofiel, notities, wat je erbij dronk en at, en de leeftijd van de kaas. Ook wie je volgt en wie jou volgen is openbaar, net als
+                bij andere sociale apps. Iedereen kan dat lezen, ook zonder account.
               </li>
               <li>
-                <strong>Nooit gedeeld.</strong> Met wie je at, bij welke kaasboer je kocht, wat je betaalde, je foto's en de rest van je kaasplank.
+                <strong>In de lijst met proevers.</strong> Standaard sta je met je weergavenaam in de lijst met proevers, zodat anderen je vanaf het begin kunnen
+                vinden en volgen. Wil je dat niet, zet het dan uit onder Account (of meteen bij het kiezen van je naam). Dan zien anderen je alleen nog bij
+                recensies die je zelf deelt.
+              </li>
+              <li>
+                <strong>Nooit gedeeld.</strong> Met wie je at, bij welke kaasboer je kocht, wat je betaalde, je foto's en de rest van je kaasplank. Die staan
+                privé in je account (zie Je kaasplank).
               </li>
               <li>
                 <strong>Jij bepaalt.</strong> Delen staat de eerste keer uit en gaat per proefmoment. Zet je het uit of verwijder je het proefmoment, dan verdwijnt de
-                recensie ook online. Onder Instellingen → Account verwijder je je account: dan gaan je profiel, je recensies en je inlog weg.
+                recensie ook online, net als wanneer je de kaas van je plank haalt. Volgen en ontvolgen kan altijd. Bij uitloggen kies je of je kaasplank op het
+                toestel blijft. Onder Instellingen → Account verwijder je je account: dan gaan je profiel, je recensies, wie je volgt, je bewaarde kaasplank met
+                foto's en je inlog weg.
               </li>
               <li>
                 <strong>Melden.</strong> Meld je een recensie, dan bewaren we wie meldde en waarom, alleen voor de beheerder. De schrijver ziet niet wie meldde.

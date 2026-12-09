@@ -1,8 +1,9 @@
-import { Search, Settings, SlidersHorizontal, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Search, Settings, SlidersHorizontal, SquareCheck, Trash2, X } from 'lucide-react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { DiscoverList } from './Discover';
 import { type CheeseSummary, useBoard } from '../db/queries';
+import { supabase } from '../lib/community';
 import type { MilkAnimal, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { compareNl, normalize } from '../lib/format';
@@ -12,6 +13,9 @@ import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { EmptyState, Page, Section } from '../ui/layout';
 import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
+
+// De tab Volgend (recensies van wie je volgt) laadt pas als je hem opent.
+const FollowingTab = lazy(() => import('./Following'));
 
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
@@ -39,6 +43,8 @@ export default function Board() {
   const [filters, setFilters] = useState<Filters>({});
   const [showFilters, setShowFilters] = useState(false);
   const [params, setParams] = useSearchParams();
+  // Kiesmodus: kazen aantikken en in één keer van je plank halen.
+  const [picked, setPicked] = useState<Set<string>>();
 
   const countries = useMemo(
     () => [...new Set(board?.summaries.map((s) => s.cheese.country).filter((c): c is string => !!c))].sort(),
@@ -70,11 +76,37 @@ export default function Board() {
   const tab = params.get('tab') ?? (board.summaries.length ? 'plank' : 'ontdek');
   const activeFilters = Object.values(filters).filter(Boolean).length;
   const setF = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters((f) => ({ ...f, [k]: v }));
+  const picking = tab === 'plank' && picked !== undefined;
+  const toggle = (id: string) =>
+    setPicked((p) => {
+      const next = new Set(p);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  async function removePicked() {
+    if (!board || !picked) return;
+    // Pas hier laden: het sociale deel hoort niet bij de eerste download van de kaasplank.
+    const { removeCheeses } = await import('../db/remove');
+    if (await removeCheeses(board.summaries.filter((s) => picked.has(s.cheese.id)).map((s) => s.cheese))) setPicked(undefined);
+  }
 
   return (
     <Page
       wide
       title="Kaasplank"
+      footer={
+        picking ? (
+          <>
+            <Button variant="secondary" onClick={() => setPicked(undefined)}>
+              Annuleren
+            </Button>
+            <Button className="flex-1" disabled={picked.size === 0} onClick={removePicked}>
+              <Trash2 size={20} /> {picked.size === 0 ? 'Kies kazen' : `${picked.size === 1 ? '1 kaas' : `${picked.size} kazen`} weghalen`}
+            </Button>
+          </>
+        ) : undefined
+      }
       actions={
         <span className="lg:hidden">
           <IconButton label="Instellingen" onClick={() => navigate('/instellingen')}>
@@ -87,6 +119,7 @@ export default function Board() {
         {[
           { key: 'plank', label: `Mijn plank${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
           { key: 'ontdek', label: 'Ontdekken' },
+          ...(supabase ? [{ key: 'volgend', label: 'Volgend' }] : []),
         ].map((t) => (
           <button
             key={t.key}
@@ -100,14 +133,18 @@ export default function Board() {
       </div>
       {tab === 'ontdek' ? (
         <DiscoverList />
+      ) : tab === 'volgend' && supabase ? (
+        <Suspense fallback={<p className="mt-6 text-center text-muted">Laden…</p>}>
+          <FollowingTab />
+        </Suspense>
       ) : board.summaries.length === 0 ? (
         <EmptyState
           icon={<span className="font-serif text-4xl">K</span>}
           title="Je kaasplank is nog leeg"
-          text="Sta je bij de kaasboer? Tik op de rode plus en leg je eerste kaas vast."
+          text="Proef je een kaas? Tik op de rode plus en schrijf je eerste proefnotitie."
           action={
             <div className="flex flex-col gap-3">
-              <Button onClick={() => navigate('/nieuw')}>Eerste kaas toevoegen</Button>
+              <Button onClick={() => navigate('/nieuw')}>Eerste proefnotitie</Button>
               <Button variant="secondary" onClick={() => setParams({ tab: 'ontdek' }, { replace: true })}>
                 Blader door alle kazen
               </Button>
@@ -166,10 +203,21 @@ export default function Board() {
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-sm text-muted">
-              {list.length} {list.length === 1 ? 'kaas' : 'kazen'}
-            </span>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <div className="flex items-center gap-1">
+              <span className="text-sm text-muted">
+                {picking ? `${picked.size} gekozen` : `${list.length} ${list.length === 1 ? 'kaas' : 'kazen'}`}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPicked((p) => (p ? undefined : new Set()))}
+                aria-pressed={picking}
+                title="Kazen kiezen om van je plank te halen"
+                className={`ml-1 inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium ${picking ? 'bg-crust text-white' : 'text-muted hover:text-crust'}`}
+              >
+                <SquareCheck size={16} aria-hidden /> Kiezen
+              </button>
+            </div>
             <div className="flex gap-1">
               {SORTS.map((s) => (
                 <button
@@ -187,7 +235,12 @@ export default function Board() {
           <Section>
             <div className={TILE_GRID}>
               {list.map((s) => (
-                <CheeseCard key={s.cheese.id} s={s} onClick={() => navigate(`/kaas/${s.cheese.id}`)} />
+                <CheeseCard
+                  key={s.cheese.id}
+                  s={s}
+                  selected={picking ? picked.has(s.cheese.id) : undefined}
+                  onClick={() => (picking ? toggle(s.cheese.id) : navigate(`/kaas/${s.cheese.id}`))}
+                />
               ))}
             </div>
             {list.length === 0 && <p className="py-10 text-center text-muted">Geen kazen gevonden.</p>}
@@ -207,9 +260,10 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
   );
 }
 
-function CheeseCard({ s, onClick }: { s: CheeseSummary; onClick: () => void }) {
+function CheeseCard({ s, selected, onClick }: { s: CheeseSummary; selected?: boolean; onClick: () => void }) {
   return (
     <CheeseTile
+      selected={selected}
       image={<CheeseThumb cheese={s.cheese} className="h-full w-full" />}
       name={s.cheese.name}
       sub={houseOf(s.cheese)}

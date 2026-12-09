@@ -129,6 +129,18 @@ export function createSupabase(url: string, key: string) {
     return body as T;
   }
 
+  /** Een verzoek zonder JSON-verwerking, bv. voor foto's in Storage. Gooit bij geen verbinding, niet bij een foutstatus. */
+  async function raw(path: string, init: RequestInit = {}, token?: string): Promise<Response> {
+    const headers = new Headers(init.headers);
+    headers.set('apikey', key);
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    try {
+      return await fetch(base + path, { ...init, headers });
+    } catch {
+      throw new SupabaseError('Geen verbinding. Probeer het straks nog eens.');
+    }
+  }
+
   function toSession(r: TokenReply, email?: string): Session {
     return {
       access_token: r.access_token,
@@ -168,6 +180,7 @@ export function createSupabase(url: string, key: string) {
 
   return {
     request,
+    raw,
     token,
     toSession,
     store,

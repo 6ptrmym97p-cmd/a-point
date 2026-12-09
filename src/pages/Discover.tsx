@@ -10,7 +10,6 @@ import { catalogRank } from '../lib/rank';
 import { compareNl, normalize } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
-import { CheeseArt } from '../ui/CheeseArt';
 import { Thumb } from '../ui/CheeseThumb';
 import { CatalogTile } from '../ui/CatalogTile';
 import { TILE_GRID } from '../ui/CheeseTile';
@@ -108,19 +107,6 @@ function CheeseList({ initialQuery }: { initialQuery: string }) {
   if (!data) return null;
   return (
     <>
-      <button
-        type="button"
-        onClick={() => navigate('/zin')}
-        className="mb-5 flex w-full items-center gap-2 overflow-hidden rounded-card bg-curd pl-5 text-left text-crust transition hover:brightness-[0.98] active:scale-[0.99] lg:pl-7"
-      >
-        <span className="min-w-0 flex-1 py-4 lg:py-5">
-          <span className="block font-serif text-[24px] leading-tight lg:text-[30px]">Kaasstress?</span>
-          <span className="mt-0.5 flex items-center gap-1 text-[15px] font-medium">
-            Kies wat je wilt, wij strepen weg <ChevronRight size={16} />
-          </span>
-        </span>
-        <CheeseArt style="halfhard" className="-mr-3 w-32 shrink-0 translate-y-3 lg:w-40" />
-      </button>
       <div className="relative">
         <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
         <Input

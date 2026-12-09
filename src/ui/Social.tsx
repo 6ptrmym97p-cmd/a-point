@@ -1,18 +1,30 @@
-import { Flag, MessageSquareText, Users, Wine } from 'lucide-react';
+import { Check, Flag, MessageSquareText, UserPlus, Users, Wine } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Cheese } from '../db/types';
 import { formatAge } from '../lib/age';
-import { formatDate, formatRating, reviewCount } from '../lib/format';
-import { cachedReviews, fetchReviews, onReviewsChanged, social, socialEnabled, useAccount } from '../lib/social';
-import type { CheeseReviews, Review } from '../lib/social/api';
+import { followerCount, formatDate, formatRating, reviewCount } from '../lib/format';
+import { cachedReviews, fetchReviews, onReviewsChanged, setFollow, social, socialEnabled, useAccount, useFollowing } from '../lib/social';
+import type { CheeseReviews, Person, Review } from '../lib/social/api';
 import { cheeseKeyOf } from '../lib/social/review';
 import { Button } from './controls';
 import { Card, Pill, Section } from './layout';
 import { Stars } from './Stars';
 
 /** Aan/uit-schakelaar met een label elders op de pagina. */
-export function Switch({ checked, onChange, labelledBy, describedBy }: { checked: boolean; onChange: (v: boolean) => void; labelledBy: string; describedBy?: string }) {
+export function Switch({
+  checked,
+  onChange,
+  labelledBy,
+  describedBy,
+  disabled,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  labelledBy: string;
+  describedBy?: string;
+  disabled?: boolean;
+}) {
   return (
     <button
       type="button"
@@ -20,8 +32,9 @@ export function Switch({ checked, onChange, labelledBy, describedBy }: { checked
       aria-checked={checked}
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
+      disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? 'bg-herb' : 'bg-line'}`}
+      className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60 ${checked ? 'bg-herb' : 'bg-line'}`}
     >
       <span className={`absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-6' : ''}`} />
     </button>
@@ -196,8 +209,23 @@ function Summary({ data }: { data: CheeseReviews }) {
   );
 }
 
-/** Eén recensie: op de kaaspagina met de proever, op de pagina van een proever met de kaas. */
-export function ReviewCard({ r, own, canReport, showCheese }: { r: Review; own?: boolean; canReport?: boolean; showCheese?: boolean }) {
+/**
+ * Eén recensie: op de kaaspagina met de proever, op de pagina van een proever met de kaas, in de tab Volgend met
+ * allebei.
+ */
+export function ReviewCard({
+  r,
+  own,
+  canReport,
+  showCheese,
+  withAuthor,
+}: {
+  r: Review;
+  own?: boolean;
+  canReport?: boolean;
+  showCheese?: boolean;
+  withAuthor?: boolean;
+}) {
   const navigate = useNavigate();
   const [reported, setReported] = useState<string>();
   const extras = [r.texture, ...r.pairing].filter(Boolean).join(' · ');
@@ -215,15 +243,7 @@ export function ReviewCard({ r, own, canReport, showCheese }: { r: Review; own?:
 
   return (
     <Card className="p-4">
-      {showCheese ? (
-        <button
-          type="button"
-          onClick={() => navigate(`/catalogus/${encodeURIComponent(r.cheeseKey)}`)}
-          className="text-left text-[17px] font-semibold text-crust underline decoration-line underline-offset-4 hover:decoration-crust"
-        >
-          {r.cheeseName}
-        </button>
-      ) : (
+      {(!showCheese || withAuthor) && (
         <div className="flex items-center gap-3">
           <Avatar name={r.author} />
           <button type="button" onClick={() => navigate(`/proever/${r.userId}`)} className="min-w-0 flex-1 text-left">
@@ -233,6 +253,15 @@ export function ReviewCard({ r, own, canReport, showCheese }: { r: Review; own?:
             {r.authorCount !== undefined && <span className="block text-[13px] text-muted">{reviewCount(r.authorCount)}</span>}
           </button>
         </div>
+      )}
+      {showCheese && (
+        <button
+          type="button"
+          onClick={() => navigate(`/catalogus/${encodeURIComponent(r.cheeseKey)}`)}
+          className={`text-left text-[17px] font-semibold text-crust underline decoration-line underline-offset-4 hover:decoration-crust ${withAuthor ? 'mt-3 block' : ''}`}
+        >
+          {r.cheeseName}
+        </button>
       )}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <Stars value={r.rating} showNumber />
@@ -262,6 +291,62 @@ export function ReviewCard({ r, own, canReport, showCheese }: { r: Review; own?:
       )}
       {reported && <p className="mt-2 text-[13px] text-muted">{reported}</p>}
     </Card>
+  );
+}
+
+/** Volgen of ontvolgen. Zonder account brengt hij je naar Account; je eigen profiel krijgt geen knop. */
+export function FollowButton({ userId, name, onChange }: { userId: string; name: string; onChange?: (on: boolean) => void }) {
+  const account = useAccount();
+  const following = useFollowing();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  if (account.status === 'uit' || (account.status === 'lid' && account.profile.userId === userId)) return null;
+  const on = following.has(userId);
+
+  async function toggle() {
+    if (account.status !== 'lid') return navigate('/account');
+    setBusy(true);
+    try {
+      await setFollow(userId, !on);
+      onChange?.(!on);
+    } catch (err) {
+      alert((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Button variant={on ? 'secondary' : 'primary'} size="sm" disabled={busy} onClick={toggle} className="shrink-0">
+      {on ? <Check size={16} aria-hidden /> : <UserPlus size={16} aria-hidden />}
+      {/* Zichtbaar kort; een schermlezer hoort ook wie en wat een tik doet. */}
+      <span>
+        {on ? 'Volgend' : 'Volgen'}
+        <span className="sr-only">{on ? `, tik om ${name} te ontvolgen` : ` ${name}`}</span>
+      </span>
+    </Button>
+  );
+}
+
+/** Een proever in een lijst: naam, recensies en volgers, met een volgknop. */
+export function PersonRow({ p }: { p: Person }) {
+  const navigate = useNavigate();
+  const following = useFollowing();
+  // Het aantal volgers volgt je eigen knop: ging je volgen sinds het ophalen, dan telt dat mee.
+  const followers = p.followers + (following.has(p.userId) ? 1 : 0) - (p.followedByMe ? 1 : 0);
+  return (
+    <div className="flex items-center gap-3 px-4 py-3">
+      <button type="button" onClick={() => navigate(`/proever/${p.userId}`)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+        <Avatar name={p.name} />
+        <span className="min-w-0">
+          <span className="block truncate font-semibold text-crust">{p.name}</span>
+          <span className="block text-[13px] text-muted">
+            {reviewCount(p.count)} · {followerCount(Math.max(0, followers))}
+          </span>
+        </span>
+      </button>
+      <FollowButton userId={p.userId} name={p.name} />
+    </div>
   );
 }
 

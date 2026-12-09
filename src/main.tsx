@@ -14,6 +14,9 @@ supabase?.consumeRedirect();
 startMonitoring();
 requestPersistence();
 
+// Als een app: niet inzoomen. Safari op iOS negeert user-scalable=no in de viewport-tag, maar luistert wel hiernaar.
+for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+
 function render() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
@@ -25,6 +28,8 @@ function render() {
   startCommunitySync();
   // Recensies bijwerken (delen wat nog online moet); los geladen, de kaasplank heeft het niet nodig.
   if (supabase) import('./lib/social').then((m) => m.startSocialSync());
+  // Je kaasplank in je account (ingelogd met Google): op de achtergrond synchroniseren.
+  if (supabase) import('./lib/sync').then((m) => m.startAccountSync());
 }
 
 // Eerst de bewaarde aanvullingen uit de gedeelde catalogus inlezen, zodat makers en kazen daaruit meteen bekend zijn;

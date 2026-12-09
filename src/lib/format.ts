@@ -49,3 +49,7 @@ export const compareNl = (a: string, b: string): number => collator.compare(a, b
 export function reviewCount(n: number): string {
   return `${n.toLocaleString('nl-NL')} ${n === 1 ? 'recensie' : 'recensies'}`;
 }
+
+export function followerCount(n: number): string {
+  return `${n.toLocaleString('nl-NL')} ${n === 1 ? 'volger' : 'volgers'}`;
+}

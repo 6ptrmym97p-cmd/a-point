@@ -150,4 +150,45 @@ describe('recensies via de API', () => {
     expect(calls[0].url).toBe('https://x.supabase.co/rest/v1/rpc/delete_my_account');
     expect(localStorage.getItem('a-point.gedeeld.sessie')).toBeNull();
   });
+
+  it('volgen: alleen het id van wie je volgt, nogmaals volgen geeft geen fout; ontvolgen op beide ids', async () => {
+    const api = loggedIn();
+    replies.push({ status: 201, body: undefined }, { status: 200, body: undefined });
+    await api.follow('user-2');
+    expect(calls[0]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/follows', method: 'POST', body: { followee: 'user-2' } });
+    expect(calls[0].headers.get('prefer')).toBe('resolution=ignore-duplicates,return=minimal');
+    await api.unfollow('user-2');
+    expect(calls[1]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/follows?follower=eq.user-1&followee=eq.user-2', method: 'DELETE' });
+  });
+
+  it('in de lijst met proevers: meesturen bij een nieuw profiel, en werkt ook als de kolom er nog niet is', async () => {
+    const api = loggedIn();
+    replies.push({ status: 201, body: [{ user_id: 'user-1', name: 'Bas', created_at: 'x', listed: false }] });
+    expect(await api.createProfile('Bas', false)).toMatchObject({ name: 'Bas', listed: false });
+    expect(calls[0]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/profiles?select=user_id,name,created_at,listed', body: { name: 'Bas', listed: false } });
+    // Migratie voor volgen nog niet gedraaid: zonder listed opnieuw.
+    replies.push({ status: 400, body: { code: 'PGRST204', message: "Could not find the 'listed' column of 'profiles'" } }, { body: [{ user_id: 'user-1', name: 'Bas', created_at: 'x' }] });
+    expect(await api.myProfile()).toMatchObject({ name: 'Bas', listed: undefined });
+    expect(calls[2].url).toBe('https://x.supabase.co/rest/v1/profiles?select=user_id,name,created_at&user_id=eq.user-1');
+    replies.push({ body: [{ user_id: 'user-1', name: 'Bas', created_at: 'x', listed: true }] });
+    await api.setListed(true);
+    expect(calls[3]).toMatchObject({ method: 'PATCH', url: 'https://x.supabase.co/rest/v1/profiles?user_id=eq.user-1&select=user_id,name,created_at,listed', body: { listed: true } });
+  });
+
+  it('alle proevers per 50, of zoeken op naam', async () => {
+    const api = loggedIn();
+    await api.findReviewers();
+    await api.findReviewers(' kaas ', 50);
+    expect(calls[0]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/rpc/find_reviewers', body: { p_query: null, p_offset: 0 } });
+    expect(calls[1].body).toEqual({ p_query: 'kaas', p_offset: 50 });
+  });
+
+  it('volgen zonder weergavenaam, en de tab Volgend bladert met de tijd van de laatste', async () => {
+    const api = loggedIn();
+    replies.push({ status: 409, body: { code: '23503', message: 'insert or update on table "follows" violates foreign key constraint' } });
+    await expect(api.follow('user-2')).rejects.toThrow('Kies eerst een weergavenaam.');
+    replies.push({ body: { following: 1, reviews: [] } });
+    await api.feed('2026-12-01T10:00:00Z');
+    expect(calls[1]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/rpc/follow_feed', body: { p_before: '2026-12-01T10:00:00Z', p_limit: 30 } });
+  });
 });
