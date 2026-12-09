@@ -1,12 +1,12 @@
 import { CircleCheck, Send } from 'lucide-react';
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { Maker } from '../db/types';
-import { loadCatalog } from '../lib/catalog';
 import { communityEnabled, submitContribution } from '../lib/community';
 import { cleanData } from '../lib/community/merge';
 import { normalize } from '../lib/format';
 import { findMaker, makerPlace, MAKERS } from '../lib/makers';
 import { Button, Field, Input, Textarea } from './controls';
+import { useAllMakers } from './hooks';
 
 /**
  * Een kaasmaker of affineur kiezen uit de lijst. Zelf een maker toevoegen kan niet: staat hij er niet tussen,
@@ -31,14 +31,11 @@ export function MakerPicker({
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const [, setLoaded] = useState(0);
   const [proposing, setProposing] = useState(false);
   const [proposed, setProposed] = useState<string>();
 
-  // De gedeelde catalogus vult de makerslijst aan; laad hem zodat goedgekeurde voorstellen erbij staan.
-  useEffect(() => {
-    loadCatalog().then(() => setLoaded((n) => n + 1));
-  }, []);
+  // Alle makers: ook die uit de EU-lijsten en de goedgekeurde voorstellen uit de gedeelde catalogus.
+  useAllMakers();
 
   const typed = value.trim();
   const known = findMaker(typed);

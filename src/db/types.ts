@@ -129,9 +129,9 @@ export interface Maker {
   bron?: string;
   /** OpenStreetMap-object, bv. 'node/123'. */
   osm?: string;
-  src?: 'handmatig' | 'osm' | 'cokz' | 'wikipedia' | 'wikidata' | 'gemeenschap';
-  /** Erkenningsnummer in het COKZ-register (Nederlandse zuivelbedrijven). */
-  cokz?: string;
+  src?: 'handmatig' | 'osm' | 'cokz' | 'traces' | 'wikipedia' | 'wikidata' | 'gemeenschap';
+  /** Erkenningsnummer als zuivelbedrijf: in Nederland van het COKZ, elders in de EU van de eigen keuringsdienst. */
+  erk?: string;
   /** Door gebruikers aangevuld via de gedeelde catalogus. */
   aangevuld?: boolean;
   /** Kazen uit de catalogus die deze maker maakt maar daar zonder maker in staan. */

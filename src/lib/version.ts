@@ -21,6 +21,7 @@ export const CHANGELOG: Release[] = [
       'Proevers staat nu vooraan, met een eigen plek in de tabbalk: onder Volgend de nieuwste recensies van wie je volgt, onder Alle proevers iedereen, ook wie nog niets deelde. Liever niet in die lijst? Zet het uit onder Account. Kaasboeren vind je op de telefoon als tab op de kaasplank.',
       'De rode plus is nu Nieuwe proefnotitie: kies de kaas en proef meteen. Aankoopgegevens zijn vrijwillig.',
       'Kaasmakers kies je uit de lijst. Staat hij er niet tussen, stel hem dan voor; een beheerder kijkt ernaar.',
+      'Ruim 2.100 kaasmakers in plaats van 218: erkende kaasboerderijen en kaasmakerijen uit de officiële registers van zuivelbedrijven, in Nederland van het COKZ en in de rest van de EU uit TRACES van de Europese Commissie. Filter op land en regio onder Kaasboeren.',
       'Een kaas van je plank halen gaat met de prullenbak op de kaaspagina, of meerdere tegelijk met Kiezen.',
       'Kaasstress staat nu bovenaan je Verlanglijst, en een stinkertje stuur je onder je eigen weergavenaam.',
       'Voelt meer als een app: niet meer zijwaarts schuiven of per ongeluk inzoomen. Instellingen zijn opgeruimd.',
