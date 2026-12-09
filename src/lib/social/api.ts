@@ -177,6 +177,25 @@ export function socialApi(sb: Supabase) {
     /** Alle proevers in de lijst (per 50, met offset), of zoeken op naam. */
     findReviewers: (query?: string, offset = 0) => rpc<Person[]>('find_reviewers', { p_query: query?.trim() || null, p_offset: offset }),
     followList: (userId: string, kind: 'volgers' | 'volgend') => rpc<Person[]>('follow_list', { p_user: userId, p_kind: kind }),
+    // Ontdekken (supabase/migrations/20261210000000_ontdekken.sql)
+    /** De nieuwste recensies van iedereen; verder bladeren met `before` (createdAt van de laatste). */
+    recentReviews: (before?: string) => rpc<Review[]>('recent_reviews', { p_before: before ?? null, p_limit: FEED_PAGE }),
+    /** Per kaas: [aantal, gemiddelde, aantal laatste 30 dagen]. */
+    cheeseRatings: () => rpc<Record<string, [number, number, number]>>('cheese_ratings', {}),
+    /** Per recensie met proosts: [aantal, of jij proostte]. */
+    cheerCounts: (ids: string[]) => rpc<Record<string, [number, boolean]>>('cheer_counts', { p_ids: ids }),
+    async cheer(reviewId: string): Promise<void> {
+      await request(
+        '/rest/v1/review_cheers',
+        { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify({ review_id: reviewId }) },
+        await memberToken(),
+      );
+    },
+    async uncheer(reviewId: string): Promise<void> {
+      const t = await memberToken();
+      await request(`/rest/v1/review_cheers?review_id=eq.${encodeURIComponent(reviewId)}&user_id=eq.${sb.member()!.userId}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }, t);
+    },
+
     /** Wie jij volgt: alleen de ids, voor de knoppen. */
     async myFollowing(): Promise<string[]> {
       const t = await memberToken();

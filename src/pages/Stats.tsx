@@ -42,12 +42,12 @@ export default function Stats() {
 
   if (tastings.length === 0)
     return (
-      <Page title="Jouw smaak">
+      <Page back title="Jouw smaak">
         <EmptyState
           icon={<ChartColumn size={34} />}
           title="Nog niets te tellen"
           text="Leg proefmomenten vast, dan zie je hier welke kazen, leeftijden en kaasboeren jij het lekkerst vindt."
-          action={<Button onClick={() => navigate('/')}>Naar je kaasplank</Button>}
+          action={<Button onClick={() => navigate('/plank')}>Naar Mijn kazen</Button>}
         />
         <FavoriteShops board={board} />
       </Page>
@@ -76,7 +76,7 @@ export default function Stats() {
     .slice(0, 12);
 
   return (
-    <Page wide title="Jouw smaak">
+    <Page back wide title="Jouw smaak">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Tile value={String(board.summaries.length)} label={board.summaries.length === 1 ? 'kaas op je plank' : 'kazen op je plank'} />
         <Tile value={String(tastings.length)} label={tastings.length === 1 ? 'proefmoment' : 'proefmomenten'} />

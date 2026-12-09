@@ -61,7 +61,7 @@ export default function CheeseDetail() {
           <IconButton
             label="Van je plank halen"
             onClick={async () => {
-              if (await removeCheese(cheese)) navigate('/?tab=plank', { replace: true });
+              if (await removeCheese(cheese)) navigate('/plank', { replace: true });
             }}
           >
             <Trash2 size={20} />

@@ -118,20 +118,20 @@ export async function takeOverDevice(): Promise<void> {
   await syncNow();
 }
 
-/** Vóór uitloggen: alles nog bewaren. `saved` zegt of alles veilig in je account staat (dan mag wissen). */
+/** Vóór uitloggen: alles nog bewaren. `saved` zegt of alles veilig in je account staat (dan wissen we dit apparaat). */
 export async function prepareSignOut(): Promise<{ saved: boolean }> {
   await syncNow();
   if (status.state !== 'klaar') return { saved: false };
   return { saved: (await pendingChanges()).length === 0 };
 }
 
-/** Na uitloggen, als de gebruiker dat koos: de kaasplank van dit apparaat halen (hij staat in het account). */
+/** Na uitloggen: de kaasplank van dit apparaat halen (hij staat in het account). */
 export async function wipeAfterSignOut(): Promise<void> {
   await wipeDevice();
   setStatus({ state: 'uit' });
 }
 
-/** Bij account verwijderen: je foto's uit Storage; wat hier staat, blijft (zonder account). */
+/** Bij account verwijderen: je foto's uit Storage. Daarna wist deleteAccount ook dit apparaat. */
 export async function forgetAccount(): Promise<void> {
   const m = supabase?.member();
   if (supabase && m) await supabaseRemote(supabase, m.userId).removeAllPhotos();

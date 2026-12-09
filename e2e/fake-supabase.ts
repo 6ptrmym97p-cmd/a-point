@@ -2,7 +2,7 @@ import type { Page, Route } from '@playwright/test';
 
 /**
  * Een nep-Supabase in het geheugen, voor schermtests van inloggen en recensies zonder echte server.
- * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen, voorstellen, je kaasplank
+ * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen, proosten, voorstellen, je kaasplank
  * in je account (sync_push/sync_pull) en foto's in Storage, zoals in supabase/migrations. De regels zelf testen de
  * SQL-tests in supabase/tests.
  */
@@ -16,8 +16,11 @@ export class FakeSupabase {
   reviews = new Map<string, Row>();
   reports: { review_id: string; reason: string | null }[] = [];
   follows: { follower: string; followee: string; created_at: string }[] = [];
+  cheers: { review_id: string; user_id: string }[] = [];
   contributions: Record<string, unknown>[] = [];
   admin = false;
+  /** Doen alsof de server even onbereikbaar is voor je kaasplank. */
+  failSync = false;
   /** De kaasplank in het account (sync_push/sync_pull), gedeeld door alle apparaten die dit object gebruiken. */
   userRows = new Map<string, { tbl: string; id: string; data: Record<string, unknown>; updatedAt: number; deleted: boolean; rev: number }>();
   files = new Map<string, { body: Buffer; type: string }>();
@@ -110,6 +113,7 @@ export class FakeSupabase {
       }
       return this.json(route, []);
     }
+    if (this.failSync && path.startsWith('/rest/v1/rpc/sync_')) return this.json(route, { message: 'Server even onbereikbaar' }, 503);
     if (path === '/rest/v1/rpc/sync_push') {
       if (!signedIn) return this.json(route, { code: '42501', message: 'Log eerst in met Google.' }, 403);
       let n = 0;
@@ -247,10 +251,49 @@ export class FakeSupabase {
         .map((f) => (body.p_kind === 'volgers' ? f.follower : f.followee));
       return this.json(route, ids.map((id) => this.person(id)));
     }
+    if (path === '/rest/v1/rpc/recent_reviews') {
+      const rows = [...this.reviews.values()]
+        .filter((r) => !body.p_before || r.created_at < body.p_before)
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .slice(0, body.p_limit ?? 30);
+      return this.json(route, rows.map((r) => this.publicReview(r, true)));
+    }
+    if (path === '/rest/v1/rpc/cheese_ratings') {
+      const by = new Map<string, Row[]>();
+      for (const r of this.reviews.values()) by.set(r.cheese_key, [...(by.get(r.cheese_key) ?? []), r]);
+      const month = new Date(Date.now() - 30 * 864e5).toISOString();
+      return this.json(
+        route,
+        Object.fromEntries(
+          [...by].map(([k, rows]) => [k, [rows.length, Math.round((rows.reduce((s, r) => s + r.rating, 0) / rows.length) * 100) / 100, rows.filter((r) => r.created_at > month).length]]),
+        ),
+      );
+    }
+    if (path === '/rest/v1/rpc/cheer_counts') {
+      const out: Record<string, [number, boolean]> = {};
+      for (const id of body.p_ids as string[]) {
+        const n = this.cheers.filter((c) => c.review_id === id).length;
+        if (n) out[id] = [n, signedIn && this.cheers.some((c) => c.review_id === id && c.user_id === this.me.id)];
+      }
+      return this.json(route, out);
+    }
+    if (path === '/rest/v1/review_cheers') {
+      if (!signedIn) return this.json(route, { code: '42501', message: 'permission denied' }, 401);
+      if (method === 'POST') {
+        if (this.reviews.get(body.review_id)?.user_id === this.me.id) return this.json(route, { code: 'P0001', message: 'Op je eigen recensie proost je niet' }, 400);
+        if (!this.cheers.some((c) => c.review_id === body.review_id && c.user_id === this.me.id)) this.cheers.push({ review_id: body.review_id, user_id: this.me.id });
+        return this.json(route, undefined, 201);
+      }
+      if (method === 'DELETE') {
+        this.cheers = this.cheers.filter((c) => !(c.review_id === eq('review_id') && c.user_id === this.me.id));
+        return this.json(route, undefined, 204);
+      }
+    }
     if (path === '/rest/v1/rpc/delete_my_account') {
       this.profiles.delete(this.me.id);
       this.userRows.clear();
       this.follows = this.follows.filter((f) => f.follower !== this.me.id && f.followee !== this.me.id);
+      this.cheers = this.cheers.filter((c) => c.user_id !== this.me.id);
       for (const r of [...this.reviews.values()]) if (r.user_id === this.me.id) this.reviews.delete(r.id);
       return this.json(route, 'alles');
     }

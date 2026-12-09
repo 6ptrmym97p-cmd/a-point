@@ -7,8 +7,8 @@ import { cheeseKeyOf, toReviewRow } from './review';
 
 /**
  * Het sociale deel: inloggen met Google, een weergavenaam, en proefmomenten delen als recensie.
- * Staat aan zodra Supabase is ingesteld (zie README, "Recensies"). Alles blijft local-first: je proefmomenten
- * staan in deze browser; wat je deelt, gaat op de achtergrond naar Supabase zodra er verbinding is.
+ * Staat aan zodra Supabase is ingesteld (zie README, "Recensies"). Je kaasplank staat in je account en werkt ook
+ * offline; wat je deelt, gaat op de achtergrond naar Supabase zodra er verbinding is.
  */
 export const social = supabase ? socialApi(supabase) : undefined;
 export const socialEnabled = !!social;
@@ -106,9 +106,10 @@ export function useAccount(): AccountState {
   );
 }
 
-export async function signIn(): Promise<void> {
+/** Inloggen met Google; daarna kom je terug op `returnTo` (een adres als '#/plank'). */
+export async function signIn(returnTo = '#/profiel'): Promise<void> {
   supabase?.clearLoginError();
-  await supabase?.signInWithGoogle('#/account');
+  await supabase?.signInWithGoogle(returnTo);
 }
 
 /** Een naam kiezen of wijzigen. Daarna gaat wat je al wilde delen alsnog online. */
@@ -129,7 +130,7 @@ export async function setListed(listed: boolean): Promise<void> {
   notify();
 }
 
-/** Uitloggen. Je gedeelde recensies blijven staan; je proefmomenten in deze app ook. */
+/** Uitloggen. Je gedeelde recensies blijven staan; je kaasplank staat in je account (zie SignOut op de accountpagina). */
 export async function signOut(everywhere = false): Promise<void> {
   await supabase?.signOut(everywhere);
   known = undefined;
@@ -139,19 +140,16 @@ export async function signOut(everywhere = false): Promise<void> {
 }
 
 /**
- * Account weg: profiel, recensies, volgen en je bewaarde kaasplank (met foto's) online weg; hier stopt het delen.
- * Wat op dit apparaat staat, blijft gewoon in de app.
+ * Account weg: profiel, recensies, volgen en je bewaarde kaasplank (met foto's) online weg, en ook van dit apparaat.
  */
 export async function deleteAccount(): Promise<'alles' | 'profiel'> {
   if (!social) throw new Error('Delen staat uit.');
+  const sync = await import('../sync');
   // Eerst de foto's: Storage ruimt de database niet zelf op.
-  await import('../sync').then((m) => m.forgetAccount());
+  await sync.forgetAccount();
+  // Dit logt je ook uit (de inlog is weg).
   const result = await social.deleteAccount();
-  await db.transaction('rw', db.tastings, db.sharedReviews, db.reviewCache, async () => {
-    await db.tastings.filter((t) => !!t.shared).modify({ shared: false });
-    await db.sharedReviews.clear();
-    await db.reviewCache.clear();
-  });
+  await sync.wipeAfterSignOut();
   known = undefined;
   localStorage.removeItem(PROFILE_KEY);
   forgetFollowing();

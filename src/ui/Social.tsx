@@ -1,4 +1,4 @@
-import { Check, Flag, MessageSquareText, UserPlus, Users, Wine } from 'lucide-react';
+import { Check, Flag, MessageSquareText, ThumbsUp, UserPlus, Users, Wine } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Cheese } from '../db/types';
@@ -6,7 +6,9 @@ import { formatAge } from '../lib/age';
 import { followerCount, formatDate, formatRating, reviewCount } from '../lib/format';
 import { cachedReviews, fetchReviews, onReviewsChanged, setFollow, social, socialEnabled, useAccount, useFollowing } from '../lib/social';
 import type { CheeseReviews, Person, Review } from '../lib/social/api';
+import { useCheer, toggleCheer } from '../lib/social/ratings';
 import { cheeseKeyOf } from '../lib/social/review';
+import { useRequireMember } from './member';
 import { Button } from './controls';
 import { Card, Pill, Section } from './layout';
 import { Stars } from './Stars';
@@ -66,8 +68,8 @@ export function ShareCard({ cheese, value, onChange }: { cheese?: Cheese; value:
         <div className="text-[15px]">
           <div className="font-medium text-crust">Delen met andere kaasliefhebbers?</div>
           <p className="mt-0.5 text-muted">
-            {account.status === 'naam-kiezen' ? 'Kies eerst een weergavenaam' : 'Log in met Google'} onder Instellingen → Account. Daarna kun je dit
-            proefmoment hier alsnog delen.
+            {account.status === 'naam-kiezen' ? 'Kies eerst een weergavenaam onder Profiel' : 'Log in met Google'}. Daarna kun je deze
+            proefnotitie hier alsnog delen.
           </p>
         </div>
       </Card>
@@ -150,7 +152,7 @@ export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
           {account.status === 'gast' && (
             <>
               {' '}
-              (<Link to="/account" className="font-medium text-crust underline underline-offset-4">log in met Google</Link>)
+              (<Link to={`/inloggen?terug=${encodeURIComponent(`/catalogus/${cheeseKey}`)}`} className="font-medium text-crust underline underline-offset-4">log in met Google</Link>)
             </>
           )}
           .
@@ -282,15 +284,43 @@ export function ReviewCard({
         </p>
       )}
       {extras && <p className="mt-1 text-sm text-muted">{extras}</p>}
-      {!own && canReport && !reported && (
-        <div className="mt-2 flex justify-end">
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <CheerButton id={r.id} own={own} />
+        {!own && canReport && !reported && (
           <button type="button" onClick={report} className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-crust">
             <Flag size={13} aria-hidden /> Melden
           </button>
-        </div>
-      )}
+        )}
+      </div>
       {reported && <p className="mt-2 text-[13px] text-muted">{reported}</p>}
     </Card>
+  );
+}
+
+/** Proost: laat weten dat je een recensie waardeert. Op je eigen recensie zie je alleen hoeveel. */
+function CheerButton({ id, own }: { id: string; own?: boolean }) {
+  const cheer = useCheer(id);
+  const requireMember = useRequireMember();
+  const [error, setError] = useState<string>();
+  const [n, mine] = cheer ?? [0, false];
+  const label = n === 1 ? '1 proost' : `${n} proosts`;
+  if (own) return n ? <span className="inline-flex items-center gap-1.5 text-[13px] text-muted"><ThumbsUp size={14} aria-hidden /> {label}</span> : <span />;
+  return (
+    <span className="flex items-center gap-2">
+      <button
+        type="button"
+        aria-pressed={mine}
+        onClick={() => {
+          if (!requireMember('Log in om te proosten op recensies van andere proevers.')) return;
+          setError(undefined);
+          toggleCheer(id).catch((err: Error) => setError(err.message));
+        }}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition active:scale-95 ${mine ? 'bg-crust text-white' : 'bg-white text-crust ring-1 ring-line hover:ring-crust/30'}`}
+      >
+        <ThumbsUp size={14} aria-hidden fill={mine ? 'currentColor' : 'none'} /> Proost{n ? ` · ${n}` : ''}
+      </button>
+      {error && <span className="text-[13px] text-wax">{error}</span>}
+    </span>
   );
 }
 
@@ -299,12 +329,14 @@ export function FollowButton({ userId, name, onChange }: { userId: string; name:
   const account = useAccount();
   const following = useFollowing();
   const navigate = useNavigate();
+  const requireMember = useRequireMember();
   const [busy, setBusy] = useState(false);
   if (account.status === 'uit' || (account.status === 'lid' && account.profile.userId === userId)) return null;
   const on = following.has(userId);
 
   async function toggle() {
-    if (account.status !== 'lid') return navigate('/account');
+    if (!requireMember(`Log in om ${name} te volgen.`)) return;
+    if (account.status !== 'lid') return navigate('/profiel');
     setBusy(true);
     try {
       await setFollow(userId, !on);

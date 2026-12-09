@@ -1,23 +1,23 @@
-import { ChevronRight, Search, Send, UserRound, Users } from 'lucide-react';
+import { ChevronRight, Search, Send, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { cachedFeed, fetchFeed, signIn, social, useAccount, useFollowing } from '../lib/social';
-import { FEED_PAGE, PEOPLE_PAGE, type Feed, type Person } from '../lib/social/api';
-import { Button, IconButton, Input } from '../ui/controls';
+import { FEED_PAGE, PEOPLE_PAGE, type Feed, type Person, type Review } from '../lib/social/api';
+import { cachedRecent, fetchRecent } from '../lib/social/ratings';
+import { Button, Input } from '../ui/controls';
 import { Card, EmptyState, Page, Section, Tabs } from '../ui/layout';
 import { NoReviews, PersonRow, ReviewCard } from '../ui/Social';
 
-type Tab = 'volgend' | 'alle';
+type Tab = 'volgend' | 'iedereen' | 'alle';
 
 /**
  * Proevers: het sociale hart van à point, met een eigen plek in de tabbalk.
- * Volgend: de nieuwste recensies van wie je volgt. Alle proevers: iedereen die zichtbaar wil zijn, om te volgen.
- * Zonder account kun je rondkijken; volgen vraagt om inloggen. Wie nog niemand volgt, begint bij Alle proevers.
+ * Volgend: de nieuwste recensies van wie je volgt. Iedereen: de nieuwste recensies van alle proevers.
+ * Proevers: iedereen die zichtbaar wil zijn, om te volgen. Zonder account kun je rondkijken; volgen en proosten vragen om inloggen.
  */
 export default function Proevers() {
   const account = useAccount();
   const following = useFollowing();
-  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   if (!social || account.status === 'uit')
     return (
@@ -27,40 +27,114 @@ export default function Proevers() {
     );
   const me = account.status === 'lid' ? account.profile.userId : undefined;
   const asked = params.get('tab');
-  const tab: Tab = asked === 'volgend' || asked === 'alle' ? asked : me && following.size > 0 ? 'volgend' : 'alle';
+  const tab: Tab = asked === 'volgend' || asked === 'iedereen' || asked === 'alle' ? asked : me && following.size > 0 ? 'volgend' : 'iedereen';
   const show = (key: Tab) => setParams({ tab: key }, { replace: true });
   return (
-    <Page
-      title="Proevers"
-      actions={
-        me && (
-          <IconButton label="Mijn profiel" onClick={() => navigate(`/proever/${me}`)}>
-            <UserRound size={22} />
-          </IconButton>
-        )
-      }
-    >
+    <Page title="Proevers">
       <Tabs
         tabs={[
           { key: 'volgend', label: me && following.size > 0 ? `Volgend (${following.size})` : 'Volgend' },
-          { key: 'alle', label: 'Alle proevers' },
+          { key: 'iedereen', label: 'Iedereen' },
+          { key: 'alle', label: 'Proevers' },
         ]}
         value={tab}
         onChange={show}
       />
       {tab === 'alle' ? (
         <Everyone />
+      ) : tab === 'iedereen' ? (
+        <AllReviews onPeople={() => show('alle')} />
       ) : me ? (
         <Timeline me={me} onAll={() => show('alle')} />
       ) : (
         <>
           <Join />
-          <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => show('alle')}>
-            <Users size={18} /> Bekijk alle proevers
+          <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => show('iedereen')}>
+            <Users size={18} /> Lees wat iedereen proeft
           </Button>
         </>
       )}
     </Page>
+  );
+}
+
+/** De nieuwste recensies van alle proevers, verder bladeren met Meer laden. */
+function AllReviews({ onPeople }: { onPeople: () => void }) {
+  const account = useAccount();
+  const me = account.status === 'lid' ? account.profile.userId : undefined;
+  const [state, setState] = useState<{ reviews?: Review[]; error?: string; more?: boolean; done?: boolean }>(() => {
+    const c = cachedRecent();
+    return c ? { reviews: c, done: c.length < FEED_PAGE } : {};
+  });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let live = true;
+    fetchRecent().then(
+      (reviews) => live && setState({ reviews, done: reviews.length < FEED_PAGE }),
+      (err: Error) => live && setState((s) => ({ ...s, error: err.message })),
+    );
+    return () => {
+      live = false;
+    };
+  }, [attempt]);
+
+  async function more() {
+    const last = state.reviews?.at(-1);
+    if (!last) return;
+    setState((s) => ({ ...s, more: true }));
+    try {
+      const next = await fetchRecent(last.createdAt);
+      setState((s) => ({
+        ...s,
+        more: false,
+        done: next.length < FEED_PAGE,
+        reviews: [...(s.reviews ?? []), ...next.filter((r) => !s.reviews?.some((x) => x.id === r.id))],
+      }));
+    } catch (err) {
+      setState((s) => ({ ...s, more: false, error: (err as Error).message }));
+    }
+  }
+
+  if (!state.reviews)
+    return state.error ? (
+      <p className="mt-6 text-[15px] text-muted">
+        Laden lukt nu niet.{' '}
+        <button type="button" className="font-medium text-crust underline underline-offset-4" onClick={() => setAttempt((a) => a + 1)}>
+          Opnieuw
+        </button>
+      </p>
+    ) : (
+      <p className="mt-6 text-center text-muted">Laden…</p>
+    );
+
+  return (
+    <>
+      {account.status !== 'lid' && (
+        <div className="mb-4">
+          <Join />
+        </div>
+      )}
+      {state.reviews.length === 0 ? (
+        <>
+          <NoReviews text="Nog niemand deelde een recensie. Proef een kaas en deel je notitie als eerste." />
+          <Button variant="secondary" size="md" className="w-full" onClick={onPeople}>
+            <Users size={18} /> Bekijk alle proevers
+          </Button>
+        </>
+      ) : (
+        <div className="space-y-3">
+          {state.reviews.map((r) => (
+            <ReviewCard key={r.id} r={r} withAuthor showCheese own={r.userId === me} canReport={!!me} />
+          ))}
+          {!state.done && (
+            <Button variant="secondary" size="md" className="w-full" disabled={state.more} onClick={more}>
+              {state.more ? 'Laden…' : 'Meer laden'}
+            </Button>
+          )}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -74,11 +148,11 @@ function Join() {
         <div className="font-medium text-crust">Volg andere kaasliefhebbers</div>
         <p className="mt-0.5 text-muted">Dan zie je hun nieuwste recensies: wat ze proefden, hoe het smaakte en wat ze erbij dronken.</p>
         {account.status === 'naam-kiezen' ? (
-          <Link to="/account" className="mt-2 inline-block font-medium text-crust underline underline-offset-4">
+          <Link to="/profiel" className="mt-2 inline-block font-medium text-crust underline underline-offset-4">
             Kies eerst een weergavenaam
           </Link>
         ) : account.status === 'gast' ? (
-          <Button size="md" className="mt-3" onClick={() => signIn()}>
+          <Button size="md" className="mt-3" onClick={() => signIn('#/proevers')}>
             Inloggen met Google
           </Button>
         ) : account.status === 'fout' ? (

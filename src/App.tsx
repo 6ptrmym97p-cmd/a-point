@@ -1,13 +1,15 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
-import Board from './pages/Board';
-// Ontdekken en Makers horen al bij de kaasplank (tab Ontdekken), dus hun detailpagina's laden direct mee.
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Home from './pages/Home';
+// Kazen en makers staan op de startpagina (Ontdekken), dus hun detailpagina's laden direct mee.
 import { CatalogDetail } from './pages/Discover';
 import { MakerDetail } from './pages/Makers';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+import { MemberOnly } from './ui/SignInPrompt';
 import { WhatsNew } from './ui/WhatsNew';
 
-// De kaasplank laadt meteen; andere schermen pas als je ze opent. De service worker bewaart ze daarna voor offline.
+// Ontdekken laadt meteen; andere schermen pas als je ze opent. De service worker bewaart ze daarna voor offline.
+const Board = lazy(() => import('./pages/Board'));
 const QuickAdd = lazy(() => import('./pages/QuickAdd'));
 const CheeseDetail = lazy(() => import('./pages/CheeseDetail'));
 const CheeseForm = lazy(() => import('./pages/CheeseForm'));
@@ -18,7 +20,8 @@ const ShopForm = lazy(() => import('./pages/Shops').then((m) => ({ default: m.Sh
 const ShopDetail = lazy(() => import('./pages/Shops').then((m) => ({ default: m.ShopDetail })));
 const Wishlist = lazy(() => import('./pages/Wishlist'));
 const Stats = lazy(() => import('./pages/Stats'));
-const Settings = lazy(() => import('./pages/Settings'));
+const Profile = lazy(() => import('./pages/Profile'));
+const SignInPage = lazy(() => import('./pages/SignIn'));
 const About = lazy(() => import('./pages/About'));
 const Contribute = lazy(() => import('./pages/Contribute'));
 const MyContributions = lazy(() => import('./pages/Community').then((m) => ({ default: m.MyContributions })));
@@ -29,6 +32,9 @@ const Account = lazy(() => import('./pages/Account'));
 const Reviewer = lazy(() => import('./pages/Reviewer'));
 const FollowList = lazy(() => import('./pages/Following').then((m) => ({ default: m.FollowList })));
 const Proevers = lazy(() => import('./pages/Following'));
+
+/** Een persoonlijke pagina: zonder inlog eerst inloggen (alleen als Supabase is ingesteld). */
+const mine = (title: string, page: ReactNode) => <MemberOnly title={title}>{page}</MemberOnly>;
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -46,21 +52,24 @@ export default function App() {
       <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={<div className="min-h-dvh lg:pl-64" />}>
           <Routes>
-            <Route path="/" element={<Board />} />
-            <Route path="/nieuw" element={<QuickAdd />} />
-            <Route path="/kaas/:id" element={<CheeseDetail />} />
-            <Route path="/kaas/:id/bewerken" element={<CheeseForm />} />
-            <Route path="/kaas/:cheeseId/proef" element={<TastingForm />} />
-            <Route path="/proef/:tastingId" element={<TastingForm />} />
-            <Route path="/kaas/:cheeseId/aankoop" element={<PurchaseForm />} />
-            <Route path="/aankoop/:purchaseId" element={<PurchaseForm />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/plank" element={mine('Mijn kazen', <Board />)} />
+            <Route path="/nieuw" element={mine('Nieuwe proefnotitie', <QuickAdd />)} />
+            <Route path="/kaas/:id" element={mine('Kaas', <CheeseDetail />)} />
+            <Route path="/kaas/:id/bewerken" element={mine('Kaas', <CheeseForm />)} />
+            <Route path="/kaas/:cheeseId/proef" element={mine('Proefnotitie', <TastingForm />)} />
+            <Route path="/proef/:tastingId" element={mine('Proefnotitie', <TastingForm />)} />
+            <Route path="/kaas/:cheeseId/aankoop" element={mine('Aankoop', <PurchaseForm />)} />
+            <Route path="/aankoop/:purchaseId" element={mine('Aankoop', <PurchaseForm />)} />
             <Route path="/kaasboeren" element={<ShopList />} />
-            <Route path="/kaasboer/nieuw" element={<ShopForm />} />
-            <Route path="/kaasboer/:id" element={<ShopDetail />} />
-            <Route path="/kaasboer/:id/bewerken" element={<ShopForm />} />
+            <Route path="/kaasboer/nieuw" element={mine('Kaasboer', <ShopForm />)} />
+            <Route path="/kaasboer/:id" element={mine('Kaasboer', <ShopDetail />)} />
+            <Route path="/kaasboer/:id/bewerken" element={mine('Kaasboer', <ShopForm />)} />
             <Route path="/verlanglijst" element={<Wishlist />} />
-            <Route path="/statistiek" element={<Stats />} />
-            <Route path="/instellingen" element={<Settings />} />
+            <Route path="/statistiek" element={mine('Jouw smaak', <Stats />)} />
+            <Route path="/profiel" element={<Profile />} />
+            <Route path="/instellingen" element={<Navigate to="/profiel" replace />} />
+            <Route path="/inloggen" element={<SignInPage />} />
             <Route path="/over" element={<About />} />
             <Route path="/over/:part" element={<About />} />
             <Route path="/catalogus/:id" element={<CatalogDetail />} />
@@ -74,7 +83,7 @@ export default function App() {
             <Route path="/proevers" element={<Proevers />} />
             <Route path="/proever/:id" element={<Reviewer />} />
             <Route path="/proever/:id/:kind" element={<FollowList />} />
-            <Route path="*" element={<Board />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
       </ErrorBoundary>

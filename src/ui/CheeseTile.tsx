@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
+import { formatRating } from '../lib/format';
 import type { ReactNode } from 'react';
 import { ScoreMark } from './ScoreMark';
 
@@ -11,6 +12,7 @@ export function CheeseTile({
   name,
   sub,
   score,
+  rating,
   marker,
   selected,
   onClick,
@@ -19,6 +21,8 @@ export function CheeseTile({
   name: string;
   sub?: string;
   score?: number;
+  /** Wat alle proevers samen geven: gemiddelde en aantal recensies. */
+  rating?: { average: number; count: number };
   marker?: ReactNode;
   /** In de kiesmodus: aangevinkt of niet (undefined: geen kiesmodus). */
   selected?: boolean;
@@ -49,6 +53,13 @@ export function CheeseTile({
       </div>
       <div className="mt-1.5 line-clamp-2 text-[13px] leading-tight font-semibold text-crust lg:text-[14px]">{name}</div>
       {sub && <div className="truncate text-[12px] leading-tight text-muted lg:text-[13px]">{sub}</div>}
+      {rating && (
+        <div className="mt-0.5 flex items-center gap-1 text-[12px] leading-tight text-muted lg:text-[13px]" aria-label={`${formatRating(rating.average)} sterren uit ${rating.count} recensies`}>
+          <Star size={12} className="shrink-0 fill-wax text-wax" aria-hidden />
+          <span className="font-semibold text-crust">{formatRating(rating.average)}</span>
+          <span>({rating.count})</span>
+        </div>
+      )}
     </button>
   );
 }

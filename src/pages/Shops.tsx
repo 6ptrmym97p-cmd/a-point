@@ -1,6 +1,6 @@
 import { Heart, MapPin, Pencil, Plus, Store } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { create, db, save, softDelete } from '../db/db';
 import { type Board, useBoard } from '../db/queries';
 import type { Shop } from '../db/types';
@@ -9,12 +9,18 @@ import { Button, Chip, Field, IconButton, Input, Textarea } from '../ui/controls
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
-import { MakerList, type ShopRow } from './Makers';
 
 function shopStats(board: Board, shopId: string) {
   const bought = board.summaries.flatMap((s) => s.purchases.filter((p) => p.shopId === shopId).map((p) => ({ s, p })));
   const ratings = bought.flatMap(({ s, p }) => s.tastings.filter((t) => t.purchaseId === p.id).map((t) => t.rating));
   return { bought: bought.sort((a, b) => b.p.date.localeCompare(a.p.date)), avg: average(ratings) };
+}
+
+/** Een eigen kaasboer (waar je koopt), met wat je er kocht. */
+interface ShopRow {
+  shop: Shop;
+  bought: number;
+  avg?: number;
 }
 
 function useShopRows(): ShopRow[] | undefined {
@@ -25,33 +31,69 @@ function useShopRows(): ShopRow[] | undefined {
   });
 }
 
-/**
- * Kaasboeren: bovenaan je eigen kaasboeren (waar je koopt), daaronder alle bekende kaasboeren en makers
- * met hun kazen. Zoeken werkt op kaasboer, plaats en kaas.
- */
+/** Oude links naar Kaasboeren: je eigen kaasboeren staan nu onder Mijn kazen, alle makers onder Ontdekken. */
 export function ShopList() {
-  const shops = useShopRows();
-  const navigate = useNavigate();
-  if (!shops) return null;
-  return (
-    <Page
-      wide
-      title="Kaasboeren"
-      actions={
-        <IconButton label="Eigen kaasboer toevoegen" onClick={() => navigate('/kaasboer/nieuw')}>
-          <Plus size={24} />
-        </IconButton>
-      }
-    >
-      <MakerList shops={shops} />
-    </Page>
-  );
+  return <Navigate to="/plank?tab=kaasboeren" replace />;
 }
 
-/** Dezelfde lijst als tab op de kaasplank: op de telefoon staat Proevers op de plek van Kaasboeren in de tabbalk. */
+/** Tab onder Mijn kazen: de kaasboeren waar jij koopt, favorieten voorop, met wat je er kocht en hoe je het vond. */
 export function ShopsTab() {
-  const shops = useShopRows();
-  return shops ? <MakerList shops={shops} /> : null;
+  const rows = useShopRows();
+  const navigate = useNavigate();
+  if (!rows) return null;
+  const sorted = [...rows].sort((a, b) => Number(!!b.shop.favorite) - Number(!!a.shop.favorite) || b.bought - a.bought || a.shop.name.localeCompare(b.shop.name, 'nl'));
+  return (
+    <>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">{rows.length === 1 ? '1 kaasboer' : `${rows.length} kaasboeren`} waar jij koopt</p>
+        <Button variant="secondary" size="sm" onClick={() => navigate('/kaasboer/nieuw')}>
+          <Plus size={16} /> Kaasboer toevoegen
+        </Button>
+      </div>
+      {rows.length === 0 ? (
+        <EmptyState
+          icon={<Store />}
+          title="Nog geen kaasboeren"
+          text="Leg vast waar je kaas koopt: de markt, de boerderij, je speciaalzaak. Dan zie je per kaasboer wat je er kocht en hoe je het vond."
+          action={
+            <div className="flex flex-col gap-3">
+              <Button onClick={() => navigate('/kaasboer/nieuw')}>Kaasboer toevoegen</Button>
+              <Button variant="secondary" onClick={() => navigate('/?wat=makers')}>
+                Ontdek kaasmakers
+              </Button>
+            </div>
+          }
+        />
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {sorted.map(({ shop, bought, avg }) => (
+            <button
+              key={shop.id}
+              type="button"
+              onClick={() => navigate(`/kaasboer/${shop.id}`)}
+              className="flex items-center gap-3 rounded-card bg-paper px-4 py-3.5 text-left transition hover:bg-[#ece7de] active:scale-[0.99]"
+            >
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-white text-crust'}`}>
+                {shop.favorite ? <Heart size={20} fill="currentColor" /> : <Store size={20} />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[16px] font-semibold text-crust">{shop.name}</span>
+                <span className="block truncate text-[13px] text-muted">
+                  {[shop.place, `${bought} ${bought === 1 ? 'aankoop' : 'aankopen'}`].filter(Boolean).join(' · ')}
+                </span>
+              </span>
+              {avg !== undefined && <span className="text-[16px] font-bold text-wax">{formatRating(avg)}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      {rows.length > 0 && (
+        <button type="button" onClick={() => navigate('/?wat=makers')} className="mt-6 text-[15px] font-semibold text-crust underline-offset-4 hover:underline">
+          Alle kaasmakers ontdekken →
+        </button>
+      )}
+    </>
+  );
 }
 
 export function ShopDetail() {
@@ -153,7 +195,7 @@ export function ShopForm() {
   async function remove() {
     if (!original || !confirm(`"${original.name}" verwijderen? Je aankopen blijven bestaan, zonder kaasboer.`)) return;
     await softDelete(db.shops, original.id);
-    navigate('/kaasboeren', { replace: true });
+    navigate('/plank?tab=kaasboeren', { replace: true });
   }
 
   return (
