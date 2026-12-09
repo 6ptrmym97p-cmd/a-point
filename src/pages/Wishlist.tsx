@@ -6,6 +6,7 @@ import { alive, create, db, save, softDelete } from '../db/db';
 import type { WishItem } from '../db/types';
 import type { Suggestion } from '../lib/catalog';
 import { Button, Field, IconButton, Input, Textarea } from '../ui/controls';
+import { KaasstressCard } from '../ui/KaasstressCard';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
 import { Stars } from '../ui/Stars';
@@ -34,6 +35,8 @@ export default function Wishlist() {
         </IconButton>
       }
     >
+      {/* Weet je niet wat je nog wilt proeven? Kaasstress helpt kiezen. */}
+      <KaasstressCard className="mb-5 lg:max-w-xl" />
       {adding && <AddWish onDone={() => setAdding(false)} />}
 
       {items.length === 0 && !adding ? (

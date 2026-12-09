@@ -2,7 +2,26 @@
 -- hun nieuwste recensies, nieuwste eerst. Volgen is eenrichtingsverkeer en zonder goedkeuring; wie wie volgt is
 -- openbaar, net als de weergavenaam en de recensies. Je e-mailadres blijft ook hier buiten beeld.
 --
+-- Wie dat wil, staat niet in de lijst met proevers (profiles.listed = false): dan ben je niet te vinden met zoeken
+-- en sta je niet in andermans lijsten van volgers. Recensies die je deelt, blijven wel met je naam zichtbaar.
+--
 -- Draai dit na 20261209000000_recensies.sql (die maakt profiles en reviews). Zie README, "Recensies".
+-- Opnieuw draaien kan geen kwaad.
+
+-- Zichtbaar in de lijst met proevers: standaard aan, uitzetten kan bij het kiezen van een naam en onder Account.
+alter table public.profiles add column if not exists listed boolean not null default true;
+grant select (listed), insert (listed), update (listed) on table public.profiles to authenticated;
+
+-- Een profiel is te lezen als het in de lijst staat, als het van jezelf is, of als die proever iets deelde
+-- (dan staat de naam toch al bij die recensie).
+drop policy if exists "profielen zijn openbaar" on public.profiles;
+create policy "profielen zijn openbaar" on public.profiles
+  for select to anon, authenticated
+  using (
+    listed
+    or user_id = auth.uid()
+    or exists (select 1 from public.reviews r where r.user_id = profiles.user_id and not r.hidden)
+  );
 
 create table if not exists public.follows (
   follower uuid not null default auth.uid() references public.profiles (user_id) on delete cascade,
@@ -145,11 +164,14 @@ $$;
 revoke all on function public.follow_feed(timestamptz, integer) from public;
 grant execute on function public.follow_feed(timestamptz, integer) to anon, authenticated;
 
--- Proevers zoeken op naam. Zonder zoekterm: de proevers die het meest deelden, om mee te beginnen.
-create or replace function public.find_reviewers(p_query text default null)
+-- Alle proevers die in de lijst staan, of zoeken op naam. Zonder zoekterm: wie het meest deelde eerst, ook wie
+-- nog niets deelde, zodat je vanaf het begin anderen kunt volgen. Verder bladeren met p_offset (per 50).
+drop function if exists public.find_reviewers(text);
+create or replace function public.find_reviewers(p_query text default null, p_offset integer default 0)
 returns jsonb
 language sql
 stable
+security definer
 set search_path = ''
 as $$
   with q as (
@@ -159,9 +181,11 @@ as $$
   ),
   found as (
     select p.user_id, lower(p.name) as lname,
-           (select count(*) from public.reviews r where r.user_id = p.user_id and not r.hidden) as n
+           (select count(*) from public.reviews r where r.user_id = p.user_id and not r.hidden) as n,
+           (select count(*) from public.follows f where f.followee = p.user_id) as followers
     from public.profiles p, q
-    where p.user_id is distinct from auth.uid()
+    where p.listed
+      and p.user_id is distinct from auth.uid()
       and (q.term is null or (char_length(q.term) >= 2 and p.name ilike '%' || q.pattern || '%'))
   ),
   ranked as (
@@ -170,23 +194,25 @@ as $$
              (q.term is not null and f.lname = lower(q.term)) desc,
              (q.term is not null and f.lname like lower(q.pattern) || '%') desc,
              f.n desc,
+             f.followers desc,
              f.lname) as pos
     from found f, q
-    where q.term is not null or f.n > 0
   )
   select coalesce(jsonb_agg(public.person_json(p.user_id, p.name) order by r.pos), '[]'::jsonb)
   from ranked r
   join public.profiles p on p.user_id = r.user_id
-  where r.pos <= 20;
+  where r.pos > greatest(coalesce(p_offset, 0), 0) and r.pos <= greatest(coalesce(p_offset, 0), 0) + 50;
 $$;
-revoke all on function public.find_reviewers(text) from public;
-grant execute on function public.find_reviewers(text) to anon, authenticated;
+revoke all on function public.find_reviewers(text, integer) from public;
+grant execute on function public.find_reviewers(text, integer) to anon, authenticated;
 
--- Wie iemand volgt ('volgend') of wie iemand volgen ('volgers'), nieuwste eerst.
+-- Wie iemand volgt ('volgend') of wie iemand volgen ('volgers'), nieuwste eerst. Proevers die niet in de lijst
+-- willen staan, zie je alleen in je eigen lijsten.
 create or replace function public.follow_list(p_user uuid, p_kind text)
 returns jsonb
 language sql
 stable
+security definer
 set search_path = ''
 as $$
   select coalesce(jsonb_agg(public.person_json(p.user_id, p.name) order by f.created_at desc), '[]'::jsonb)
@@ -196,7 +222,8 @@ as $$
     order by f.created_at desc
     limit 500
   ) f
-  join public.profiles p on p.user_id = case when p_kind = 'volgers' then f.follower else f.followee end;
+  join public.profiles p on p.user_id = case when p_kind = 'volgers' then f.follower else f.followee end
+  where p.listed or p_user = auth.uid() or p.user_id = auth.uid();
 $$;
 revoke all on function public.follow_list(uuid, text) from public;
 grant execute on function public.follow_list(uuid, text) to anon, authenticated;

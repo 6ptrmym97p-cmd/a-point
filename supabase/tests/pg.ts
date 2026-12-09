@@ -1,6 +1,6 @@
 /**
  * Een echte Postgres (PGlite) met de rollen, het token en alle migraties zoals in Supabase, voor de tests van
- * recensies en volgen. Zie gedeelde-catalogus.test.ts voor de opzet.
+ * recensies, volgen, moderatie en de kaasplank in je account. Zie gedeelde-catalogus.test.ts voor de opzet.
  */
 import { PGlite, type Transaction } from '@electric-sql/pglite';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -25,6 +25,17 @@ const SUPABASE = `
   grant usage on schema public to anon, authenticated;
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+
+  -- Supabase Storage, zover de app het gebruikt: buckets, objecten met RLS en storage.foldername().
+  create schema storage;
+  create table storage.buckets (id text primary key, name text not null, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets (id), name text not null, owner uuid default auth.uid());
+  alter table storage.objects enable row level security;
+  create function storage.foldername(name text) returns text[] language sql immutable as
+    $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+  grant usage on schema storage to anon, authenticated;
+  grant select, insert, update, delete on storage.objects to anon, authenticated;
 `;
 
 export const A = '00000000-0000-4000-8000-00000000000a';

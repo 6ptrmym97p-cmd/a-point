@@ -12,7 +12,19 @@ import { Card, Pill, Section } from './layout';
 import { Stars } from './Stars';
 
 /** Aan/uit-schakelaar met een label elders op de pagina. */
-export function Switch({ checked, onChange, labelledBy, describedBy }: { checked: boolean; onChange: (v: boolean) => void; labelledBy: string; describedBy?: string }) {
+export function Switch({
+  checked,
+  onChange,
+  labelledBy,
+  describedBy,
+  disabled,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  labelledBy: string;
+  describedBy?: string;
+  disabled?: boolean;
+}) {
   return (
     <button
       type="button"
@@ -20,8 +32,9 @@ export function Switch({ checked, onChange, labelledBy, describedBy }: { checked
       aria-checked={checked}
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
+      disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? 'bg-herb' : 'bg-line'}`}
+      className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60 ${checked ? 'bg-herb' : 'bg-line'}`}
     >
       <span className={`absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-6' : ''}`} />
     </button>

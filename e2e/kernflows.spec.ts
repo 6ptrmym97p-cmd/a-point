@@ -1,28 +1,27 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures.ts';
 
-test('kaas toevoegen, proeven en terugzien op de kaasplank', async ({ page }) => {
+test('plusknop: nieuwe proefnotitie, meteen proeven en terugzien op de kaasplank', async ({ page }) => {
   await page.goto('./#/nieuw');
-  await expect(page.getByRole('heading', { name: 'Kaas toevoegen' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Opslaan' })).toBeDisabled();
+  await expect(page.getByRole('heading', { name: 'Nieuwe proefnotitie' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Proeven' })).toBeDisabled();
 
   await page.getByPlaceholder('Welke kaas?').fill('Proefkaas van de test');
-  await page.getByPlaceholder('bv. Marcel Petite, Kaasboerderij Captein').fill('Kaasmakerij Test');
-  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await page.getByRole('textbox', { name: 'Huis: maker of affineur' }).fill('Captein');
+  await page.getByRole('button', { name: 'Proeven' }).click();
 
-  // Na opslaan sta je op de kaaspagina.
-  await expect(page.getByRole('heading', { name: 'Proefkaas van de test' })).toBeVisible();
-  await expect(page.getByText('Nog niet geproefd')).toBeVisible();
-
-  await page.getByRole('button', { name: 'Proef', exact: true }).click();
+  // Meteen door naar de proefnotitie.
   const stars = page.getByRole('slider', { name: 'Score' });
   await stars.focus();
   for (let i = 0; i < 8; i++) await stars.press('ArrowRight');
   await expect(stars).toHaveAttribute('aria-valuenow', '4');
   await page.getByRole('button', { name: 'Proefmoment opslaan' }).click();
 
+  await expect(page.getByRole('heading', { name: 'Proefkaas van de test' })).toBeVisible();
   await expect(page.getByText('1 proefmoment')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Kaasboerderij Captein/ })).toBeVisible();
   await expect(page.getByLabel('4,0 van 5 sterren').first()).toBeVisible();
+  // Niets over de aankoop ingevuld: dan ook geen lege aankoop.
+  await expect(page.getByText('Nog geen aankoop vastgelegd.')).toBeVisible();
 
   // En op de kaasplank.
   await page.goto('./#/');
@@ -30,29 +29,26 @@ test('kaas toevoegen, proeven en terugzien op de kaasplank', async ({ page }) =>
   await expect(page.getByText('Proefkaas van de test').first()).toBeVisible();
 });
 
-test('back-up exporteren en in een lege app terugzetten', async ({ page, browser }) => {
+test('een kaasmaker kies je uit de lijst; een zelf getypte naam wordt niet opgeslagen', async ({ page }) => {
   await page.goto('./#/nieuw');
-  await page.getByPlaceholder('Welke kaas?').fill('Back-upkaas');
+  await page.getByPlaceholder('Welke kaas?').fill('Boerenkaas van de test');
+  const house = page.getByRole('textbox', { name: 'Huis: maker of affineur' });
+  await house.fill('Capt');
+  await page.getByRole('button', { name: /^Kaasboerderij Captein/ }).click();
+  await expect(house).toHaveValue('Kaasboerderij Captein');
+
+  await house.fill('Boer Henk');
+  await expect(page.getByText('“Boer Henk” staat niet in de lijst.', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Alleen opslaan' }).click();
+  await expect(page.getByRole('heading', { name: 'Boerenkaas van de test' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '+ Huis toevoegen' })).toBeVisible();
+
+  // Bewerken: een naam uit de lijst (ook verkort) koppelt het huis.
+  await page.getByRole('button', { name: '+ Huis toevoegen' }).click();
+  await page.getByRole('textbox', { name: 'Maker / boerderij' }).fill('Captein');
+  await expect(page.getByText('Kaasboerderij Captein', { exact: false }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Opslaan' }).click();
-  await expect(page.getByRole('heading', { name: 'Back-upkaas' })).toBeVisible();
-
-  await page.goto('./#/instellingen');
-  const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: /Exporteer alles/ }).click();
-  const file = await (await download).path();
-  const backup = JSON.parse(await readFile(file, 'utf8'));
-  expect(backup.app).toBe('a-point');
-  expect(backup.tables.cheeses.map((c: { name: string }) => c.name)).toContain('Back-upkaas');
-
-  // Een nieuwe, lege browser: importeren zet de kaas terug.
-  const fresh = await browser.newContext();
-  const other = await fresh.newPage();
-  await other.goto('./#/instellingen');
-  await other.locator('input[type=file]').setInputFiles(file);
-  await expect(other.getByText(/Klaar: \d+ toegevoegd/)).toBeVisible();
-  await other.goto('./#/');
-  await expect(other.getByText('Back-upkaas').first()).toBeVisible();
-  await fresh.close();
+  await expect(page.getByRole('button', { name: /Kaasboerderij Captein/ })).toBeVisible();
 });
 
 test('over, bronnen en privacy zijn te vinden vanuit Instellingen', async ({ page }) => {
@@ -78,7 +74,7 @@ test('een nieuwe gebruiker krijgt geen melding "wat is nieuw"', async ({ page })
 test('wie al kazen had, ziet na de update wat er nieuw is', async ({ page }) => {
   await page.goto('./#/nieuw');
   await page.getByPlaceholder('Welke kaas?').fill('Oude kaas');
-  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await page.getByRole('button', { name: 'Alleen opslaan' }).click();
   await expect(page.getByRole('heading', { name: 'Oude kaas' })).toBeVisible();
   // Doen alsof deze gebruiker van vóór de melding is.
   await page.evaluate(
@@ -112,7 +108,7 @@ test('kazen van je plank halen: één vanaf de kaaspagina, of meerdere tegelijk'
   for (const name of ['Weg-kaas één', 'Weg-kaas twee', 'Weg-kaas drie']) {
     await page.goto('./#/nieuw');
     await page.getByPlaceholder('Welke kaas?').fill(name);
-    await page.getByRole('button', { name: 'Opslaan' }).click();
+    await page.getByRole('button', { name: 'Alleen opslaan' }).click();
     await expect(page.getByRole('heading', { name })).toBeVisible();
   }
 

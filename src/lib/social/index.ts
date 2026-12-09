@@ -112,13 +112,21 @@ export async function signIn(): Promise<void> {
 }
 
 /** Een naam kiezen of wijzigen. Daarna gaat wat je al wilde delen alsnog online. */
-export async function chooseName(name: string): Promise<void> {
+export async function chooseName(name: string, listed = true): Promise<void> {
   const m = supabase?.member();
   if (!social || !m) throw new SupabaseError('Log eerst in met Google.');
-  const profile = known?.userId === m.userId && known.profile ? await social.renameProfile(name) : await social.createProfile(name);
+  const profile = known?.userId === m.userId && known.profile ? await social.renameProfile(name) : await social.createProfile(name, listed);
   remember(m.userId, profile);
   notify();
   syncReviews();
+}
+
+/** In de lijst met proevers staan (vindbaar voor anderen), of niet. */
+export async function setListed(listed: boolean): Promise<void> {
+  const m = supabase?.member();
+  if (!social || !m) throw new SupabaseError('Log eerst in met Google.');
+  remember(m.userId, await social.setListed(listed));
+  notify();
 }
 
 /** Uitloggen. Je gedeelde recensies blijven staan; je proefmomenten in deze app ook. */
@@ -130,9 +138,14 @@ export async function signOut(everywhere = false): Promise<void> {
   notify();
 }
 
-/** Account weg: profiel en recensies online weg; hier stopt het delen. Je proefmomenten blijven gewoon in de app. */
+/**
+ * Account weg: profiel, recensies, volgen en je bewaarde kaasplank (met foto's) online weg; hier stopt het delen.
+ * Wat op dit apparaat staat, blijft gewoon in de app.
+ */
 export async function deleteAccount(): Promise<'alles' | 'profiel'> {
   if (!social) throw new Error('Delen staat uit.');
+  // Eerst de foto's: Storage ruimt de database niet zelf op.
+  await import('../sync').then((m) => m.forgetAccount());
   const result = await social.deleteAccount();
   await db.transaction('rw', db.tastings, db.sharedReviews, db.reviewCache, async () => {
     await db.tastings.filter((t) => !!t.shared).modify({ shared: false });

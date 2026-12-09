@@ -8,6 +8,7 @@ import { findMaker } from '../lib/makers';
 import { MILK_ANIMALS, MILK_TREATMENTS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { Card, Page, Pill, Section } from '../ui/layout';
+import { MakerPicker } from '../ui/MakerPicker';
 
 type Draft = Omit<Cheese, 'id' | 'createdAt' | 'updatedAt'>;
 
@@ -31,14 +32,22 @@ export default function CheeseForm() {
   const fixed = (k: 'name' | 'country' | 'region' | 'style' | 'milkAnimal' | 'pdo' | 'isGouda') => entry?.[k] !== undefined;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
-  const text = (k: 'name' | 'maker' | 'affineur' | 'country' | 'region' | 'notes') => ({
+  const text = (k: 'name' | 'country' | 'region' | 'notes') => ({
     value: draft[k] ?? '',
     onChange: (e: { target: { value: string } }) => set(k, e.target.value || undefined),
   });
 
   async function submit() {
-    // De vaste makerkoppeling volgt het huis: een bekende naam koppelt, een onbekende maakt los.
-    const clean = { ...draft, name: draft.name.trim(), makerId: findMaker(draft.maker)?.id ?? findMaker(draft.affineur)?.id };
+    // Alleen makers en affineurs uit de lijst tellen: een nieuwe stel je voor aan de beheerder. Een oude, zelf
+    // ingevulde naam blijft staan zolang je hem niet verandert. De vaste makerkoppeling volgt het huis.
+    const house = (k: 'maker' | 'affineur') => {
+      const v = draft[k]?.trim();
+      if (!v) return undefined;
+      return findMaker(v)?.name ?? (v === original?.[k]?.trim() ? v : undefined);
+    };
+    const maker = house('maker');
+    const affineur = house('affineur');
+    const clean = { ...draft, name: draft.name.trim(), maker, affineur, makerId: findMaker(maker)?.id ?? findMaker(affineur)?.id };
     // Vaste velden altijd terugzetten naar de database, ook als ze ooit anders waren opgeslagen.
     if (entry) for (const k of ['name', 'country', 'region', 'style', 'milkAnimal', 'pdo', 'isGouda'] as const) if (entry[k] !== undefined) Object.assign(clean, { [k]: entry[k] });
     if (original) {
@@ -85,12 +94,8 @@ export default function CheeseForm() {
             <Input {...text('name')} placeholder="bv. Comté 24 maanden" autoCapitalize="words" />
           </Field>
         )}
-        <Field label="Maker / boerderij">
-          <Input {...text('maker')} placeholder="bv. Fruitière de …" />
-        </Field>
-        <Field label="Affineur">
-          <Input {...text('affineur')} placeholder="bv. Marcel Petite" />
-        </Field>
+        <MakerPicker label="Maker / boerderij" value={draft.maker ?? ''} onChange={(v) => set('maker', v || undefined)} legacy={original?.maker} placeholder="Zoek in de lijst" />
+        <MakerPicker label="Affineur" value={draft.affineur ?? ''} onChange={(v) => set('affineur', v || undefined)} legacy={original?.affineur} placeholder="bv. Marcel Petite" />
         {!(fixed('country') && fixed('region')) && (
           <div className="grid grid-cols-2 gap-3">
             {!fixed('country') && (

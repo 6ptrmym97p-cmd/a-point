@@ -141,10 +141,10 @@ export default function Board() {
         <EmptyState
           icon={<span className="font-serif text-4xl">K</span>}
           title="Je kaasplank is nog leeg"
-          text="Sta je bij de kaasboer? Tik op de rode plus en leg je eerste kaas vast."
+          text="Proef je een kaas? Tik op de rode plus en schrijf je eerste proefnotitie."
           action={
             <div className="flex flex-col gap-3">
-              <Button onClick={() => navigate('/nieuw')}>Eerste kaas toevoegen</Button>
+              <Button onClick={() => navigate('/nieuw')}>Eerste proefnotitie</Button>
               <Button variant="secondary" onClick={() => setParams({ tab: 'ontdek' }, { replace: true })}>
                 Blader door alle kazen
               </Button>
@@ -203,7 +203,7 @@ export default function Board() {
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-1">
               <span className="text-sm text-muted">
                 {picking ? `${picked.size} gekozen` : `${list.length} ${list.length === 1 ? 'kaas' : 'kazen'}`}

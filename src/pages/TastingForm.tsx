@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { alive, create, db, save, softDelete } from '../db/db';
 import type { TasteProfile, Tasting } from '../db/types';
 import { ageOn } from '../lib/age';
@@ -19,6 +19,7 @@ type Draft = Omit<Tasting, 'id' | 'createdAt' | 'updatedAt'>;
 export default function TastingForm() {
   const { cheeseId, tastingId } = useParams();
   const navigate = useNavigate();
+  const fresh = !!(useLocation().state as { nieuw?: boolean } | null)?.nieuw;
   const [original, setOriginal] = useState<Tasting>();
   const [draft, setDraft] = useState<Draft>({ cheeseId: cheeseId ?? '', date: today(), rating: 0, tags: [], pairing: [] });
   const [customTag, setCustomTag] = useState('');
@@ -74,7 +75,9 @@ export default function TastingForm() {
     else await create(db.tastings, row);
     if (canShare && !original) await setShareDefault(!!draft.shared);
     if (row.shared || original?.shared) syncReviews();
-    navigate(-1);
+    // Via de plusknop: door naar de kaas met je nieuwe proefnotitie. Anders terug naar waar je vandaan kwam.
+    if (fresh && row.cheeseId) navigate(`/kaas/${row.cheeseId}`, { replace: true });
+    else navigate(-1);
   }
 
   async function remove() {

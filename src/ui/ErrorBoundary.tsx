@@ -62,7 +62,7 @@ export function ErrorScreen({ error }: { error: unknown }) {
       <p className="mt-2 text-muted">
         {offline
           ? 'Open de app een keer met internet, dan werkt dit scherm daarna ook zonder.'
-          : 'Je kazen, scores en foto’s zijn veilig: ze staan op dit toestel. Laad de app opnieuw, of maak eerst een back-up.'}
+          : 'Je kazen, scores en foto’s zijn veilig: ze staan op dit toestel, en ingelogd ook in je account. Laad de app opnieuw, of maak eerst een back-up.'}
       </p>
       <div className="mt-8 flex w-full flex-col gap-3">
         <Button onClick={() => location.reload()}>
@@ -75,7 +75,7 @@ export function ErrorScreen({ error }: { error: unknown }) {
           <Home size={20} /> Naar de kaasplank
         </Button>
       </div>
-      {backupFailed && <p className="mt-3 text-sm text-wax">De back-up lukte niet. Probeer het na opnieuw laden via Instellingen.</p>}
+      {backupFailed && <p className="mt-3 text-sm text-wax">De back-up lukte niet. Laad de app opnieuw en probeer het nog eens.</p>}
       <details className="mt-8 w-full text-left text-sm text-muted">
         <summary className="cursor-pointer">Technische details</summary>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-paper p-3 text-xs whitespace-pre-wrap">

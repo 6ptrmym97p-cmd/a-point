@@ -51,6 +51,11 @@ html,
 body {
   background: var(--color-cream);
   color: var(--color-ink);
+  /* Als een app: nooit zijwaarts schuiven (clip, niet hidden, zodat de vaste kopbalk blijft werken). */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  /* Geen zoom door dubbeltikken; knijpen tegenhouden doen de viewport-tag en src/main.tsx. */
+  touch-action: manipulation;
 }
 
 body {

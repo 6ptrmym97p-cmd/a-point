@@ -9,7 +9,8 @@ import { lookupBatch, type BatchMatch } from '../lib/batch';
 import { formatStatedAge } from '../lib/age';
 import { formatDate, today } from '../lib/format';
 import { houseOf, sameHouse } from '../lib/house';
-import { findMaker, makerById, makerOfEntry, makerPlace, MAKERS } from '../lib/makers';
+import { findMaker, makerById, makerOfEntry } from '../lib/makers';
+import { MakerPicker } from '../ui/MakerPicker';
 import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
 import { Button, Chip, ChipSelect, Field, IconButton, Input } from '../ui/controls';
@@ -20,10 +21,14 @@ import { PhotoInput } from '../ui/PhotoInput';
 import { resolveShop } from '../lib/shops';
 import { ShopPicker } from '../ui/ShopPicker';
 
-/** Snel toevoegen bij de kaasboer: alles op één scherm, Opslaan in de duimzone. */
+/**
+ * De plusknop: een nieuwe proefnotitie. Kies de kaas (en wat je weet van de aankoop) en ga door naar proeven.
+ * Via Gekocht, Kaas van dit huis of de verlanglijst is het een aankoop: dan blijft het bij Opslaan.
+ */
 export default function QuickAdd() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const tasting = !params.get('catalogus') && !params.get('maker') && !params.get('naam');
   const [name, setName] = useState(params.get('naam') ?? '');
   const [picked, setPicked] = useState<Suggestion>();
   // Via "Kaas van dit huis" komt het maker-id mee; anders mag er ook een naam in staan.
@@ -107,8 +112,12 @@ export default function QuickAdd() {
    * Zelfde kaas en zelfde huis: nieuwe aankoop. Ander huis: een aparte kaas, zodat je ze kunt vergelijken.
    */
   async function findOrCreateCheeseBase(): Promise<Cheese> {
+    // Alleen een huis uit de lijst telt; een vrij ingetypte naam niet (die stel je voor aan de beheerder).
+    // Een oude, zelf ingevulde naam van een kaas op je plank blijft staan als je hem niet verandert.
     const typed = maker.trim();
-    const house = { maker: typed || undefined, makerId: findMaker(typed)?.id };
+    const known = findMaker(typed);
+    const legacy = picked?.kind === 'cheese' && typed && typed === picked.cheese.maker?.trim();
+    const house = known ? { maker: known.name, makerId: known.id } : legacy ? { maker: typed, makerId: undefined } : { maker: undefined, makerId: undefined };
     if (picked?.kind === 'cheese') {
       const c = picked.cheese;
       if (!house.maker || sameHouse(c, house)) return c;
@@ -136,63 +145,77 @@ export default function QuickAdd() {
     return c;
   }
 
-  async function submit() {
+  /** Iets ingevuld over de aankoop? Bij een proefnotitie is dat vrijwillig. */
+  const bought = !!(shopId || newShop.trim() || age.statedAge?.value || age.productionDate || batch.trim() || price.trim());
+
+  async function submit(taste: boolean) {
     setBusy(true);
     try {
       const cheese = await findOrCreateCheese();
-      await create(db.purchases, {
-        cheeseId: cheese.id,
-        date: today(),
-        shopId: await resolveShop(shopId, newShop),
-        statedAge: age.statedAge?.value ? age.statedAge : undefined,
-        productionDate: age.productionDate,
-        kaasmerkCode: batch.trim() || undefined,
-        ...priceFields(),
-      });
+      if (!tasting || bought)
+        await create(db.purchases, {
+          cheeseId: cheese.id,
+          date: today(),
+          shopId: await resolveShop(shopId, newShop),
+          statedAge: age.statedAge?.value ? age.statedAge : undefined,
+          productionDate: age.productionDate,
+          kaasmerkCode: batch.trim() || undefined,
+          ...priceFields(),
+        });
       if (photo) await addPhoto(cheese.id, 'kaas', photo);
-      navigate(`/kaas/${cheese.id}`, { replace: true });
+      // Na een nieuwe proefnotitie kom je op de kaas uit (state.nieuw), niet terug bij het lege formulier.
+      navigate(taste ? `/kaas/${cheese.id}/proef` : `/kaas/${cheese.id}`, { replace: true, state: taste ? { nieuw: true } : undefined });
     } finally {
       setBusy(false);
     }
   }
 
+  // Het huis zoals het wordt opgeslagen: uit de lijst, of de oude eigen naam van een kaas op je plank.
+  const chosenHouse =
+    findMaker(maker.trim())?.name ?? (picked?.kind === 'cheese' && maker.trim() && maker.trim() === picked.cheese.maker?.trim() ? maker.trim() : '');
+
   return (
     <Page
       back
-      title="Kaas toevoegen"
+      title={tasting ? 'Nieuwe proefnotitie' : 'Kaas toevoegen'}
       footer={
-        <Button className="flex-1" disabled={!name.trim() || busy} onClick={submit}>
-          Opslaan
-        </Button>
+        tasting ? (
+          <>
+            <Button variant="secondary" disabled={!name.trim() || busy} onClick={() => submit(false)}>
+              Alleen opslaan
+            </Button>
+            <Button className="flex-1" disabled={!name.trim() || busy} onClick={() => submit(true)}>
+              Proeven
+            </Button>
+          </>
+        ) : (
+          <Button className="flex-1" disabled={!name.trim() || busy} onClick={() => submit(false)}>
+            Opslaan
+          </Button>
+        )
       }
     >
+      {tasting && <p className="mb-3 text-[15px] text-muted">Welke kaas proef je? Daarna geef je sterren, smaak en wat je erbij dronk.</p>}
       <NameAutocomplete value={name} onChange={changeName} onPick={pick} picked={!!picked} />
       {name.trim() && !picked && <p className="mt-2 text-[13px] text-muted">Nieuw: komt in je eigen catalogus.</p>}
       {picked?.kind === 'cheese' && (
         <p className="mt-2 text-sm text-muted">
-          {maker.trim() && houseOf(picked.cheese) && !sameHouse(picked.cheese, { maker })
+          {chosenHouse && houseOf(picked.cheese) && !sameHouse(picked.cheese, { maker: chosenHouse })
             ? `Ander huis dan je ${picked.cheese.name} van ${houseOf(picked.cheese)}: wordt een aparte kaas.`
-            : 'Al op je plank: nieuwe aankoop.'}
+            : tasting && !bought
+              ? 'Al op je plank: je proefnotitie komt erbij.'
+              : 'Al op je plank: nieuwe aankoop.'}
         </p>
       )}
 
       <div className="mt-4">
-        <Field label="Huis: maker of affineur">
-          <Input list="bekende-makers" value={maker} onChange={(e) => setMaker(e.target.value)} placeholder="bv. Marcel Petite, Kaasboerderij Captein" autoCapitalize="words" />
-        </Field>
-        <datalist id="bekende-makers">
-          {MAKERS.map((m) => (
-            <option key={m.id} value={m.name}>
-              {makerPlace(m)}
-            </option>
-          ))}
-        </datalist>
-        {findMaker(maker) && (
-          <p className="mt-1.5 text-[13px] text-muted">
-            Bekend huis: {findMaker(maker)!.name}
-            {makerPlace(findMaker(maker)!) && `, ${makerPlace(findMaker(maker)!)}`}
-          </p>
-        )}
+        <MakerPicker
+          label="Huis: maker of affineur"
+          value={maker}
+          onChange={setMaker}
+          legacy={picked?.kind === 'cheese' ? picked.cheese.maker : undefined}
+          placeholder="Zoek, bv. Marcel Petite of Captein"
+        />
       </div>
 
       <Section>
@@ -249,7 +272,7 @@ export default function QuickAdd() {
       </Section>
 
       <Section title="Betaald">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="w-32 shrink-0">
           <Input
             type="number"

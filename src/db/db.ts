@@ -30,6 +30,8 @@ export class KaasDB extends Dexie {
   reviewCache!: Table<{ key: string; data: CheeseReviews; fetchedAt: number }, string>;
   /** Welke proefmomenten als recensie gedeeld zijn, en welke versie (updatedAt) er online staat. */
   sharedReviews!: Table<{ id: string; syncedAt: number }, string>;
+  /** Per rij de versie (updatedAt) die in je account staat; wat afwijkt, gaat bij de volgende sync mee (src/lib/sync). */
+  syncMarks!: Table<SyncMark, string>;
 
   constructor() {
     super('a-point');
@@ -51,12 +53,23 @@ export class KaasDB extends Dexie {
       reviewCache: 'key',
       sharedReviews: 'id',
     });
+    this.version(4).stores({
+      syncMarks: 'key, tbl',
+    });
   }
 }
 
 export const db = new KaasDB();
 
-export type SyncTable = Exclude<keyof KaasDB, keyof Dexie | 'settings' | 'community' | 'myContributions' | 'reviewCache' | 'sharedReviews'>;
+export type SyncTable = Exclude<keyof KaasDB, keyof Dexie | 'settings' | 'community' | 'myContributions' | 'reviewCache' | 'sharedReviews' | 'syncMarks'>;
+
+export interface SyncMark {
+  /** `${tbl}:${id}` */
+  key: string;
+  tbl: SyncTable;
+  id: string;
+  updatedAt: number;
+}
 export const SYNC_TABLES = [
   'cheeses',
   'purchases',

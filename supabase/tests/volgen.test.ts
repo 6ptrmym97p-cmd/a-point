@@ -22,7 +22,8 @@ interface Feed {
 
 const feed = async (user: string | null, before?: string, limit?: number) =>
   (await as<{ r: Feed }>(user, `select follow_feed($1, $2) as r`, [before ?? null, limit ?? null]))[0].r;
-const find = async (user: string | null, q?: string) => (await as<{ r: Person[] }>(user, `select find_reviewers($1) as r`, [q ?? null]))[0].r;
+const find = async (user: string | null, q?: string, offset = 0) =>
+  (await as<{ r: Person[] }>(user, `select find_reviewers($1, $2) as r`, [q ?? null, offset]))[0].r;
 const list = async (user: string | null, of: string, kind: 'volgers' | 'volgend') =>
   (await as<{ r: Person[] }>(user, `select follow_list($1, $2) as r`, [of, kind]))[0].r;
 const reviewer = async (user: string | null, of: string) =>
@@ -142,12 +143,29 @@ describe('proevers zoeken', () => {
     await share(C, id(3));
   });
 
-  it('zonder zoekterm: wie het meest deelde, niet jezelf en niet wie nog niets deelde', async () => {
+  it('zonder zoekterm: iedereen in de lijst, ook wie nog niets deelde; wie het meest deelde eerst, niet jezelf', async () => {
+    await profile(ADMIN, 'Nieuwkomer');
     expect((await find(A)).map((p) => [p.name, p.count])).toEqual([
       ['Bert', 2],
       ['Cees', 1],
+      ['Nieuwkomer', 0],
     ]);
-    expect((await find(B)).map((p) => p.name)).toEqual(['Cees']);
+    expect((await find(B)).map((p) => p.name)).toEqual(['Cees', 'Annemarie', 'Nieuwkomer']);
+  });
+
+  it('per 50 bladeren', async () => {
+    const many = Array.from({ length: 60 }, (_, i) => id(2000 + i));
+    await pg.exec(`
+      insert into auth.users select x::uuid, null from unnest(array['${many.join("','")}']) x;
+      alter table public.profiles disable trigger profiles_before_write;
+      insert into public.profiles (user_id, name) select x::uuid, 'Proever ' || ordinality from unnest(array['${many.join("','")}']) with ordinality x;
+      alter table public.profiles enable trigger profiles_before_write;
+    `);
+    const first = await find(A);
+    const rest = await find(A, undefined, 50);
+    expect(first).toHaveLength(50);
+    expect(rest).toHaveLength(12);
+    expect(new Set([...first, ...rest].map((p) => p.userId)).size).toBe(62);
   });
 
   it('op naam, hoofdletters maakt niet uit; wie precies zo heet of zo begint komt eerst', async () => {
@@ -165,5 +183,41 @@ describe('proevers zoeken', () => {
   it('laat zien of je iemand al volgt en hoeveel volgers die heeft', async () => {
     await follow(A, C);
     expect(await find(A, 'Cees')).toEqual([{ userId: C, name: 'Cees', count: 1, followers: 1, followedByMe: true }]);
+  });
+});
+
+describe('niet in de lijst', () => {
+  beforeEach(async () => {
+    await share(C, id(3));
+    await as(C, `update profiles set listed = false where user_id = $1`, [C]);
+  });
+
+  it('niet te vinden in de lijst of met zoeken', async () => {
+    expect((await find(A)).map((p) => p.name)).toEqual(['Bert']);
+    expect(await find(A, 'Cees')).toEqual([]);
+  });
+
+  it('niet in andermans lijsten van volgers, wel in je eigen lijsten', async () => {
+    await follow(C, A);
+    await follow(B, C);
+    expect(await list(null, A, 'volgers')).toEqual([]);
+    expect((await list(C, C, 'volgend')).map((p) => p.name)).toEqual(['Annemarie']);
+    expect((await list(C, C, 'volgers')).map((p) => p.name)).toEqual(['Bert']);
+    expect((await list(null, B, 'volgend')).map((p) => p.name)).toEqual([]);
+    // Het aantal volgers telt wel iedereen.
+    expect(await reviewer(null, A)).toMatchObject({ followers: 1 });
+  });
+
+  it('wie iets deelde, blijft met naam bij die recensie en heeft een profielpagina', async () => {
+    expect(await reviewer(null, C)).toMatchObject({ count: 1 });
+    const [{ r }] = await as<{ r: { reviews: { author: string }[] } }>(null, `select cheese_reviews('comte') as r`);
+    expect(r.reviews.map((x) => x.author)).toContain('Cees');
+  });
+
+  it('wie niets deelde en niet in de lijst staat, is voor anderen onvindbaar; voor zichzelf niet', async () => {
+    await as(ADMIN, `insert into profiles (name, listed) values ('Stille Proever', false)`);
+    expect(await as(null, `select name from profiles where name = 'Stille Proever'`)).toEqual([]);
+    expect((await as<{ r: unknown }>(A, `select reviewer($1) as r`, [ADMIN]))[0].r).toBeNull();
+    expect(await as(ADMIN, `select name, listed from profiles where user_id = $1`, [ADMIN])).toEqual([{ name: 'Stille Proever', listed: false }]);
   });
 });

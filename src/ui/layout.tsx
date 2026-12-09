@@ -1,6 +1,7 @@
-import { ChartColumn, ChevronLeft, Heart, LayoutGrid, Plus, Settings, Store } from 'lucide-react';
+import { ChartColumn, ChevronLeft, Heart, LayoutGrid, Plus, Settings, Store, UsersRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { supabase } from '../lib/community';
 import { IconButton } from './controls';
 
 /**
@@ -116,7 +117,7 @@ const NAV = [
   { to: '/statistiek', label: 'Jouw smaak', icon: ChartColumn },
 ];
 
-/** Desktop: merknaam, grote toevoegknop en de vier hoofdplekken. */
+/** Desktop: merknaam, grote knop voor een nieuwe proefnotitie en de hoofdplekken. */
 function SideNav() {
   const navigate = useNavigate();
   return (
@@ -130,7 +131,7 @@ function SideNav() {
         onClick={() => navigate('/nieuw')}
         className="mt-8 flex h-12 items-center justify-center gap-2 rounded-xl bg-wax text-[16px] font-semibold text-white transition hover:bg-wax-dark active:scale-[0.98]"
       >
-        <Plus size={22} strokeWidth={2.4} /> Kaas toevoegen
+        <Plus size={22} strokeWidth={2.4} /> Nieuwe proefnotitie
       </button>
       <nav className="mt-6 flex flex-col gap-1">
         {NAV.map((n) => (
@@ -152,6 +153,23 @@ function SideNav() {
             )}
           </NavLink>
         ))}
+        {supabase && (
+          <NavLink
+            to="/proevers"
+            className={({ isActive }) =>
+              `flex h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition ${
+                isActive ? 'bg-paper text-crust' : 'text-muted hover:bg-paper hover:text-crust'
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <UsersRound size={22} strokeWidth={1.8} className={isActive ? 'text-wax' : ''} />
+                Proevers
+              </>
+            )}
+          </NavLink>
+        )}
       </nav>
       <NavLink
         to="/instellingen"
@@ -188,7 +206,7 @@ function BottomNav() {
         <div className="flex flex-1 justify-center">
           <button
             type="button"
-            aria-label="Kaas toevoegen"
+            aria-label="Nieuwe proefnotitie"
             onClick={() => navigate('/nieuw')}
             className="-mt-5 grid h-14 w-14 place-items-center rounded-2xl bg-wax text-white ring-4 ring-white active:scale-95 active:bg-wax-dark"
           >

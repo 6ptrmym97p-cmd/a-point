@@ -2,9 +2,9 @@ import type { Page, Route } from '@playwright/test';
 
 /**
  * Een nep-Supabase in het geheugen, voor schermtests van inloggen en recensies zonder echte server.
- * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen en de RPC's uit
- * supabase/migrations/20261209000000_recensies.sql en 20261209120000_volgen.sql. De regels zelf testen
- * supabase/tests/recensies.test.ts en volgen.test.ts.
+ * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen, voorstellen, je kaasplank
+ * in je account (sync_push/sync_pull) en foto's in Storage, zoals in supabase/migrations. De regels zelf testen de
+ * SQL-tests in supabase/tests.
  */
 export const SUPABASE = 'https://supabase.test';
 
@@ -12,16 +12,28 @@ type Row = Record<string, unknown> & { id: string; user_id: string; cheese_key: 
 
 export class FakeSupabase {
   me = { id: '00000000-0000-4000-8000-00000000000a', email: 'proever@example.org' };
-  profiles = new Map<string, { user_id: string; name: string; created_at: string }>();
+  profiles = new Map<string, { user_id: string; name: string; created_at: string; listed: boolean }>();
   reviews = new Map<string, Row>();
   reports: { review_id: string; reason: string | null }[] = [];
   follows: { follower: string; followee: string; created_at: string }[] = [];
+  contributions: Record<string, unknown>[] = [];
+  admin = false;
+  /** De kaasplank in het account (sync_push/sync_pull), gedeeld door alle apparaten die dit object gebruiken. */
+  userRows = new Map<string, { tbl: string; id: string; data: Record<string, unknown>; updatedAt: number; deleted: boolean; rev: number }>();
+  files = new Map<string, { body: Buffer; type: string }>();
+  rev = 0;
   verifier?: string;
 
   /** Een andere proever met een recensie van Comté, zodat er iets te lezen is. */
   seed() {
     const other = '00000000-0000-4000-8000-00000000000b';
-    this.profiles.set(other, { user_id: other, name: 'Kaasliefhebber', created_at: '2026-10-01T10:00:00Z' });
+    this.profiles.set(other, { user_id: other, name: 'Kaasliefhebber', created_at: '2026-10-01T10:00:00Z', listed: true });
+    // Nieuw en nog niets gedeeld: staat toch in de lijst, zodat je vanaf dag één kunt volgen.
+    const fresh = '00000000-0000-4000-8000-00000000000c';
+    this.profiles.set(fresh, { user_id: fresh, name: 'Nieuwe Proever', created_at: '2026-12-01T10:00:00Z', listed: true });
+    // Wil niet in de lijst: niet te vinden.
+    const hidden = '00000000-0000-4000-8000-00000000000d';
+    this.profiles.set(hidden, { user_id: hidden, name: 'Stille Genieter', created_at: '2026-12-01T10:00:00Z', listed: false });
     const base = { user_id: other, created_at: '2026-11-01T10:00:00Z', updated_at: '2026-11-01T10:00:00Z', tags: [], pairing: [] };
     this.reviews.set('r1', { ...base, id: 'r1', cheese_key: 'comte', cheese_name: 'Comté', rating: 4.5, tasted_on: '2026-11-28', notes: 'Diep nootachtig, met kristallen.', drink: 'Vin jaune', tags: ['nootachtig', 'karamel'], age_days: 540, age_exact: false });
     this.reviews.set('r2', { ...base, id: 'r2', cheese_key: 'beaufort', cheese_name: 'Beaufort', rating: 4, tasted_on: '2026-11-20' });
@@ -73,7 +85,9 @@ export class FakeSupabase {
     const url = new URL(req.url());
     const path = url.pathname;
     const method = req.method();
-    const body = req.postData() ? JSON.parse(req.postData()!) : undefined;
+    // Foto's naar Storage zijn geen JSON.
+    const isFile = path.startsWith('/storage/v1/object/fotos/');
+    const body = !isFile && req.postData() ? JSON.parse(req.postData()!) : undefined;
     const signedIn = (req.headers().authorization ?? '').includes(Buffer.from(JSON.stringify({ sub: this.me.id })).toString('base64url'));
     const eq = (name: string) => url.searchParams.get(name)?.replace(/^eq\./, '');
 
@@ -89,14 +103,68 @@ export class FakeSupabase {
     }
     if (path === '/auth/v1/token') return this.json(route, this.session());
     if (path === '/auth/v1/logout') return this.json(route, undefined, 204);
-    if (path === '/rest/v1/contributions') return this.json(route, []);
+    if (path === '/rest/v1/contributions') {
+      if (method === 'POST') {
+        this.contributions.push(body);
+        return this.json(route, undefined, 201);
+      }
+      return this.json(route, []);
+    }
+    if (path === '/rest/v1/rpc/sync_push') {
+      if (!signedIn) return this.json(route, { code: '42501', message: 'Log eerst in met Google.' }, 403);
+      let n = 0;
+      for (const r of body.p_rows) {
+        const k = `${r.tbl}:${r.id}`;
+        const old = this.userRows.get(k);
+        if (old && old.updatedAt >= r.updatedAt) continue;
+        this.userRows.set(k, { ...r, data: r.deleted ? {} : r.data, rev: ++this.rev });
+        n++;
+      }
+      return this.json(route, n);
+    }
+    if (path === '/rest/v1/rpc/sync_pull') {
+      if (!signedIn) return this.json(route, { code: '42501', message: 'Log eerst in met Google.' }, 403);
+      const rows = [...this.userRows.values()].filter((r) => r.rev > (body.p_since ?? 0)).sort((a, b) => a.rev - b.rev);
+      const page = rows.slice(0, body.p_limit ?? 500);
+      return this.json(route, { rows: page.map(({ rev: _r, ...r }) => r), last: page.at(-1)?.rev ?? body.p_since ?? 0, more: rows.length > page.length });
+    }
+    if (isFile || path.startsWith('/storage/v1/')) {
+      if (!signedIn) return this.json(route, { statusCode: '403', message: 'Unauthorized' }, 403);
+      const prefix = `${this.me.id}/`;
+      if (isFile && method === 'POST') {
+        const name = decodeURIComponent(path.slice('/storage/v1/object/fotos/'.length));
+        if (!name.startsWith(prefix)) return this.json(route, { statusCode: '403', message: 'new row violates row-level security policy' }, 400);
+        this.files.set(name, { body: req.postDataBuffer() ?? Buffer.alloc(0), type: req.headers()['content-type'] ?? 'image/jpeg' });
+        return this.json(route, { Key: `fotos/${name}` });
+      }
+      if (path.startsWith('/storage/v1/object/authenticated/fotos/')) {
+        const f = this.files.get(decodeURIComponent(path.slice('/storage/v1/object/authenticated/fotos/'.length)));
+        if (!f) return this.json(route, { statusCode: '404', error: 'not_found', message: 'Object not found' }, 400);
+        return route.fulfill({ status: 200, contentType: f.type, headers: CORS, body: f.body });
+      }
+      if (path === '/storage/v1/object/list/fotos')
+        return this.json(route, [...this.files.keys()].filter((k) => k.startsWith(prefix)).map((k) => ({ name: k.slice(prefix.length), id: k })));
+      if (path === '/storage/v1/object/fotos' && method === 'DELETE') {
+        for (const k of body.prefixes) this.files.delete(k);
+        return this.json(route, []);
+      }
+    }
+    if (path === '/rest/v1/rpc/is_admin') return this.json(route, signedIn && this.admin);
+    if (path === '/rest/v1/rpc/contributions_for_review') return this.json(route, []);
 
     if (path === '/rest/v1/profiles') {
       if (method === 'GET') return this.json(route, [...this.profiles.values()].filter((p) => p.user_id === eq('user_id')));
       if (!signedIn) return this.json(route, { code: '42501', message: 'permission denied' }, 401);
-      const taken = [...this.profiles.values()].some((p) => p.user_id !== this.me.id && p.name.toLowerCase() === body.name.toLowerCase());
+      const taken =
+        body.name !== undefined && [...this.profiles.values()].some((p) => p.user_id !== this.me.id && p.name.toLowerCase() === body.name.toLowerCase());
       if (taken) return this.json(route, { code: '23505', message: 'duplicate key value violates unique constraint "profiles_name_key"' }, 409);
-      const p = { user_id: this.me.id, name: body.name, created_at: this.profiles.get(this.me.id)?.created_at ?? new Date().toISOString() };
+      const old = this.profiles.get(this.me.id);
+      const p = {
+        user_id: this.me.id,
+        name: body.name ?? old?.name,
+        created_at: old?.created_at ?? new Date().toISOString(),
+        listed: body.listed ?? old?.listed ?? true,
+      };
       this.profiles.set(this.me.id, p);
       return this.json(route, [p], method === 'POST' ? 201 : 200);
     }
@@ -164,11 +232,13 @@ export class FakeSupabase {
     }
     if (path === '/rest/v1/rpc/find_reviewers') {
       const q = (body.p_query ?? '').toLowerCase();
-      const people = [...this.profiles.keys()]
-        .filter((id) => id !== (signedIn ? this.me.id : ''))
-        .map((id) => this.person(id))
-        .filter((p) => (q ? p.name.toLowerCase().includes(q) : p.count > 0))
-        .sort((a, b) => b.count - a.count);
+      const offset = body.p_offset ?? 0;
+      const people = [...this.profiles.values()]
+        .filter((p) => p.listed && p.user_id !== (signedIn ? this.me.id : ''))
+        .map((p) => this.person(p.user_id))
+        .filter((p) => !q || p.name.toLowerCase().includes(q))
+        .sort((a, b) => b.count - a.count || b.followers - a.followers || a.name.localeCompare(b.name))
+        .slice(offset, offset + 50);
       return this.json(route, people);
     }
     if (path === '/rest/v1/rpc/follow_list') {
@@ -179,6 +249,7 @@ export class FakeSupabase {
     }
     if (path === '/rest/v1/rpc/delete_my_account') {
       this.profiles.delete(this.me.id);
+      this.userRows.clear();
       this.follows = this.follows.filter((f) => f.follower !== this.me.id && f.followee !== this.me.id);
       for (const r of [...this.reviews.values()]) if (r.user_id === this.me.id) this.reviews.delete(r.id);
       return this.json(route, 'alles');
@@ -189,6 +260,6 @@ export class FakeSupabase {
 
 const CORS = {
   'access-control-allow-origin': '*',
-  'access-control-allow-headers': 'apikey, authorization, content-type, prefer',
+  'access-control-allow-headers': 'apikey, authorization, content-type, prefer, x-upsert, cache-control',
   'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
 };

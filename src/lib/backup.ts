@@ -23,11 +23,7 @@ function blobToDataUrl(b: Blob): Promise<string> {
   });
 }
 
-async function dataUrlToBlob(url: string): Promise<Blob> {
-  return (await fetch(url)).blob();
-}
-
-/** Alle data als één JSON-bestand, foto's als data-URL. Verwijderde rijen gaan mee voor latere synchronisatie. */
+/** Noodback-up vanaf het foutscherm: alle data als één JSON-bestand, foto's als data-URL. */
 export async function exportBackup(): Promise<File> {
   const tables: Backup['tables'] = {};
   for (const name of SYNC_TABLES) {
@@ -57,45 +53,4 @@ export async function saveBackup(file: File): Promise<void> {
   a.download = file.name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export interface ImportResult {
-  added: number;
-  updated: number;
-  skipped: number;
-}
-
-/** Voegt samen: per rij wint de nieuwste versie (updatedAt). Niets wordt gewist. */
-export async function importBackup(file: File): Promise<ImportResult> {
-  let data: Backup;
-  try {
-    data = JSON.parse(await file.text());
-  } catch {
-    throw new Error('Dit is geen geldig JSON-bestand.');
-  }
-  if (data?.app !== APP || typeof data.tables !== 'object') throw new Error('Dit is geen back-up van à point.');
-  if (data.version > VERSION) throw new Error('Deze back-up komt uit een nieuwere versie van de app.');
-
-  const result: ImportResult = { added: 0, updated: 0, skipped: 0 };
-  for (const name of SYNC_TABLES) {
-    const rows = data.tables[name];
-    if (!Array.isArray(rows)) continue;
-    const table = db[name] as unknown as import('dexie').Table<Base, string>;
-    for (const raw of rows) {
-      if (typeof raw?.id !== 'string' || typeof raw.updatedAt !== 'number') {
-        result.skipped++;
-        continue;
-      }
-      const existing = await table.get(raw.id);
-      if (existing && existing.updatedAt >= raw.updatedAt) {
-        result.skipped++;
-        continue;
-      }
-      const row = name === 'photos' ? { ...raw, blob: await dataUrlToBlob((raw as unknown as PhotoJson).blob) } : raw;
-      await table.put(row);
-      if (existing) result.updated++;
-      else result.added++;
-    }
-  }
-  return result;
 }

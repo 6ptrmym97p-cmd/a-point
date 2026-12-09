@@ -1,22 +1,21 @@
 import { Send, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { getSetting, setSetting } from '../db/db';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { Cheese } from '../db/types';
+import { useAccount } from '../lib/social';
 import { stinkertjeFrom, stinkertjeUrl } from '../lib/stinkertje';
-import { Button, Field, IconButton, Input, Textarea } from './controls';
+import { Avatar } from './Social';
+import { Button, Field, IconButton, Textarea } from './controls';
 
 /** Onderblad om een stinkertje te sturen via het deelmenu van de telefoon. */
 export function StinkertjeSheet({ cheese, rating, onClose }: { cheese: Cheese; rating?: number; onClose: () => void }) {
   const [note, setNote] = useState('');
-  const [from, setFrom] = useState('');
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    getSetting('senderName', '').then(setFrom);
-  }, []);
+  // Een stinkertje komt van je gebruikersnaam; zonder account van "Iemand".
+  const account = useAccount();
+  const from = account.status === 'lid' ? account.profile.name : '';
 
   async function send() {
-    await setSetting('senderName', from.trim());
     const url = stinkertjeUrl(stinkertjeFrom(cheese, rating, note, from));
     const text = `${from.trim() || 'Iemand'} stuurt je een stinkertje: ${cheese.name}`;
     if (navigator.share) {
@@ -49,9 +48,23 @@ export function StinkertjeSheet({ cheese, rating, onClose }: { cheese: Cheese; r
           <Field label="Waarom deze proeven?">
             <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="bv. Neem hem mee naar het weekend, met een glas Vin Jaune" maxLength={300} />
           </Field>
-          <Field label="Van">
-            <Input value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Je naam" autoCapitalize="words" />
-          </Field>
+          <div>
+            <div className="text-[15px] font-medium text-crust">Van</div>
+            {from ? (
+              <div className="mt-1.5 flex items-center gap-2.5 text-[16px] text-crust">
+                <Avatar name={from} /> {from}
+              </div>
+            ) : (
+              <p className="mt-1 text-[15px] text-muted">
+                Iemand.{' '}
+                {account.status !== 'uit' && (
+                  <Link to="/account" className="font-medium text-crust underline underline-offset-4">
+                    Log in, dan staat je naam erbij.
+                  </Link>
+                )}
+              </p>
+            )}
+          </div>
           <Button className="w-full" onClick={send}>
             <Send size={20} /> {copied ? 'Link gekopieerd' : 'Versturen'}
           </Button>

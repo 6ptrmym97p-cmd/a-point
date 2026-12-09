@@ -10,6 +10,8 @@ export interface Profile {
   userId: string;
   name: string;
   createdAt: string;
+  /** Staat in de lijst met proevers (standaard). Ontbreekt zolang de migratie voor volgen niet draaide. */
+  listed?: boolean;
 }
 
 /** Wat de app deelt: velden van het proefmoment die openbaar mogen. Met wie en waar gekocht horen er nooit bij. */
@@ -88,6 +90,7 @@ export interface Feed {
 }
 
 export const FEED_PAGE = 30;
+export const PEOPLE_PAGE = 50;
 
 export interface ReportedReview extends Review {
   reports: number;
@@ -109,7 +112,12 @@ export function socialApi(sb: Supabase) {
   const rpc = async <T>(name: string, args: object, t?: string) =>
     request<T>(`/rest/v1/rpc/${name}`, { method: 'POST', body: JSON.stringify(args) }, t ?? (await sb.token().catch(() => undefined)));
 
-  const toProfile = (r: { user_id: string; name: string; created_at: string }): Profile => ({ userId: r.user_id, name: r.name, createdAt: r.created_at });
+  type ProfileRow = { user_id: string; name: string; created_at: string; listed?: boolean };
+  const toProfile = (r: ProfileRow): Profile => ({ userId: r.user_id, name: r.name, createdAt: r.created_at, listed: r.listed });
+  /** De kolom listed bestaat pas na de migratie voor volgen; tot dan werkt alles zonder. */
+  const missingColumn = (err: unknown) => err instanceof SupabaseError && (err.code === '42703' || err.code === 'PGRST204');
+  const PROFILE = 'user_id,name,created_at,listed';
+  const PROFILE_OLD = 'user_id,name,created_at';
 
   /** Volgen zonder profiel of jezelf volgen, in gewone taal. */
   function followError(err: unknown): never {
@@ -129,29 +137,35 @@ export function socialApi(sb: Supabase) {
   return {
     async myProfile(): Promise<Profile | null> {
       const t = await memberToken();
-      const rows = await request<{ user_id: string; name: string; created_at: string }[]>(
-        `/rest/v1/profiles?select=user_id,name,created_at&user_id=eq.${sb.member()!.userId}`,
-        {},
-        t,
-      );
+      const get = (cols: string) => request<ProfileRow[]>(`/rest/v1/profiles?select=${cols}&user_id=eq.${sb.member()!.userId}`, {}, t);
+      const rows = await get(PROFILE).catch((err) => (missingColumn(err) ? get(PROFILE_OLD) : Promise.reject(err)));
       return rows[0] ? toProfile(rows[0]) : null;
     },
-    async createProfile(name: string): Promise<Profile> {
+    async createProfile(name: string, listed = true): Promise<Profile> {
       const t = await memberToken();
-      const rows = await request<{ user_id: string; name: string; created_at: string }[]>(
-        '/rest/v1/profiles?select=user_id,name,created_at',
-        { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ name: name.trim() }) },
-        t,
-      ).catch(nameError);
+      const post = (body: object, cols: string) =>
+        request<ProfileRow[]>(`/rest/v1/profiles?select=${cols}`, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(body) }, t);
+      const rows = await post({ name: name.trim(), listed }, PROFILE)
+        .catch((err) => (missingColumn(err) ? post({ name: name.trim() }, PROFILE_OLD) : Promise.reject(err)))
+        .catch(nameError);
       return toProfile(rows[0]);
     },
     async renameProfile(name: string): Promise<Profile> {
+      return this.updateProfile({ name: name.trim() }).catch(nameError);
+    },
+    /** In de lijst met proevers staan, of niet. */
+    async setListed(listed: boolean): Promise<Profile> {
+      return this.updateProfile({ listed });
+    },
+    async updateProfile(fields: { name?: string; listed?: boolean }): Promise<Profile> {
       const t = await memberToken();
-      const rows = await request<{ user_id: string; name: string; created_at: string }[]>(
-        `/rest/v1/profiles?user_id=eq.${sb.member()!.userId}&select=user_id,name,created_at`,
-        { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ name: name.trim() }) },
-        t,
-      ).catch(nameError);
+      const patch = (cols: string) =>
+        request<ProfileRow[]>(
+          `/rest/v1/profiles?user_id=eq.${sb.member()!.userId}&select=${cols}`,
+          { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(fields) },
+          t,
+        );
+      const rows = await patch(PROFILE).catch((err) => (missingColumn(err) && fields.listed === undefined ? patch(PROFILE_OLD) : Promise.reject(err)));
       return toProfile(rows[0]);
     },
 
@@ -160,7 +174,8 @@ export function socialApi(sb: Supabase) {
 
     // Volgen (supabase/migrations/20261209120000_volgen.sql)
     feed: (before?: string) => rpc<Feed>('follow_feed', { p_before: before ?? null, p_limit: FEED_PAGE }),
-    findReviewers: (query?: string) => rpc<Person[]>('find_reviewers', { p_query: query?.trim() || null }),
+    /** Alle proevers in de lijst (per 50, met offset), of zoeken op naam. */
+    findReviewers: (query?: string, offset = 0) => rpc<Person[]>('find_reviewers', { p_query: query?.trim() || null, p_offset: offset }),
     followList: (userId: string, kind: 'volgers' | 'volgend') => rpc<Person[]>('follow_list', { p_user: userId, p_kind: kind }),
     /** Wie jij volgt: alleen de ids, voor de knoppen. */
     async myFollowing(): Promise<string[]> {
