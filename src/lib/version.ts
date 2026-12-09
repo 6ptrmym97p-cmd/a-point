@@ -25,7 +25,7 @@ export const CHANGELOG: Release[] = [
       'Profiel is je eigen proeverspagina, met je recensies, volgers en wie je volgt. Daaronder Jouw smaak en Account en privacy.',
       'Ruim 2.400 kaasmakers uit 36 landen: erkende kaasboerderijen, kaasmakerijen en affineurs uit de officiële registers van zuivelbedrijven, van het COKZ in Nederland en van de Europese Commissie (TRACES) voor de rest van Europa, het Verenigd Koninkrijk, de Verenigde Staten, Canada en meer. Filter op land en regio onder Ontdekken › Makers.',
       'Op elke kaaspagina zie je wat proevers proeven: de smaaknoten die het vaakst terugkomen, en waar ze de kaas bij aten en wat ze erbij dronken.',
-      'Beschermde kazen uit het officiële EU-register: 36 nieuwe, zoals Kaffeost, Liptovská bryndza en White Stilton, en ruim 300 kazen met hun AOP (BOB) of IGP (BGA). Filter onder Ontdekken op Beschermd of op elk van de ruim 100 landen.',
+      'Beschermde kazen uit het officiële EU-register: 36 nieuwe, zoals Kaffeost, Liptovská bryndza en White Stilton, en bij ruim 270 kazen hun AOP (BOB) of IGP (BGA). Filter onder Ontdekken op Beschermd of op elk van de ruim 100 landen.',
       'Een opgeruimde catalogus: kazen die dubbel stonden zijn samengevoegd en rommelige namen zijn netjes.',
       'De rode plus is Nieuwe proefnotitie: kies de kaas en proef meteen; aankoopgegevens zijn vrijwillig. Kaasmakers kies je uit de lijst, en staat hij er niet tussen, dan stel je hem voor.',
       'Een kaas van je plank halen gaat met de prullenbak op de kaaspagina, of meerdere tegelijk met Kiezen. Een stinkertje stuur je onder je eigen weergavenaam.',

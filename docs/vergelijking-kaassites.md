@@ -18,7 +18,7 @@ en "Vivino voor kaas"-apps bieden, en overnemen wat à point beter maakt.
 
 ## Waar à point staat (versie 0.12.0)
 
-- **2.788 kazen uit 105 landen**, waarvan 307 met een beschermde naam (BOB of BGA) volgens het EU-register, en **2.423
+- **2.788 kazen uit 105 landen**, waarvan 307 met een beschermde naam (276 met BOB of BGA volgens het EU-register, de rest vooral Zwitserse AOP's), en **2.423
   kaasmakers uit 36 landen** uit officiële registers. Meer kazen dan cheese.com; minder dan Cultured, maar Cultured telt
   per product van een maker en à point vooral per soort.
 - Zoeken op naam, maker, streek en land; filteren op stijl, melk, land en beschermde naam; sorteren op aanbevolen, best
