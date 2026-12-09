@@ -189,7 +189,7 @@ function Member({ name, userId, email }: { name: string; userId: string; email?:
         ) : (
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" size="md" onClick={() => navigate(`/proever/${userId}`)}>
-              <MessageSquareText size={18} /> Mijn recensies
+              <MessageSquareText size={18} /> Mijn profiel
             </Button>
             <Button variant="ghost" size="md" onClick={() => setRenaming(true)}>
               Naam wijzigen

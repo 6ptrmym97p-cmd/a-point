@@ -14,6 +14,15 @@ export interface Release {
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.11.0',
+    date: '2026-12-09',
+    items: [
+      'Volg andere proevers: in de nieuwe tab Volgend op de kaasplank zie je hun nieuwste recensies.',
+      'Zoek proevers op naam, of begin met de actieve proevers. Op een profiel zie je hoeveel volgers iemand heeft en wie die volgt.',
+      'Een kaas van je plank halen gaat nu met de prullenbak op de kaaspagina. Of tik op Kiezen en haal er meerdere tegelijk af.',
+    ],
+  },
+  {
     version: '0.10.0',
     date: '2026-12-09',
     items: [

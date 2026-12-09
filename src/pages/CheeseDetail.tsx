@@ -1,6 +1,7 @@
-import { ChevronRight, Pencil, Plus, Send, Users, Utensils } from 'lucide-react';
+import { ChevronRight, Pencil, Plus, Send, Trash2, Users, Utensils } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { removeCheese } from '../db/remove';
 import { tastingAge, useCheese } from '../db/queries';
 import type { Cheese, Purchase, Shop, Tasting } from '../db/types';
 import { ageOn, formatStatedAge } from '../lib/age';
@@ -53,9 +54,19 @@ export default function CheeseDetail() {
       back
       wide
       actions={
-        <IconButton label="Bewerken" onClick={() => navigate(`/kaas/${cheese.id}/bewerken`)}>
-          <Pencil size={20} />
-        </IconButton>
+        <>
+          <IconButton label="Bewerken" onClick={() => navigate(`/kaas/${cheese.id}/bewerken`)}>
+            <Pencil size={20} />
+          </IconButton>
+          <IconButton
+            label="Van je plank halen"
+            onClick={async () => {
+              if (await removeCheese(cheese)) navigate('/?tab=plank', { replace: true });
+            }}
+          >
+            <Trash2 size={20} />
+          </IconButton>
+        </>
       }
       footer={
         <>

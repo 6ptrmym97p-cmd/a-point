@@ -65,8 +65,29 @@ export interface Reviewer {
   name: string;
   since: string;
   count: number;
+  /** Volgers, hoeveel die zelf volgt en of jij die volgt (ontbreekt als de migratie voor volgen nog niet draaide). */
+  followers?: number;
+  following?: number;
+  followedByMe?: boolean;
   reviews: Review[];
 }
+
+/** Een proever in een lijst (zoeken, volgers, volgend). */
+export interface Person {
+  userId: string;
+  name: string;
+  count: number;
+  followers: number;
+  followedByMe: boolean;
+}
+
+/** De tab Volgend: hoeveel proevers je volgt en hun nieuwste recensies. */
+export interface Feed {
+  following: number;
+  reviews: Review[];
+}
+
+export const FEED_PAGE = 30;
 
 export interface ReportedReview extends Review {
   reports: number;
@@ -89,6 +110,13 @@ export function socialApi(sb: Supabase) {
     request<T>(`/rest/v1/rpc/${name}`, { method: 'POST', body: JSON.stringify(args) }, t ?? (await sb.token().catch(() => undefined)));
 
   const toProfile = (r: { user_id: string; name: string; created_at: string }): Profile => ({ userId: r.user_id, name: r.name, createdAt: r.created_at });
+
+  /** Volgen zonder profiel of jezelf volgen, in gewone taal. */
+  function followError(err: unknown): never {
+    if (err instanceof SupabaseError && err.code === '23503') throw new SupabaseError('Kies eerst een weergavenaam.', err.status, err.code);
+    if (err instanceof SupabaseError && err.code === '23514') throw new SupabaseError('Jezelf volgen kan niet.', err.status, err.code);
+    throw err;
+  }
 
   /** Fout bij naam kiezen in gewone taal. */
   function nameError(err: unknown): never {
@@ -129,6 +157,28 @@ export function socialApi(sb: Supabase) {
 
     cheeseReviews: (cheeseKey: string, limit = 50) => rpc<CheeseReviews>('cheese_reviews', { p_cheese: cheeseKey, p_limit: limit }),
     reviewer: (userId: string) => rpc<Reviewer | null>('reviewer', { p_user: userId }),
+
+    // Volgen (supabase/migrations/20261209120000_volgen.sql)
+    feed: (before?: string) => rpc<Feed>('follow_feed', { p_before: before ?? null, p_limit: FEED_PAGE }),
+    findReviewers: (query?: string) => rpc<Person[]>('find_reviewers', { p_query: query?.trim() || null }),
+    followList: (userId: string, kind: 'volgers' | 'volgend') => rpc<Person[]>('follow_list', { p_user: userId, p_kind: kind }),
+    /** Wie jij volgt: alleen de ids, voor de knoppen. */
+    async myFollowing(): Promise<string[]> {
+      const t = await memberToken();
+      const rows = await request<{ followee: string }[]>(`/rest/v1/follows?select=followee&follower=eq.${sb.member()!.userId}`, {}, t);
+      return rows.map((r) => r.followee);
+    },
+    async follow(userId: string): Promise<void> {
+      await request(
+        '/rest/v1/follows',
+        { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify({ followee: userId }) },
+        await memberToken(),
+      ).catch(followError);
+    },
+    async unfollow(userId: string): Promise<void> {
+      const t = await memberToken();
+      await request(`/rest/v1/follows?follower=eq.${sb.member()!.userId}&followee=eq.${encodeURIComponent(userId)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }, t);
+    },
 
     /** Delen of bijwerken: één upsert op het id van het proefmoment. */
     async upsertReview(row: ReviewRow): Promise<void> {

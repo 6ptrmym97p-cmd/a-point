@@ -150,4 +150,23 @@ describe('recensies via de API', () => {
     expect(calls[0].url).toBe('https://x.supabase.co/rest/v1/rpc/delete_my_account');
     expect(localStorage.getItem('a-point.gedeeld.sessie')).toBeNull();
   });
+
+  it('volgen: alleen het id van wie je volgt, nogmaals volgen geeft geen fout; ontvolgen op beide ids', async () => {
+    const api = loggedIn();
+    replies.push({ status: 201, body: undefined }, { status: 200, body: undefined });
+    await api.follow('user-2');
+    expect(calls[0]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/follows', method: 'POST', body: { followee: 'user-2' } });
+    expect(calls[0].headers.get('prefer')).toBe('resolution=ignore-duplicates,return=minimal');
+    await api.unfollow('user-2');
+    expect(calls[1]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/follows?follower=eq.user-1&followee=eq.user-2', method: 'DELETE' });
+  });
+
+  it('volgen zonder weergavenaam, en de tab Volgend bladert met de tijd van de laatste', async () => {
+    const api = loggedIn();
+    replies.push({ status: 409, body: { code: '23503', message: 'insert or update on table "follows" violates foreign key constraint' } });
+    await expect(api.follow('user-2')).rejects.toThrow('Kies eerst een weergavenaam.');
+    replies.push({ body: { following: 1, reviews: [] } });
+    await api.feed('2026-12-01T10:00:00Z');
+    expect(calls[1]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/rpc/follow_feed', body: { p_before: '2026-12-01T10:00:00Z', p_limit: 30 } });
+  });
 });

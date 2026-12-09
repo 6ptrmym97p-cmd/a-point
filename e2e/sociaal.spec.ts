@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { FakeSupabase } from './fake-supabase.ts';
 import { expect, test } from './fixtures.ts';
 
@@ -6,6 +7,15 @@ import { expect, test } from './fixtures.ts';
  * browser. Zo lopen inloggen met Google (PKCE), naam kiezen, delen, intrekken, melden en account verwijderen
  * door de echte app.
  */
+
+/** Inloggen met Google (nep) en een naam kiezen. */
+async function login(page: Page, name = 'Proever Piet') {
+  await page.goto('#/account');
+  await page.getByRole('button', { name: 'Inloggen met Google' }).click();
+  await page.getByLabel('Weergavenaam').fill(name);
+  await page.getByRole('button', { name: 'Naam opslaan' }).click();
+  await expect(page.getByRole('button', { name: 'Mijn profiel' })).toBeVisible();
+}
 
 test('recensies lezen kan zonder account, met naam, aantal en wat iemand dronk', async ({ page }) => {
   await new FakeSupabase().seed().install(page);
@@ -40,7 +50,7 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   await expect(page.getByText('Deze naam is al bezet. Kies een andere.')).toBeVisible();
   await page.getByLabel('Weergavenaam').fill('Proever Piet');
   await page.getByRole('button', { name: 'Naam opslaan' }).click();
-  await expect(page.getByRole('button', { name: 'Mijn recensies' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Mijn profiel' })).toBeVisible();
 
   // Delen: de schakelaar staat de eerste keer uit.
   await page.goto('#/catalogus/comte');
@@ -82,4 +92,58 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   expect(fake.profiles.has(fake.me.id)).toBe(false);
   await page.goto('#/');
   await expect(page.getByRole('button', { name: /Mijn plank \(1\)/ })).toBeVisible();
+});
+
+test('proevers zoeken en volgen; hun recensies staan dan in de tab Volgend', async ({ page }) => {
+  const fake = new FakeSupabase().seed();
+  await fake.install(page);
+
+  // Zonder account: rondkijken mag, volgen vraagt om inloggen.
+  await page.goto('#/?tab=volgend');
+  await expect(page.getByText('Volg andere kaasliefhebbers')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Kaasliefhebber.*2 recensies · 0 volgers/ })).toBeVisible();
+
+  await login(page);
+  await page.goto('#/?tab=volgend');
+  await expect(page.getByRole('heading', { name: 'Je volgt nog niemand' })).toBeVisible();
+  await page.getByRole('button', { name: 'Volgen Kaasliefhebber' }).click();
+  expect(fake.follows.map((f) => f.followee)).toEqual(['00000000-0000-4000-8000-00000000000b']);
+
+  // De tijdlijn: recensies van wie je volgt, met de kaas erbij.
+  await expect(page.getByText('Diep nootachtig, met kristallen.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Comté' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Je volgt 1 proever' })).toBeVisible();
+
+  // Zoeken op naam.
+  await page.getByLabel('Zoek proevers op naam').fill('liefhebber');
+  await expect(page.getByRole('button', { name: /^Volgend\W+tik om Kaasliefhebber te ontvolgen/i })).toBeVisible();
+
+  // Het profiel: volgers en de knop; ontvolgen werkt meteen.
+  await page.getByRole('button', { name: /Kaasliefhebber.*1 volger/ }).click();
+  await expect(page.getByRole('link', { name: '1 volger' })).toBeVisible();
+  await page.getByRole('button', { name: /^Volgend\W+tik om Kaasliefhebber te ontvolgen/i }).click();
+  await expect(page.getByRole('link', { name: '0 volgers' })).toBeVisible();
+  expect(fake.follows).toEqual([]);
+});
+
+test('een gedeelde kaas van je plank halen trekt de recensie ook online in', async ({ page }) => {
+  const fake = new FakeSupabase().seed();
+  await fake.install(page);
+  page.on('dialog', (d) => d.accept());
+  await login(page);
+
+  await page.goto('#/catalogus/beaufort');
+  await page.getByRole('button', { name: 'Beoordeel' }).click();
+  const stars = page.getByRole('slider', { name: 'Score' });
+  await stars.focus();
+  for (let i = 0; i < 6; i++) await stars.press('ArrowRight');
+  await page.getByRole('switch', { name: 'Deel met iedereen' }).click();
+  await page.getByRole('button', { name: 'Proefmoment opslaan' }).click();
+  await expect.poll(() => [...fake.reviews.values()].filter((r) => r.user_id === fake.me.id).length).toBe(1);
+
+  await page.goto('#/catalogus/beaufort');
+  await page.getByRole('button', { name: 'Bekijk op je kaasplank' }).click();
+  await page.getByRole('button', { name: 'Van je plank halen' }).click();
+  await expect(page.getByText('Je kaasplank is nog leeg')).toBeVisible();
+  await expect.poll(() => [...fake.reviews.values()].filter((r) => r.user_id === fake.me.id).length).toBe(0);
 });

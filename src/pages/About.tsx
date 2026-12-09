@@ -227,14 +227,16 @@ function Privacy() {
               </li>
               <li>
                 <strong>Openbaar.</strong> Je weergavenaam, sinds wanneer je meedoet, en van elke recensie die je deelt: de kaas, je sterren, de datum, smaaknoten,
-                textuur, smaakprofiel, notities, wat je erbij dronk en at, en de leeftijd van de kaas. Iedereen kan dat lezen, ook zonder account.
+                textuur, smaakprofiel, notities, wat je erbij dronk en at, en de leeftijd van de kaas. Ook wie je volgt en wie jou volgen is openbaar, net als
+                bij andere sociale apps. Iedereen kan dat lezen, ook zonder account.
               </li>
               <li>
                 <strong>Nooit gedeeld.</strong> Met wie je at, bij welke kaasboer je kocht, wat je betaalde, je foto's en de rest van je kaasplank.
               </li>
               <li>
                 <strong>Jij bepaalt.</strong> Delen staat de eerste keer uit en gaat per proefmoment. Zet je het uit of verwijder je het proefmoment, dan verdwijnt de
-                recensie ook online. Onder Instellingen → Account verwijder je je account: dan gaan je profiel, je recensies en je inlog weg.
+                recensie ook online, net als wanneer je de kaas van je plank haalt. Volgen en ontvolgen kan altijd. Onder Instellingen → Account verwijder je je
+                account: dan gaan je profiel, je recensies, wie je volgt en je inlog weg.
               </li>
               <li>
                 <strong>Melden.</strong> Meld je een recensie, dan bewaren we wie meldde en waarom, alleen voor de beheerder. De schrijver ziet niet wie meldde.

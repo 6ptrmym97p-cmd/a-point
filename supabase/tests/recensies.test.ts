@@ -1,75 +1,15 @@
 /**
  * Recensies: profielen, delen, lezen en melden, in een echte Postgres (PGlite) met de rollen en het token zoals
- * Supabase ze heeft. Zie gedeelde-catalogus.test.ts voor de opzet.
+ * Supabase ze heeft (zie pg.ts).
  */
-import { PGlite, type Transaction } from '@electric-sql/pglite';
-import { readdirSync, readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { A, ADMIN, ANON, as, B, freshDatabase, pg, profile, share } from './pg';
 
-const DIR = new URL('../migrations/', import.meta.url);
-const MIGRATIONS = readdirSync(DIR)
-  .filter((f) => f.endsWith('.sql'))
-  .sort()
-  .map((f) => readFileSync(new URL(f, DIR), 'utf8'));
-
-const SUPABASE = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create role service_role nologin;
-  create schema auth;
-  create table auth.users (id uuid primary key, email text);
-  create function auth.uid() returns uuid language sql stable as
-    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-  create function auth.jwt() returns jsonb language sql stable as
-    $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
-  grant usage on schema auth to anon, authenticated;
-  grant usage on schema public to anon, authenticated;
-  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-`;
-
-const A = '00000000-0000-4000-8000-00000000000a';
-const B = '00000000-0000-4000-8000-00000000000b';
-const ANON = '00000000-0000-4000-8000-0000000000cc';
-const ADMIN = '00000000-0000-4000-8000-0000000000ad';
 const T1 = '11111111-1111-4111-8111-111111111111';
 const T2 = '22222222-2222-4222-8222-222222222222';
 const T3 = '33333333-3333-4333-8333-333333333333';
 
-let pg: PGlite;
-
-beforeEach(async () => {
-  pg = new PGlite();
-  await pg.exec(SUPABASE);
-  for (const m of MIGRATIONS) await pg.exec(m);
-  await pg.exec(`
-    insert into auth.users values ('${A}', 'a@example.org'), ('${B}', 'b@example.org'), ('${ANON}', null), ('${ADMIN}', 'beheer@example.org');
-    insert into public.admins values ('${ADMIN}');
-  `);
-});
-
-/** Voert SQL uit zoals de API dat doet: als anon, als ingelogde gebruiker of als anoniem account. */
-async function as<T = Record<string, unknown>>(user: string | null, sql: string, params: unknown[] = []): Promise<T[]> {
-  return pg.transaction(async (tx: Transaction) => {
-    await tx.exec(`set local role ${user ? 'authenticated' : 'anon'}`);
-    if (user) {
-      await tx.query(`select set_config('request.jwt.claim.sub', $1, true)`, [user]);
-      await tx.query(`select set_config('request.jwt.claims', $1, true)`, [JSON.stringify({ sub: user, is_anonymous: user === ANON })]);
-    }
-    return (await tx.query<T>(sql, params)).rows;
-  });
-}
-
-const profile = (user: string, name: string) => as(user, `insert into profiles (name) values ($1) returning user_id, name`, [name]);
-
-/** Zoals de app deelt: een upsert op het id van het proefmoment. */
-const share = (user: string, id: string, fields: Record<string, unknown> = {}) => {
-  const row = { id, cheese_key: 'comte', cheese_name: 'Comté', rating: 4, tasted_on: '2026-12-01', ...fields };
-  const cols = Object.keys(row);
-  const values = cols.map((_, i) => `$${i + 1}`);
-  const update = cols.map((c) => `${c} = excluded.${c}`).join(', ');
-  return as(user, `insert into reviews (${cols.join(', ')}) values (${values.join(', ')}) on conflict (id) do update set ${update}`, Object.values(row));
-};
+beforeEach(freshDatabase);
 
 const cheese = async (key = 'comte', user: string | null = null) =>
   (await as<{ r: { count: number; average: number | null; distribution: number[]; reviews: Record<string, unknown>[] } }>(user, `select cheese_reviews($1) as r`, [key]))[0].r;

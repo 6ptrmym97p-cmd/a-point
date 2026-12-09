@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { db, getSetting, setSetting } from '../../db/db';
 import { supabase } from '../community';
 import { SupabaseError } from '../supabase';
-import { socialApi, type CheeseReviews, type Profile } from './api';
+import { socialApi, type CheeseReviews, type Feed, type Profile } from './api';
 import { cheeseKeyOf, toReviewRow } from './review';
 
 /**
@@ -90,7 +90,8 @@ supabase?.subscribe(() => {
   const user = supabase!.member()?.userId;
   if (user !== lastUser) {
     lastUser = user;
-    if (user) refreshProfile().then(() => syncReviews());
+    if (user) refreshProfile().then(() => (syncReviews(), refreshFollowing()));
+    emitFollowing();
   }
   notify();
 });
@@ -125,6 +126,7 @@ export async function signOut(everywhere = false): Promise<void> {
   await supabase?.signOut(everywhere);
   known = undefined;
   localStorage.removeItem(PROFILE_KEY);
+  forgetFollowing();
   notify();
 }
 
@@ -139,8 +141,104 @@ export async function deleteAccount(): Promise<'alles' | 'profiel'> {
   });
   known = undefined;
   localStorage.removeItem(PROFILE_KEY);
+  forgetFollowing();
   notify();
   return result;
+}
+
+// ── Volgen ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+const FOLLOWING_KEY = 'a-point.volgend';
+const FEED_KEY = 'a-point.tijdlijn';
+const NOBODY: ReadonlySet<string> = new Set();
+
+/** Wie je volgt (ids), bewaard voor offline en om knoppen meteen goed te tonen. */
+let following: { userId: string; ids: string[] } | undefined = (() => {
+  try {
+    return JSON.parse(localStorage.getItem(FOLLOWING_KEY) ?? 'null') ?? undefined;
+  } catch {
+    return undefined;
+  }
+})();
+const followListeners = new Set<() => void>();
+let followSnapshot: ReadonlySet<string> = NOBODY;
+
+function emitFollowing() {
+  const me = supabase?.member()?.userId;
+  followSnapshot = following && following.userId === me ? new Set(following.ids) : NOBODY;
+  for (const l of followListeners) l();
+}
+emitFollowing();
+
+function storeFollowing(userId: string, ids: Iterable<string>) {
+  following = { userId, ids: [...ids] };
+  localStorage.setItem(FOLLOWING_KEY, JSON.stringify(following));
+  emitFollowing();
+}
+
+function forgetFollowing() {
+  following = undefined;
+  localStorage.removeItem(FOLLOWING_KEY);
+  localStorage.removeItem(FEED_KEY);
+  emitFollowing();
+}
+
+/** Haalt op wie je volgt. Offline (of zonder de migratie voor volgen) houden we wat we hadden. */
+export async function refreshFollowing(): Promise<void> {
+  const m = supabase?.member();
+  if (!social || !m) return;
+  try {
+    storeFollowing(m.userId, await social.myFollowing());
+  } catch (err) {
+    console.warn('Volgend niet opgehaald:', err);
+  }
+}
+
+/** De ids van wie jij volgt (leeg zonder inlog). */
+export function useFollowing(): ReadonlySet<string> {
+  return useSyncExternalStore(
+    (fn) => {
+      followListeners.add(fn);
+      return () => void followListeners.delete(fn);
+    },
+    () => followSnapshot,
+  );
+}
+
+/** Volgen of ontvolgen; de knop verspringt meteen en springt terug als het niet lukt. */
+export async function setFollow(userId: string, on: boolean): Promise<void> {
+  const m = supabase?.member();
+  if (!social || !m) throw new SupabaseError('Log eerst in met Google.');
+  const before = new Set(followSnapshot);
+  const next = new Set(before);
+  if (on) next.add(userId);
+  else next.delete(userId);
+  storeFollowing(m.userId, next);
+  try {
+    await (on ? social.follow(userId) : social.unfollow(userId));
+  } catch (err) {
+    storeFollowing(m.userId, before);
+    throw err;
+  }
+}
+
+/** De laatst opgehaalde eerste bladzijde van de tab Volgend, voor offline. */
+export function cachedFeed(): { data: Feed; fetchedAt: number } | undefined {
+  try {
+    const c = JSON.parse(localStorage.getItem(FEED_KEY) ?? 'null') as { userId: string; data: Feed; fetchedAt: number } | null;
+    return c && c.userId === supabase?.member()?.userId ? { data: c.data, fetchedAt: c.fetchedAt } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Recensies van wie je volgt; zonder `before` de nieuwste (en die bewaren we). */
+export async function fetchFeed(before?: string): Promise<Feed> {
+  if (!social) throw new Error('Delen staat uit.');
+  const data = await social.feed(before);
+  const userId = supabase?.member()?.userId;
+  if (!before && userId) localStorage.setItem(FEED_KEY, JSON.stringify({ userId, data, fetchedAt: Date.now() }));
+  return data;
 }
 
 // ── Recensies per kaas, met een kopie voor offline ──────────────────────────────────────────────────────────
@@ -226,7 +324,7 @@ export function syncReviews(): Promise<void> {
 /** Bij het openen van de app, als je weer online komt en als je terugkeert naar de app. */
 export function startSocialSync(): void {
   if (!social) return;
-  if (supabase?.member()) refreshProfile().then(() => syncReviews());
+  if (supabase?.member()) refreshProfile().then(() => (syncReviews(), refreshFollowing()));
   window.addEventListener('online', () => syncReviews());
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncReviews());
   // Oude kopieën van recensies opruimen.

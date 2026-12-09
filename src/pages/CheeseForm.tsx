@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { create, db, deleteCheese, save } from '../db/db';
+import { create, db, save } from '../db/db';
+import { removeCheese } from '../db/remove';
 import type { Cheese } from '../db/types';
 import { BUILT_IN, syncUserCatalog } from '../lib/catalog';
 import { findMaker } from '../lib/makers';
@@ -52,9 +53,7 @@ export default function CheeseForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(`"${original.name}" en alle proefmomenten verwijderen?`)) return;
-    await deleteCheese(original.id);
-    navigate('/', { replace: true });
+    if (original && (await removeCheese(original))) navigate('/?tab=plank', { replace: true });
   }
 
   return (
@@ -142,7 +141,7 @@ export default function CheeseForm() {
       {original && (
         <Section>
           <Button variant="danger" size="md" className="w-full" onClick={remove}>
-            Kaas verwijderen
+            Van je plank halen
           </Button>
         </Section>
       )}

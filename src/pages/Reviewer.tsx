@@ -1,16 +1,17 @@
 import { MessageSquareText } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { social, useAccount } from '../lib/social';
+import { social, useAccount, useFollowing } from '../lib/social';
 import type { Reviewer as ReviewerData } from '../lib/social/api';
 import { EmptyState, Page, Section } from '../ui/layout';
 import { reviewCount } from '../lib/format';
-import { Avatar, NoReviews, ReviewCard } from '../ui/Social';
+import { Avatar, FollowButton, NoReviews, ReviewCard } from '../ui/Social';
 
 /** Een proever: wie het is, hoeveel die deelde en wat die proefde (en dronk). */
 export default function Reviewer() {
   const { id } = useParams();
   const account = useAccount();
+  const following = useFollowing();
   const [state, setState] = useState<{ id: string; data?: ReviewerData | null; error?: string }>();
 
   useEffect(() => {
@@ -28,6 +29,9 @@ export default function Reviewer() {
   const current = state?.id === id ? state : undefined;
   const data = current?.data;
   const own = account.status === 'lid' && account.profile.userId === id;
+  // Volgers zoals de server ze telde, bijgewerkt met je eigen knop sinds het ophalen.
+  const followers =
+    data?.followers === undefined ? undefined : Math.max(0, data.followers + (following.has(data.userId) ? 1 : 0) - (data.followedByMe ? 1 : 0));
 
   if (!social || current?.data === null)
     return (
@@ -56,6 +60,19 @@ export default function Reviewer() {
               )}
             </div>
           </div>
+          {followers !== undefined && (
+            <div className="mt-4 flex items-center gap-4">
+              <div className="flex min-w-0 flex-1 gap-5 text-[15px]">
+                <Link to={`/proever/${data.userId}/volgers`} state={{ name: data.name }} className="text-crust hover:underline">
+                  <span className="font-semibold">{followers.toLocaleString('nl-NL')}</span> {followers === 1 ? 'volger' : 'volgers'}
+                </Link>
+                <Link to={`/proever/${data.userId}/volgend`} state={{ name: data.name }} className="text-crust hover:underline">
+                  volgt <span className="font-semibold">{(data.following ?? 0).toLocaleString('nl-NL')}</span>
+                </Link>
+              </div>
+              <FollowButton userId={data.userId} name={data.name} />
+            </div>
+          )}
           <Section title="Geproefd">
             {data.reviews.length === 0 ? (
               <NoReviews text={own ? 'Je deelde nog niets. Zet bij een proefmoment “Deel met iedereen” aan.' : 'Nog niets gedeeld.'} />

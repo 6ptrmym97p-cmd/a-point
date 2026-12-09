@@ -102,3 +102,32 @@ test('wie al kazen had, ziet na de update wat er nieuw is', async ({ page }) => 
   await page.waitForTimeout(500);
   await expect(dialog).toHaveCount(0);
 });
+
+test('kazen van je plank halen: één vanaf de kaaspagina, of meerdere tegelijk', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('dialog', (d) => {
+    asked.push(d.message());
+    void d.accept();
+  });
+  for (const name of ['Weg-kaas één', 'Weg-kaas twee', 'Weg-kaas drie']) {
+    await page.goto('./#/nieuw');
+    await page.getByPlaceholder('Welke kaas?').fill(name);
+    await page.getByRole('button', { name: 'Opslaan' }).click();
+    await expect(page.getByRole('heading', { name })).toBeVisible();
+  }
+
+  // Op de kaaspagina: de prullenbak bovenin.
+  await page.getByRole('button', { name: 'Van je plank halen' }).click();
+  await expect.poll(() => asked[0]).toContain('Weg-kaas drie van je plank halen?');
+  await expect(page.getByRole('button', { name: 'Mijn plank (2)' })).toBeVisible();
+
+  // Op de plank: Kiezen, aantikken en in één keer weg.
+  await page.getByRole('button', { name: 'Kiezen' }).click();
+  await expect(page.getByRole('button', { name: 'Kies kazen' })).toBeDisabled();
+  await page.getByRole('button', { name: /Weg-kaas één/ }).click();
+  await page.getByRole('button', { name: /Weg-kaas twee/ }).click();
+  await expect(page.getByRole('button', { name: /Weg-kaas één/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: '2 kazen weghalen' }).click();
+  await expect.poll(() => asked[1]).toContain('2 kazen van je plank halen?');
+  await expect(page.getByText('Je kaasplank is nog leeg')).toBeVisible();
+});

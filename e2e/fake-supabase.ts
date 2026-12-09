@@ -2,8 +2,9 @@ import type { Page, Route } from '@playwright/test';
 
 /**
  * Een nep-Supabase in het geheugen, voor schermtests van inloggen en recensies zonder echte server.
- * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies en de RPC's uit
- * supabase/migrations/20261209000000_recensies.sql. De regels zelf test supabase/tests/recensies.test.ts.
+ * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen en de RPC's uit
+ * supabase/migrations/20261209000000_recensies.sql en 20261209120000_volgen.sql. De regels zelf testen
+ * supabase/tests/recensies.test.ts en volgen.test.ts.
  */
 export const SUPABASE = 'https://supabase.test';
 
@@ -14,6 +15,7 @@ export class FakeSupabase {
   profiles = new Map<string, { user_id: string; name: string; created_at: string }>();
   reviews = new Map<string, Row>();
   reports: { review_id: string; reason: string | null }[] = [];
+  follows: { follower: string; followee: string; created_at: string }[] = [];
   verifier?: string;
 
   /** Een andere proever met een recensie van Comté, zodat er iets te lezen is. */
@@ -49,6 +51,17 @@ export class FakeSupabase {
     };
     if (withCount) out.authorCount = count;
     return JSON.parse(JSON.stringify(out));
+  }
+
+  private person(userId: string) {
+    const p = this.profiles.get(userId)!;
+    return {
+      userId,
+      name: p.name,
+      count: [...this.reviews.values()].filter((r) => r.user_id === userId).length,
+      followers: this.follows.filter((f) => f.followee === userId).length,
+      followedByMe: this.follows.some((f) => f.follower === this.me.id && f.followee === userId),
+    };
   }
 
   private sorted(rows: Row[]) {
@@ -119,10 +132,54 @@ export class FakeSupabase {
       const p = this.profiles.get(body.p_user);
       if (!p) return this.json(route, null);
       const rows = this.sorted([...this.reviews.values()].filter((r) => r.user_id === p.user_id));
-      return this.json(route, { userId: p.user_id, name: p.name, since: p.created_at, count: rows.length, reviews: rows.map((r) => this.publicReview(r, false)) });
+      const { followers, followedByMe } = this.person(p.user_id);
+      const following = this.follows.filter((f) => f.follower === p.user_id).length;
+      return this.json(route, {
+        userId: p.user_id, name: p.name, since: p.created_at, count: rows.length, followers, following, followedByMe,
+        reviews: rows.map((r) => this.publicReview(r, false)),
+      });
+    }
+
+    if (path === '/rest/v1/follows') {
+      if (method === 'GET') return this.json(route, this.follows.filter((f) => f.follower === eq('follower')).map((f) => ({ followee: f.followee })));
+      if (!signedIn) return this.json(route, { code: '42501', message: 'permission denied' }, 401);
+      if (method === 'POST') {
+        if (!this.profiles.has(this.me.id)) return this.json(route, { code: '23503', message: 'foreign key' }, 409);
+        if (!this.follows.some((f) => f.follower === this.me.id && f.followee === body.followee))
+          this.follows.push({ follower: this.me.id, followee: body.followee, created_at: new Date().toISOString() });
+        return this.json(route, undefined, 201);
+      }
+      if (method === 'DELETE') {
+        this.follows = this.follows.filter((f) => !(f.follower === this.me.id && f.followee === eq('followee')));
+        return this.json(route, undefined, 204);
+      }
+    }
+    if (path === '/rest/v1/rpc/follow_feed') {
+      const mine = new Set(signedIn ? this.follows.filter((f) => f.follower === this.me.id).map((f) => f.followee) : []);
+      const rows = [...this.reviews.values()]
+        .filter((r) => mine.has(r.user_id) && (!body.p_before || r.created_at < body.p_before))
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .slice(0, body.p_limit ?? 30);
+      return this.json(route, { following: mine.size, reviews: rows.map((r) => this.publicReview(r, true)) });
+    }
+    if (path === '/rest/v1/rpc/find_reviewers') {
+      const q = (body.p_query ?? '').toLowerCase();
+      const people = [...this.profiles.keys()]
+        .filter((id) => id !== (signedIn ? this.me.id : ''))
+        .map((id) => this.person(id))
+        .filter((p) => (q ? p.name.toLowerCase().includes(q) : p.count > 0))
+        .sort((a, b) => b.count - a.count);
+      return this.json(route, people);
+    }
+    if (path === '/rest/v1/rpc/follow_list') {
+      const ids = this.follows
+        .filter((f) => (body.p_kind === 'volgers' ? f.followee : f.follower) === body.p_user)
+        .map((f) => (body.p_kind === 'volgers' ? f.follower : f.followee));
+      return this.json(route, ids.map((id) => this.person(id)));
     }
     if (path === '/rest/v1/rpc/delete_my_account') {
       this.profiles.delete(this.me.id);
+      this.follows = this.follows.filter((f) => f.follower !== this.me.id && f.followee !== this.me.id);
       for (const r of [...this.reviews.values()]) if (r.user_id === this.me.id) this.reviews.delete(r.id);
       return this.json(route, 'alles');
     }
