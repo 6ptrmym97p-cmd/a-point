@@ -1,55 +1,126 @@
-import { ChevronRight, Search, Send, Users } from 'lucide-react';
+import { ChevronRight, Search, Send, UserRound, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { cachedFeed, fetchFeed, signIn, social, useAccount, useFollowing } from '../lib/social';
 import { FEED_PAGE, PEOPLE_PAGE, type Feed, type Person } from '../lib/social/api';
-import { Button, Input } from '../ui/controls';
-import { Card, EmptyState, Page, Section } from '../ui/layout';
+import { Button, IconButton, Input } from '../ui/controls';
+import { Card, EmptyState, Page, Section, Tabs } from '../ui/layout';
 import { NoReviews, PersonRow, ReviewCard } from '../ui/Social';
 
+type Tab = 'volgend' | 'alle';
+
 /**
- * De tab Volgend op de kaasplank: de nieuwste recensies van wie je volgt, en proevers zoeken om te volgen.
- * Zonder account kun je wel rondkijken; volgen vraagt om inloggen.
+ * Proevers: het sociale hart van à point, met een eigen plek in de tabbalk.
+ * Volgend: de nieuwste recensies van wie je volgt. Alle proevers: iedereen die zichtbaar wil zijn, om te volgen.
+ * Zonder account kun je rondkijken; volgen vraagt om inloggen. Wie nog niemand volgt, begint bij Alle proevers.
  */
-export default function FollowingTab() {
+export default function Proevers() {
+  const account = useAccount();
+  const following = useFollowing();
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  if (!social || account.status === 'uit')
+    return (
+      <Page title="Proevers">
+        <EmptyState icon={<Users />} title="Delen staat uit" text="Deze versie van à point heeft geen gedeelde recensies." />
+      </Page>
+    );
+  const me = account.status === 'lid' ? account.profile.userId : undefined;
+  const asked = params.get('tab');
+  const tab: Tab = asked === 'volgend' || asked === 'alle' ? asked : me && following.size > 0 ? 'volgend' : 'alle';
+  const show = (key: Tab) => setParams({ tab: key }, { replace: true });
+  return (
+    <Page
+      title="Proevers"
+      actions={
+        me && (
+          <IconButton label="Mijn profiel" onClick={() => navigate(`/proever/${me}`)}>
+            <UserRound size={22} />
+          </IconButton>
+        )
+      }
+    >
+      <Tabs
+        tabs={[
+          { key: 'volgend', label: me && following.size > 0 ? `Volgend (${following.size})` : 'Volgend' },
+          { key: 'alle', label: 'Alle proevers' },
+        ]}
+        value={tab}
+        onChange={show}
+      />
+      {tab === 'alle' ? (
+        <Everyone />
+      ) : me ? (
+        <Timeline me={me} onAll={() => show('alle')} />
+      ) : (
+        <>
+          <Join />
+          <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => show('alle')}>
+            <Users size={18} /> Bekijk alle proevers
+          </Button>
+        </>
+      )}
+    </Page>
+  );
+}
+
+/** Zonder account of naam: wat volgen je brengt, en de stap die nog nodig is. */
+function Join() {
+  const account = useAccount();
+  return (
+    <Card className="flex items-start gap-3 p-4">
+      <Users className="mt-0.5 shrink-0 text-crust" />
+      <div className="min-w-0 flex-1 text-[15px]">
+        <div className="font-medium text-crust">Volg andere kaasliefhebbers</div>
+        <p className="mt-0.5 text-muted">Dan zie je hun nieuwste recensies: wat ze proefden, hoe het smaakte en wat ze erbij dronken.</p>
+        {account.status === 'naam-kiezen' ? (
+          <Link to="/account" className="mt-2 inline-block font-medium text-crust underline underline-offset-4">
+            Kies eerst een weergavenaam
+          </Link>
+        ) : account.status === 'gast' ? (
+          <Button size="md" className="mt-3" onClick={() => signIn()}>
+            Inloggen met Google
+          </Button>
+        ) : account.status === 'fout' ? (
+          <p className="mt-2 font-medium text-wax">{account.error}</p>
+        ) : null}
+      </div>
+    </Card>
+  );
+}
+
+/** Alle proevers in de lijst, of zoeken op naam; per 50 verder bladeren. */
+function Everyone() {
   const account = useAccount();
   const [query, setQuery] = useState('');
   const term = useDebounced(query.trim(), 300);
-
-  if (account.status === 'uit') return null;
+  const search = term.length >= 2 ? term : '';
   return (
-    <div className="lg:max-w-3xl">
-      <SearchBox value={query} onChange={setQuery} />
-      {term.length >= 2 ? (
-        <SearchResults term={term} />
-      ) : account.status === 'lid' ? (
-        <Timeline me={account.profile.userId} />
-      ) : (
-        <>
-          <Card className="mt-4 flex items-start gap-3 p-4">
-            <Users className="mt-0.5 shrink-0 text-crust" />
-            <div className="min-w-0 flex-1 text-[15px]">
-              <div className="font-medium text-crust">Volg andere kaasliefhebbers</div>
-              <p className="mt-0.5 text-muted">
-                Dan zie je hier hun nieuwste recensies: wat ze proefden, hoe het smaakte en wat ze erbij dronken.
-              </p>
-              {account.status === 'naam-kiezen' ? (
-                <Link to="/account" className="mt-2 inline-block font-medium text-crust underline underline-offset-4">
-                  Kies eerst een weergavenaam
-                </Link>
-              ) : account.status === 'gast' ? (
-                <Button size="md" className="mt-3" onClick={() => signIn()}>
-                  Inloggen met Google
-                </Button>
-              ) : account.status === 'fout' ? (
-                <p className="mt-2 font-medium text-wax">{account.error}</p>
-              ) : null}
-            </div>
-          </Card>
-          <AllPeople />
-        </>
+    <>
+      {account.status !== 'lid' && (
+        <div className="mb-4">
+          <Join />
+        </div>
       )}
-    </div>
+      <p className="mb-3 text-[15px] text-muted">
+        Iedereen die à point gebruikt en zichtbaar wil zijn, de actiefste proevers eerst. Volg wie je aanspreekt: hun recensies verschijnen onder Volgend.
+      </p>
+      <SearchBox value={query} onChange={setQuery} />
+      <div className="mt-4">
+        <PagedPeople key={search} query={search} />
+      </div>
+      {account.status === 'lid' && account.profile.listed === false && (
+        <p className="mt-4 text-sm text-muted">
+          Jij staat zelf niet in deze lijst.{' '}
+          <Link to="/account" className="underline underline-offset-4">
+            Wijzigen
+          </Link>
+        </p>
+      )}
+      <Section title="Kaasvrienden">
+        <Invite text="Ken je iemand die ook van kaas houdt? Stuur een uitnodiging, dan kunnen jullie elkaar volgen." />
+      </Section>
+    </>
   );
 }
 
@@ -110,40 +181,31 @@ function PeopleList({ people, error, empty }: { people?: Person[]; error?: strin
   );
 }
 
-function SearchResults({ term }: { term: string }) {
-  const state = usePeople(`zoek:${term}`, () => social!.findReviewers(term));
-  return (
-    <Section title="Proevers">
-      <PeopleList {...state} empty={`Niemand gevonden met “${term}”.`} />
-    </Section>
-  );
-}
-
 const PREVIEW = 6;
 
 /**
- * Alle proevers die in de lijst staan, de actiefste eerst: zo kun je vanaf dag één iemand volgen, ook wie nog niets
- * deelde. Hier een voorproefje; de hele lijst staat op /proevers. Met `more` onder de tijdlijn: alleen wie je (bij het
- * laden) nog niet volgde. Wie je hier gaat volgen, blijft staan met de knop Volgend.
+ * Onder de tijdlijn: een voorproefje van alle proevers, de actiefste eerst, zodat je meteen iemand kunt volgen.
+ * Met `more` alleen wie je (bij het laden) nog niet volgde; wie je hier gaat volgen, blijft staan met de knop Volgend.
  */
-function AllPeople({ more }: { more?: boolean }) {
+function AllPeople({ more, onAll }: { more?: boolean; onAll: () => void }) {
   const state = usePeople('alle', () => social!.findReviewers());
   const people = more ? state.people?.filter((p) => !p.followedByMe) : state.people;
   if (more && !people?.length) return null;
   return (
-    <Section title={more ? 'Meer proevers om te volgen' : 'Alle proevers'}>
+    <Section title={more ? 'Meer proevers om te volgen' : 'Proevers om te volgen'}>
       {people?.length === 0 ? (
         <Invite text="Nog niemand anders in de lijst. Nodig andere kaasliefhebbers uit, dan kunnen jullie elkaar volgen." />
       ) : (
         <>
           <PeopleList error={state.error} people={people?.slice(0, PREVIEW)} empty="" />
           {!!people?.length && (
-            <Link
-              to="/proevers"
-              className="mt-2 flex h-12 items-center justify-between rounded-xl px-1 text-[15px] font-medium text-crust underline-offset-4 hover:underline"
+            <button
+              type="button"
+              onClick={onAll}
+              className="mt-2 flex h-12 w-full items-center justify-between rounded-xl px-1 text-[15px] font-medium text-crust underline-offset-4 hover:underline"
             >
               Alle proevers bekijken <ChevronRight size={20} className="text-muted" />
-            </Link>
+            </button>
           )}
         </>
       )}
@@ -170,43 +232,6 @@ function Invite({ text }: { text?: string }) {
         <Send size={18} /> {copied ? 'Link gekopieerd' : 'Nodig vrienden uit'}
       </Button>
     </Card>
-  );
-}
-
-/** Alle proevers in de lijst, of zoeken op naam; per 50 verder bladeren. */
-export function People() {
-  const account = useAccount();
-  const [query, setQuery] = useState('');
-  const term = useDebounced(query.trim(), 300);
-  const search = term.length >= 2 ? term : '';
-  if (!social || account.status === 'uit')
-    return (
-      <Page back title="Proevers">
-        <EmptyState icon={<Users />} title="Delen staat uit" text="Deze versie van à point heeft geen gedeelde recensies." />
-      </Page>
-    );
-  return (
-    <Page back title="Proevers">
-      <p className="-mt-1 mb-4 text-[15px] text-muted">
-        Volg kaasliefhebbers, dan zie je hun nieuwste recensies op je kaasplank onder Volgend.
-        {account.status === 'gast' && ' Om te volgen log je in met Google.'}
-      </p>
-      <SearchBox value={query} onChange={setQuery} />
-      <div className="mt-4">
-        <PagedPeople key={search} query={search} />
-      </div>
-      {account.status === 'lid' && account.profile.listed === false && (
-        <p className="mt-4 text-sm text-muted">
-          Jij staat zelf niet in deze lijst.{' '}
-          <Link to="/account" className="underline underline-offset-4">
-            Wijzigen
-          </Link>
-        </p>
-      )}
-      <Section title="Kaasvrienden">
-        <Invite text="Ken je iemand die ook van kaas houdt? Stuur een uitnodiging." />
-      </Section>
-    </Page>
   );
 }
 
@@ -259,7 +284,7 @@ function PagedPeople({ query }: { query: string }) {
 type Loaded = { data?: Feed; fetchedAt?: number; error?: string; more?: boolean; done?: boolean };
 
 /** Recensies van wie je volgt: eerst de bewaarde kopie (ook offline), dan vers; verder bladeren met Meer laden. */
-function Timeline({ me }: { me: string }) {
+function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
   const following = useFollowing();
   // Volg je iemand vanuit de suggesties hieronder, dan laadt de tijdlijn opnieuw.
   const key = useMemo(() => [...following].sort().join(','), [following]);
@@ -312,14 +337,14 @@ function Timeline({ me }: { me: string }) {
   if (data.following === 0)
     return (
       <>
-        <EmptyState icon={<Users />} title="Je volgt nog niemand" text="Volg proevers, dan zie je hier hun nieuwste recensies. Zoek op naam of kies hieronder." />
-        <AllPeople />
+        <EmptyState icon={<Users />} title="Je volgt nog niemand" text="Volg proevers, dan zie je hier hun nieuwste recensies. Kies hieronder iemand, of bekijk alle proevers." />
+        <AllPeople onAll={onAll} />
       </>
     );
 
   return (
     <>
-      <div className="mt-4 flex items-center justify-between gap-3 text-sm text-muted">
+      <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link to={`/proever/${me}/volgend`} className="font-medium text-crust underline underline-offset-4">
           Je volgt {data.following === 1 ? '1 proever' : `${data.following} proevers`}
         </Link>
@@ -330,7 +355,7 @@ function Timeline({ me }: { me: string }) {
       {data.reviews.length === 0 ? (
         <>
           <NoReviews text="Wie je volgt, deelde nog niets. Zodra dat gebeurt, staat het hier." />
-          <AllPeople more />
+          <AllPeople more onAll={onAll} />
         </>
       ) : (
         <div className="mt-3 space-y-3">
@@ -344,7 +369,7 @@ function Timeline({ me }: { me: string }) {
           )}
         </div>
       )}
-      {data.following < 5 && data.reviews.length > 0 && <AllPeople more />}
+      {data.following < 5 && data.reviews.length > 0 && <AllPeople more onAll={onAll} />}
     </>
   );
 }
@@ -381,7 +406,7 @@ export function FollowList() {
       {state?.name && <p className="-mt-1 mb-4 text-[15px] text-muted">{own ? 'Jij' : state.name}</p>}
       <PeopleList {...people} empty={empty} />
       {own && kind === 'volgend' && (
-        <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => navigate('/proevers')}>
+        <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => navigate('/proevers?tab=alle')}>
           <Users size={18} /> Alle proevers
         </Button>
       )}

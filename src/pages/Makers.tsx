@@ -188,7 +188,7 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
       ) : (
         <div className="mt-4">
           <SuggestLink to={`/aanvullen?wat=maker${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
-            Staat je kaasboer er niet tussen? Voeg hem toe
+            Staat je kaasboer er niet tussen? Stel hem voor
           </SuggestLink>
         </div>
       )}

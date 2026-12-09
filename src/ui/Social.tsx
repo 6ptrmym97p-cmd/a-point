@@ -210,7 +210,7 @@ function Summary({ data }: { data: CheeseReviews }) {
 }
 
 /**
- * Eén recensie: op de kaaspagina met de proever, op de pagina van een proever met de kaas, in de tab Volgend met
+ * Eén recensie: op de kaaspagina met de proever, op de pagina van een proever met de kaas, onder Proevers › Volgend met
  * allebei.
  */
 export function ReviewCard({

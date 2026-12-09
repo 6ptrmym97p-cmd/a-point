@@ -18,7 +18,7 @@ export const CHANGELOG: Release[] = [
     date: '2026-12-09',
     items: [
       'Je kaasplank in je account: log in met Google en je kazen, proefnotities, aankopen, verlanglijst en foto’s staan op al je apparaten. Niets meer kwijt als je telefoon stukgaat.',
-      'Volg andere proevers: in de tab Volgend op de kaasplank zie je hun nieuwste recensies. Onder Alle proevers vind je iedereen, ook wie nog niets deelde. Liever niet in die lijst? Zet het uit onder Account.',
+      'Proevers staat nu vooraan, met een eigen plek in de tabbalk: onder Volgend de nieuwste recensies van wie je volgt, onder Alle proevers iedereen, ook wie nog niets deelde. Liever niet in die lijst? Zet het uit onder Account. Kaasboeren vind je op de telefoon als tab op de kaasplank.',
       'De rode plus is nu Nieuwe proefnotitie: kies de kaas en proef meteen. Aankoopgegevens zijn vrijwillig.',
       'Kaasmakers kies je uit de lijst. Staat hij er niet tussen, stel hem dan voor; een beheerder kijkt ernaar.',
       'Een kaas van je plank halen gaat met de prullenbak op de kaaspagina, of meerdere tegelijk met Kiezen.',

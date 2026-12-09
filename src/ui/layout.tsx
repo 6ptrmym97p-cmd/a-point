@@ -110,12 +110,39 @@ export function Pill({ children, tone = 'curd' }: { children: ReactNode; tone?: 
   return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-medium ${tones[tone]}`}>{children}</span>;
 }
 
+/**
+ * De hoofdplekken. Met gedeelde recensies staat Proevers op twee: het sociale deel hoort vooraan.
+ * Op de telefoon neemt Proevers dan de plek van Kaasboeren in; die staan als tab op de kaasplank.
+ */
 const NAV = [
   { to: '/', label: 'Kaasplank', icon: LayoutGrid },
+  ...(supabase ? [{ to: '/proevers', label: 'Proevers', icon: UsersRound }] : []),
   { to: '/kaasboeren', label: 'Kaasboeren', icon: Store },
   { to: '/verlanglijst', label: 'Verlanglijst', icon: Heart },
   { to: '/statistiek', label: 'Jouw smaak', icon: ChartColumn },
 ];
+const BOTTOM = supabase ? NAV.filter((n) => n.to !== '/kaasboeren') : NAV;
+
+/** Tabs boven een overzicht (kaasplank, proevers). De keuze staat in de URL, zodat terug en delen werken. */
+export function Tabs<K extends string>({ tabs, value, onChange }: { tabs: { key: K; label: string }[]; value: K; onChange: (key: K) => void }) {
+  return (
+    // Past het op een heel smalle telefoon niet, dan schuift alleen deze rij; de lijn eronder is een schaduw, zodat de
+    // rode streep van de gekozen tab er niet afgeknipt wordt.
+    <div className="no-scrollbar mb-4 flex gap-5 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-line)] sm:gap-6">
+      {tabs.map((t) => (
+        <button
+          key={t.key}
+          type="button"
+          aria-pressed={value === t.key}
+          onClick={() => onChange(t.key)}
+          className={`h-11 shrink-0 border-b-2 text-[15px] font-semibold whitespace-nowrap transition sm:text-[16px] ${value === t.key ? 'border-wax text-crust' : 'border-transparent text-muted hover:text-crust'}`}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** Desktop: merknaam, grote knop voor een nieuwe proefnotitie en de hoofdplekken. */
 function SideNav() {
@@ -153,23 +180,6 @@ function SideNav() {
             )}
           </NavLink>
         ))}
-        {supabase && (
-          <NavLink
-            to="/proevers"
-            className={({ isActive }) =>
-              `flex h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition ${
-                isActive ? 'bg-paper text-crust' : 'text-muted hover:bg-paper hover:text-crust'
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <UsersRound size={22} strokeWidth={1.8} className={isActive ? 'text-wax' : ''} />
-                Proevers
-              </>
-            )}
-          </NavLink>
-        )}
       </nav>
       <NavLink
         to="/instellingen"
@@ -201,8 +211,8 @@ function BottomNav() {
   return (
     <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur-md lg:hidden">
       <div className="mx-auto flex h-16 max-w-xl items-start">
-        {item(NAV[0])}
-        {item(NAV[1])}
+        {item(BOTTOM[0])}
+        {item(BOTTOM[1])}
         <div className="flex flex-1 justify-center">
           <button
             type="button"
@@ -213,8 +223,8 @@ function BottomNav() {
             <Plus size={32} strokeWidth={2.4} />
           </button>
         </div>
-        {item(NAV[2])}
-        {item(NAV[3])}
+        {item(BOTTOM[2])}
+        {item(BOTTOM[3])}
       </div>
     </nav>
   );

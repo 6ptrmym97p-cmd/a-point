@@ -17,18 +17,22 @@ function shopStats(board: Board, shopId: string) {
   return { bought: bought.sort((a, b) => b.p.date.localeCompare(a.p.date)), avg: average(ratings) };
 }
 
+function useShopRows(): ShopRow[] | undefined {
+  const board = useBoard();
+  return board?.shops.map((shop) => {
+    const { bought, avg } = shopStats(board, shop.id);
+    return { shop, bought: bought.length, avg };
+  });
+}
+
 /**
  * Kaasboeren: bovenaan je eigen kaasboeren (waar je koopt), daaronder alle bekende kaasboeren en makers
  * met hun kazen. Zoeken werkt op kaasboer, plaats en kaas.
  */
 export function ShopList() {
-  const board = useBoard();
+  const shops = useShopRows();
   const navigate = useNavigate();
-  if (!board) return null;
-  const shops: ShopRow[] = board.shops.map((shop) => {
-    const { bought, avg } = shopStats(board, shop.id);
-    return { shop, bought: bought.length, avg };
-  });
+  if (!shops) return null;
   return (
     <Page
       wide
@@ -42,6 +46,12 @@ export function ShopList() {
       <MakerList shops={shops} />
     </Page>
   );
+}
+
+/** Dezelfde lijst als tab op de kaasplank: op de telefoon staat Proevers op de plek van Kaasboeren in de tabbalk. */
+export function ShopsTab() {
+  const shops = useShopRows();
+  return shops ? <MakerList shops={shops} /> : null;
 }
 
 export function ShopDetail() {
