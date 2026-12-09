@@ -19,6 +19,8 @@ import { EmptyState, Page, Pill, Section } from '../ui/layout';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
 
 const PAGE = 60;
+/** De openbare EU-lijsten van erkende bedrijven per lidstaat (TRACES, Europese Commissie). */
+const TRACES = 'https://webgate.ec.europa.eu/tracesnt/directory/publication/establishment/index';
 
 /** Per maker: zijn kazen in de catalogus en wat jij van zijn kazen vond. */
 function useMakerStats() {
@@ -63,7 +65,10 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
   const countries = useMemo(() => {
     const c = new Map<string, number>();
     MAKERS.forEach((m) => m.country && c.set(m.country, (c.get(m.country) ?? 0) + 1));
-    return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => ({ value: v, label: v }));
+    // Nederland voorop, dan de landen met de meeste makers.
+    return [...c.entries()]
+      .sort((a, b) => Number(b[0] === 'Nederland') - Number(a[0] === 'Nederland') || b[1] - a[1])
+      .map(([v]) => ({ value: v, label: v }));
     // data: na bijwerken van de gedeelde catalogus kan de makerslijst gegroeid zijn.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
@@ -267,9 +272,10 @@ function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: Cata
   );
 }
 
-/** Twee letters zonder "Kaasboerderij" ervoor: "Kaasboerderij Captein" wordt "CA". */
+/** Twee letters zonder "Kaasboerderij" (of "Fromagerie", "Caseificio") ervoor: "Kaasboerderij Captein" wordt "CA". */
 function initials(name: string): string {
-  const words = name.replace(/^(kaasboerderij|kaasmakerij|boerderij|geitenkaasboerderij|de|het)\s+/i, '').split(/\s+/);
+  const rest = name.replace(/^((kaasboerderij|kaasmakerij|boerderij|geitenkaasboerderij|de|het|fromagerie|caseificio|queser[ií]a|k[äa]serei|sennerei|du|des|di|del|della)\s+)+/i, '');
+  const words = (rest || name).split(/\s+/);
   return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
 }
 
@@ -299,6 +305,7 @@ export function MakerDetail() {
     m.web && { label: 'Website', href: m.web },
     m.osm && { label: 'Op de kaart', href: `https://www.openstreetmap.org/${m.osm}` },
     m.bron && m.bron !== m.web && { label: 'Bron', href: m.bron },
+    m.src === 'traces' && !m.bron && { label: 'EU-lijst', href: TRACES },
   ].filter(Boolean) as { label: string; href: string }[];
   const total = fromCatalog.length + ownOnly.length;
   // Bij een huis met veel kazen: zoeken binnen zijn kazen.
@@ -402,7 +409,9 @@ export function MakerDetail() {
         {m.src === 'osm'
           ? 'Gegevens: © OpenStreetMap-bijdragers (ODbL).'
           : m.src === 'cokz'
-            ? `Erkend zuivelbedrijf volgens het openbare register van het COKZ${m.cokz ? ` (erkenningsnummer ${m.cokz})` : ''}.`
+            ? `Erkend zuivelbedrijf volgens het openbare register van het COKZ${m.erk ? ` (erkenningsnummer ${m.erk})` : ''}.`
+          : m.src === 'traces'
+            ? `Erkend zuivelbedrijf volgens de EU-lijst van erkende zuivelbedrijven in TRACES (Europese Commissie)${m.erk ? `, erkenningsnummer ${m.erk}` : ''}.`
           : m.src === 'wikipedia'
             ? 'Gegevens uit een Wikipedia-lijst (CC BY-SA).'
             : m.src === 'wikidata'

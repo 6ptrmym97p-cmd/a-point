@@ -6,7 +6,7 @@ import { alive, create, db, save } from '../db/db';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
 import { mergeCommunity } from './community/merge';
 import { compareNl, normalize } from './format';
-import { BASE_MAKERS, makerOfEntry, setMakers } from './makers';
+import { loadBuiltInMakers, makerOfEntry, setMakers } from './makers';
 
 /** Eerst de handmatig gecontroleerde lijst en de kazen van bekende makers, dan Wikidata, dan de Wikipedia-lijsten. */
 export const BUILT_IN = [...curated, ...makerCheeses, ...wikidata, ...lists] as CatalogEntry[];
@@ -29,16 +29,16 @@ export async function loadCatalog(): Promise<CatalogEntry[]> {
 let merged: { key: string; catalog: CatalogEntry[]; makers: Maker[] } | undefined;
 /**
  * De ingebouwde catalogus met de goedgekeurde aanvullingen uit de gedeelde catalogus (offline bewaard in db.community).
- * Zet ook de makerslijst bij. Omdat dit db.community leest, tekenen lijsten met useLiveQuery vanzelf opnieuw na bijwerken.
+ * Zet ook de makerslijst bij, met de makers uit de EU-lijsten (die worden hier zo nodig eerst opgehaald). Omdat dit db.community leest, tekenen lijsten met useLiveQuery vanzelf opnieuw na bijwerken.
  */
 async function sharedCatalog(): Promise<CatalogEntry[]> {
-  const rows = await db.community.toArray();
+  const [rows, makers] = await Promise.all([db.community.toArray(), loadBuiltInMakers()]);
   if (!rows.length) {
-    setMakers(BASE_MAKERS);
+    setMakers(makers);
     return BUILT_IN;
   }
-  const key = `${rows.length}:${rows.reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), '')}`;
-  if (merged?.key !== key) merged = { key, ...mergeCommunity(rows, BUILT_IN, BASE_MAKERS) };
+  const key = `${makers.length}:${rows.length}:${rows.reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), '')}`;
+  if (merged?.key !== key) merged = { key, ...mergeCommunity(rows, BUILT_IN, makers) };
   setMakers(merged.makers);
   return merged.catalog;
 }

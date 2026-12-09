@@ -2,8 +2,29 @@ import makersData from '../data/makers.json';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
 import { normalize } from './format';
 
-/** De ingebouwde makers (scripts/build-makers.py): handmatig met bron, uit OpenStreetMap en uit Wikipedia-lijsten. */
+/**
+ * De ingebouwde makers (scripts/build-makers.py): handmatig met bron, uit OpenStreetMap, het COKZ-register, Wikipedia-lijsten
+ * en Wikidata. Die zitten in de catalogus die de app meteen laadt.
+ */
 export const BASE_MAKERS = makersData as Maker[];
+
+let allBuiltIn: Promise<Maker[]> | undefined;
+/**
+ * Alle ingebouwde makers: BASE_MAKERS plus de kaasmakers uit de EU-lijsten van erkende zuivelbedrijven (TRACES). Dat zijn
+ * er bijna 2.000; die staan in een eigen bestand dat pas wordt opgehaald als iets de makers nodig heeft (loadCatalog()).
+ * De eigen lijst gaat voor: bij dezelfde naam wint een maker uit BASE_MAKERS.
+ */
+export function loadBuiltInMakers(): Promise<Maker[]> {
+  allBuiltIn ??= import('../data/makers-eu.json').then(
+    (m) => [...BASE_MAKERS, ...(m.default as Maker[])],
+    // Offline zonder dat bestand in de cache: dan alleen de eigen lijst, en de volgende keer opnieuw proberen.
+    () => {
+      allBuiltIn = undefined;
+      return BASE_MAKERS;
+    },
+  );
+  return allBuiltIn;
+}
 
 /** Alle makers, met die uit de gedeelde catalogus erbij zodra loadCatalog() die heeft samengevoegd. */
 export let MAKERS = BASE_MAKERS;

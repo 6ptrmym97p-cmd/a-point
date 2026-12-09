@@ -14,7 +14,7 @@ import { makerOfCheese } from '../lib/makers';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb } from '../ui/CheeseThumb';
-import { useCheeseImage } from '../ui/hooks';
+import { useAllMakers, useCheeseImage } from '../ui/hooks';
 import { ImageCredit } from '../ui/ImageCredit';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { CheeseInfo } from '../ui/CheeseInfo';
@@ -237,6 +237,7 @@ function countTags(tastings: Tasting[]): [string, number][] {
 }
 
 function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: string; onAddHouse: () => void }) {
+  useAllMakers();
   const house = houseOf(cheese);
   const maker = makerOfCheese(cheese);
   const navigate = useNavigate();

@@ -1,4 +1,4 @@
-"""Bouwt de makerslaag: src/data/makers.json en src/data/catalog-makers.json.
+"""Bouwt de makerslaag: src/data/makers.json, src/data/makers-eu.json en src/data/catalog-makers.json.
 
 Gebruik: python3 scripts/build-makers.py [osm.json]
 Bronnen:
@@ -7,6 +7,8 @@ Bronnen:
 - src/data/catalog-details.json: de fabrikant volgens Wikidata (P176) koppelt bekende kazen aan hun huis.
 - scripts/data/cokz-makers.json: kaasmakers uit de openbare registers van erkende zuivelbedrijven van het COKZ
   (scripts/cokz-makers.py), voor wie nog niet in de handmatige lijst of OpenStreetMap staat.
+- scripts/data/eu-makers.json: kaasmakers uit de EU-lijsten van erkende zuivelbedrijven in TRACES (Europese Commissie),
+  gekozen met scripts/traces-zuivel.py en scripts/eu-makers.py; alle EU-landen behalve Nederland.
 - osm.json (optioneel): uitkomst van scripts/osm-kaasmakers.overpass; die wordt bewaard in scripts/data/osm-makers.json
   (© OpenStreetMap-bijdragers, ODbL), zodat het script ook zonder nieuwe download werkt.
   Zonder provincie in de uitkomst: eerst scripts/osm-provincies.py (PDOK), dat 'addr:province' toevoegt.
@@ -109,6 +111,7 @@ try:
 except FileNotFoundError:
     cokz = []
 for m in cokz:
+    m = {('erk' if f == 'cokz' else f): v for f, v in m.items()}
     if key(m['name']) in by_key:
         old = by_key[key(m['name'])]
         for f in ('place', 'region'):
@@ -142,6 +145,28 @@ for cid, d in sorted(details.items()):
     if cid not in m.setdefault('cat', []):
         m['cat'].append(cid)
 
+# 5. EU-lijsten van erkende zuivelbedrijven (TRACES): kaasmakers in de andere EU-landen. Een huis dat al bekend is uit
+# hetzelfde land (of zonder land) krijgt hooguit plaats, regio en erkenningsnummer erbij; zijn bron blijft dezelfde.
+# Een gelijke naam uit een ander land is een ander huis.
+try:
+    eu = json.load(open('scripts/data/eu-makers.json'))['makers']
+except FileNotFoundError:
+    eu = []
+ids = {x['id'] for x in makers}
+for m in eu:
+    k = key(m['name'])
+    old = by_key.get(k)
+    if old and old.get('country') in (None, m['country']):
+        for f in ('place', 'region', 'erk', 'country'):
+            if not old.get(f) and m.get(f): old[f] = m[f]
+        continue
+    base, n = slug(m['name']), 1
+    while (base if n == 1 else f'{base}-{n}') in ids: n += 1
+    m = {'id': base if n == 1 else f'{base}-{n}', **m, 'src': 'traces'}
+    ids.add(m['id'])
+    makers.append(m)
+    by_key.setdefault(k, m)
+
 # Kazen van de handmatige makers
 cheeses = []
 for c in seed['cheeses']:
@@ -151,8 +176,11 @@ for m in makers:
     for f in [f for f, v in m.items() if v in (None, '')]:
         del m[f]
 makers.sort(key=lambda m: norm(m['name']))
-with open('src/data/makers.json', 'w') as f:
-    f.write('[\n' + ',\n'.join('  ' + json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in makers) + '\n]\n')
+# De makers die alleen uit de EU-lijsten komen staan in een eigen bestand: de app laadt dat pas als het nodig is.
+for path, part in (('src/data/makers.json', [m for m in makers if m['src'] != 'traces']),
+                   ('src/data/makers-eu.json', [m for m in makers if m['src'] == 'traces'])):
+    with open(path, 'w') as f:
+        f.write('[\n' + ',\n'.join('  ' + json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in part) + '\n]\n')
 with open('src/data/catalog-makers.json', 'w') as f:
     f.write('[\n' + ',\n'.join('  ' + json.dumps(c, ensure_ascii=False, separators=(',', ':')) for c in cheeses) + '\n]\n')
 with open('src/data/catalog-lists.json', 'w') as f:

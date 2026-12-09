@@ -127,3 +127,34 @@ test('kazen van je plank halen: één vanaf de kaaspagina, of meerdere tegelijk'
   await expect.poll(() => asked[1]).toContain('2 kazen van je plank halen?');
   await expect(page.getByText('Je kaasplank is nog leeg')).toBeVisible();
 });
+
+test('kaasmakers uit de hele EU: kies een land en een regio, en zie waar de maker vandaan komt', async ({ page }) => {
+  await page.goto('./#/kaasboeren');
+  // Nederland staat voorop; de andere landen komen uit de EU-lijsten, die los worden geladen.
+  await expect(page.getByRole('button', { name: 'Nederland', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Italië', exact: true }).click();
+  await page.getByRole('button', { name: 'Emilia-Romagna', exact: true }).click();
+  await page.getByRole('button', { name: /4 Madonne Caseificio dell'Emilia/ }).click();
+
+  await expect(page.getByRole('heading', { name: "4 Madonne Caseificio dell'Emilia" })).toBeVisible();
+  await expect(page.getByText('Modena, Emilia-Romagna, Italië')).toBeVisible();
+  await expect(page.getByText(/EU-lijst van erkende zuivelbedrijven in TRACES \(Europese Commissie\), erkenningsnummer 08 261/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'EU-lijst' })).toHaveAttribute('href', /webgate\.ec\.europa\.eu\/tracesnt/);
+
+  // Rechtstreeks naar de makerpagina, vers geladen: ook dan is hij bekend.
+  await page.goto('./#/maker/4-madonne-caseificio-dell-emilia');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: "4 Madonne Caseificio dell'Emilia" })).toBeVisible();
+
+  // Een kaas van deze maker: kiezen uit de lijst, en na herladen linkt de kaaspagina naar het huis.
+  await page.goto('./#/nieuw');
+  await page.getByPlaceholder('Welke kaas?').fill('Parmigiano van de test');
+  const house = page.getByRole('textbox', { name: 'Huis: maker of affineur' });
+  await house.fill('4 Madonne');
+  await page.getByRole('button', { name: /^4 Madonne Caseificio dell'Emilia/ }).click();
+  await page.getByRole('button', { name: 'Alleen opslaan' }).click();
+  await expect(page.getByRole('heading', { name: 'Parmigiano van de test' })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: /4 Madonne Caseificio dell'Emilia/ }).click();
+  await expect(page.getByText(/erkenningsnummer 08 261/)).toBeVisible();
+});
