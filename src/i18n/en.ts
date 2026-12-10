@@ -86,8 +86,6 @@ const en: Record<string, string> = {
   'Deze naam is al bezet. Kies een andere.': 'This name is taken. Choose another.',
   'Kies een naam van 2 tot 30 tekens, zonder e-mailadres of link.': 'Choose a name of 2 to 30 characters, without an email address or link.',
   'Delen staat uit.': 'Sharing is off.',
-  'Anoniem inloggen staat uit in Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins).':
-    'Anonymous sign-in is off in Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins).',
   'Dit e-mailadres heeft nog geen account. Maak het eerst aan in Supabase (Authentication → Users).':
     'This email address has no account yet. Create it in Supabase first (Authentication → Users).',
   'Deze code klopt niet of is verlopen. Vraag een nieuwe mail aan.': 'This code is wrong or has expired. Request a new email.',
@@ -712,6 +710,8 @@ const en: Record<string, string> = {
   'Op je eigen recensie reageer je niet': "You can't react to your own review",
   'Op je eigen recensie proost je niet': "You can't react to your own review",
   'Log in om iets voor te stellen': 'Sign in to suggest something',
+  'Log in met Google om iets voor te stellen': 'Sign in with Google to suggest something',
+  'Een beheerder kijkt elk voorstel na.': 'An administrator reviews every suggestion.',
   'Log in met Google om te volgen': 'Sign in with Google to follow',
   'Log in met Google om te reageren': 'Sign in with Google to react',
   'Log in met Google om te proosten': 'Sign in with Google to react',

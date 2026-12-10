@@ -36,8 +36,6 @@ const PKCE_KEY = 'a-point.inloggen';
 export function explain(status: number, body: Record<string, unknown>): string {
   const code = String(body.error_code ?? body.code ?? '');
   const msg = String(body.msg ?? body.message ?? body.error_description ?? body.error ?? '');
-  if (code === 'anonymous_provider_disabled' || /anonymous sign-ins are disabled/i.test(msg))
-    return t('Anoniem inloggen staat uit in Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins).');
   if (code === 'otp_disabled' || /signups not allowed/i.test(msg)) return t('Dit e-mailadres heeft nog geen account. Maak het eerst aan in Supabase (Authentication → Users).');
   if (code === 'otp_expired' || /token has expired or is invalid/i.test(msg)) return t('Deze code klopt niet of is verlopen. Vraag een nieuwe mail aan.');
   if (code === 'flow_state_not_found' || code === 'flow_state_expired' || /code verifier|flow state/i.test(msg)) return t('Inloggen is verlopen. Probeer het nog een keer.');
@@ -153,8 +151,8 @@ export function createSupabase(url: string, key: string) {
     };
   }
 
-  /** Een geldig token: verversen als het bijna verloopt; zonder sessie (of als verversen mislukt) desgewenst anoniem inloggen. */
-  async function token(createAnonymous = false): Promise<string | undefined> {
+  /** Een geldig token: verversen als het bijna verloopt; zonder sessie (of als verversen mislukt) niets. */
+  async function token(): Promise<string | undefined> {
     if (pendingLogin) await pendingLogin;
     if (session && session.expires_at - 60_000 > Date.now()) return session.access_token;
     if (session) {
@@ -171,10 +169,7 @@ export function createSupabase(url: string, key: string) {
         store(null);
       }
     }
-    if (!createAnonymous) return undefined;
-    const r = await request<TokenReply>('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ data: {} }) });
-    store({ ...toSession(r), anonymous: true });
-    return session!.access_token;
+    return undefined;
   }
 
   const back = () => location.origin + location.pathname;
