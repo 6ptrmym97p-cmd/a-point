@@ -154,8 +154,9 @@ SAMEN = {
     'wp-toma-of-gressoney': 'wd-q140645917',
     'wp-toma-di-capra-o-crava': 'wp-toma-di-capra',
     'wp-tomino-di-talucco': 'wp-tomino-del-talucco',
+    'wd-q1215556': 'wp-l-alt-urgell-y-la-cerdanya',
 }
-WEG = {'wp-other-pdo-cheeses'}
+WEG = {'wp-other-pdo-cheeses', 'wd-q5089436', 'wd-q3088359'}  # verzamelingen: 'Cheeses of Mexico', 'Cheese from Finland'
 # Cabrales is van koe, schaap en geit samen; het dubbele item zei alleen geit.
 NIET_MEE = {('wd-q1246822', 'milkAnimal')}
 
@@ -163,6 +164,9 @@ NIET_MEE = {('wd-q1246822', 'milkAnimal')}
 NAAM = {
     'wp-zlatna-kap-tesanj': 'Zlatna kap',
     'wd-q11689160': 'Liliputas',
+    'wd-q860761': 'Chimay',
+    'wd-q6094564': 'Queso de Vare',
+    'wd-q121757100': 'Shirak',
 }
 LAND_FIX = {'wd-q11689160': 'Litouwen'}
 

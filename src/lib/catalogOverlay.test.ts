@@ -36,6 +36,16 @@ describe('catalogus met het EU-register', () => {
     for (const e of BUILT_IN) if (e.pgi) expect(e.pdo, e.id).toBe(false);
   });
 
+  it('zet elke kaas onder een echt land, met de streek erbij', () => {
+    const countries = new Set(BUILT_IN.map((e) => e.country));
+    for (const c of ['Engeland', 'Schotland', 'Wales', 'Québec', 'Asturië', 'Corsica', 'Volksrepubliek China']) {
+      expect(countries.has(c), c).toBe(false);
+    }
+    expect(byId.get('blue-stilton')).toMatchObject({ country: 'Verenigd Koninkrijk', region: 'East Midlands' });
+    expect(byId.get('wd-q1266163')).toMatchObject({ country: 'Verenigd Koninkrijk', region: 'Schotland' }); // Dunlop
+    expect(byId.get('wd-q255819')).toMatchObject({ country: 'Italië', region: 'Sardinië' }); // casu marzu
+  });
+
   it('heeft nette namen', () => {
     const messy = BUILT_IN.filter((e) => !e.community && /[/;]|D\.O\.P|\b(PGI|PDO|DOP|IGP)\b|voorgedragen/.test(e.name));
     expect(messy.map((e) => e.name)).toEqual([]);

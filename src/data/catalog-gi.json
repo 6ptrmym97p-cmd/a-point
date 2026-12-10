@@ -486,6 +486,9 @@
    "bob": true,
    "nr": "PDO-ES-0443"
   },
+  "wd-q121757100": {
+   "name": "Shirak"
+  },
   "wd-q1223811": {
    "bob": true,
    "nr": "PDO-GR-0433"
@@ -790,6 +793,9 @@
    "bob": true,
    "nr": "PDO-ES-0767"
   },
+  "wd-q6094564": {
+   "name": "Queso de Vare"
+  },
   "wd-q61780994": {
    "name": "Bloderkäse"
   },
@@ -844,6 +850,9 @@
   "wd-q848380": {
    "bob": true,
    "nr": "PDO-IT-0009"
+  },
+  "wd-q860761": {
+   "name": "Chimay"
   },
   "wd-q9017323": {
    "bob": true,
@@ -949,7 +958,8 @@
   },
   "wp-l-alt-urgell-y-la-cerdanya": {
    "bob": true,
-   "nr": "PDO-ES-0094"
+   "nr": "PDO-ES-0094",
+   "milkAnimal": "koe"
   },
   "wp-lietuviskas-varskes-suris": {
    "bga": true,
@@ -1346,6 +1356,7 @@
   }
  ],
  "samen": {
+  "wd-q1215556": "wp-l-alt-urgell-y-la-cerdanya",
   "wd-q1246822": "cabrales",
   "wd-q140642144": "wd-q63524591",
   "wd-q140642371": "puzzone-di-moena",
@@ -1385,6 +1396,8 @@
   "wp-zamorano-d-o-p": "zamorano"
  },
  "weg": [
+  "wd-q3088359",
+  "wd-q5089436",
   "wp-other-pdo-cheeses"
  ]
 }

@@ -192,6 +192,20 @@ test('beschermde kazen uit het EU-register: filteren, alle landen, en oude links
   await expect(page.getByRole('heading', { name: 'Roncal', exact: true })).toBeVisible();
 });
 
+test('extra kazen uit Wikidata: te vinden, en onder een echt land', async ({ page }) => {
+  await page.goto('./#/');
+  await page.getByRole('searchbox', { name: 'Zoek kazen' }).fill('Wigmore');
+  await page.getByRole('button', { name: /^Wigmore/ }).first().click();
+  await expect(page.getByRole('heading', { name: 'Wigmore' })).toBeVisible();
+  await expect(page.getByText('Verenigd Koninkrijk', { exact: false }).first()).toBeVisible();
+
+  // Engelse en Schotse kazen staan onder het Verenigd Koninkrijk, niet onder een eigen "land".
+  await page.goto('./#/');
+  const land = page.getByRole('combobox', { name: 'Land' });
+  await expect(land.locator('option', { hasText: /^Engeland/ })).toHaveCount(0);
+  await expect(land.locator('option', { hasText: /^Indonesië/ })).toHaveCount(1);
+});
+
 test('de navigatie: Ontdekken, Mijn kazen en Profiel; oude adressen komen goed uit', async ({ page }) => {
   await page.goto('./#/');
   await expect(page.getByRole('heading', { name: 'Ontdekken' })).toBeVisible();

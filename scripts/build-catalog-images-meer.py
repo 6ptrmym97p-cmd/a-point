@@ -1,6 +1,6 @@
 """Zoekt foto's voor kazen die er nog geen hebben, en vult src/data/catalog-images.json aan.
 
-Gebruik: python3 scripts/build-catalog-images-meer.py [--zoeken]
+Gebruik: python3 scripts/build-catalog-images-meer.py [--zoeken] [--zonder-wikipedia]
 Kandidaten, in deze volgorde (alleen vrije bestanden op Wikimedia Commons, met maker en licentie):
 1. Wikidata: de foto van het item (P18), opnieuw opgehaald, want Wikidata groeit.
 2. De hoofdfoto van het Wikipedia-artikel over de kaas, in elke taal waarin dat artikel bestaat
@@ -17,6 +17,8 @@ from fotomakers import naam_maker  # noqa: E402 (scripts/fotomakers.py)
 
 UA = {'User-Agent': 'a-point-catalog/1.0 (open-source cheese app)'}
 SEARCH = '--zoeken' in sys.argv
+# Zonder de Wikipedia-artikelen: alleen Wikidata en Commons.
+NO_WIKIPEDIA = '--zonder-wikipedia' in sys.argv
 
 
 def norm(s):
@@ -55,7 +57,7 @@ BAD = re.compile(r'(map|locator|location|karte|carte|mapa|kaart|comuni|logo|flag
 AFGEKEURD = {
     'Bolle_med_ost_(4737603955).jpg', 'Malga_Mondifrà_-_Spressa_-_Preparant_el_foc.JPG', 'Cheese_head_with_moose_(6711826565).jpg',
     'A_Goat_Milk_Cheeses_at_City_Super_in_Causeway_Bay.jpg', 'Forme_siciliane_in_vimini_per_formaggi_pecorini.jpg',
-    'Sýr_s_bílou_plísní.jpg', 'Cauliflower-cheese.jpg', 'Cheese_24_bg_051306.jpg', 'Passendale_-_Stichters_Kaasmakerij.jpg',
+    'Sýr_s_bílou_plísní.jpg', 'Cjalsons.jpg', 'Bolle_med_rygeost_(5080938528).jpg', '6oGastronomica01.JPG', 'Cauliflower-cheese.jpg', 'Cheese_24_bg_051306.jpg', 'Passendale_-_Stichters_Kaasmakerij.jpg',
     'Cheeses._Gorgonzola_Double_Gloucester_Koboko_Parmesan_Dutch_Roquefort_Sc',  # begin van een lange naam: algemene kaasplank
 }
 # Foto van een verwante kaas onder een andere naam: alleen voor die andere kaas goed.
@@ -81,7 +83,7 @@ def name_words(name):
 
 
 catalog = []
-for f in ('catalog', 'catalog-makers', 'catalog-wikidata', 'catalog-lists'):
+for f in ('catalog', 'catalog-makers', 'catalog-wikidata', 'catalog-wikidata-meer', 'catalog-lists'):
     catalog += json.load(open(f'src/data/{f}.json'))
 details = json.load(open('src/data/catalog-details.json'))
 images = json.load(open('src/data/catalog-images.json'))
@@ -100,7 +102,7 @@ def add(cid, rank, file, route):
 # Wikidata: P18, artikelen in alle talen, Commons-categorie.
 by_q = {}
 for e in todo:
-    q = details.get(e['id'], {}).get('q')
+    q = details.get(e['id'], {}).get('q') or (e['id'][3:].upper() if e['id'].startswith('wd-') else None)
     if q:
         by_q.setdefault(q, []).append(e['id'])
 entities = {}
@@ -133,7 +135,7 @@ for e in todo:
     d = details.get(e['id'], {})
     if 'q' not in d and d.get('wp'):
         wants.setdefault(d['wp'][0], {}).setdefault(d['wp'][1], []).append(e['id'])
-langs = sorted(wants, key=lambda l: ORDER.index(l) if l in ORDER else len(ORDER))
+langs = [] if NO_WIKIPEDIA else sorted(wants, key=lambda l: ORDER.index(l) if l in ORDER else len(ORDER))
 for li, lang in enumerate(langs):
     titles = sorted(wants[lang])
     for i in range(0, len(titles), 50):

@@ -11,7 +11,7 @@ src = sys.argv[1]
 add_only = src == '--aanvullen'
 rows = [] if add_only else json.load(open(src))['results']['bindings']
 curated = json.load(open('src/data/catalog.json'))
-wikidata = json.load(open('src/data/catalog-wikidata.json'))
+wikidata = json.load(open('src/data/catalog-wikidata.json')) + json.load(open('src/data/catalog-wikidata-meer.json'))
 
 def norm(s):
     s = unicodedata.normalize('NFD', s)
