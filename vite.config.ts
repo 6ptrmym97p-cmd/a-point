@@ -98,7 +98,7 @@ export default defineConfig(({ mode }) => {
             groups: [
               { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
               { name: 'dexie', test: /node_modules[\\/](dexie|dexie-react-hooks)[\\/]/ },
-              { name: 'catalogus', test: /src[\\/]data[\\/](catalog|catalog-lists|catalog-makers|catalog-wikidata|catalog-images|makers)\.json/ },
+              { name: 'catalogus', test: /src[\\/]data[\\/](catalog|catalog-lists|catalog-makers|catalog-wikidata|catalog-wikidata-meer|catalog-images|makers)\.json/ },
             ],
           },
         },

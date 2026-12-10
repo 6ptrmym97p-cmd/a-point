@@ -18,9 +18,9 @@ en "Vivino voor kaas"-apps bieden, en overnemen wat à point beter maakt.
 
 ## Waar à point staat (versie 0.12.0)
 
-- **2.788 kazen uit 105 landen**, waarvan 307 met een beschermde naam (276 met BOB of BGA volgens het EU-register, de rest vooral Zwitserse AOP's), en **2.423
-  kaasmakers uit 36 landen** uit officiële registers. Meer kazen dan cheese.com; minder dan Cultured, maar Cultured telt
-  per product van een maker en à point vooral per soort.
+- **3.065 kazen uit 90 landen**, waarvan 307 met een beschermde naam (276 met BOB of BGA volgens het EU-register, de rest
+  vooral Zwitserse AOP's), en **2.423 kaasmakers uit 36 landen** uit officiële registers. Meer kazen dan cheese.com;
+  minder dan Cultured, maar Cultured telt per product van een maker en à point vooral per soort.
 - Zoeken op naam, maker, streek en land; filteren op stijl, melk, land en beschermde naam; sorteren op aanbevolen, best
   beoordeeld of A–Z.
 - Sociaal zoals Vivino: gemiddelde sterren van alle proevers op elke kaas, recensies met notities, smaak, drankje en
@@ -36,13 +36,20 @@ en "Vivino voor kaas"-apps bieden, en overnemen wat à point beter maakt.
 3. **Beschermde naam als filter en op de kaaspagina**: de knop *Beschermd* toont alleen kazen met een AOP/BOB of IGP/BGA;
    op de kaaspagina staat welke bescherming en het dossiernummer in het EU-register.
 4. **Officiële gegevens waar het kan**: de beschermde kazen uit eAmbrosia (36 nieuwe), officiële namen in plaats van
-   rommelige lijstnamen, en 37 dubbele kazen samengevoegd (oude links en recensies blijven werken).
+   rommelige lijstnamen, en 38 dubbele kazen samengevoegd (oude links en recensies blijven werken).
+5. **Alles wat Wikidata over kaas weet** (`scripts/build-wikidata-meer.py`): 280 kazen erbij die de catalogus oversloeg
+   omdat ze geen land van herkomst of geen Nederlandse of Engelse naam hadden. Het land komt nu uit de streek, de soort
+   ("Asturian cheese") of de beschrijving, de naam uit de taal van dat land. Gerechten, bedrijven, smeltkaasmerken,
+   algemene soorten en 159 kazen die er al stonden (onder een andere naam of in een andere taal) bleven weg.
+6. **Eén land per kaas**: Engeland, Schotland en Wales vallen onder het Verenigd Koninkrijk, Québec onder Canada, Asturië
+   onder Spanje en Corsica onder Frankrijk, met de streek erbij. Zo telt het landenfilter 90 echte landen.
 
 ## Nog te doen
 
-- **Meer kazen.** Wikidata kent duizenden kazen meer dan de catalogus nu laat zien (het script slaat kazen zonder land
-  van herkomst en zonder Nederlandse of Engelse naam over). Verbreden kan zodra `query.wikidata.org` weer bereikbaar is
-  vanuit de bouwomgeving. Voor kazen per maker (zoals Cultured) is Open Food Facts de grootste open bron, onder de ODbL.
+- **Meer kazen.** Wikidata is nu benut: het kent 1.731 kaas-items, en wat daarvan een kaas om te proeven is, staat in de
+  catalogus (de rest is een verzameling zoals "Italiaanse kaas", een merk, een gerecht of een dubbel). Verder groeien
+  kan met kazen per maker, zoals Cultured: de grootste open bron daarvoor is Open Food Facts (ODbL), en met gebruikers
+  die kazen voorstellen.
 - **Cijfer per onderdeel** (Cultured): textuur, smaak en geheel apart. à point heeft al een smaakprofiel (intensiteit,
   zout, rijpheid, body) en textuur; een apart cijfer per onderdeel kan erbij.
 - **Samen proeven** (Cheesr): een proeverij aanmaken, kazen naast elkaar scoren en de uitslag delen.

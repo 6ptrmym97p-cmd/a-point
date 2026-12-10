@@ -2,6 +2,7 @@ import curated from '../data/catalog.json';
 import lists from '../data/catalog-lists.json';
 import makerCheeses from '../data/catalog-makers.json';
 import wikidata from '../data/catalog-wikidata.json';
+import wikidataMore from '../data/catalog-wikidata-meer.json';
 import { alive, create, db, save } from '../db/db';
 import { applyOverlay } from './catalogOverlay';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
@@ -13,7 +14,7 @@ import { loadBuiltInMakers, makerOfEntry, setMakers } from './makers';
  * Eerst de handmatig gecontroleerde lijst en de kazen van bekende makers, dan Wikidata, dan de Wikipedia-lijsten;
  * daaroverheen het EU-register van beschermde benamingen (BOB/BGA, nieuwe beschermde kazen, dubbele samengevoegd).
  */
-export const BUILT_IN = applyOverlay([...curated, ...makerCheeses, ...wikidata, ...lists] as CatalogEntry[]);
+export const BUILT_IN = applyOverlay([...curated, ...makerCheeses, ...wikidata, ...wikidataMore, ...lists] as CatalogEntry[]);
 
 /** Eigen catalogusitems krijgen het voorvoegsel 'u:' zodat ze nooit botsen met de startcatalogus. */
 const USER_PREFIX = 'u:';

@@ -133,7 +133,8 @@ try:
     details = json.load(open('src/data/catalog-details.json'))
 except FileNotFoundError:
     details = {}
-known = {e['id']: e for e in json.load(open('src/data/catalog.json')) + json.load(open('src/data/catalog-wikidata.json'))}
+known = {e['id']: e for e in json.load(open('src/data/catalog.json')) + json.load(open('src/data/catalog-wikidata.json'))
+         + json.load(open('src/data/catalog-wikidata-meer.json'))}
 COMPANY = r'group|groupe|\bsa\b|\bag\b|gmbh|foods|campina|lactalis|valio|\btine\b|arla|mleczarnia|kraft|bongrain|\bbel\b|cooperati|cooperati|zuivel'
 for cid, d in sorted(details.items()):
     e = known.get(cid)

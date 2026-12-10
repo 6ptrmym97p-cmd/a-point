@@ -14,7 +14,8 @@ from collections import defaultdict
 base_rows = json.load(open(sys.argv[1]))['results']['bindings']
 value_rows = json.load(open(sys.argv[2]))['results']['bindings']
 curated = json.load(open('src/data/catalog.json'))
-wikidata = json.load(open('src/data/catalog-wikidata.json'))
+# Ook de extra Wikidata-kazen (scripts/build-wikidata-meer.py): die koppelen we net zo via hun Q-nummer.
+wikidata = json.load(open('src/data/catalog-wikidata.json')) + json.load(open('src/data/catalog-wikidata-meer.json'))
 
 
 def norm(s):
