@@ -21,6 +21,12 @@ export const releaseItems = (r: Release) => (lang === 'en' && r.en ? r.en : r.it
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.13.1',
+    date: '2026-12-10',
+    items: ['Een kaas of maker voorstellen kan alleen nog als je bent ingelogd.'],
+    en: ['Suggesting a cheese or maker now requires signing in.'],
+  },
+  {
     version: '0.13.0',
     date: '2026-12-10',
     items: [

@@ -13,6 +13,8 @@ import { t } from '../i18n';
 import { findMaker, KIND_LABEL, makerById, makerOfEntry, MAKERS } from '../lib/makers';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { EmptyState, Page, Section } from '../ui/layout';
+import { useMember } from '../ui/member';
+import { SignInPrompt } from '../ui/SignInPrompt';
 
 const KINDS = (Object.keys(KIND_LABEL) as MakerKind[]).map((k) => ({ value: k, get label() { return KIND_LABEL[k]; } }));
 
@@ -77,6 +79,7 @@ function fromMaker(m: Maker): Form {
  */
 export default function Contribute() {
   const [params] = useSearchParams();
+  const { needsLogin, busy } = useMember();
   const kind: ContributionKind = params.get('wat') === 'maker' ? 'maker' : 'cheese';
   const target = params.get('doel') ?? undefined;
   const van = params.get('van') ?? undefined;
@@ -86,6 +89,16 @@ export default function Contribute() {
     return (
       <Page back title={t('Aanvullen')}>
         <EmptyState icon={<TriangleAlert />} title={t('De gedeelde catalogus staat nog uit')} />
+      </Page>
+    );
+  if (needsLogin)
+    return (
+      <Page back title={t('Aanvullen')}>
+        {busy ? (
+          <p className="mt-10 text-center text-muted">{t('Bezig met inloggen…')}</p>
+        ) : (
+          <SignInPrompt title={t('Log in om iets voor te stellen')} text={t('Een beheerder kijkt elk voorstel na.')} />
+        )}
       </Page>
     );
   if (!data) return null;

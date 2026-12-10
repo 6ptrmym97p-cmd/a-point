@@ -126,8 +126,8 @@ Een foutrapport bevat de foutmelding, het scherm zonder zoekgegevens (de inhoud 
 Zonder deze stappen verschijnen de knoppen voor aanvullen niet en werkt alles zoals voorheen.
 
 1. Maak een gratis project op [supabase.com](https://supabase.com) en kies een regio in de EU (bijvoorbeeld Frankfurt).
-2. **SQL Editor**: plak de inhoud van `supabase/migrations/20261205000000_gedeelde_catalogus.sql` en klik *Run*. Dat maakt de tabel met voorstellen, de controles (alleen bekende velden en waarden, hooguit 50 voorstellen per dag per toestel) en de toegangsregels: iedereen leest goedgekeurde voorstellen, iedereen met de app mag voorstellen doen, alleen beheerders keuren goed.
-3. **Authentication → Sign In / Providers**: zet *Allow anonymous sign-ins* aan. Zo kan iemand voorstellen zonder e-mailadres.
+2. **SQL Editor**: plak de inhoud van `supabase/migrations/20261205000000_gedeelde_catalogus.sql` en klik *Run*. Dat maakt de tabel met voorstellen, de controles (alleen bekende velden en waarden, hooguit 50 voorstellen per dag per account) en de toegangsregels: iedereen leest goedgekeurde voorstellen, alleen beheerders keuren goed. Wie mag voorstellen, regelt `20261211000000_beveiliging.sql` (zie *Recensies aanzetten*): alleen wie met Google inlogde.
+3. **Authentication → Sign In / Providers**: laat *Allow anonymous sign-ins* uit. Voorstellen doe je ingelogd met Google; anonieme accounts zijn in bulk aan te maken en worden niet gebruikt.
 4. **Authentication → URL Configuration**: zet *Site URL* op het adres van de app (bijvoorbeeld `https://<gebruiker>.github.io/a-point/`) en zet hetzelfde adres bij *Redirect URLs*.
 5. **Authentication → Users → Add user**: maak een gebruiker met je eigen e-mailadres. Maak die beheerder in de SQL Editor:
    ```sql
@@ -139,7 +139,7 @@ Zonder deze stappen verschijnen de knoppen voor aanvullen niet en werkt alles zo
 
 Nakijken doe je in de app via *Account → Voorstellen nakijken* (alleen voor beheerders zichtbaar): neem voorstellen op of wijs ze af (met een reden die de inzender ziet). Proberen zonder Supabase kan met `VITE_COMMUNITY=lokaal npm run dev`: dan gebeurt alles in je eigen browser en ben jij beheerder.
 
-Aanvullingen zijn vrij te gebruiken (CC0), net als Wikidata. Wie iets voorstelt is anoniem: de database bewaart alleen een willekeurig account-id, en dat is via de API voor niemand te lezen. Oude anonieme accounts kun je opruimen met `delete from auth.users where is_anonymous and created_at < now() - interval '90 days';`; goedgekeurde aanvullingen blijven dan staan.
+Aanvullingen zijn vrij te gebruiken (CC0), net als Wikidata. Wie iets voorstelt is ingelogd met Google; de database bewaart bij het voorstel alleen het account-id, en dat is via de API voor niemand te lezen. Wordt een account verwijderd, dan blijven goedgekeurde aanvullingen staan.
 
 ## Recensies aanzetten (inloggen met Google, gratis)
 
@@ -150,7 +150,8 @@ Bouwt voort op de gedeelde catalogus: doe eerst de stappen hierboven (project, *
    - `supabase/migrations/20261209130000_moderatie.sql`: een mail naar de beheerders bij elk nieuw voorstel (zie *Mail bij voorstellen* hieronder);
    - `supabase/migrations/20261209140000_kaasplank.sql`: je kaasplank in je account, met de privé-bucket `fotos` voor foto's;
    - `supabase/migrations/20261210000000_ontdekken.sql`: de nieuwste recensies van iedereen, de sterren per kaas en de knop *Stinkerig!*;
-   - `supabase/migrations/20261210120000_meldingen.sql`: *Meldingen* voor de schrijver van een recensie. Zonder deze blijft *Meldingen* leeg; de knop werkt wel.
+   - `supabase/migrations/20261210120000_meldingen.sql`: *Meldingen* voor de schrijver van een recensie. Zonder deze blijft *Meldingen* leeg; de knop werkt wel;
+   - `supabase/migrations/20261211000000_beveiliging.sql`: voorstellen alleen nog na inloggen met Google, en triggerfuncties niet via de API. Zet daarna *Allow anonymous sign-ins* uit (Authentication → Sign In / Providers).
 
    Had je recensies al aan staan? Draai dan alleen de migraties die nog ontbreken, op volgorde, vóór je de nieuwe versie live zet. Ze zijn allemaal veilig om opnieuw te draaien. Supabase waarschuwt mogelijk voor *destructive operations*: dat zijn regels als `drop policy if exists`, die meteen opnieuw worden aangemaakt.
 2. **Google Cloud Console** ([console.cloud.google.com](https://console.cloud.google.com)): maak een project. Ga naar *Google Auth Platform → Branding* (vroeger *OAuth consent screen*): app-naam *à point*, je e-mailadres als contact, en bij *Audience* kies je *External* en zet je de app *In production*. Bij *Data access* volstaan `openid`, `…/auth/userinfo.email` en `…/auth/userinfo.profile`; daarvoor hoeft Google de app niet te keuren.

@@ -203,8 +203,8 @@ function PrivacyNl() {
           </li>
           {communityEnabled && (
             <li>
-              <strong>Voorstellen.</strong> Stel je een kaas, maker of verbetering voor, dan bewaart Supabase je voorstel, de tijd en je account-id (zonder
-              inlog een anoniem account). Beheerders krijgen het per e-mail via Resend, zonder je naam of e-mailadres. Goedgekeurde aanvullingen zijn openbaar
+              <strong>Voorstellen.</strong> Stel je een kaas, maker of verbetering voor, dan bewaart Supabase je voorstel, de tijd en je account-id.
+              Beheerders krijgen het per e-mail via Resend, zonder je naam of e-mailadres. Goedgekeurde aanvullingen zijn openbaar
               (CC0).
             </li>
           )}
@@ -293,8 +293,8 @@ function PrivacyEn() {
           </li>
           {communityEnabled && (
             <li>
-              <strong>Suggestions.</strong> When you suggest a cheese, maker or correction, Supabase stores your suggestion, the time and your account id
-              (without signing in, an anonymous account). Administrators receive it by email via Resend, without your name or email address. Approved
+              <strong>Suggestions.</strong> When you suggest a cheese, maker or correction, Supabase stores your suggestion, the time and your account id.
+              Administrators receive it by email via Resend, without your name or email address. Approved
               additions are public (CC0).
             </li>
           )}

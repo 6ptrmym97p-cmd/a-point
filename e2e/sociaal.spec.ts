@@ -37,6 +37,16 @@ async function oldGuestCheese(page: Page, name: string) {
   );
 }
 
+test('een kaas voorstellen kan alleen ingelogd', async ({ page }) => {
+  await new FakeSupabase().seed().install(page);
+  await page.goto('#/aanvullen');
+  await expect(page.getByRole('heading', { name: 'Log in om iets voor te stellen' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Voorstel versturen' })).toHaveCount(0);
+  await login(page);
+  await page.goto('#/aanvullen');
+  await expect(page.getByRole('button', { name: 'Voorstel versturen' })).toBeVisible();
+});
+
 test('recensies lezen kan zonder account, met naam, aantal en wat iemand dronk', async ({ page }) => {
   await new FakeSupabase().seed().install(page);
   await page.goto('#/catalogus/comte');

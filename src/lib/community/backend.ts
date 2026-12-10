@@ -1,11 +1,12 @@
 import { newId } from '../../db/db';
-import type { Supabase } from '../supabase';
+import { t as translate } from '../../i18n';
+import { SupabaseError, type Supabase } from '../supabase';
 import type { Contribution, ContributionData, ContributionKind, ContributionStatus } from './merge';
 
 /**
  * Praat met de gedeelde catalogus. Twee uitvoeringen:
  * - Supabase (VITE_SUPABASE_URL en VITE_SUPABASE_ANON_KEY): rechtstreeks via de REST-API, zonder extra bibliotheek.
- *   Voorstellen doe je anoniem ingelogd (geen e-mail); nakijken doet een beheerder met een inlogmail.
+ *   Voorstellen doe je ingelogd met Google; nakijken doet een beheerder (Google of een inlogmail).
  * - Lokaal (VITE_COMMUNITY=lokaal, alleen tijdens ontwikkelen): alles in deze browser, jij bent beheerder.
  */
 export interface NewContribution {
@@ -66,8 +67,8 @@ const fromRow = (r: Row): Contribution => ({
 export function supabaseBackend(sb: Supabase): Backend {
   const { request, token, toSession, store } = sb;
 
-  async function list(query: string, auth: 'none' | 'optional' | 'required'): Promise<Contribution[]> {
-    const t = auth === 'none' ? undefined : await token(auth === 'required');
+  async function list(query: string, auth: 'none' | 'optional'): Promise<Contribution[]> {
+    const t = auth === 'none' ? undefined : await token();
     const rows = await request<Row[]>(`/rest/v1/contributions?select=${COLUMNS}&${query}`, {}, t);
     return rows.map(fromRow);
   }
@@ -83,7 +84,9 @@ export function supabaseBackend(sb: Supabase): Backend {
       }
     },
     async submit(c) {
-      const t = await token(true);
+      // Alleen met een echt account (Google of beheerder); anonieme accounts staan uit.
+      const t = await token();
+      if (!t || !sb.member()) throw new SupabaseError(translate('Log in met Google om iets voor te stellen'), 401);
       // Eigen id en return=minimal: dan hoeft de database niets terug te geven wat je niet mag lezen.
       const id = newId();
       await request(
@@ -99,7 +102,7 @@ export function supabaseBackend(sb: Supabase): Backend {
       return list(`id=in.(${ids.join(',')})`, 'optional');
     },
     async withdraw(id) {
-      await request(`/rest/v1/contributions?id=eq.${id}`, { method: 'DELETE' }, await token(false));
+      await request(`/rest/v1/contributions?id=eq.${id}`, { method: 'DELETE' }, await token());
     },
     async sendLogin(email) {
       // Werkt met de standaardmail van Supabase (een link) en met een mail die de code toont ({{ .Token }}).
@@ -118,24 +121,24 @@ export function supabaseBackend(sb: Supabase): Backend {
       return s ? { email: s.email, anonymous: s.anonymous } : undefined;
     },
     async isAdmin() {
-      const t = await token(false);
+      const t = await token();
       if (!t || sb.session()?.anonymous) return false;
       return request<boolean>('/rest/v1/rpc/is_admin', { method: 'POST', body: '{}' }, t);
     },
     signOut: () => sb.signOut(),
     async queue() {
-      const rows = await request<Row[]>('/rest/v1/rpc/contributions_for_review', { method: 'POST', body: JSON.stringify({ p_pending: true }) }, await token(false));
+      const rows = await request<Row[]>('/rest/v1/rpc/contributions_for_review', { method: 'POST', body: JSON.stringify({ p_pending: true }) }, await token());
       return rows.map(fromRow);
     },
     async reviewed() {
-      const rows = await request<Row[]>('/rest/v1/rpc/contributions_for_review', { method: 'POST', body: JSON.stringify({ p_pending: false }) }, await token(false));
+      const rows = await request<Row[]>('/rest/v1/rpc/contributions_for_review', { method: 'POST', body: JSON.stringify({ p_pending: false }) }, await token());
       return rows.map(fromRow);
     },
     async review(id, status, reviewNote) {
       await request(
         `/rest/v1/contributions?id=eq.${id}`,
         { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status, review_note: reviewNote || null }) },
-        await token(false),
+        await token(),
       );
     },
   };

@@ -25,7 +25,19 @@ beforeEach(() => {
   });
 });
 
-const session = (token: string, anonymous = true) => ({ access_token: token, refresh_token: 'r-' + token, expires_in: 3600, user: { is_anonymous: anonymous } });
+const session = (token: string, anonymous = false) => ({
+  access_token: token,
+  refresh_token: 'r-' + token,
+  expires_in: 3600,
+  user: { id: 'u-' + token, email: anonymous ? undefined : 'a@example.org', is_anonymous: anonymous },
+});
+
+/** Ingelogd met Google, zoals na terugkomst van de inlogpagina. */
+const signedIn = (token = 'tok1', expires_at = Date.now() + 3_600_000) =>
+  localStorage.setItem(
+    'a-point.gedeeld.sessie',
+    JSON.stringify({ access_token: token, refresh_token: 'r-' + token, expires_at, anonymous: false, email: 'a@example.org', user_id: 'u-' + token }),
+  );
 
 describe('supabaseBackend', () => {
   it('leest goedgekeurde voorstellen zonder in te loggen, met alleen de openbare sleutel', async () => {
@@ -44,26 +56,30 @@ describe('supabaseBackend', () => {
     expect(calls[0].headers.get('authorization')).toBe('Bearer eyJhbGciOi.test');
   });
 
-  it('voorstellen: eerst anoniem inloggen, dan insturen met eigen id en het token', async () => {
+  it('voorstellen: ingelogd insturen met eigen id en het token', async () => {
+    signedIn('tok1');
     const b = supabaseBackend(createSupabase('https://x.supabase.co', 'sb_publishable_abc'));
-    replies.push({ body: session('tok1') }, { status: 201, body: undefined });
-    const row = await b.submit({ kind: 'cheese', data: { name: 'Kaas' }, note: 'bron' });
-    expect(calls[0]).toMatchObject({ url: 'https://x.supabase.co/auth/v1/signup', method: 'POST' });
-    expect(calls[1]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/contributions', method: 'POST' });
-    expect(calls[1].headers.get('authorization')).toBe('Bearer tok1');
-    expect(calls[1].headers.get('prefer')).toBe('return=minimal');
-    expect(calls[1].body).toEqual({ id: row.id, kind: 'cheese', target: null, data: { name: 'Kaas' }, note: 'bron' });
-    expect(row.status).toBe('pending');
-
-    // Tweede voorstel: dezelfde sessie, geen nieuwe inlog.
     replies.push({ status: 201, body: undefined });
-    await b.submit({ kind: 'cheese', data: { name: 'Nog een' } });
-    expect(calls).toHaveLength(3);
-    expect(calls[2].headers.get('authorization')).toBe('Bearer tok1');
+    const row = await b.submit({ kind: 'cheese', data: { name: 'Kaas' }, note: 'bron' });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ url: 'https://x.supabase.co/rest/v1/contributions', method: 'POST' });
+    expect(calls[0].headers.get('authorization')).toBe('Bearer tok1');
+    expect(calls[0].headers.get('prefer')).toBe('return=minimal');
+    expect(calls[0].body).toEqual({ id: row.id, kind: 'cheese', target: null, data: { name: 'Kaas' }, note: 'bron' });
+    expect(row.status).toBe('pending');
+  });
+
+  it('zonder inlog, of met een oud anoniem account, maakt de app geen anoniem account aan', async () => {
+    const b = supabaseBackend(createSupabase('https://x.supabase.co', 'sb_publishable_abc'));
+    await expect(b.submit({ kind: 'cheese', data: { name: 'Kaas' } })).rejects.toThrow('Log in met Google om iets voor te stellen');
+    localStorage.setItem('a-point.gedeeld.sessie', JSON.stringify({ access_token: 'anon', refresh_token: 'r', expires_at: Date.now() + 3_600_000, anonymous: true, user_id: 'x' }));
+    const b2 = supabaseBackend(createSupabase('https://x.supabase.co', 'sb_publishable_abc'));
+    await expect(b2.submit({ kind: 'cheese', data: { name: 'Kaas' } })).rejects.toThrow('Log in met Google om iets voor te stellen');
+    expect(calls).toHaveLength(0);
   });
 
   it('een verlopen token wordt eerst ververst', async () => {
-    localStorage.setItem('a-point.gedeeld.sessie', JSON.stringify({ access_token: 'oud', refresh_token: 'r-oud', expires_at: Date.now() - 1000, anonymous: true }));
+    signedIn('oud', Date.now() - 1000);
     const b = supabaseBackend(createSupabase('https://x.supabase.co', 'sb_publishable_abc'));
     replies.push({ body: session('nieuw') }, { status: 201, body: undefined });
     await b.submit({ kind: 'cheese', data: { name: 'Kaas' } });
@@ -72,10 +88,9 @@ describe('supabaseBackend', () => {
   });
 
   it('foutmeldingen in gewone taal', async () => {
+    signedIn('t');
     const b = supabaseBackend(createSupabase('https://x.supabase.co', 'sb_publishable_abc'));
-    replies.push({ status: 422, body: { error_code: 'anonymous_provider_disabled', msg: 'Anonymous sign-ins are disabled' } });
-    await expect(b.submit({ kind: 'cheese', data: { name: 'Kaas' } })).rejects.toThrow(/Allow anonymous sign-ins/);
-    replies.push({ body: session('t') }, { status: 400, body: { code: 'P0001', message: 'Te veel voorstellen vandaag; probeer het morgen weer' } });
+    replies.push({ status: 400, body: { code: 'P0001', message: 'Te veel voorstellen vandaag; probeer het morgen weer' } });
     await expect(b.submit({ kind: 'cheese', data: { name: 'Kaas' } })).rejects.toThrow('Te veel voorstellen vandaag');
   });
 
