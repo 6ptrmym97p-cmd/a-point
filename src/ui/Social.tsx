@@ -1,7 +1,8 @@
-import { Check, Flag, MessageSquareText, ThumbsUp, UserPlus, Users, Wine } from 'lucide-react';
+import { Check, Flag, MessageSquareText, UserPlus, Users, Wind, Wine } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import type { Cheese } from '../db/types';
+import { locale, t, tn } from '../i18n';
 import { formatAge } from '../lib/age';
 import { followerCount, formatDate, formatRating, reviewCount } from '../lib/format';
 import { cachedReviews, fetchReviews, onReviewsChanged, setFollow, social, socialEnabled, useAccount, useFollowing } from '../lib/social';
@@ -67,19 +68,15 @@ export function ShareCard({ cheese, value, onChange }: { cheese?: Cheese; value:
       <Card className="flex items-start gap-3 p-4">
         <Users className="mt-0.5 shrink-0 text-crust" />
         <div className="text-[15px]">
-          <div className="font-medium text-crust">Delen met andere kaasliefhebbers?</div>
-          <p className="mt-0.5 text-muted">
-            {account.status === 'naam-kiezen' ? 'Kies eerst een weergavenaam onder Profiel' : 'Log in met Google'}. Daarna kun je deze
-            proefnotitie hier alsnog delen.
-          </p>
+          <div className="font-medium text-crust">{t('Delen met andere proevers?')}</div>
+          <p className="mt-0.5 text-muted">{account.status === 'naam-kiezen' ? t('Kies eerst een naam onder Profiel.') : t('Log in om te delen.')}</p>
         </div>
       </Card>
     );
   if (!key)
     return (
       <p className="flex items-start gap-2 text-[15px] text-muted">
-        <Users size={18} className="mt-0.5 shrink-0" /> Deze kaas staat niet in de catalogus, dus delen kan nog niet. Zet hem er eerst in via de
-        kaaspagina.
+        <Users size={18} className="mt-0.5 shrink-0" /> {t('Delen kan pas als deze kaas in de catalogus staat.')}
       </p>
     );
   return (
@@ -87,11 +84,10 @@ export function ShareCard({ cheese, value, onChange }: { cheese?: Cheese; value:
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
           <div id="delen-label" className="font-medium text-crust">
-            Deel met iedereen
+            {t('Deel met iedereen')}
           </div>
           <p id="delen-uitleg" className="mt-0.5 text-[15px] text-muted">
-            Als <span className="font-medium text-crust">{account.profile.name}</span> op de pagina van {cheese.name}: je sterren, smaak, notities en
-            wat je erbij dronk. Met wie je at en waar je kocht blijven privé.
+            {t('Als {naam}', { naam: account.profile.name })}
           </p>
         </div>
         <Switch checked={value} onChange={onChange} labelledBy="delen-label" describedBy="delen-uitleg" />
@@ -137,27 +133,18 @@ export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
   const data = state?.data;
 
   return (
-    <Section title="Recensies">
+    <Section title={t('Recensies')}>
       {!state ? (
-        <p className="text-[15px] text-muted">Recensies laden…</p>
+        <p className="text-[15px] text-muted">{t('Recensies laden…')}</p>
       ) : !data ? (
         <div className="text-[15px] text-muted">
-          Recensies laden lukt nu niet.{' '}
+          {t('Recensies laden lukt nu niet.')}{' '}
           <button type="button" className="font-medium text-crust underline underline-offset-4" onClick={reload}>
-            Opnieuw
+            {t('Opnieuw')}
           </button>
         </div>
       ) : data.count === 0 ? (
-        <p className="text-[15px] text-muted">
-          Nog niemand deelde een recensie van deze kaas. Proef hem en deel je notities als eerste
-          {account.status === 'gast' && (
-            <>
-              {' '}
-              (<Link to={`/inloggen?terug=${encodeURIComponent(`/catalogus/${cheeseKey}`)}`} className="font-medium text-crust underline underline-offset-4">log in met Google</Link>)
-            </>
-          )}
-          .
-        </p>
+        <p className="text-[15px] text-muted">{t('Nog geen recensies.')}</p>
       ) : (
         <>
           <Summary data={data} />
@@ -169,14 +156,14 @@ export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
           </div>
           {!all && data.reviews.length > SHOWN && (
             <Button variant="secondary" size="md" className="mt-3 w-full" onClick={() => setAll(true)}>
-              Alle {reviewCount(data.count)}
+              {t('Alle {n}', { n: reviewCount(data.count) })}
             </Button>
           )}
         </>
       )}
       {data && state?.error && state.fetchedAt && (
         <p className="mt-3 text-[13px] text-muted">
-          Zonder verbinding: zoals op {new Date(state.fetchedAt).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.
+          {t('Offline')} · {new Date(state.fetchedAt).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
         </p>
       )}
     </Section>
@@ -195,11 +182,11 @@ function Summary({ data }: { data: CheeseReviews }) {
         </div>
         <div className="mt-1 text-[13px] text-muted">{reviewCount(data.count)}</div>
       </div>
-      <div className="min-w-0 flex-1 space-y-1" aria-label="Verdeling van de sterren">
+      <div className="min-w-0 flex-1 space-y-1" aria-label={t('Verdeling van de sterren')}>
         {[5, 4, 3, 2, 1].map((s) => {
           const n = data.distribution[s - 1] ?? 0;
           return (
-            <div key={s} className="flex items-center gap-2 text-[13px] text-muted" title={`${s} sterren: ${n}`}>
+            <div key={s} className="flex items-center gap-2 text-[13px] text-muted" title={`${tn(s, '{n} ster', '{n} sterren')}: ${n}`}>
               <span className="w-3 text-right tabular-nums">{s}</span>
               <div className="h-2 flex-1 rounded-full bg-white">
                 <div className="h-full rounded-full bg-wax" style={{ width: `${(n / max) * 100}%` }} />
@@ -222,15 +209,15 @@ function TasteNotes({ reviews }: { reviews: Review[] }) {
   if (reviews.length < 2) return null;
   if (!s.tags.length && !s.pairing.length && !s.drink.length) return null;
   return (
-    <div role="group" className="mt-4 space-y-2.5" aria-label="Wat proevers proeven">
+    <div role="group" className="mt-4 space-y-2.5" aria-label={t('Proevers proeven')}>
       {s.tags.length > 0 && (
         <div>
-          <h3 className="text-[14px] font-semibold text-crust">Proevers proeven</h3>
+          <h3 className="text-[14px] font-semibold text-crust">{t('Proevers proeven')}</h3>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {s.tags.map((t) => (
-              <Pill key={t.label}>
-                {t.label}
-                <span className="ml-1.5 tabular-nums text-muted">{t.count}</span>
+            {s.tags.map((tag) => (
+              <Pill key={tag.label}>
+                {t(tag.label)}
+                <span className="ml-1.5 tabular-nums text-muted">{tag.count}</span>
               </Pill>
             ))}
           </div>
@@ -238,14 +225,14 @@ function TasteNotes({ reviews }: { reviews: Review[] }) {
       )}
       {s.pairing.length > 0 && (
         <p className="text-[15px] text-crust">
-          <span className="text-muted">Lekker bij </span>
-          {s.pairing.map((p) => p.label).join(', ')}
+          <span className="text-muted">{t('Lekker bij')} </span>
+          {s.pairing.map((p) => t(p.label)).join(', ')}
         </p>
       )}
       {s.drink.length > 0 && (
         <p className="flex min-w-0 items-center gap-1.5 text-[15px] text-crust">
           <Wine size={15} className="shrink-0 text-wax" aria-hidden />
-          <span className="text-muted">Gedronken met</span>
+          <span className="text-muted">{t('Gedronken met')}</span>
           <span className="truncate">{s.drink.map((d) => d.label).join(', ')}</span>
         </p>
       )}
@@ -272,14 +259,14 @@ export function ReviewCard({
 }) {
   const navigate = useNavigate();
   const [reported, setReported] = useState<string>();
-  const extras = [r.texture, ...r.pairing].filter(Boolean).join(' · ');
+  const extras = [r.texture, ...r.pairing].filter((x): x is string => !!x).map((x) => t(x)).join(' · ');
 
   async function report() {
-    const reason = prompt('Waarom meld je deze recensie? Bijvoorbeeld reclame, beledigend of niet over kaas. (Mag leeg.)');
+    const reason = prompt(t('Waarom meld je deze recensie? (Mag leeg.)'));
     if (reason === null) return;
     try {
       await social!.report(r.id, reason);
-      setReported('Gemeld. Dank je; een beheerder kijkt ernaar.');
+      setReported(t('Gemeld. Dank je.'));
     } catch (err) {
       setReported((err as Error).message);
     }
@@ -292,7 +279,7 @@ export function ReviewCard({
           <Avatar name={r.author} />
           <button type="button" onClick={() => navigate(`/proever/${r.userId}`)} className="min-w-0 flex-1 text-left">
             <span className="block truncate font-semibold text-crust">
-              {r.author} {own && <Pill tone="herb">Jij</Pill>}
+              {r.author} {own && <Pill tone="herb">{t('Jij')}</Pill>}
             </span>
             {r.authorCount !== undefined && <span className="block text-[13px] text-muted">{reviewCount(r.authorCount)}</span>}
           </button>
@@ -311,16 +298,16 @@ export function ReviewCard({
         <Stars value={r.rating} showNumber />
         <span className="text-sm text-muted">
           {formatDate(r.tastedOn)}
-          {r.ageDays !== undefined && ` · ${formatAge(r.ageDays)} oud`}
+          {r.ageDays !== undefined && ` · ${t('{leeftijd} oud', { leeftijd: formatAge(r.ageDays) })}`}
         </span>
       </div>
-      {r.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{r.tags.join(', ')}</p>}
+      {r.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{r.tags.map((x) => t(x)).join(', ')}</p>}
       {r.notes && <p className="mt-2 text-[15px] whitespace-pre-line text-crust">{r.notes}</p>}
       {r.drink && (
         <p className="mt-2 flex items-start gap-1.5 text-[15px] text-crust">
           <Wine size={17} className="mt-0.5 shrink-0 text-wax" aria-hidden />
           <span>
-            <span className="text-muted">Gedronken: </span>
+            <span className="text-muted">{t('Gedronken:')} </span>
             {r.drink}
           </span>
         </p>
@@ -330,7 +317,7 @@ export function ReviewCard({
         <CheerButton id={r.id} own={own} />
         {!own && canReport && !reported && (
           <button type="button" onClick={report} className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-crust">
-            <Flag size={13} aria-hidden /> Melden
+            <Flag size={13} aria-hidden /> {t('Melden')}
           </button>
         )}
       </div>
@@ -339,27 +326,39 @@ export function ReviewCard({
   );
 }
 
-/** Proost: laat weten dat je een recensie waardeert. Op je eigen recensie zie je alleen hoeveel. */
+/**
+ * "Zo, dat ziet er stinkerig uit zeg!": laat weten dat je een recensie goed vindt (vroeger: proost). De schrijver krijgt er
+ * een melding van; op je eigen recensie zie je alleen hoe vaak.
+ */
 function CheerButton({ id, own }: { id: string; own?: boolean }) {
   const cheer = useCheer(id);
   const requireMember = useRequireMember();
   const [error, setError] = useState<string>();
   const [n, mine] = cheer ?? [0, false];
-  const label = n === 1 ? '1 proost' : `${n} proosts`;
-  if (own) return n ? <span className="inline-flex items-center gap-1.5 text-[13px] text-muted"><ThumbsUp size={14} aria-hidden /> {label}</span> : <span />;
+  const phrase = t('Zo, dat ziet er stinkerig uit zeg!');
+  if (own)
+    return n ? (
+      <span className="inline-flex items-center gap-1.5 text-[13px] text-muted" title={phrase}>
+        <Wind size={14} aria-hidden /> {tn(n, '{n} keer stinkerig', '{n} keer stinkerig')}
+      </span>
+    ) : (
+      <span />
+    );
   return (
     <span className="flex items-center gap-2">
       <button
         type="button"
         aria-pressed={mine}
+        title={phrase}
         onClick={() => {
-          if (!requireMember('Log in om te proosten op recensies van andere proevers.')) return;
+          if (!requireMember(t('Log in om te reageren.'))) return;
           setError(undefined);
           toggleCheer(id).catch((err: Error) => setError(err.message));
         }}
         className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition active:scale-95 ${mine ? 'bg-crust text-white' : 'bg-white text-crust ring-1 ring-line hover:ring-crust/30'}`}
       >
-        <ThumbsUp size={14} aria-hidden fill={mine ? 'currentColor' : 'none'} /> Proost{n ? ` · ${n}` : ''}
+        <Wind size={14} aria-hidden /> {t('Stinkerig!')}
+        {n ? ` · ${n}` : ''}
       </button>
       {error && <span className="text-[13px] text-wax">{error}</span>}
     </span>
@@ -377,7 +376,7 @@ export function FollowButton({ userId, name, onChange }: { userId: string; name:
   const on = following.has(userId);
 
   async function toggle() {
-    if (!requireMember(`Log in om ${name} te volgen.`)) return;
+    if (!requireMember(t('Log in om {naam} te volgen.', { naam: name }))) return;
     if (account.status !== 'lid') return navigate('/profiel');
     setBusy(true);
     try {
@@ -395,8 +394,8 @@ export function FollowButton({ userId, name, onChange }: { userId: string; name:
       {on ? <Check size={16} aria-hidden /> : <UserPlus size={16} aria-hidden />}
       {/* Zichtbaar kort; een schermlezer hoort ook wie en wat een tik doet. */}
       <span>
-        {on ? 'Volgend' : 'Volgen'}
-        <span className="sr-only">{on ? `, tik om ${name} te ontvolgen` : ` ${name}`}</span>
+        {on ? t('Volgend') : t('Volgen')}
+        <span className="sr-only">{on ? `, ${t('tik om {naam} te ontvolgen', { naam: name })}` : ` ${name}`}</span>
       </span>
     </Button>
   );

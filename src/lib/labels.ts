@@ -1,25 +1,28 @@
 import type { MilkAnimal, MilkTreatment, Style } from '../db/types';
+import { t } from '../i18n';
+
+// De waarden zijn Nederlands en worden zo bewaard; het label vertaalt pas bij het tonen (een getter, zie ../i18n).
 
 export const STYLES: { value: Style; label: string }[] = [
-  { value: 'hard', label: 'Hard' },
-  { value: 'halfhard', label: 'Halfhard' },
-  { value: 'witte-korst', label: 'Witte korst' },
-  { value: 'gewassen-korst', label: 'Gewassen korst' },
-  { value: 'blauw', label: 'Blauw' },
-  { value: 'vers', label: 'Vers' },
+  { value: 'hard', get label() { return t('Hard'); } },
+  { value: 'halfhard', get label() { return t('Halfhard'); } },
+  { value: 'witte-korst', get label() { return t('Witte korst'); } },
+  { value: 'gewassen-korst', get label() { return t('Gewassen korst'); } },
+  { value: 'blauw', get label() { return t('Blauw'); } },
+  { value: 'vers', get label() { return t('Vers'); } },
 ];
 
 export const MILK_ANIMALS: { value: MilkAnimal; label: string }[] = [
-  { value: 'koe', label: 'Koe' },
-  { value: 'geit', label: 'Geit' },
-  { value: 'schaap', label: 'Schaap' },
-  { value: 'buffel', label: 'Buffel' },
-  { value: 'gemengd', label: 'Gemengd' },
+  { value: 'koe', get label() { return t('Koe'); } },
+  { value: 'geit', get label() { return t('Geit'); } },
+  { value: 'schaap', get label() { return t('Schaap'); } },
+  { value: 'buffel', get label() { return t('Buffel'); } },
+  { value: 'gemengd', get label() { return t('Gemengd'); } },
 ];
 
 export const MILK_TREATMENTS: { value: MilkTreatment; label: string }[] = [
-  { value: 'rauw', label: 'Rauwe melk' },
-  { value: 'gepasteuriseerd', label: 'Gepasteuriseerd' },
+  { value: 'rauw', get label() { return t('Rauwe melk'); } },
+  { value: 'gepasteuriseerd', get label() { return t('Gepasteuriseerd'); } },
 ];
 
 export const styleLabel = (s?: Style) => STYLES.find((x) => x.value === s)?.label;
@@ -61,3 +64,6 @@ export const PROFILE_AXES = [
   { key: 'maturity', left: 'Fris', right: 'Rijp' },
   { key: 'body', left: 'Licht', right: 'Vol' },
 ] as const;
+
+/** Een smaaknoot, textuur, combinatie of profielwoord in de gekozen taal (bewaard wordt het Nederlandse woord). */
+export const word = (w: string) => t(w);

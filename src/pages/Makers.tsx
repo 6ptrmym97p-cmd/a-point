@@ -7,7 +7,8 @@ import { loadBoard } from '../db/queries';
 import type { CatalogEntry, Maker } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
-import { average, compareNl, formatRating, normalize } from '../lib/format';
+import { t, tn } from '../i18n';
+import { average, cheeseCount, compareNl, formatRating, normalize } from '../lib/format';
 import { catalogRank } from '../lib/rank';
 import { cheesesOfMaker, KIND_LABEL, makerById, makerOfCheese, makerOfEntry, makerPlace, MAKERS } from '../lib/makers';
 import { CatalogTile } from '../ui/CatalogTile';
@@ -61,7 +62,7 @@ export function MakerList() {
     // Nederland voorop, dan de landen met de meeste makers.
     return [...c.entries()]
       .sort((a, b) => Number(b[0] === 'Nederland') - Number(a[0] === 'Nederland') || b[1] - a[1])
-      .map(([v]) => ({ value: v, label: v }));
+        .map(([v]) => ({ value: v, get label() { return t(v); } }));
     // data: na bijwerken van de gedeelde catalogus kan de makerslijst gegroeid zijn.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
@@ -117,8 +118,8 @@ export function MakerList() {
           type="search"
           value={query}
           onChange={(e) => (setQuery(e.target.value), reset())}
-          placeholder="Zoek een maker, plaats of kaas"
-          aria-label={`Zoek in ${MAKERS.length} makers en hun kazen`}
+          placeholder={t('Zoek een maker, plaats of kaas')}
+          aria-label={t('Zoek makers')}
           className="pl-11"
         />
       </div>
@@ -130,7 +131,7 @@ export function MakerList() {
 
       {cheeseHits.length > 0 && data && (
         <Section
-          title={`Kazen (${cheeseHits.length})`}
+          title={`${t('Kazen')} (${cheeseHits.length})`}
           action={
             cheeseHits.length > 6 && (
               <button
@@ -138,7 +139,7 @@ export function MakerList() {
                 onClick={() => navigate(`/?q=${encodeURIComponent(query.trim())}`)}
                 className="flex items-center gap-0.5 text-[15px] font-semibold text-crust underline-offset-4 hover:underline"
               >
-                Alle {cheeseHits.length} <ChevronRight size={16} />
+                {t('Alle {n}', { n: cheeseHits.length })} <ChevronRight size={16} />
               </button>
             )
           }
@@ -161,10 +162,9 @@ export function MakerList() {
         </Section>
       )}
 
-      {cheeseHits.length > 0 && <h2 className="mt-7 font-serif text-xl text-crust">Makers</h2>}
+      {cheeseHits.length > 0 && <h2 className="mt-7 font-serif text-xl text-crust">{t('Makers')}</h2>}
       <p className={`${cheeseHits.length > 0 ? 'mt-1' : 'mt-3'} text-sm text-muted`}>
-        {list.length.toLocaleString('nl-NL')} {list.length === 1 ? 'maker' : 'makers'}
-        {!q && ' · tik er een aan voor zijn kazen'}
+        {tn(list.length, '{n} maker', '{n} makers')}
       </p>
       <ul className="mt-2 divide-y divide-line border-y border-line lg:grid lg:grid-cols-2 lg:gap-x-8 lg:divide-y-0 lg:border-0">
         {list.slice(0, limit).map((m) => (
@@ -184,7 +184,7 @@ export function MakerList() {
       ) : (
         <div className="mt-4">
           <SuggestLink to={`/aanvullen?wat=maker${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
-            Staat je kaasmaker er niet tussen? Stel hem voor
+            {t('Maker niet gevonden? Stel hem voor')}
           </SuggestLink>
         </div>
       )}
@@ -204,9 +204,9 @@ function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: Cata
         <span className="block truncate text-[16px] font-semibold text-crust">{m.name}</span>
         <span className="block truncate text-[13px] text-muted">
           {[m.kind && KIND_LABEL[m.kind], makerPlace(m)].filter(Boolean).join(' · ')}
-          {count > 0 && ` · ${count} ${count === 1 ? 'kaas' : 'kazen'}`}
+          {count > 0 && ` · ${cheeseCount(count)}`}
         </span>
-        {makes && <span className="block truncate text-[13px] text-crust">Maakt {makes.slice(0, 3).join(', ')}</span>}
+        {makes && <span className="block truncate text-[13px] text-crust">{t('Maakt {kazen}', { kazen: makes.slice(0, 3).join(', ') })}</span>}
       </span>
       {shown.length > 0 && (
         <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
@@ -247,8 +247,8 @@ export function MakerDetail() {
   if (!data) return null;
   if (!m)
     return (
-      <Page back title="Maker">
-        <EmptyState icon={<Store />} title="Niet gevonden" />
+      <Page back title={t('Maker')}>
+        <EmptyState icon={<Store />} title={t('Niet gevonden')} />
       </Page>
     );
 
@@ -259,10 +259,10 @@ export function MakerDetail() {
   const ratings = own.flatMap((s) => s.tastings.map((t) => t.rating));
   const avg = average(ratings);
   const links = [
-    m.web && { label: 'Website', href: m.web },
-    m.osm && { label: 'Op de kaart', href: `https://www.openstreetmap.org/${m.osm}` },
-    m.bron && m.bron !== m.web && { label: 'Bron', href: m.bron },
-    m.src === 'traces' && !m.bron && { label: 'EU-lijst', href: TRACES },
+    m.web && { label: t('Website'), href: m.web },
+    m.osm && { label: t('Op de kaart'), href: `https://www.openstreetmap.org/${m.osm}` },
+    m.bron && m.bron !== m.web && { label: t('Bron'), href: m.bron },
+    m.src === 'traces' && !m.bron && { label: t('EU-lijst'), href: TRACES },
   ].filter(Boolean) as { label: string; href: string }[];
   const total = fromCatalog.length + ownOnly.length;
   // Bij een huis met veel kazen: zoeken binnen zijn kazen.
@@ -276,7 +276,7 @@ export function MakerDetail() {
       wide
       footer={
         <Button className="flex-1" onClick={() => navigate(`/nieuw?maker=${encodeURIComponent(m.id)}`)}>
-          <Plus size={20} /> Kaas van dit huis
+          <Plus size={20} /> {t('Kaas van dit huis')}
         </Button>
       }
     >
@@ -309,23 +309,23 @@ export function MakerDetail() {
           <div className="mt-6 flex items-baseline gap-3 border-y border-line py-4 lg:mt-0 lg:min-w-56 lg:border-0 lg:py-0">
             <span className="text-[44px] leading-none font-bold tracking-[-0.03em] text-crust">{formatRating(avg)}</span>
             <span className="text-[14px] text-muted">
-              jouw gemiddelde voor dit huis
+              {t('jouw gemiddelde')}
               <br />
-              {ratings.length} {ratings.length === 1 ? 'proefmoment' : 'proefmomenten'}
+              {tn(ratings.length, '{n} proefmoment', '{n} proefmomenten')}
             </span>
           </div>
         )}
       </div>
 
-      <Section title={total ? `Kazen van dit huis (${total})` : 'Kazen van dit huis'}>
+      <Section title={total ? `${t('Kazen')} (${total})` : t('Kazen')}>
         {total === 0 ? (
-          <p className="text-[15px] text-muted">Nog geen kazen van dit huis bekend. Proef je er een, voeg hem dan toe; dan staat hij hier.</p>
+          <p className="text-[15px] text-muted">{t('Nog geen kazen bekend.')}</p>
         ) : (
           <>
           {total > 9 && (
             <div className="relative mb-4">
               <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
-              <Input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder={`Zoek in de ${total} kazen van dit huis`} className="pl-11" />
+              <Input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('Zoek in {n} kazen', { n: total })} className="pl-11" />
             </div>
           )}
           <div className={TILE_GRID}>
@@ -335,7 +335,7 @@ export function MakerDetail() {
                 <CatalogTile
                   key={e.id}
                   e={e}
-                  sub={e.region ?? e.country}
+                  sub={e.region ?? (e.country && t(e.country))}
                   onBoard={!!mine}
                   wished={!!wished?.has(e.id)}
                   score={mine?.avgRating}
@@ -348,7 +348,7 @@ export function MakerDetail() {
                 key={s.cheese.id}
                 image={<CheeseThumb cheese={s.cheese} className="h-full w-full" />}
                 name={s.cheese.name}
-                sub="Op je plank"
+                sub={t('Op je plank')}
                 score={s.avgRating}
                 onClick={() => navigate(`/kaas/${s.cheese.id}`)}
               />
@@ -359,24 +359,25 @@ export function MakerDetail() {
       </Section>
 
       <div className="mt-8 border-t border-line pt-3">
-        <SuggestLink to={`/aanvullen?wat=kaas&maker=${encodeURIComponent(m.id)}`}>Een kaas van dit huis in de catalogus zetten</SuggestLink>
-        <SuggestLink to={`/aanvullen?wat=maker&doel=${encodeURIComponent(m.id)}`}>Klopt er iets niet? Vul dit huis aan</SuggestLink>
+        <SuggestLink to={`/aanvullen?wat=kaas&maker=${encodeURIComponent(m.id)}`}>{t('Kaas toevoegen')}</SuggestLink>
+        <SuggestLink to={`/aanvullen?wat=maker&doel=${encodeURIComponent(m.id)}`}>{t('Iets aanvullen of verbeteren')}</SuggestLink>
       </div>
       <p className="mt-6 text-[13px] text-muted">
         {m.src === 'osm'
-          ? 'Gegevens: © OpenStreetMap-bijdragers (ODbL).'
+          ? t('Bron: © OpenStreetMap-bijdragers (ODbL)')
           : m.src === 'cokz'
-            ? `Erkend zuivelbedrijf volgens het openbare register van het COKZ${m.erk ? ` (erkenningsnummer ${m.erk})` : ''}.`
-          : m.src === 'traces'
-            ? `Erkend zuivelbedrijf volgens de EU-lijst van erkende zuivelbedrijven in TRACES (Europese Commissie)${m.erk ? `, erkenningsnummer ${m.erk}` : ''}.`
-          : m.src === 'wikipedia'
-            ? 'Gegevens uit een Wikipedia-lijst (CC BY-SA).'
-            : m.src === 'wikidata'
-              ? 'Gegevens uit Wikidata (CC0).'
-            : m.src === 'gemeenschap'
-              ? 'Toegevoegd door gebruikers van à point (CC0).'
-              : 'Handmatig toegevoegd; zie de bron.'}
-        {m.aangevuld && m.src !== 'gemeenschap' && ' Aangevuld door gebruikers van à point (CC0).'}
+            ? t('Bron: COKZ-register')
+            : m.src === 'traces'
+              ? t('Bron: EU-lijst erkende zuivelbedrijven (TRACES)')
+              : m.src === 'wikipedia'
+                ? t('Bron: Wikipedia (CC BY-SA)')
+                : m.src === 'wikidata'
+                  ? t('Bron: Wikidata (CC0)')
+                  : m.src === 'gemeenschap'
+                    ? t('Toegevoegd door gebruikers (CC0)')
+                    : t('Handmatig toegevoegd')}
+        {m.erk && ` · ${t('erkenningsnummer {nr}', { nr: m.erk })}`}
+        {m.aangevuld && m.src !== 'gemeenschap' && ` · ${t('aangevuld door gebruikers (CC0)')}`}
       </p>
     </Page>
   );

@@ -1,4 +1,5 @@
 import type { MilkAnimal, Style } from '../db/types';
+import { t } from '../i18n';
 import { MILK_ANIMALS, STYLES, TAG_GROUPS } from './labels';
 import { compareNl } from './format';
 
@@ -33,6 +34,8 @@ interface Step {
   /** Waarden van een kaas voor deze stap; leeg betekent onbekend. */
   values: (item: MoodItem) => string[];
   labels?: { value: string; label: string }[];
+  /** Zonder vaste labels: hoe een waarde getoond wordt (landen vertaald, streken niet). */
+  labelOf?: (value: string) => string;
   /** Alleen vragen als eerdere antwoorden dat zinnig maken. */
   when?: (answers: Answers) => boolean;
   /** Hoogstens zoveel opties, de grootste eerst (voor lange lijsten zoals landen). */
@@ -51,62 +54,63 @@ const FIRMNESS: Record<string, string> = {
 export const STEPS: Step[] = [
   {
     id: 'stevig',
-    question: 'Hard of zacht?',
+    get question() { return t('Hard of zacht?'); },
     values: (i) => (i.style ? [FIRMNESS[i.style]] : []),
     labels: [
-      { value: 'hard', label: 'Hard' },
-      { value: 'halfhard', label: 'Halfhard' },
-      { value: 'zacht', label: 'Zacht' },
-      { value: 'blauw', label: 'Blauw' },
+      { value: 'hard', get label() { return t('Hard'); } },
+      { value: 'halfhard', get label() { return t('Halfhard'); } },
+      { value: 'zacht', get label() { return t('Zacht'); } },
+      { value: 'blauw', get label() { return t('Blauw'); } },
     ],
   },
   {
     id: 'korst',
-    question: 'Wat voor zachte kaas?',
+    get question() { return t('Wat voor zachte kaas?'); },
     when: (a) => a.stevig === 'zacht',
     values: (i) => (i.style ? [i.style] : []),
     labels: STYLES.filter((s) => FIRMNESS[s.value] === 'zacht'),
   },
   {
     id: 'dier',
-    question: 'Van welk dier?',
+    get question() { return t('Van welk dier?'); },
     values: (i) => (i.milkAnimal ? [i.milkAnimal] : []),
     labels: MILK_ANIMALS,
   },
   {
     id: 'smaak',
-    question: 'Welke smaak? (uit je eigen proefnotities)',
-    values: (i) => TAG_GROUPS.filter((g) => g.tags.some((t) => i.tags?.includes(t))).map((g) => g.name),
-    labels: TAG_GROUPS.map((g) => ({ value: g.name, label: g.name })),
+    get question() { return t('Welke smaak?'); },
+    values: (i) => TAG_GROUPS.filter((g) => g.tags.some((tag) => i.tags?.includes(tag))).map((g) => g.name),
+    labels: TAG_GROUPS.map((g) => ({ value: g.name, get label() { return t(g.name); } })),
   },
   {
     id: 'land',
-    question: 'Uit welk land?',
+    get question() { return t('Uit welk land?'); },
     values: (i) => (i.country ? [i.country] : []),
+    labelOf: (v) => t(v),
     max: 12,
   },
   {
     id: 'regio',
-    question: 'Welke streek?',
+    get question() { return t('Welke streek?'); },
     values: (i) => (i.region ? [i.region] : []),
     max: 12,
   },
   {
     id: 'bekend',
-    question: 'Iets nieuws of een oude bekende?',
+    get question() { return t('Iets nieuws of een oude bekende?'); },
     values: (i) => [i.onBoard ? 'bekend' : 'nieuw'],
     labels: [
-      { value: 'nieuw', label: 'Iets nieuws' },
-      { value: 'bekend', label: 'Al eens gehad' },
+      { value: 'nieuw', get label() { return t('Iets nieuws'); } },
+      { value: 'bekend', get label() { return t('Al eens gehad'); } },
     ],
   },
   {
     id: 'aop',
-    question: 'Beschermde herkomst (AOP)?',
+    get question() { return t('Beschermde herkomst (AOP)?'); },
     values: (i) => (i.pdo === undefined ? [] : [i.pdo ? 'ja' : 'nee']),
     labels: [
-      { value: 'ja', label: 'Ja, AOP' },
-      { value: 'nee', label: 'Maakt me niet uit' },
+      { value: 'ja', get label() { return t('Ja, AOP'); } },
+      { value: 'nee', get label() { return t('Maakt me niet uit'); } },
     ],
   },
 ];
@@ -125,7 +129,7 @@ export function optionsFor(step: Step, items: MoodItem[]): MoodOption[] {
   for (const item of items) for (const v of new Set(step.values(item))) counts.set(v, (counts.get(v) ?? 0) + 1);
   const options = step.labels
     ? step.labels.filter((l) => counts.has(l.value)).map((l) => ({ ...l, count: counts.get(l.value)! }))
-    : [...counts.entries()].sort((a, b) => b[1] - a[1] || compareNl(a[0], b[0])).map(([value, count]) => ({ value, label: value, count }));
+    : [...counts.entries()].sort((a, b) => b[1] - a[1] || compareNl(a[0], b[0])).map(([value, count]) => ({ value, label: step.labelOf?.(value) ?? value, count }));
   return step.max ? options.slice(0, step.max) : options;
 }
 
@@ -144,5 +148,6 @@ export function nextStep(items: MoodItem[], answers: Answers): { step: Step; opt
 }
 
 export function answerLabel(stepId: string, value: string): string {
-  return STEPS.find((s) => s.id === stepId)?.labels?.find((l) => l.value === value)?.label ?? value;
+  const step = STEPS.find((s) => s.id === stepId);
+  return step?.labels?.find((l) => l.value === value)?.label ?? step?.labelOf?.(value) ?? value;
 }

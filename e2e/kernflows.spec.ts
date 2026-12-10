@@ -6,7 +6,7 @@ test('plusknop: nieuwe proefnotitie, meteen proeven en terugzien op de kaasplank
   await expect(page.getByRole('button', { name: 'Proeven' })).toBeDisabled();
 
   await page.getByPlaceholder('Welke kaas?').fill('Proefkaas van de test');
-  await page.getByRole('textbox', { name: 'Huis: maker of affineur' }).fill('Captein');
+  await page.getByRole('textbox', { name: 'Maker of affineur' }).fill('Captein');
   await page.getByRole('button', { name: 'Proeven' }).click();
 
   // Meteen door naar de proefnotitie.
@@ -21,7 +21,7 @@ test('plusknop: nieuwe proefnotitie, meteen proeven en terugzien op de kaasplank
   await expect(page.getByRole('button', { name: /Kaasboerderij Captein/ })).toBeVisible();
   await expect(page.getByLabel('4,0 van 5 sterren').first()).toBeVisible();
   // Niets over de aankoop ingevuld: dan ook geen lege aankoop.
-  await expect(page.getByText('Nog geen aankoop vastgelegd.')).toBeVisible();
+  await expect(page.getByText('Nog geen aankopen.')).toBeVisible();
 
   // En in Mijn kazen.
   await page.goto('./#/plank');
@@ -33,7 +33,7 @@ test('plusknop: nieuwe proefnotitie, meteen proeven en terugzien op de kaasplank
 test('een kaasmaker kies je uit de lijst; een zelf getypte naam wordt niet opgeslagen', async ({ page }) => {
   await page.goto('./#/nieuw');
   await page.getByPlaceholder('Welke kaas?').fill('Boerenkaas van de test');
-  const house = page.getByRole('textbox', { name: 'Huis: maker of affineur' });
+  const house = page.getByRole('textbox', { name: 'Maker of affineur' });
   await house.fill('Capt');
   await page.getByRole('button', { name: /^Kaasboerderij Captein/ }).click();
   await expect(house).toHaveValue('Kaasboerderij Captein');
@@ -60,10 +60,10 @@ test('over, bronnen en privacy zijn te vinden vanuit Profiel', async ({ page }) 
   await expect(page.getByText(/Versie \d+\.\d+\.\d+/).first()).toBeVisible();
 
   await page.getByRole('link', { name: /Bronnen en licenties/ }).click();
-  await expect(page.getByText(/Open Database License/)).toBeVisible();
+  await expect(page.getByText(/ODbL/).first()).toBeVisible();
   await page.goBack();
   await page.getByRole('main').getByRole('link', { name: /Privacy/ }).click();
-  await expect(page.getByText(/geen account, geen cookies/)).toBeVisible();
+  await expect(page.getByText(/Geen account, geen cookies/)).toBeVisible();
 });
 
 test('een nieuwe gebruiker krijgt geen melding "wat is nieuw"', async ({ page }) => {
@@ -142,7 +142,7 @@ test('kaasmakers uit heel Europa en daarbuiten: kies een land en een regio, en z
 
   await expect(page.getByRole('heading', { name: "4 Madonne Caseificio dell'Emilia" })).toBeVisible();
   await expect(page.getByText('Modena, Emilia-Romagna, Italië')).toBeVisible();
-  await expect(page.getByText(/EU-lijst van erkende zuivelbedrijven in TRACES \(Europese Commissie\), erkenningsnummer 08 261/)).toBeVisible();
+  await expect(page.getByText(/EU-lijst erkende zuivelbedrijven \(TRACES\) · erkenningsnummer 08 261/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'EU-lijst' })).toHaveAttribute('href', /webgate\.ec\.europa\.eu\/tracesnt/);
 
   // Ook van buiten de EU: een Engelse cheddarmaker, onder zijn graafschap.
@@ -161,7 +161,7 @@ test('kaasmakers uit heel Europa en daarbuiten: kies een land en een regio, en z
   // Een kaas van deze maker: kiezen uit de lijst, en na herladen linkt de kaaspagina naar het huis.
   await page.goto('./#/nieuw');
   await page.getByPlaceholder('Welke kaas?').fill('Parmigiano van de test');
-  const house = page.getByRole('textbox', { name: 'Huis: maker of affineur' });
+  const house = page.getByRole('textbox', { name: 'Maker of affineur' });
   await house.fill('4 Madonne');
   await page.getByRole('button', { name: /^4 Madonne Caseificio dell'Emilia/ }).click();
   await page.getByRole('button', { name: 'Alleen opslaan' }).click();
@@ -180,12 +180,12 @@ test('beschermde kazen uit het EU-register: filteren, alle landen, en oude links
   await page.getByRole('button', { name: /^Kaffeost/ }).click();
   await expect(page.getByRole('heading', { name: 'Kaffeost' })).toBeVisible();
   await expect(page.getByText('Zweden', { exact: false }).first()).toBeVisible();
-  await expect(page.getByText('Beschermde oorsprongsbenaming (BOB) in de EU, dossier PDO-SE-03014')).toBeVisible();
+  await expect(page.getByText(/Beschermde oorsprongsbenaming · PDO-SE-03014/)).toBeVisible();
 
   // Een BGA heet ook zo, met IGP als label.
   await page.goto('./#/catalogus/gi-edam-holland');
   await expect(page.getByRole('heading', { name: 'Edam Holland' })).toBeVisible();
-  await expect(page.getByText('Beschermde geografische aanduiding (BGA) in de EU, dossier PGI-NL-0329')).toBeVisible();
+  await expect(page.getByText(/Beschermde geografische aanduiding · PGI-NL-0329/)).toBeVisible();
 
   // Stond een kaas dubbel, dan komt het oude adres uit bij de kaas die bleef.
   await page.goto('./#/catalogus/wp-roncal-d-o-p');

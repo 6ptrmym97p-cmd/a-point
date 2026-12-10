@@ -1,6 +1,7 @@
 import { Camera, Image as ImageIcon, Loader2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { type Compressed, compressImage } from '../lib/images';
+import { t } from '../i18n';
 
 /** Twee grote knoppen: camera (capture) of fotobibliotheek. Levert een verkleinde foto op. */
 export function PhotoInput({ onPhoto, compact }: { onPhoto: (img: Compressed) => void; compact?: boolean }) {
@@ -18,7 +19,7 @@ export function PhotoInput({ onPhoto, compact }: { onPhoto: (img: Compressed) =>
     try {
       onPhoto(await compressImage(file));
     } catch {
-      setError('Deze foto kon ik niet openen.');
+      setError(t('Deze foto kon ik niet openen.'));
     } finally {
       setBusy(false);
     }
@@ -29,10 +30,10 @@ export function PhotoInput({ onPhoto, compact }: { onPhoto: (img: Compressed) =>
     <div>
       <div className="flex gap-3">
         <button type="button" className={btn} onClick={() => cameraRef.current?.click()} disabled={busy}>
-          {busy ? <Loader2 className="animate-spin" size={22} /> : <Camera size={22} />} Foto maken
+          {busy ? <Loader2 className="animate-spin" size={22} /> : <Camera size={22} />} {t('Foto maken')}
         </button>
         <button type="button" className={btn} onClick={() => libraryRef.current?.click()} disabled={busy}>
-          <ImageIcon size={22} /> Uit album
+          <ImageIcon size={22} /> {t('Uit album')}
         </button>
       </div>
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={handle} />

@@ -2,6 +2,7 @@ import { Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { type Suggestion, suggest } from '../lib/catalog';
 import { useCatalogData } from './hooks';
+import { t } from '../i18n';
 import { styleLabel } from '../lib/labels';
 import { Input } from './controls';
 import { Pill } from './layout';
@@ -11,7 +12,7 @@ export function NameAutocomplete({
   onChange,
   onPick,
   picked,
-  placeholder = 'Welke kaas?',
+  placeholder,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -34,7 +35,7 @@ export function NameAutocomplete({
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        placeholder={placeholder}
+        placeholder={placeholder ?? t('Welke kaas?')}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="words"
@@ -44,7 +45,7 @@ export function NameAutocomplete({
       {value && (
         <button
           type="button"
-          aria-label="Wis naam"
+          aria-label={t('Wis naam')}
           onClick={() => onChange('')}
           className="absolute top-1/2 right-2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-muted active:bg-paper"
         >
@@ -68,9 +69,9 @@ export function NameAutocomplete({
                   <div className="truncate text-[17px] text-ink">{s.kind === 'cheese' ? s.cheese.name : s.entry.name}</div>
                   <div className="truncate text-sm text-muted">{describe(s)}</div>
                 </div>
-                {s.kind === 'cheese' && <Pill tone="wax">op je plank</Pill>}
-                {s.kind === 'catalog' && s.own && <Pill>eigen</Pill>}
-                {s.kind === 'catalog' && !s.own && s.entry.pdo && <Pill tone="line">AOP</Pill>}
+                {s.kind === 'cheese' && <Pill tone="wax">{t('op je plank')}</Pill>}
+                {s.kind === 'catalog' && s.own && <Pill>{t('eigen')}</Pill>}
+                {s.kind === 'catalog' && !s.own && s.entry.pdo && <Pill tone="line">{t('AOP')}</Pill>}
               </button>
             </li>
           ))}
@@ -82,5 +83,5 @@ export function NameAutocomplete({
 
 function describe(s: Suggestion): string {
   const x = s.kind === 'cheese' ? s.cheese : s.entry;
-  return [s.kind === 'cheese' ? s.cheese.maker : undefined, x.region, x.country, styleLabel(x.style)].filter(Boolean).join(' · ');
+  return [s.kind === 'cheese' ? s.cheese.maker : undefined, x.region, x.country && t(x.country), styleLabel(x.style)].filter(Boolean).join(' · ');
 }

@@ -3,6 +3,7 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { reportError } from '../lib/monitoring';
 import { VERSION } from '../lib/version';
 import { Button } from './controls';
+import { t } from '../i18n';
 
 /** Na een update kan een oud scherm-bestand ontbreken; één keer herladen haalt de nieuwe versie op. */
 const isChunkError = (e: unknown) => /dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically/i.test(String((e as Error)?.message ?? e));
@@ -43,25 +44,25 @@ export function ErrorScreen({ error }: { error: unknown }) {
   return (
     <div role="alert" className="pt-safe mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center lg:pl-64">
       <AlertTriangle size={32} className="text-wax" />
-      <h1 className="mt-4 font-serif text-[26px] text-crust">{offline ? 'Dit scherm is nog niet offline beschikbaar' : 'Er ging iets mis'}</h1>
+      <h1 className="mt-4 font-serif text-[26px] text-crust">{offline ? t('Dit scherm is nog niet offline beschikbaar') : t('Er ging iets mis')}</h1>
       <p className="mt-2 text-muted">
         {offline
-          ? 'Open à point een keer met internet, dan werkt dit scherm daarna ook zonder.'
-          : 'Je kazen, scores en foto’s zijn veilig in je account. Laad de pagina opnieuw, of ga terug naar Ontdekken.'}
+          ? t('Probeer het opnieuw met internet.')
+          : t('Je gegevens zijn veilig. Laad de pagina opnieuw.')}
       </p>
       <div className="mt-8 flex w-full flex-col gap-3">
         <Button onClick={() => location.reload()}>
-          <RotateCw size={20} /> Opnieuw laden
+          <RotateCw size={20} /> {t('Opnieuw laden')}
         </Button>
         <Button variant="ghost" onClick={() => (location.hash = '#/')}>
-          <Home size={20} /> Naar Ontdekken
+          <Home size={20} /> {t('Naar Ontdekken')}
         </Button>
       </div>
       <details className="mt-8 w-full text-left text-sm text-muted">
-        <summary className="cursor-pointer">Technische details</summary>
+        <summary className="cursor-pointer">{t('Technische details')}</summary>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-paper p-3 text-xs whitespace-pre-wrap">
           {String((error as Error)?.message ?? error)}
-          {'\n'}versie {VERSION}
+          {'\n'}{t('versie')} {VERSION}
         </pre>
       </details>
     </div>

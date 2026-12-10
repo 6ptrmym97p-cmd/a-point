@@ -5,6 +5,7 @@ import { removeCheese } from '../db/remove';
 import type { Cheese } from '../db/types';
 import { BUILT_IN, syncUserCatalog } from '../lib/catalog';
 import { findMaker } from '../lib/makers';
+import { t } from '../i18n';
 import { MILK_ANIMALS, MILK_TREATMENTS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { Card, Page, Pill, Section } from '../ui/layout';
@@ -68,44 +69,43 @@ export default function CheeseForm() {
   return (
     <Page
       back
-      title={original ? 'Kaas bewerken' : 'Nieuwe kaas'}
+      title={original ? t('Kaas bewerken') : t('Nieuwe kaas')}
       footer={
         <Button className="flex-1" disabled={!draft.name?.trim()} onClick={submit}>
-          Opslaan
+          {t('Opslaan')}
         </Button>
       }
     >
       {entry && (
         <Card className="mb-5 p-4">
           <div className="font-serif text-[22px] text-crust">{entry.name}</div>
-          <div className="mt-0.5 text-[15px] text-muted">{[entry.region, entry.country].filter(Boolean).join(', ')}</div>
+          <div className="mt-0.5 text-[15px] text-muted">{[entry.region, entry.country && t(entry.country)].filter(Boolean).join(', ')}</div>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {entry.style && <Pill>{styleLabel(entry.style)}</Pill>}
             {entry.milkAnimal && <Pill>{milkLabel(entry.milkAnimal)}</Pill>}
-            {entry.pdo && <Pill tone="wax">AOP</Pill>}
-            {entry.isGouda && <Pill>Goudse kaas</Pill>}
+            {entry.pdo && <Pill tone="wax">{t('AOP')}</Pill>}
+            {entry.isGouda && <Pill>{t('Goudse kaas')}</Pill>}
           </div>
-          <p className="mt-3 text-[13px] text-muted">Uit de kaasdatabase. Deze gegevens liggen vast.</p>
         </Card>
       )}
       <div className="space-y-4">
         {!fixed('name') && (
-          <Field label="Naam">
-            <Input {...text('name')} placeholder="bv. Comté 24 maanden" autoCapitalize="words" />
+          <Field label={t('Naam')}>
+            <Input {...text('name')} placeholder={t('bv. Comté 24 maanden')} autoCapitalize="words" />
           </Field>
         )}
-        <MakerPicker label="Maker / boerderij" value={draft.maker ?? ''} onChange={(v) => set('maker', v || undefined)} legacy={original?.maker} placeholder="Zoek in de lijst" />
-        <MakerPicker label="Affineur" value={draft.affineur ?? ''} onChange={(v) => set('affineur', v || undefined)} legacy={original?.affineur} placeholder="bv. Marcel Petite" />
+        <MakerPicker label={t('Maker / boerderij')} value={draft.maker ?? ''} onChange={(v) => set('maker', v || undefined)} legacy={original?.maker} placeholder={t('Zoek in de lijst')} />
+        <MakerPicker label={t('Affineur')} value={draft.affineur ?? ''} onChange={(v) => set('affineur', v || undefined)} legacy={original?.affineur} placeholder={t('bv. Marcel Petite')} />
         {!(fixed('country') && fixed('region')) && (
           <div className="grid grid-cols-2 gap-3">
             {!fixed('country') && (
-              <Field label="Land">
-                <Input {...text('country')} placeholder="Frankrijk" />
+              <Field label={t('Land')}>
+                <Input {...text('country')} placeholder={t('Frankrijk')} />
               </Field>
             )}
             {!fixed('region') && (
-              <Field label="Regio">
-                <Input {...text('region')} placeholder="Jura" />
+              <Field label={t('Regio')}>
+                <Input {...text('region')} placeholder={t('Jura')} />
               </Field>
             )}
           </div>
@@ -113,40 +113,40 @@ export default function CheeseForm() {
       </div>
 
       {!fixed('style') && (
-        <Section title="Stijl">
+        <Section title={t('Stijl')}>
           <ChipSelect options={STYLES} value={draft.style} onChange={(v) => set('style', v)} />
         </Section>
       )}
-      <Section title="Melk">
+      <Section title={t('Melk')}>
         <div className="space-y-3">
           {!fixed('milkAnimal') && <ChipSelect options={MILK_ANIMALS} value={draft.milkAnimal} onChange={(v) => set('milkAnimal', v)} />}
           <ChipSelect options={MILK_TREATMENTS} value={draft.milkTreatment} onChange={(v) => set('milkTreatment', v)} />
         </div>
       </Section>
       {!(fixed('pdo') && fixed('isGouda')) && (
-      <Section title="Kenmerken">
+      <Section title={t('Kenmerken')}>
         <div className="flex flex-wrap gap-2">
           {!fixed('pdo') && (
             <Chip selected={!!draft.pdo} onClick={() => set('pdo', !draft.pdo || undefined)}>
-              AOP / BOB
+              {t('AOP / BOB')}
             </Chip>
           )}
           {!fixed('isGouda') && (
             <Chip selected={!!draft.isGouda} onClick={() => set('isGouda', !draft.isGouda || undefined)}>
-              Goudse / boerenkaas
+              {t('Goudse / boerenkaas')}
             </Chip>
           )}
         </div>
       </Section>
       )}
-      <Section title="Notitie">
-        <Textarea {...text('notes')} placeholder="Wat wil je onthouden over deze kaas?" />
+      <Section title={t('Notitie')}>
+        <Textarea {...text('notes')} placeholder={t('Wat wil je onthouden?')} />
       </Section>
 
       {original && (
         <Section>
           <Button variant="danger" size="md" className="w-full" onClick={remove}>
-            Van je plank halen
+            {t('Van je plank halen')}
           </Button>
         </Section>
       )}

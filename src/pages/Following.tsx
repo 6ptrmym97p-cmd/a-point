@@ -1,6 +1,7 @@
 import { ChevronRight, Search, Send, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { locale, t, tn } from '../i18n';
 import { cachedFeed, fetchFeed, signIn, social, useAccount, useFollowing } from '../lib/social';
 import { FEED_PAGE, PEOPLE_PAGE, type Feed, type Person, type Review } from '../lib/social/api';
 import { cachedRecent, fetchRecent } from '../lib/social/ratings';
@@ -13,7 +14,7 @@ type Tab = 'volgend' | 'iedereen' | 'alle';
 /**
  * Proevers: het sociale hart van à point, met een eigen plek in de tabbalk.
  * Volgend: de nieuwste recensies van wie je volgt. Iedereen: de nieuwste recensies van alle proevers.
- * Proevers: iedereen die zichtbaar wil zijn, om te volgen. Zonder account kun je rondkijken; volgen en proosten vragen om inloggen.
+ * Proevers: iedereen die zichtbaar wil zijn, om te volgen. Zonder account kun je rondkijken; volgen en reageren vragen om inloggen.
  */
 export default function Proevers() {
   const account = useAccount();
@@ -21,8 +22,8 @@ export default function Proevers() {
   const [params, setParams] = useSearchParams();
   if (!social || account.status === 'uit')
     return (
-      <Page title="Proevers">
-        <EmptyState icon={<Users />} title="Delen staat uit" text="Deze versie van à point heeft geen gedeelde recensies." />
+      <Page title={t('Proevers')}>
+        <EmptyState icon={<Users />} title={t('Delen staat uit')} />
       </Page>
     );
   const me = account.status === 'lid' ? account.profile.userId : undefined;
@@ -30,12 +31,12 @@ export default function Proevers() {
   const tab: Tab = asked === 'volgend' || asked === 'iedereen' || asked === 'alle' ? asked : me && following.size > 0 ? 'volgend' : 'iedereen';
   const show = (key: Tab) => setParams({ tab: key }, { replace: true });
   return (
-    <Page title="Proevers">
+    <Page title={t('Proevers')}>
       <Tabs
         tabs={[
-          { key: 'volgend', label: me && following.size > 0 ? `Volgend (${following.size})` : 'Volgend' },
-          { key: 'iedereen', label: 'Iedereen' },
-          { key: 'alle', label: 'Proevers' },
+          { key: 'volgend', label: me && following.size > 0 ? `${t('Volgend')} (${following.size})` : t('Volgend') },
+          { key: 'iedereen', label: t('Iedereen') },
+          { key: 'alle', label: t('Proevers') },
         ]}
         value={tab}
         onChange={show}
@@ -50,7 +51,7 @@ export default function Proevers() {
         <>
           <Join />
           <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => show('iedereen')}>
-            <Users size={18} /> Lees wat iedereen proeft
+            <Users size={18} /> {t('Lees wat iedereen proeft')}
           </Button>
         </>
       )}
@@ -99,13 +100,13 @@ function AllReviews({ onPeople }: { onPeople: () => void }) {
   if (!state.reviews)
     return state.error ? (
       <p className="mt-6 text-[15px] text-muted">
-        Laden lukt nu niet.{' '}
+        {t('Laden lukt nu niet.')}{' '}
         <button type="button" className="font-medium text-crust underline underline-offset-4" onClick={() => setAttempt((a) => a + 1)}>
-          Opnieuw
+          {t('Opnieuw')}
         </button>
       </p>
     ) : (
-      <p className="mt-6 text-center text-muted">Laden…</p>
+      <p className="mt-6 text-center text-muted">{t('Laden…')}</p>
     );
 
   return (
@@ -117,9 +118,9 @@ function AllReviews({ onPeople }: { onPeople: () => void }) {
       )}
       {state.reviews.length === 0 ? (
         <>
-          <NoReviews text="Nog niemand deelde een recensie. Proef een kaas en deel je notitie als eerste." />
+          <NoReviews text={t('Nog geen recensies.')} />
           <Button variant="secondary" size="md" className="w-full" onClick={onPeople}>
-            <Users size={18} /> Bekijk alle proevers
+            <Users size={18} /> {t('Bekijk alle proevers')}
           </Button>
         </>
       ) : (
@@ -129,7 +130,7 @@ function AllReviews({ onPeople }: { onPeople: () => void }) {
           ))}
           {!state.done && (
             <Button variant="secondary" size="md" className="w-full" disabled={state.more} onClick={more}>
-              {state.more ? 'Laden…' : 'Meer laden'}
+              {state.more ? t('Laden…') : t('Meer laden')}
             </Button>
           )}
         </div>
@@ -145,15 +146,14 @@ function Join() {
     <Card className="flex items-start gap-3 p-4">
       <Users className="mt-0.5 shrink-0 text-crust" />
       <div className="min-w-0 flex-1 text-[15px]">
-        <div className="font-medium text-crust">Volg andere kaasliefhebbers</div>
-        <p className="mt-0.5 text-muted">Dan zie je hun nieuwste recensies: wat ze proefden, hoe het smaakte en wat ze erbij dronken.</p>
+        <div className="font-medium text-crust">{t('Volg andere kaasliefhebbers')}</div>
         {account.status === 'naam-kiezen' ? (
           <Link to="/profiel" className="mt-2 inline-block font-medium text-crust underline underline-offset-4">
-            Kies eerst een weergavenaam
+            {t('Kies eerst een naam')}
           </Link>
         ) : account.status === 'gast' ? (
           <Button size="md" className="mt-3" onClick={() => signIn('#/proevers')}>
-            Inloggen met Google
+            {t('Inloggen met Google')}
           </Button>
         ) : account.status === 'fout' ? (
           <p className="mt-2 font-medium text-wax">{account.error}</p>
@@ -176,23 +176,20 @@ function Everyone() {
           <Join />
         </div>
       )}
-      <p className="mb-3 text-[15px] text-muted">
-        Iedereen die à point gebruikt en zichtbaar wil zijn, de actiefste proevers eerst. Volg wie je aanspreekt: hun recensies verschijnen onder Volgend.
-      </p>
       <SearchBox value={query} onChange={setQuery} />
       <div className="mt-4">
         <PagedPeople key={search} query={search} />
       </div>
       {account.status === 'lid' && account.profile.listed === false && (
         <p className="mt-4 text-sm text-muted">
-          Jij staat zelf niet in deze lijst.{' '}
+          {t('Jij staat zelf niet in deze lijst.')}{' '}
           <Link to="/account" className="underline underline-offset-4">
-            Wijzigen
+            {t('Wijzigen')}
           </Link>
         </p>
       )}
-      <Section title="Kaasvrienden">
-        <Invite text="Ken je iemand die ook van kaas houdt? Stuur een uitnodiging, dan kunnen jullie elkaar volgen." />
+      <Section title={t('Kaasvrienden')}>
+        <Invite />
       </Section>
     </>
   );
@@ -205,8 +202,8 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
       <Input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Zoek proevers op naam"
-        aria-label="Zoek proevers op naam"
+        placeholder={t('Zoek proevers op naam')}
+        aria-label={t('Zoek proevers op naam')}
         className="pl-11"
         type="search"
         enterKeyHint="search"
@@ -243,8 +240,8 @@ function usePeople(key: string, load: () => Promise<Person[]>): { people?: Perso
 }
 
 function PeopleList({ people, error, empty }: { people?: Person[]; error?: string; empty: string }) {
-  if (error) return <p className="text-[15px] text-muted">Proevers laden lukt nu niet. {error}</p>;
-  if (!people) return <p className="text-[15px] text-muted">Laden…</p>;
+  if (error) return <p className="text-[15px] text-muted">{t('Laden lukt nu niet.')} {error}</p>;
+  if (!people) return <p className="text-[15px] text-muted">{t('Laden…')}</p>;
   if (people.length === 0) return <p className="text-[15px] text-muted">{empty}</p>;
   return (
     <Card className="divide-y divide-line">
@@ -266,9 +263,9 @@ function AllPeople({ more, onAll }: { more?: boolean; onAll: () => void }) {
   const people = more ? state.people?.filter((p) => !p.followedByMe) : state.people;
   if (more && !people?.length) return null;
   return (
-    <Section title={more ? 'Meer proevers om te volgen' : 'Proevers om te volgen'}>
+    <Section title={more ? t('Meer proevers om te volgen') : t('Proevers om te volgen')}>
       {people?.length === 0 ? (
-        <Invite text="Nog niemand anders in de lijst. Nodig andere kaasliefhebbers uit, dan kunnen jullie elkaar volgen." />
+        <Invite text={t('Nog niemand anders in de lijst.')} />
       ) : (
         <>
           <PeopleList error={state.error} people={people?.slice(0, PREVIEW)} empty="" />
@@ -278,7 +275,7 @@ function AllPeople({ more, onAll }: { more?: boolean; onAll: () => void }) {
               onClick={onAll}
               className="mt-2 flex h-12 w-full items-center justify-between rounded-xl px-1 text-[15px] font-medium text-crust underline-offset-4 hover:underline"
             >
-              Alle proevers bekijken <ChevronRight size={20} className="text-muted" />
+              {t('Alle proevers bekijken')} <ChevronRight size={20} className="text-muted" />
             </button>
           )}
         </>
@@ -292,7 +289,7 @@ function Invite({ text }: { text?: string }) {
   const [copied, setCopied] = useState(false);
   async function invite() {
     const url = location.origin + location.pathname;
-    const data = { title: 'à point', text: 'Ik houd mijn kazen bij in à point. Volg je me?', url };
+    const data = { title: t('à point'), text: t('Ik houd mijn kazen bij in à point. Volg je me?'), url };
     if (navigator.share) {
       await navigator.share(data).catch(() => undefined);
       return;
@@ -303,7 +300,7 @@ function Invite({ text }: { text?: string }) {
     <Card className="p-4">
       {text && <p className="mb-3 text-[15px] text-muted">{text}</p>}
       <Button variant="secondary" size="md" onClick={invite}>
-        <Send size={18} /> {copied ? 'Link gekopieerd' : 'Nodig vrienden uit'}
+        <Send size={18} /> {copied ? t('Link gekopieerd') : t('Nodig vrienden uit')}
       </Button>
     </Card>
   );
@@ -343,14 +340,14 @@ function PagedPeople({ query }: { query: string }) {
       <PeopleList
         people={state.people}
         error={state.people ? undefined : state.error}
-        empty={query ? `Niemand gevonden met “${query}”.` : 'Nog niemand anders in de lijst. Nodig andere kaasliefhebbers uit!'}
+        empty={query ? t('Niemand gevonden met “{zoek}”.', { zoek: query }) : t('Nog niemand anders in de lijst.')}
       />
       {state.people && !state.done && (
         <Button variant="secondary" size="md" className="mt-3 w-full" disabled={state.busy} onClick={more}>
-          {state.busy ? 'Laden…' : 'Meer proevers'}
+          {state.busy ? t('Laden…') : t('Meer proevers')}
         </Button>
       )}
-      {state.people && state.error && <p className="mt-3 text-[15px] text-muted">Verder laden lukt nu niet. {state.error}</p>}
+      {state.people && state.error && <p className="mt-3 text-[15px] text-muted">{t('Laden lukt nu niet.')} {state.error}</p>}
     </>
   );
 }
@@ -399,19 +396,19 @@ function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
   if (!data)
     return state.error ? (
       <p className="mt-6 text-[15px] text-muted">
-        Laden lukt nu niet.{' '}
+        {t('Laden lukt nu niet.')}{' '}
         <button type="button" className="font-medium text-crust underline underline-offset-4" onClick={() => setState({})}>
-          Opnieuw
+          {t('Opnieuw')}
         </button>
       </p>
     ) : (
-      <p className="mt-6 text-center text-muted">Laden…</p>
+      <p className="mt-6 text-center text-muted">{t('Laden…')}</p>
     );
 
   if (data.following === 0)
     return (
       <>
-        <EmptyState icon={<Users />} title="Je volgt nog niemand" text="Volg proevers, dan zie je hier hun nieuwste recensies. Kies hieronder iemand, of bekijk alle proevers." />
+        <EmptyState icon={<Users />} title={t('Je volgt nog niemand')} />
         <AllPeople onAll={onAll} />
       </>
     );
@@ -420,15 +417,15 @@ function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
     <>
       <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link to={`/proever/${me}/volgend`} className="font-medium text-crust underline underline-offset-4">
-          Je volgt {data.following === 1 ? '1 proever' : `${data.following} proevers`}
+          {tn(data.following, 'Je volgt {n} proever', 'Je volgt {n} proevers')}
         </Link>
         {state.error && state.fetchedAt && (
-          <span>Zonder verbinding: zoals op {new Date(state.fetchedAt).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+          <span>{t('Offline')} · {new Date(state.fetchedAt).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
         )}
       </div>
       {data.reviews.length === 0 ? (
         <>
-          <NoReviews text="Wie je volgt, deelde nog niets. Zodra dat gebeurt, staat het hier." />
+          <NoReviews text={t('Nog niets gedeeld.')} />
           <AllPeople more onAll={onAll} />
         </>
       ) : (
@@ -438,7 +435,7 @@ function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
           ))}
           {!state.done && (
             <Button variant="secondary" size="md" className="w-full" disabled={state.more} onClick={more}>
-              {state.more ? 'Laden…' : 'Meer laden'}
+              {state.more ? t('Laden…') : t('Meer laden')}
             </Button>
           )}
         </div>
@@ -460,28 +457,21 @@ export function FollowList() {
 
   if (!valid || !social)
     return (
-      <Page back title="Proever">
-        <EmptyState icon={<Users />} title="Niet gevonden" text="Deze pagina bestaat niet." />
+      <Page back title={t('Proever')}>
+        <EmptyState icon={<Users />} title={t('Niet gevonden')} />
       </Page>
     );
 
-  const title = kind === 'volgers' ? 'Volgers' : own ? 'Je volgt' : 'Volgt';
-  const empty =
-    kind === 'volgers'
-      ? own
-        ? 'Nog niemand volgt je. Deel je proefmomenten, dan vinden anderen je vanzelf.'
-        : 'Nog geen volgers.'
-      : own
-        ? 'Je volgt nog niemand.'
-        : 'Volgt nog niemand.';
+  const title = kind === 'volgers' ? t('Volgers') : own ? t('Je volgt') : t('Volgt');
+  const empty = kind === 'volgers' ? t('Nog geen volgers.') : own ? t('Je volgt nog niemand.') : t('Volgt nog niemand.');
 
   return (
     <Page back title={title}>
-      {state?.name && <p className="-mt-1 mb-4 text-[15px] text-muted">{own ? 'Jij' : state.name}</p>}
+      {state?.name && <p className="-mt-1 mb-4 text-[15px] text-muted">{own ? t('Jij') : state.name}</p>}
       <PeopleList {...people} empty={empty} />
       {own && kind === 'volgend' && (
         <Button variant="secondary" size="md" className="mt-4 w-full" onClick={() => navigate('/proevers?tab=alle')}>
-          <Users size={18} /> Alle proevers
+          <Users size={18} /> {t('Alle proevers')}
         </Button>
       )}
     </Page>

@@ -4,9 +4,10 @@ import { canonicalId } from '../catalogOverlay';
 import { SupabaseError } from '../supabase';
 import type { Review } from './api';
 import { onReviewsChanged, social } from './index';
+import { t } from '../../i18n';
 
 /**
- * Wat alle proevers samen vinden: de sterren per kaas (voor tegels en toplijsten) en proosts op recensies.
+ * Wat alle proevers samen vinden: de sterren per kaas (voor tegels en toplijsten) en reacties ("stinkerig") op recensies.
  * Zie supabase/migrations/20261210000000_ontdekken.sql.
  */
 
@@ -105,13 +106,13 @@ export function rankByRating(all: Ratings, min = 2): { key: string; rating: Rati
     .sort((a, b) => b.score - a.score || b.rating.count - a.rating.count);
 }
 
-// ── Proosten ─────────────────────────────────────────────────────────────────────────────────────────────────
+// ── Stinkerig ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 const cheers = new Map<string, readonly [number, boolean]>();
 const cheerListeners = new Set<() => void>();
 const emitCheers = () => cheerListeners.forEach((l) => l());
 
-// Bij een ander account klopt "jij proostte" niet meer.
+// Bij een ander account klopt "jij riep stinkerig" niet meer.
 let cheerUser = supabase?.member()?.userId;
 supabase?.subscribe(() => {
   const now = supabase!.member()?.userId;
@@ -125,7 +126,7 @@ const asked = new Set<string>();
 let pending = new Set<string>();
 let batch: ReturnType<typeof setTimeout> | undefined;
 
-/** Haalt de proosts op voor recensies die we nog niet kennen, per 200 in één keer. */
+/** Haalt de stinkerig-tellers op voor recensies die we nog niet kennen, per 200 in één keer. */
 export async function loadCheers(ids: string[]): Promise<void> {
   const want = [...new Set(ids)].filter((id) => !cheers.has(id) && !asked.has(id));
   if (!social || !want.length) return;
@@ -137,14 +138,14 @@ export async function loadCheers(ids: string[]): Promise<void> {
       for (const id of part) cheers.set(id, got[id] ? [Number(got[id][0]), !!got[id][1]] : [0, false]);
       emitCheers();
     } catch (err) {
-      console.warn('Proosts niet opgehaald:', err);
+      console.warn('Stinkerig-tellers niet opgehaald:', err);
     } finally {
       part.forEach((id) => asked.delete(id));
     }
   }
 }
 
-/** Een recensie op het scherm vraagt zijn proosts; wat tegelijk op het scherm komt, gaat samen. */
+/** Een recensie op het scherm vraagt zijn stinkerig-teller; wat tegelijk op het scherm komt, gaat samen. */
 function want(id: string) {
   if (!social || cheers.has(id)) return;
   pending.add(id);
@@ -156,7 +157,7 @@ function want(id: string) {
   }, 30);
 }
 
-/** [aantal, of jij proostte]; undefined zolang het nog niet geladen is. */
+/** [aantal, of jij het riep]; undefined zolang het nog niet geladen is. */
 export function useCheer(id: string): readonly [number, boolean] | undefined {
   const value = useSyncExternalStore(
     (fn) => {
@@ -171,9 +172,9 @@ export function useCheer(id: string): readonly [number, boolean] | undefined {
   return value;
 }
 
-/** Proosten of intrekken; de knop verspringt meteen en springt terug als het niet lukt. */
+/** Stinkerig roepen of intrekken; de knop verspringt meteen en springt terug als het niet lukt. */
 export async function toggleCheer(id: string): Promise<void> {
-  if (!social || !supabase?.member()) throw new SupabaseError('Log eerst in met Google.');
+  if (!social || !supabase?.member()) throw new SupabaseError(t('Log eerst in met Google.'));
   const before = cheers.get(id) ?? [0, false];
   const on = !before[1];
   cheers.set(id, [Math.max(0, before[0] + (on ? 1 : -1)), on]);
@@ -197,7 +198,7 @@ export function cachedRecent(): Review[] | undefined {
   }
 }
 export async function fetchRecent(before?: string): Promise<Review[]> {
-  if (!social) throw new Error('Delen staat uit.');
+  if (!social) throw new Error(t('Delen staat uit.'));
   const data = await social.recentReviews(before);
   if (!before)
     try {

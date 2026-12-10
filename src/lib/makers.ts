@@ -1,5 +1,6 @@
 import makersData from '../data/makers.json';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
+import { t } from '../i18n';
 import { normalize } from './format';
 
 /**
@@ -78,16 +79,16 @@ export function makerOfCheese(c: Pick<Cheese, 'makerId' | 'maker' | 'affineur' |
 }
 
 export const KIND_LABEL: Record<NonNullable<Maker['kind']>, string> = {
-  boerderij: 'Kaasboerderij',
-  kaasmakerij: 'Kaasmakerij',
-  affineur: 'Affineur',
-  zuivelbedrijf: 'Zuivelbedrijf',
+  get boerderij() { return t('Kaasboerderij'); },
+  get kaasmakerij() { return t('Kaasmakerij'); },
+  get affineur() { return t('Affineur'); },
+  get zuivelbedrijf() { return t('Zuivelbedrijf'); },
 };
 
 /** "Lunteren, Gelderland" of "Ierland"; het land alleen buiten Nederland of als er verder niets is. */
 export function makerPlace(m: Maker): string {
   const parts = [m.place, m.region].filter(Boolean) as string[];
-  if (m.country && (m.country !== 'Nederland' || parts.length === 0)) parts.push(m.country);
+  if (m.country && (m.country !== 'Nederland' || parts.length === 0)) parts.push(t(m.country));
   return [...new Set(parts)].join(', ');
 }
 

@@ -3,6 +3,7 @@ import { ClipboardCheck, CloudCheck, CloudOff, LogIn, LogOut, RefreshCw, Shuffle
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../db/db';
+import { lang, locale, t } from '../i18n';
 import { community } from '../lib/community';
 import { prepareSignOut, syncNow, takeOverDevice, useSyncStatus, wipeAfterSignOut } from '../lib/sync';
 import { chooseName, deleteAccount, lastSyncError, refreshProfile, setListed, setShareDefault, shareDefault, signIn, signOut, useAccount } from '../lib/social';
@@ -10,8 +11,17 @@ import { Button, Field, Input } from '../ui/controls';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 import { Avatar, Switch } from '../ui/Social';
 
-const ADJECTIVES = ['Romige', 'Nootachtige', 'Pittige', 'Belegen', 'Rokerige', 'Kruidige', 'Blauwe', 'Gouden', 'Brokkelige', 'Smeuïge', 'Stoere', 'Zachte'];
-const NOUNS = ['Proever', 'Kaasschaaf', 'Korst', 'Plankmeester', 'Kaasliefhebber', 'Affineur', 'Kaasboor', 'Snijder', 'Fijnproever', 'Kazenkenner'];
+const NAMES = {
+  nl: [
+    ['Romige', 'Nootachtige', 'Pittige', 'Belegen', 'Rokerige', 'Kruidige', 'Blauwe', 'Gouden', 'Brokkelige', 'Smeuïge', 'Stoere', 'Zachte'],
+    ['Proever', 'Kaasschaaf', 'Korst', 'Plankmeester', 'Kaasliefhebber', 'Affineur', 'Kaasboor', 'Snijder', 'Fijnproever', 'Kazenkenner'],
+  ],
+  en: [
+    ['Creamy', 'Nutty', 'Sharp', 'Aged', 'Smoky', 'Spicy', 'Blue', 'Golden', 'Crumbly', 'Gooey', 'Bold', 'Mellow'],
+    ['Taster', 'Cheese Slicer', 'Rind', 'Board Master', 'Cheese Lover', 'Affineur', 'Cheese Iron', 'Carver', 'Gourmet', 'Connoisseur'],
+  ],
+};
+const [ADJECTIVES, NOUNS] = NAMES[lang];
 const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 /** Een schuilnaam voorstellen, zodat niemand zijn echte naam hoeft te gebruiken. */
 const suggestName = () => `${pick(ADJECTIVES)} ${pick(NOUNS)} ${Math.floor(10 + Math.random() * 90)}`;
@@ -19,19 +29,19 @@ const suggestName = () => `${pick(ADJECTIVES)} ${pick(NOUNS)} ${Math.floor(10 + 
 export default function Account() {
   const account = useAccount();
   return (
-    <Page back title="Account en privacy">
-      {account.status === 'uit' && <EmptyState icon={<UserRound />} title="Delen staat uit" text="Deze versie van à point heeft geen gedeelde recensies." />}
+    <Page back title={t('Account en privacy')}>
+      {account.status === 'uit' && <EmptyState icon={<UserRound />} title={t('Delen staat uit')} />}
       {account.status === 'gast' && <SignIn error={account.error} />}
-      {account.status === 'bezig' && <p className="mt-6 text-center text-muted">Bezig met inloggen…</p>}
+      {account.status === 'bezig' && <p className="mt-6 text-center text-muted">{t('Bezig met inloggen…')}</p>}
       {account.status === 'fout' && (
         <div className="mt-6 space-y-4">
           <p className="text-[15px] font-medium text-wax">{account.error}</p>
           <div className="flex gap-2">
             <Button variant="secondary" size="md" onClick={() => refreshProfile()}>
-              Opnieuw
+              {t('Opnieuw')}
             </Button>
             <Button variant="ghost" size="md" onClick={() => signOut()}>
-              Uitloggen
+              {t('Uitloggen')}
             </Button>
           </div>
         </div>
@@ -46,12 +56,8 @@ export function SignIn({ error }: { error?: string }) {
   const [busy, setBusy] = useState(false);
   return (
     <div className="mt-2">
-      <h2 className="font-serif text-[26px] leading-tight text-crust">Log in en proef samen</h2>
-      <ul className="mt-4 space-y-3 text-[16px] text-crust">
-        <li>Houd je eigen kaasplank bij: wat je proefde, wat je nog wilt proberen en waar je het kocht. Op al je apparaten; alleen jij ziet hem.</li>
-        <li>Volg andere kaasliefhebbers en zie wat zij proeven, met sterren, notities en wat ze erbij dronken.</li>
-        <li>Deel je eigen proefnotities als recensie, per notitie. Met wie je at en waar je kocht, blijft altijd privé.</li>
-      </ul>
+      <h2 className="font-serif text-[26px] leading-tight text-crust">{t('Log in en proef samen')}</h2>
+      <p className="mt-2 text-[16px] text-muted">{t('Houd je kaasplank bij, volg proevers en deel je recensies.')}</p>
       {error && <p className="mt-5 text-[15px] font-medium text-wax">{error}</p>}
       <Button
         className="mt-6 w-full"
@@ -61,18 +67,17 @@ export function SignIn({ error }: { error?: string }) {
           signIn('#/profiel').catch(() => setBusy(false));
         }}
       >
-        <LogIn size={20} /> Inloggen met Google
+        <LogIn size={20} /> {t('Inloggen met Google')}
       </Button>
       <p className="mt-4 text-sm text-muted">
-        Google geeft à point je naam en e-mailadres. Anderen zien alleen de weergavenaam die je straks zelf kiest. Lees de{' '}
+        {t('Anderen zien alleen de naam die je zelf kiest.')}{' '}
         <Link to="/over/privacy" className="underline underline-offset-4">
-          privacyverklaring
-        </Link>{' '}
-        en de{' '}
-        <Link to="/over/spelregels" className="underline underline-offset-4">
-          spelregels
+          {t('Privacy')}
         </Link>
-        .
+        {' · '}
+        <Link to="/over/spelregels" className="underline underline-offset-4">
+          {t('Spelregels')}
+        </Link>
       </p>
     </div>
   );
@@ -113,10 +118,10 @@ function NameForm({
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <Field label="Weergavenaam" hint="Zo zien anderen je bij je recensies. Een schuilnaam mag; je echte naam hoeft niet.">
+      <Field label={t('Weergavenaam')} hint={t('Een schuilnaam mag.')}>
         <div className="flex gap-2">
           <Input value={name} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={30} required autoComplete="nickname" />
-          <Button variant="secondary" size="md" className="h-12 shrink-0" onClick={() => setName(suggestName())} aria-label="Verzin een naam" title="Verzin een naam">
+          <Button variant="secondary" size="md" className="h-12 shrink-0" onClick={() => setName(suggestName())} aria-label={t('Verzin een naam')} title={t('Verzin een naam')}>
             <Shuffle size={18} />
           </Button>
         </div>
@@ -129,7 +134,7 @@ function NameForm({
         </Button>
         {onCancel && (
           <Button variant="ghost" size="md" onClick={onCancel}>
-            Annuleren
+            {t('Annuleren')}
           </Button>
         )}
       </div>
@@ -144,10 +149,10 @@ function ListedSwitch({ checked, onChange, disabled }: { checked: boolean; onCha
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
           <div id="lijst-label" className="font-medium text-crust">
-            Zichtbaar in de lijst met proevers
+            {t('Zichtbaar in de lijst met proevers')}
           </div>
           <p id="lijst-uitleg" className="mt-0.5 text-[15px] text-muted">
-            Dan kunnen anderen je vinden en volgen. Staat het uit, dan zien ze je alleen bij recensies die je zelf deelt.
+            {t('Anderen kunnen je vinden en volgen.')}
           </p>
         </div>
         <Switch checked={checked} onChange={onChange} disabled={disabled} labelledBy="lijst-label" describedBy="lijst-uitleg" />
@@ -161,18 +166,19 @@ export function ChooseName({ email }: { email?: string }) {
   return (
     <div className="mt-2 space-y-5">
       <div>
-        <h2 className="font-serif text-[26px] leading-tight text-crust">Kies een naam</h2>
+        <h2 className="font-serif text-[26px] leading-tight text-crust">{t('Kies een naam')}</h2>
         <p className="mt-2 text-[15px] text-muted">
-          Ingelogd{email ? ` als ${email}` : ''}. Dat e-mailadres ziet niemand anders. Door een naam te kiezen ga je akkoord met de{' '}
+          {email && `${t('Ingelogd als {email}.', { email })} `}
+          {t('Met een naam ga je akkoord met de')}{' '}
           <Link to="/over/spelregels" className="underline underline-offset-4">
-            spelregels
+            {t('spelregels')}
           </Link>
           .
         </p>
       </div>
-      <NameForm initial={initial} submitLabel="Naam opslaan" askListed />
+      <NameForm initial={initial} submitLabel={t('Naam opslaan')} askListed />
       <Button variant="ghost" size="sm" onClick={() => signOut()}>
-        <LogOut size={16} /> Uitloggen
+        <LogOut size={16} /> {t('Uitloggen')}
       </Button>
     </div>
   );
@@ -193,18 +199,14 @@ function Member({ name, listed, email }: { name: string; listed?: boolean; email
 
   async function remove() {
     if (
-      !confirm(
-        'Je profiel, je gedeelde recensies, wie je volgt en je kaasplank (met foto’s) worden verwijderd, online en op dit apparaat. Dit kun je niet ongedaan maken. Account verwijderen?',
-      )
+      !confirm(t('Je account en alles erin verwijderen? Dit kun je niet ongedaan maken.'))
     )
       return;
     setBusy(true);
     try {
       const r = await deleteAccount();
       alert(
-        r === 'alles'
-          ? 'Je account is verwijderd.'
-          : 'Je profiel en recensies zijn verwijderd. Je inlog kon niet worden gewist; vraag dat via de contactlink bij Over à point.',
+        r === 'alles' ? t('Je account is verwijderd.') : t('Je profiel en recensies zijn verwijderd, je inlog nog niet. Neem contact op via Over à point.'),
       );
     } catch (err) {
       setMessage((err as Error).message);
@@ -218,31 +220,26 @@ function Member({ name, listed, email }: { name: string; listed?: boolean; email
         <Avatar name={name} large />
         <div className="min-w-0 flex-1">
           <div className="truncate font-serif text-[26px] leading-tight text-crust">{name}</div>
-          {email && (
-            <div className="text-sm text-muted">
-              <span className="block truncate">{email}</span>
-              <span className="block">alleen voor jou zichtbaar</span>
-            </div>
-          )}
+          {email && <div className="truncate text-sm text-muted">{email}</div>}
         </div>
       </div>
 
       <div className="mt-5">
         {renaming ? (
-          <NameForm initial={name} submitLabel="Opslaan" onDone={() => setRenaming(false)} onCancel={() => setRenaming(false)} />
+          <NameForm initial={name} submitLabel={t('Opslaan')} onDone={() => setRenaming(false)} onCancel={() => setRenaming(false)} />
         ) : (
           <Button variant="secondary" size="md" onClick={() => setRenaming(true)}>
-            Naam wijzigen
+            {t('Naam wijzigen')}
           </Button>
         )}
       </div>
 
-      <Section title="Je kaasplank">
+      <Section title={t('Je kaasplank')}>
         <SyncCard />
       </Section>
 
       {listed !== undefined && (
-        <Section title="Zichtbaarheid">
+        <Section title={t('Zichtbaarheid')}>
           <ListedSwitch
             checked={listed}
             disabled={listedBusy}
@@ -262,16 +259,13 @@ function Member({ name, listed, email }: { name: string; listed?: boolean; email
         </Section>
       )}
 
-      <Section title="Delen">
+      <Section title={t('Delen')}>
         <Card className="p-4">
           <div className="flex items-start gap-4">
             <div className="min-w-0 flex-1">
               <div id="standaard-label" className="font-medium text-crust">
-                Nieuwe proefmomenten standaard delen
+                {t('Nieuwe proefmomenten standaard delen')}
               </div>
-              <p id="standaard-uitleg" className="mt-0.5 text-[15px] text-muted">
-                Je kunt het per proefmoment altijd nog aan- of uitzetten. Met wie je at en waar je kocht, deel je nooit.
-              </p>
             </div>
             {byDefault !== undefined && (
               <Switch
@@ -281,21 +275,20 @@ function Member({ name, listed, email }: { name: string; listed?: boolean; email
                   setShareDefault(v);
                 }}
                 labelledBy="standaard-label"
-                describedBy="standaard-uitleg"
               />
             )}
           </div>
         </Card>
-        {syncError && <p className="mt-3 text-[15px] text-wax">Niet alles kon gedeeld worden: {syncError}</p>}
+        {syncError && <p className="mt-3 text-[15px] text-wax">{t('Niet alles kon gedeeld worden:')} {syncError}</p>}
       </Section>
 
-      <Section title="Uitloggen">
+      <Section title={t('Uitloggen')}>
         <SignOut />
       </Section>
 
-      <Section title="Account verwijderen">
+      <Section title={t('Account verwijderen')}>
         <Button variant="danger" size="md" className="w-full" disabled={busy} onClick={remove}>
-          <Trash2 size={18} /> Account verwijderen
+          <Trash2 size={18} /> {t('Account verwijderen')}
         </Button>
         {message && <p className="mt-3 text-[15px] text-muted">{message}</p>}
       </Section>
@@ -320,16 +313,16 @@ export function Proposals() {
   }, []);
   if (!review?.admin && !mine) return null;
   return (
-    <Section title="Voorstellen">
+    <Section title={t('Voorstellen')}>
       <div className="flex flex-wrap gap-2">
         {review?.admin && (
           <Button size="md" onClick={() => navigate('/beheer')}>
-            <ClipboardCheck size={18} /> Voorstellen nakijken{review.open ? ` (${review.open})` : ''}
+            <ClipboardCheck size={18} /> {t('Voorstellen nakijken')}{review.open ? ` (${review.open})` : ''}
           </Button>
         )}
         {!!mine && (
           <Button variant="secondary" size="md" onClick={() => navigate('/aanvullingen')}>
-            Mijn voorstellen ({mine})
+            {t('Mijn voorstellen')} ({mine})
           </Button>
         )}
       </div>
@@ -338,7 +331,7 @@ export function Proposals() {
 }
 
 const time = (at: number) =>
-  new Date(at).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  new Date(at).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 /** Hoe het bewaren in je account ervoor staat; bij een kaasplank van een ander account: kiezen om te wissen. */
 function SyncCard() {
@@ -350,22 +343,20 @@ function SyncCard() {
         <div className="flex items-start gap-3">
           <TriangleAlert className="mt-0.5 shrink-0 text-wax" />
           <div className="min-w-0 flex-1 text-[15px]">
-            <div className="font-medium text-crust">Op dit apparaat staat de kaasplank van een ander account</div>
-            <p className="mt-0.5 text-muted">
-              Die zetten we niet bij jouw account. Wis dit apparaat en haal je eigen kaasplank op; de andere blijft bewaard in dat andere account.
-            </p>
+            <div className="font-medium text-crust">{t('Op dit apparaat staat de kaasplank van een ander account')}</div>
+            <p className="mt-0.5 text-muted">{t('Die blijft bewaard in dat andere account.')}</p>
             <Button
               variant="secondary"
               size="md"
               className="mt-3"
               disabled={busy}
               onClick={async () => {
-                if (!confirm('Alles van dit apparaat wissen en je eigen kaasplank ophalen?')) return;
+                if (!confirm(t('Alles van dit apparaat wissen en je eigen kaasplank ophalen?'))) return;
                 setBusy(true);
                 await takeOverDevice().finally(() => setBusy(false));
               }}
             >
-              Wis dit apparaat en haal mijn kaasplank op
+              {t('Wis en haal mijn kaasplank op')}
             </Button>
           </div>
         </div>
@@ -377,17 +368,14 @@ function SyncCard() {
       {failed ? <CloudOff className="mt-0.5 shrink-0 text-wax" /> : <CloudCheck className="mt-0.5 shrink-0 text-herb" />}
       <div className="min-w-0 flex-1 text-[15px]">
         <div className="font-medium text-crust">
-          {sync.state === 'bezig' ? 'Bezig met bewaren…' : failed ? 'Nog niet alles bewaard' : 'Bewaard in je account'}
+          {sync.state === 'bezig' ? t('Bezig met bewaren…') : failed ? t('Nog niet alles bewaard') : t('Bewaard in je account')}
         </div>
-        <p className="mt-0.5 text-muted">
-          {failed
-            ? sync.error
-            : 'Je kazen, proefnotities, aankopen, verlanglijst en foto’s, op al je apparaten. Alleen jij ziet ze.'}
-          {'at' in sync && sync.at && !failed && ` Laatst bijgewerkt ${time(sync.at)}.`}
-        </p>
+        {(failed || ('at' in sync && sync.at)) && (
+          <p className="mt-0.5 text-muted">{failed ? sync.error : 'at' in sync && sync.at && t('Bijgewerkt {tijd}', { tijd: time(sync.at) })}</p>
+        )}
         {failed && (
           <Button variant="secondary" size="sm" className="mt-3" onClick={() => syncNow()}>
-            <RefreshCw size={16} /> Opnieuw
+            <RefreshCw size={16} /> {t('Opnieuw')}
           </Button>
         )}
       </div>
@@ -415,30 +403,26 @@ function SignOut() {
     return (
       <div className="space-y-2">
         <Button variant="secondary" className="w-full" onClick={() => start(false)}>
-          <LogOut size={20} /> Uitloggen
+          <LogOut size={20} /> {t('Uitloggen')}
         </Button>
         <Button variant="ghost" size="md" className="w-full" onClick={() => start(true)}>
-          Uitloggen op al je apparaten
+          {t('Uitloggen op al je apparaten')}
         </Button>
-        <p className="text-sm text-muted">Je kaasplank blijft in je account en je gedeelde recensies blijven staan. Van dit apparaat halen we hem weg.</p>
       </div>
     );
-  if (step.checking) return <p className="text-[15px] text-muted">Je kaasplank wordt nog even bewaard…</p>;
+  if (step.checking) return <p className="text-[15px] text-muted">{t('Bezig met bewaren…')}</p>;
   return (
     <Card className="space-y-3 p-4">
-      <p className="text-[15px] text-crust">
-        Nog niet alles staat in je account (geen verbinding?). Probeer het zo nog eens. Log je toch uit, dan blijven die laatste wijzigingen
-        verborgen op dit apparaat tot je hier weer inlogt.
-      </p>
+      <p className="text-[15px] text-crust">{t('Nog niet alles is bewaard. Geen verbinding?')}</p>
       <div className="flex flex-col gap-2">
         <Button size="md" onClick={() => start(step.everywhere)}>
-          <RefreshCw size={18} /> Opnieuw proberen
+          <RefreshCw size={18} /> {t('Opnieuw proberen')}
         </Button>
         <Button variant="secondary" size="md" onClick={() => finish(step.everywhere, false)}>
-          <LogOut size={18} /> Toch uitloggen
+          <LogOut size={18} /> {t('Toch uitloggen')}
         </Button>
         <Button variant="ghost" size="md" onClick={() => setStep(undefined)}>
-          Annuleren
+          {t('Annuleren')}
         </Button>
       </div>
     </Card>

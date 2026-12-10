@@ -1,6 +1,7 @@
 import { Info } from 'lucide-react';
 import { useState } from 'react';
 import { type CatalogImage, imagePage } from '../lib/catalogImages';
+import { t } from '../i18n';
 
 /**
  * Naamsvermelding van een Commons-foto, weggestopt achter een i-knopje rechtsonder op de foto.
@@ -13,7 +14,7 @@ export function ImageCredit({ img }: { img: CatalogImage }) {
     <>
       <button
         type="button"
-        aria-label="Fotobron"
+        aria-label={t('Fotobron')}
         aria-expanded={open}
         onClick={(e) => (e.stopPropagation(), setOpen((v) => !v))}
         className="absolute right-2 bottom-2 grid h-8 w-8 place-items-center rounded-full bg-ink/40 text-white backdrop-blur-sm transition hover:bg-ink/60"
@@ -22,11 +23,11 @@ export function ImageCredit({ img }: { img: CatalogImage }) {
       </button>
       {open && (
         <p className="absolute top-full left-0 z-10 mt-1.5 w-max max-w-[min(300px,85vw)] rounded-xl bg-ink/85 px-3 py-2 text-[13px] text-white shadow-lg">
-          Foto:{' '}
+          {t('Foto:')}{' '}
           <a href={imagePage(img)} target="_blank" rel="noreferrer" className="underline">
             {img.a}
           </a>
-          , {img.l}, via Wikimedia Commons
+          , {img.l}{t(', via Wikimedia Commons')}
         </p>
       )}
     </>

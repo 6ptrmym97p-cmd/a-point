@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { DateStr, StatedAge } from '../db/types';
 import { AGE_STOPS, formatStatedAge, nearestStop } from '../lib/age';
 import { Chip, IconButton, Input } from './controls';
+import { t } from '../i18n';
 
 export interface AgeValue {
   statedAge?: StatedAge;
@@ -16,7 +17,7 @@ const TICKS = [
   { label: '1 jaar', age: { value: 12, unit: 'maanden' } },
   { label: '2 jaar', age: { value: 24, unit: 'maanden' } },
   { label: '5 jaar', age: { value: 60, unit: 'maanden' } },
-].map((t) => ({ label: t.label, index: nearestStop(t.age as StatedAge) }));
+].map((x) => ({ label: x.label, index: nearestStop(x.age as StatedAge) }));
 
 /** Leeftijd met een slider (1 week tot 5 jaar), of de productiedatum als die bekend is. */
 export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: AgeValue) => void }) {
@@ -28,23 +29,23 @@ export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: A
     <div className="space-y-3">
       <div className="flex gap-2">
         <Chip selected={mode === 'slider'} onClick={() => (setMode('slider'), onChange({ statedAge: value.statedAge }))}>
-          Opgegeven leeftijd
+          {t('Opgegeven leeftijd')}
         </Chip>
         <Chip selected={mode === 'date'} onClick={() => (setMode('date'), onChange({ productionDate: value.productionDate }))}>
-          Productiedatum
+          {t('Productiedatum')}
         </Chip>
       </div>
 
       {mode === 'slider' ? (
         <div className="rounded-card border border-line bg-paper px-4 pt-3 pb-2">
           <div className="flex items-center justify-between">
-            <IconButton label="Jonger" onClick={() => setIndex((index ?? 1) - 1)} disabled={index === 0}>
+            <IconButton label={t('Jonger')} onClick={() => setIndex((index ?? 1) - 1)} disabled={index === 0}>
               <Minus size={22} />
             </IconButton>
             <div className={`text-center font-serif text-[26px] tabular-nums ${value.statedAge ? 'text-crust' : 'text-muted'}`}>
-              {value.statedAge ? formatStatedAge(value.statedAge) : 'Schuif naar de leeftijd'}
+              {value.statedAge ? formatStatedAge(value.statedAge) : t('Schuif naar de leeftijd')}
             </div>
-            <IconButton label="Ouder" onClick={() => setIndex((index ?? -1) + 1)} disabled={index === LAST}>
+            <IconButton label={t('Ouder')} onClick={() => setIndex((index ?? -1) + 1)} disabled={index === LAST}>
               <Plus size={22} />
             </IconButton>
           </div>
@@ -57,21 +58,21 @@ export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: A
             onChange={(e) => setIndex(Number(e.target.value))}
             onPointerDown={() => index === undefined && setIndex(15)}
             className={`h-10 w-full ${index === undefined ? 'opacity-40' : ''}`}
-            aria-label="Leeftijd"
-            aria-valuetext={value.statedAge ? formatStatedAge(value.statedAge) : 'geen leeftijd'}
+            aria-label={t('Leeftijd')}
+            aria-valuetext={value.statedAge ? formatStatedAge(value.statedAge) : t('Geen leeftijd')}
           />
           <div className="relative h-5 text-[12px] text-muted">
-            {TICKS.map((t) => (
+            {TICKS.map((tick) => (
               <span
-                key={t.label}
-                className={`absolute whitespace-nowrap ${t.index === 0 ? '' : t.index === LAST ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: `${(t.index / LAST) * 100}%` }}>
-                {t.label}
+                key={tick.label}
+                className={`absolute whitespace-nowrap ${tick.index === 0 ? '' : tick.index === LAST ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: `${(tick.index / LAST) * 100}%` }}>
+                {t(tick.label)}
               </span>
             ))}
           </div>
           {value.statedAge && (
             <button type="button" className="mt-1 text-sm text-muted underline" onClick={() => onChange({})}>
-              Geen leeftijd
+              {t('Geen leeftijd')}
             </button>
           )}
         </div>
@@ -80,7 +81,7 @@ export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: A
           type="date"
           value={value.productionDate ?? ''}
           onChange={(e) => onChange({ productionDate: e.target.value || undefined })}
-          aria-label="Productiedatum"
+          aria-label={t('Productiedatum')}
         />
       )}
     </div>

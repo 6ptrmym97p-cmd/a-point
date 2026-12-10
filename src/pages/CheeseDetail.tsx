@@ -5,7 +5,8 @@ import { removeCheese } from '../db/remove';
 import { tastingAge, useCheese } from '../db/queries';
 import type { Cheese, Purchase, Shop, Tasting } from '../db/types';
 import { ageOn, formatStatedAge } from '../lib/age';
-import { average, formatDate, formatEuro, today } from '../lib/format';
+import { t, tn } from '../i18n';
+import { average, formatDate, formatEuro, formatRating, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
 import { PhotoGallery } from '../ui/PhotoGallery';
 import { StinkertjeSheet } from '../ui/StinkertjeSheet';
@@ -34,20 +35,20 @@ export default function CheeseDetail() {
   const s = data?.summary;
   if (!s)
     return (
-      <Page back title="Kaas">
-        <EmptyState icon={<Utensils />} title="Niet gevonden" text="Deze kaas bestaat niet (meer)." />
+      <Page back title={t('Kaas')}>
+        <EmptyState icon={<Utensils />} title={t('Niet gevonden')} />
       </Page>
     );
 
   const { cheese, tastings, purchases } = s;
   const shopById = data.shopById;
-  const origin = [cheese.region, cheese.country].filter(Boolean).join(', ');
+  const origin = [cheese.region, cheese.country && t(cheese.country)].filter(Boolean).join(', ');
   const profile = PROFILE_AXES.map((a) => ({
     ...a,
-    value: average(tastings.map((t) => t.profile?.[a.key]).filter((v): v is number => v !== undefined)),
+    value: average(tastings.map((x) => x.profile?.[a.key]).filter((v): v is number => v !== undefined)),
   })).filter((a) => a.value !== undefined);
   const tagCounts = countTags(tastings);
-  const textures = countTags(tastings.map((t) => ({ ...t, tags: t.texture ? [t.texture] : [] })));
+  const textures = countTags(tastings.map((x) => ({ ...x, tags: x.texture ? [x.texture] : [] })));
 
   return (
     <Page
@@ -55,11 +56,11 @@ export default function CheeseDetail() {
       wide
       actions={
         <>
-          <IconButton label="Bewerken" onClick={() => navigate(`/kaas/${cheese.id}/bewerken`)}>
+          <IconButton label={t('Bewerken')} onClick={() => navigate(`/kaas/${cheese.id}/bewerken`)}>
             <Pencil size={20} />
           </IconButton>
           <IconButton
-            label="Van je plank halen"
+            label={t('Van je plank halen')}
             onClick={async () => {
               if (await removeCheese(cheese)) navigate('/plank', { replace: true });
             }}
@@ -70,11 +71,11 @@ export default function CheeseDetail() {
       }
       footer={
         <>
-          <Button variant="secondary" aria-label="Stuur een stinkertje" onClick={() => setSharing(true)}>
-            <Send size={20} /> Stinkertje
+          <Button variant="secondary" aria-label={t('Stuur een stinkertje')} onClick={() => setSharing(true)}>
+            <Send size={20} /> {t('Stinkertje')}
           </Button>
           <Button className="flex-1" onClick={() => navigate(`/kaas/${cheese.id}/proef`)}>
-            Proef
+            {t('Proef')}
           </Button>
         </>
       }
@@ -87,39 +88,39 @@ export default function CheeseDetail() {
         {cheese.style && <Pill>{styleLabel(cheese.style)}</Pill>}
         {cheese.milkAnimal && <Pill>{milkLabel(cheese.milkAnimal)}</Pill>}
         {cheese.milkTreatment && <Pill tone={cheese.milkTreatment === 'rauw' ? 'herb' : 'curd'}>{treatmentLabel(cheese.milkTreatment)}</Pill>}
-        {cheese.pdo && <Pill tone="wax">AOP</Pill>}
-        {textures[0] && <Pill tone="line">Textuur: {textures[0][0]}</Pill>}
+        {cheese.pdo && <Pill tone="wax">{t('AOP')}</Pill>}
+        {textures[0] && <Pill tone="line">{t('Textuur')}: {t(textures[0][0])}</Pill>}
       </div>
 
       <div className="mt-5 flex items-center gap-4 border-y border-line py-4">
         <div className="text-[44px] leading-none font-bold tracking-[-0.03em] text-crust">
-          {s.avgRating ? s.avgRating.toLocaleString('nl-NL', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : '–'}
+          {s.avgRating ? formatRating(s.avgRating) : '–'}
         </div>
         <div>
           <Stars value={s.avgRating ?? 0} size={22} />
           <div className="mt-1 text-sm text-muted">
-            {tastings.length === 0 ? 'Nog niet geproefd' : `${tastings.length} ${tastings.length === 1 ? 'proefmoment' : 'proefmomenten'}`}
+            {tastings.length === 0 ? t('Nog niet geproefd') : tn(tastings.length, '{n} proefmoment', '{n} proefmomenten')}
           </div>
         </div>
       </div>
 
       {profile.length > 0 && (
-        <Section title="Smaakprofiel">
+        <Section title={t('Smaakprofiel')}>
           <div className="space-y-4">
             {profile.map((a) => (
-              <ProfileBar key={a.key} left={a.left} right={a.right} value={a.value!} />
+              <ProfileBar key={a.key} left={t(a.left)} right={t(a.right)} value={a.value!} />
             ))}
           </div>
         </Section>
       )}
 
       {tagCounts.length > 0 && (
-        <Section title="Smaaknoten">
+        <Section title={t('Smaaknoten')}>
           <div className="flex flex-wrap gap-2">
             {tagCounts.map(([tag, n]) => (
               <span key={tag} className="rounded-lg bg-paper px-3 py-1.5 text-[15px] text-crust">
-                {tag}
-                {n > 1 && <span className="ml-1 text-muted">×{n}</span>}
+                {t(tag)}
+                {n > 1 && <span className="ml-1 text-muted">{t('×')}{n}</span>}
               </span>
             ))}
           </div>
@@ -130,13 +131,13 @@ export default function CheeseDetail() {
       <div className="max-lg:[&>section:first-child]:mt-7">
       <HouseComparison rows={compareHouses(cheese, data.summaries, shopById)} current={cheese.id} onOpen={(id) => navigate(`/kaas/${id}`)} />
 
-      <Section title="Proefmomenten">
+      <Section title={t('Proefmomenten')}>
         {tastings.length === 0 ? (
-          <p className="text-muted">Proef hem en geef hem sterren.</p>
+          <p className="text-muted">{t('Nog niet geproefd.')}</p>
         ) : (
           <div className="space-y-3">
-            {tastings.map((t) => (
-              <TastingCard key={t.id} t={t} gouda={cheese.isGouda} purchases={purchases} onClick={() => navigate(`/proef/${t.id}`)} />
+            {tastings.map((x) => (
+              <TastingCard key={x.id} t={x} gouda={cheese.isGouda} purchases={purchases} onClick={() => navigate(`/proef/${x.id}`)} />
             ))}
           </div>
         )}
@@ -145,15 +146,15 @@ export default function CheeseDetail() {
       <CommunityReviews cheeseKey={cheeseKeyOf(cheese)} />
 
       <Section
-        title="Aankopen"
+        title={t('Aankopen')}
         action={
           <Button variant="ghost" size="sm" onClick={() => navigate(`/kaas/${cheese.id}/aankoop`)}>
-            <Plus size={16} /> Aankoop
+            <Plus size={16} /> {t('Aankoop')}
           </Button>
         }
       >
         {purchases.length === 0 ? (
-          <p className="text-muted">Nog geen aankoop vastgelegd.</p>
+          <p className="text-muted">{t('Nog geen aankopen.')}</p>
         ) : (
           <div className="space-y-3">
             {purchases.map((p) => (
@@ -166,12 +167,12 @@ export default function CheeseDetail() {
       <ShareCheeseCard cheese={cheese} />
       <CheeseInfo catalogId={cheese.catalogId} name={cheese.name} />
 
-      <Section title="Foto's">
+      <Section title={t("Foto's")}>
         <PhotoGallery cheeseId={cheese.id} />
       </Section>
 
       {cheese.notes && (
-        <Section title="Notitie">
+        <Section title={t('Notitie')}>
           <p className="whitespace-pre-line text-crust">{cheese.notes}</p>
         </Section>
       )}
@@ -186,36 +187,48 @@ export default function CheeseDetail() {
 }
 
 function PurchaseCard({ p, shop, gouda, onClick }: { p: Purchase; shop?: Shop; gouda?: boolean; onClick: () => void }) {
-  const stated = p.productionDate ? `gemaakt op ${formatDate(p.productionDate)}` : p.statedAge ? `opgegeven ${formatStatedAge(p.statedAge)}` : undefined;
-  const details = [stated, p.pricePaid && `betaald ${formatEuro(p.pricePaid)}`, p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`, p.milkPeriod, p.kaasmerkCode && `batch ${p.kaasmerkCode}`].filter(Boolean).join(' · ');
+  const stated = p.productionDate
+    ? t('gemaakt op {datum}', { datum: formatDate(p.productionDate) })
+    : p.statedAge
+      ? t('opgegeven {leeftijd}', { leeftijd: formatStatedAge(p.statedAge) })
+      : undefined;
+  const details = [
+    stated,
+    p.pricePaid && t('betaald {prijs}', { prijs: formatEuro(p.pricePaid) }),
+    p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`,
+    p.milkPeriod,
+    p.kaasmerkCode && t('batch {code}', { code: p.kaasmerkCode }),
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return (
     <Card className="p-4" onClick={onClick}>
       <div className="flex items-center justify-between gap-3">
-        <span className="font-medium text-crust">{shop?.name ?? 'Onbekende kaasboer'}</span>
+        <span className="font-medium text-crust">{shop?.name ?? t('Onbekende kaasboer')}</span>
         <span className="text-sm text-muted">{formatDate(p.date)}</span>
       </div>
       {details && <p className="mt-1 text-sm text-muted">{details}</p>}
       <div className="mt-2">
-        <AgeBadge age={ageOn(p, today())} gouda={gouda} prefix="Nu " />
+        <AgeBadge age={ageOn(p, today())} gouda={gouda} prefix={`${t('Nu')} `} />
       </div>
     </Card>
   );
 }
 
-function TastingCard({ t, gouda, purchases, onClick }: { t: Tasting; gouda?: boolean; purchases: Purchase[]; onClick: () => void }) {
-  const age = tastingAge(t, purchases);
-  const extras = [t.texture, ...t.pairing, t.drink, t.company && `met ${t.company}`].filter(Boolean).join(' · ');
+function TastingCard({ t: x, gouda, purchases, onClick }: { t: Tasting; gouda?: boolean; purchases: Purchase[]; onClick: () => void }) {
+  const age = tastingAge(x, purchases);
+  const extras = [x.texture && t(x.texture), ...x.pairing.map((p) => t(p)), x.drink, x.company && t('met {naam}', { naam: x.company })].filter(Boolean).join(' · ');
   return (
     <Card className="p-4" onClick={onClick}>
       <div className="flex items-center justify-between">
-        <Stars value={t.rating} showNumber />
+        <Stars value={x.rating} showNumber />
         <span className="flex items-center gap-2 text-sm text-muted">
-          {t.shared && (
-            <span className="inline-flex items-center gap-1" title="Gedeeld met iedereen">
-              <Users size={14} aria-hidden /> gedeeld
+          {x.shared && (
+            <span className="inline-flex items-center gap-1" title={t('Gedeeld met iedereen')}>
+              <Users size={14} aria-hidden /> {t('gedeeld')}
             </span>
           )}
-          {formatDate(t.date)}
+          {formatDate(x.date)}
         </span>
       </div>
       {age && (
@@ -223,16 +236,16 @@ function TastingCard({ t, gouda, purchases, onClick }: { t: Tasting; gouda?: boo
           <AgeBadge age={age} gouda={gouda} />
         </div>
       )}
-      {t.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{t.tags.join(', ')}</p>}
+      {x.tags.length > 0 && <p className="mt-2 text-[15px] text-crust">{x.tags.map((tag) => t(tag)).join(', ')}</p>}
       {extras && <p className="mt-1 text-sm text-muted">{extras}</p>}
-      {t.notes && <p className="mt-2 text-[15px] italic text-crust">“{t.notes}”</p>}
+      {x.notes && <p className="mt-2 text-[15px] italic text-crust">“{x.notes}”</p>}
     </Card>
   );
 }
 
 function countTags(tastings: Tasting[]): [string, number][] {
   const m = new Map<string, number>();
-  for (const t of tastings) for (const tag of t.tags) m.set(tag, (m.get(tag) ?? 0) + 1);
+  for (const x of tastings) for (const tag of x.tags) m.set(tag, (m.get(tag) ?? 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 
@@ -263,7 +276,7 @@ function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: 
             <p className="mt-1 text-[16px] font-medium text-crust lg:text-[18px]">{house}</p>
           ) : (
             <button type="button" onClick={onAddHouse} className="mt-1 text-[15px] text-wax underline-offset-4 hover:underline">
-              + Huis toevoegen
+              + {t('Huis toevoegen')}
             </button>
           )}
           {origin && <p className="text-[15px] text-muted">{origin}</p>}
@@ -278,7 +291,7 @@ function HouseComparison({ rows, current, onOpen }: { rows: HouseRow[]; current:
   if (rows.length < 2) return null;
   const best = Math.max(...rows.map((r) => r.avg ?? 0));
   return (
-    <Section title="Per huis en kaasboer">
+    <Section title={t('Per huis en kaasboer')}>
       <Card className="divide-y divide-line">
         {rows.map((r) => (
           <button
@@ -290,9 +303,9 @@ function HouseComparison({ rows, current, onOpen }: { rows: HouseRow[]; current:
           >
             <div className="min-w-0 flex-1">
               <div className="truncate text-[16px] text-crust">
-                {r.house ?? 'Huis onbekend'}
+                {r.house ?? t('Huis onbekend')}
               </div>
-              <div className="truncate text-[13px] text-muted">{r.shop ? `bij ${r.shop}` : 'kaasboer onbekend'}</div>
+              <div className="truncate text-[13px] text-muted">{r.shop ? t('bij {kaasboer}', { kaasboer: r.shop }) : t('kaasboer onbekend')}</div>
             </div>
             {r.avg !== undefined && (
               <div className="hidden w-20 shrink-0 min-[380px]:block sm:w-28">
@@ -304,12 +317,12 @@ function HouseComparison({ rows, current, onOpen }: { rows: HouseRow[]; current:
             <div className="shrink-0 text-right">
               {r.avg !== undefined ? (
                 <span className={`text-[20px] font-bold tracking-[-0.03em] ${r.avg === best ? 'text-wax' : 'text-crust'}`}>
-                  {r.avg.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                  {formatRating(r.avg)}
                 </span>
               ) : (
-                <span className="whitespace-nowrap text-[13px] text-muted">nog proeven</span>
+                <span className="whitespace-nowrap text-[13px] text-muted">{t('nog proeven')}</span>
               )}
-              {r.n > 1 && <div className="text-[12px] text-muted">{r.n}×</div>}
+              {r.n > 1 && <div className="text-[12px] text-muted">{r.n}{t('×')}</div>}
             </div>
           </button>
         ))}

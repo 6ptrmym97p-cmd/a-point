@@ -5,6 +5,7 @@ import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { average, formatRating } from '../lib/format';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
+import { t, tn } from '../i18n';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Button } from '../ui/controls';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
@@ -42,12 +43,11 @@ export default function Stats() {
 
   if (tastings.length === 0)
     return (
-      <Page back title="Jouw smaak">
+      <Page back title={t('Jouw smaak')}>
         <EmptyState
           icon={<ChartColumn size={34} />}
-          title="Nog niets te tellen"
-          text="Leg proefmomenten vast, dan zie je hier welke kazen, leeftijden en kaasboeren jij het lekkerst vindt."
-          action={<Button onClick={() => navigate('/plank')}>Naar Mijn kazen</Button>}
+          title={t('Nog niets te tellen')}
+          action={<Button onClick={() => navigate('/plank')}>{t('Naar Mijn kazen')}</Button>}
         />
         <FavoriteShops board={board} />
       </Page>
@@ -76,44 +76,44 @@ export default function Stats() {
     .slice(0, 12);
 
   return (
-    <Page back wide title="Jouw smaak">
+    <Page back wide title={t('Jouw smaak')}>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Tile value={String(board.summaries.length)} label={board.summaries.length === 1 ? 'kaas op je plank' : 'kazen op je plank'} />
-        <Tile value={String(tastings.length)} label={tastings.length === 1 ? 'proefmoment' : 'proefmomenten'} />
+        <Tile value={String(board.summaries.length)} label={board.summaries.length === 1 ? t('kaas op je plank') : t('kazen op je plank')} />
+        <Tile value={String(tastings.length)} label={tastings.length === 1 ? t('proefmoment') : t('proefmomenten')} />
         <Tile value={formatRating(average(tastings.map(rating))!)} label="gemiddelde score" />
         <Tile value={sweetSpot?.label ?? '–'} label="jouw lekkerste leeftijd" small />
       </div>
 
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:[&>section]:mt-9">
       {byAge.length > 0 && (
-        <Section title="Score per leeftijd bij het eten">
+        <Section title={t('Score per leeftijd bij het eten')}>
           <Bars rows={byAge} />
         </Section>
       )}
       {byMilk.length > 0 && (
-        <Section title="Score per melkdier">
+        <Section title={t('Score per melkdier')}>
           <Bars rows={byMilk} />
         </Section>
       )}
       {byStyle.length > 0 && (
-        <Section title="Score per stijl">
+        <Section title={t('Score per stijl')}>
           <Bars rows={byStyle} />
         </Section>
       )}
       {byHouse.length > 0 && (
-        <Section title="Score per huis">
+        <Section title={t('Score per huis')}>
           <Bars rows={byHouse} />
         </Section>
       )}
       {byShop.length > 0 && (
-        <Section title="Score per kaasboer">
+        <Section title={t('Score per kaasboer')}>
           <Bars rows={byShop} />
         </Section>
       )}
 
       <FavoriteShops board={board} />
 
-      <Section title="Top 10">
+      <Section title={t('Top 10')}>
         <div className="space-y-2">
           {top.map((s, i) => (
             <Card key={s.cheese.id} className="flex items-center gap-3 p-2.5 pr-4" onClick={() => navigate(`/kaas/${s.cheese.id}`)}>
@@ -130,11 +130,11 @@ export default function Stats() {
       </Section>
 
       {tagCounts.length > 0 && (
-        <Section title="Wat je proeft">
+        <Section title={t('Wat je proeft')}>
           <div className="flex flex-wrap gap-2">
             {tagCounts.map(([tag, n]) => (
               <span key={tag} className="rounded-lg bg-paper px-3 py-1.5 text-[15px] text-crust">
-                {tag} <span className="text-muted">×{n}</span>
+                {t(tag)} <span className="text-muted">{t('×')}{n}</span>
               </span>
             ))}
           </div>
@@ -150,15 +150,15 @@ function FavoriteShops({ board }: { board: NonNullable<ReturnType<typeof useBoar
   const favs = board.shops.filter((s) => s.favorite);
   return (
     <Section
-      title="Favoriete kaasboeren"
+      title={t('Favoriete kaasboeren')}
       action={
         <Button variant="ghost" size="sm" onClick={() => navigate('/kaasboer/nieuw?favoriet')}>
-          <Plus size={16} /> Toevoegen
+          <Plus size={16} /> {t('Toevoegen')}
         </Button>
       }
     >
       {favs.length === 0 ? (
-        <p className="text-muted">Tik op het hartje bij een kaasboer die je lekker of leuk vindt.</p>
+        <p className="text-muted">{t('Nog geen favorieten.')}</p>
       ) : (
         <div className="space-y-2">
           {favs.map((shop) => {
@@ -197,13 +197,13 @@ function Bars({ rows }: { rows: Row[] }) {
   return (
     <div className="space-y-3">
       {rows.map((r) => (
-        <div key={r.key} className="flex items-center gap-3" title={`${r.label}: ${formatRating(r.avg)} gemiddeld uit ${r.n} ${r.n === 1 ? 'proefmoment' : 'proefmomenten'}`}>
+        <div key={r.key} className="flex items-center gap-3" title={`${r.label}: ${formatRating(r.avg)} · ${tn(r.n, '{n} proefmoment', '{n} proefmomenten')}`}>
           <span className="w-24 shrink-0 truncate text-[15px] text-crust">{r.label}</span>
           <div className="relative h-2 flex-1 rounded-full bg-paper">
             <div className="absolute inset-y-0 left-0 rounded-full bg-wax" style={{ width: `${(r.avg / 5) * 100}%` }} />
           </div>
           <span className="w-9 text-right font-semibold text-crust tabular-nums">{formatRating(r.avg)}</span>
-          <span className="w-8 text-right text-[13px] text-muted tabular-nums">×{r.n}</span>
+          <span className="w-8 text-right text-[13px] text-muted tabular-nums">{t('×')}{r.n}</span>
         </div>
       ))}
     </div>

@@ -1,6 +1,7 @@
 import { MessageSquareText } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { locale, t } from '../i18n';
 import { social, useAccount, useFollowing } from '../lib/social';
 import type { Reviewer as ReviewerData } from '../lib/social/api';
 import { EmptyState, Page, Section } from '../ui/layout';
@@ -12,7 +13,7 @@ export default function Reviewer() {
   const [name, setName] = useState<string>();
   if (!social || !id) return <NotFound />;
   return (
-    <Page back title={name ?? 'Proever'}>
+    <Page back title={name ?? t('Proever')}>
       <ReviewerView id={id} onLoad={setName} />
     </Page>
   );
@@ -20,8 +21,8 @@ export default function Reviewer() {
 
 function NotFound() {
   return (
-    <Page back title="Proever">
-      <EmptyState icon={<MessageSquareText />} title="Niet gevonden" text="Deze proever bestaat niet (meer)." />
+    <Page back title={t('Proever')}>
+      <EmptyState icon={<MessageSquareText />} title={t('Niet gevonden')} />
     </Page>
   );
 }
@@ -56,11 +57,11 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
     data?.followers === undefined ? undefined : Math.max(0, data.followers + (following.has(data.userId) ? 1 : 0) - (data.followedByMe ? 1 : 0));
 
   if (current?.data === null)
-    return <EmptyState icon={<MessageSquareText />} title="Niet gevonden" text="Deze proever bestaat niet (meer)." />;
+    return <EmptyState icon={<MessageSquareText />} title={t('Niet gevonden')} />;
 
   return (
     <>
-      {!current && <p className="mt-6 text-center text-muted">Laden…</p>}
+      {!current && <p className="mt-6 text-center text-muted">{t('Laden…')}</p>}
       {current?.error && <p className="mt-6 text-[15px] font-medium text-wax">{current.error}</p>}
       {data && (
         <>
@@ -68,23 +69,23 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
             <Avatar name={data.name} large />
             <div className="min-w-0 flex-1">
               <div className="truncate font-serif text-[26px] leading-tight text-crust lg:text-[32px]">{data.name}</div>
-              <div className="text-[15px] text-muted">Proever sinds {new Date(data.since).toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })}</div>
+              <div className="text-[15px] text-muted">{t('Proever sinds {datum}', { datum: new Date(data.since).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) })}</div>
               {own && !ownPage && (
                 <Link to="/profiel" className="text-[15px] font-medium text-crust underline underline-offset-4">
-                  Dit ben jij
+                  {t('Dit ben jij')}
                 </Link>
               )}
             </div>
           </div>
           <div className="mt-5 grid grid-cols-3 divide-x divide-line rounded-card bg-paper py-3 text-center lg:max-w-md">
-            <Stat n={data.count} label={data.count === 1 ? 'recensie' : 'recensies'} />
+            <Stat n={data.count} label={data.count === 1 ? t('recensie') : t('recensies')} />
             {followers !== undefined ? (
               <>
                 <Link to={`/proever/${data.userId}/volgers`} state={{ name: data.name }} className="hover:underline">
-                  <Stat n={followers} label={followers === 1 ? 'volger' : 'volgers'} />
+                  <Stat n={followers} label={followers === 1 ? t('volger') : t('volgers')} />
                 </Link>
                 <Link to={`/proever/${data.userId}/volgend`} state={{ name: data.name }} className="hover:underline">
-                  <Stat n={data.following ?? 0} label="volgt" />
+                  <Stat n={data.following ?? 0} label={t('volgt')} />
                 </Link>
               </>
             ) : (
@@ -96,9 +97,9 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
               <FollowButton userId={data.userId} name={data.name} />
             </div>
           )}
-          <Section title={own ? 'Gedeeld' : 'Geproefd'}>
+          <Section title={own ? t('Gedeeld') : t('Geproefd')}>
             {data.reviews.length === 0 ? (
-              <NoReviews text={own ? 'Je deelde nog niets. Zet bij een proefnotitie “Deel met iedereen” aan.' : 'Nog niets gedeeld.'} />
+              <NoReviews text={t('Nog niets gedeeld.')} />
             ) : (
               <div className="space-y-3">
                 {data.reviews.map((r) => (
@@ -116,7 +117,7 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
 function Stat({ n, label }: { n: number; label: string }) {
   return (
     <span className="block px-2">
-      <span className="block text-[22px] leading-tight font-bold text-crust tabular-nums">{n.toLocaleString('nl-NL')}</span>{' '}
+      <span className="block text-[22px] leading-tight font-bold text-crust tabular-nums">{n.toLocaleString(locale)}</span>{' '}
       <span className="block text-[13px] text-muted">{label}</span>
     </span>
   );

@@ -10,6 +10,7 @@ import { social } from '../lib/social';
 import type { ReportedReview } from '../lib/social/api';
 import { ReviewCard as PublicReview } from '../ui/Social';
 import type { Contribution, ContributionStatus } from '../lib/community/merge';
+import { t } from '../i18n';
 import { formatDate } from '../lib/format';
 import { makerById } from '../lib/makers';
 import { FIELD_LABEL, showValue } from '../lib/community/labels';
@@ -24,13 +25,13 @@ function describe(c: Contribution, catalog: CatalogEntry[]) {
   const name = typeof c.data.name === 'string' ? c.data.name : undefined;
   if (!c.target)
     return {
-      title: `${c.kind === 'maker' ? 'Nieuwe maker' : 'Nieuwe kaas'}: ${name ?? '?'}`,
+      title: `${c.kind === 'maker' ? t('Nieuwe maker') : t('Nieuwe kaas')}: ${name ?? '?'}`,
       href: c.kind === 'maker' ? `/maker/${encodeURIComponent('c:' + c.id)}` : `/catalogus/${encodeURIComponent('c:' + c.id)}`,
       before: {} as Record<string, unknown>,
     };
   const current = c.kind === 'maker' ? makerById(c.target) : catalog.find((e) => e.id === c.target);
   return {
-    title: `Verbetering op ${current?.name ?? c.target}`,
+    title: t('Verbetering op {naam}', { naam: current?.name ?? c.target ?? '' }),
     href: c.kind === 'maker' ? `/maker/${encodeURIComponent(c.target)}` : `/catalogus/${encodeURIComponent(c.target)}`,
     before: (current ?? {}) as Record<string, unknown>,
   };
@@ -67,12 +68,11 @@ export function MyContributions() {
   }, []);
 
   return (
-    <Page back title="Mijn voorstellen">
+    <Page back title={t('Mijn voorstellen')}>
       {!mine || !catalog ? null : mine.length === 0 ? (
         <EmptyState
           icon={<Users />}
-          title="Nog geen voorstellen"
-          text="Mis je een kaas of maker, of klopt er iets niet? Vul het aan via de kaas- of makerpagina."
+          title={t('Nog geen voorstellen')}
         />
       ) : (
         <div className="mt-2 space-y-3">
@@ -83,7 +83,7 @@ export function MyContributions() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="font-semibold text-crust">{c.label}</div>
-                    <div className="text-[13px] text-muted">Ingestuurd {day(c.createdAt)}</div>
+                    <div className="text-[13px] text-muted">{t('Ingestuurd {datum}', { datum: day(c.createdAt) })}</div>
                   </div>
                   <StatusPill status={c.status} />
                 </div>
@@ -91,12 +91,12 @@ export function MyContributions() {
                 <div className="mt-3 flex gap-2">
                   {c.status === 'approved' && (
                     <Button variant="secondary" size="sm" onClick={() => navigate(d.href)}>
-                      Bekijk
+                      {t('Bekijk')}
                     </Button>
                   )}
                   {c.status === 'pending' && (
                     <Button variant="ghost" size="sm" onClick={() => withdrawContribution(c.id).catch((e) => alert((e as Error).message))}>
-                      Intrekken
+                      {t('Intrekken')}
                     </Button>
                   )}
                 </div>
@@ -159,19 +159,19 @@ export function Review() {
 
   if (!communityEnabled)
     return (
-      <Page back title="Nakijken">
-        <EmptyState icon={<ShieldCheck />} title="De gedeelde catalogus staat nog uit" />
+      <Page back title={t('Nakijken')}>
+        <EmptyState icon={<ShieldCheck />} title={t('De gedeelde catalogus staat nog uit')} />
       </Page>
     );
 
   const signOut = (
     <Button variant="ghost" size="sm" onClick={() => community!.signOut().then(() => (setSent(false), setState('inloggen')))}>
-      <LogOut size={16} /> Uitloggen
+      <LogOut size={16} /> {t('Uitloggen')}
     </Button>
   );
 
   return (
-    <Page back title="Nakijken" actions={state === 'beheer' || state === 'geen-beheerder' ? signOut : undefined}>
+    <Page back title={t('Nakijken')} actions={state === 'beheer' || state === 'geen-beheerder' ? signOut : undefined}>
       {state === 'inloggen' && (
         <form
           className="mt-2 space-y-5"
@@ -190,28 +190,28 @@ export function Review() {
             });
           }}
         >
-          <p className="text-[15px] text-muted">Voor beheerders van de gedeelde catalogus. Je krijgt een mail met een inloglink of een code.</p>
-          <Field label="E-mailadres">
+          <p className="text-[15px] text-muted">{t('Voor beheerders.')}</p>
+          <Field label={t('E-mailadres')}>
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required disabled={sent} />
           </Field>
           {sent && (
-            <Field label="Code uit de mail" hint="Of tik op de link in de mail; die opent de app en logt je in.">
+            <Field label={t('Code uit de mail')}>
               <Input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" required />
             </Field>
           )}
           {error && <p className="text-[15px] font-medium text-wax">{error}</p>}
           <Button type="submit" className="w-full" disabled={busy}>
-            {sent ? 'Inloggen' : 'Stuur inlogmail'}
+            {sent ? t('Inloggen') : t('Stuur inlogmail')}
           </Button>
           {supabase && !sent && (
             <Button variant="secondary" className="w-full" onClick={() => supabase!.signInWithGoogle('#/beheer')}>
-              <LogIn size={20} /> Of log in met Google
+              <LogIn size={20} /> {t('Of log in met Google')}
             </Button>
           )}
         </form>
       )}
       {state === 'geen-beheerder' && (
-        <EmptyState icon={<ShieldCheck />} title="Dit account is geen beheerder" text="Voeg het toe aan de tabel admins in Supabase (zie README)." />
+        <EmptyState icon={<ShieldCheck />} title={t('Dit account is geen beheerder')} />
       )}
       {state === 'beheer' && (
         <>
@@ -252,9 +252,9 @@ function Queue() {
   if (!items) return null;
   return (
     <>
-      <Section title={`Te doen (${items.queue.length})`}>
+      <Section title={`${t('Te doen')} (${items.queue.length})`}>
         {items.queue.length === 0 ? (
-          <EmptyState icon={<Inbox />} title="Niets na te kijken" />
+          <EmptyState icon={<Inbox />} title={t('Niets na te kijken')} />
         ) : (
           <div className="space-y-3">
             {items.queue.map((c) => (
@@ -264,7 +264,7 @@ function Queue() {
         )}
       </Section>
       {items.done.length > 0 && (
-        <Section title="Nagekeken">
+        <Section title={t('Nagekeken')}>
           <div className="divide-y divide-line border-y border-line">
             {items.done.map((c) => (
               <div key={c.id} className="flex items-center gap-3 py-3">
@@ -277,7 +277,7 @@ function Queue() {
                 </div>
                 <StatusPill status={c.status} />
                 <Button variant="ghost" size="sm" onClick={() => review(c.id, 'pending')}>
-                  Terugzetten
+                  {t('Terugzetten')}
                 </Button>
               </div>
             ))}
@@ -300,28 +300,28 @@ function ReviewCard({ c, catalog, onReview }: { c: Contribution; catalog: Catalo
   return (
     <Card className="p-4">
       <div className="font-semibold text-crust">{d.title}</div>
-      <div className="text-[13px] text-muted">Ingestuurd {day(c.createdAt)}</div>
+      <div className="text-[13px] text-muted">{t('Ingestuurd {datum}', { datum: day(c.createdAt) })}</div>
       <Changes c={c} before={d.before} />
       {c.note && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[15px] break-words text-crust">{c.note}</p>}
       {rejecting ? (
         <div className="mt-4 space-y-3">
-          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Waarom niet? (mag leeg; de inzender ziet dit)" maxLength={500} />
+          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Waarom niet? (de inzender ziet dit)')} maxLength={500} />
           <div className="flex gap-2">
             <Button variant="danger" size="md" disabled={busy} onClick={() => act('rejected', note.trim() || undefined)}>
-              Afwijzen
+              {t('Afwijzen')}
             </Button>
             <Button variant="ghost" size="md" onClick={() => setRejecting(false)}>
-              Annuleren
+              {t('Annuleren')}
             </Button>
           </div>
         </div>
       ) : (
         <div className="mt-4 flex gap-2">
           <Button size="md" disabled={busy} onClick={() => act('approved')}>
-            Opnemen
+            {t('Opnemen')}
           </Button>
           <Button variant="secondary" size="md" disabled={busy} onClick={() => setRejecting(true)}>
-            Afwijzen…
+            {t('Afwijzen…')}
           </Button>
         </div>
       )}
@@ -357,20 +357,20 @@ function Reported() {
   if (error) return <p className="mt-4 text-[15px] font-medium text-wax">{error}</p>;
   if (!items?.length) return null;
   return (
-    <Section title={`Gemelde recensies (${items.length})`}>
+    <Section title={`${t('Gemelde recensies')} (${items.length})`}>
       <div className="space-y-3">
         {items.map((r) => (
           <div key={r.id}>
             <PublicReview r={r} />
             <div className="mt-2 flex flex-wrap items-center gap-2 px-1">
               <span className="mr-auto flex items-center gap-1.5 text-[13px] text-muted">
-                <Flag size={13} /> {r.reports}× gemeld{r.reasons.length > 0 && `: ${r.reasons.map((x) => `“${x}”`).join(', ')}`}
+                <Flag size={13} /> {t('{n}× gemeld', { n: r.reports })}{r.reasons.length > 0 && `: ${r.reasons.map((x) => `“${x}”`).join(', ')}`}
               </span>
               <Button variant="danger" size="sm" onClick={() => act(() => social!.hide(r.id))}>
-                Verbergen
+                {t('Verbergen')}
               </Button>
               <Button variant="ghost" size="sm" onClick={() => act(() => social!.dismissReports(r.id))}>
-                Niets aan de hand
+                {t('Niets aan de hand')}
               </Button>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { useId, useMemo, useState } from 'react';
 import type { Maker } from '../db/types';
 import { communityEnabled, submitContribution } from '../lib/community';
 import { cleanData } from '../lib/community/merge';
+import { t } from '../i18n';
 import { normalize } from '../lib/format';
 import { findMaker, makerPlace, MAKERS } from '../lib/makers';
 import { Button, Field, Input, Textarea } from './controls';
@@ -60,7 +61,7 @@ export function MakerPicker({
         />
       </Field>
       {open && matches.length > 0 && (
-        <ul id={`${id}-lijst`} aria-label="Kaasmakers uit de lijst" className="mt-1 overflow-hidden rounded-xl border border-line bg-white">
+        <ul id={`${id}-lijst`} aria-label={t('Kaasmakers')} className="mt-1 overflow-hidden rounded-xl border border-line bg-white">
           {matches.map((m) => (
             <li key={m.id}>
               <button
@@ -85,12 +86,12 @@ export function MakerPicker({
           {makerPlace(known) && `, ${makerPlace(known)}`}
         </p>
       )}
-      {keptLegacy && <p className="mt-1.5 text-[13px] text-muted">Zelf ingevuld, nog niet uit de lijst gekozen.</p>}
+      {keptLegacy && <p className="mt-1.5 text-[13px] text-muted">{t('Zelf ingevuld')}</p>}
       {typed && !known && !keptLegacy && (
         <div className="mt-2">
           {proposed === typed ? (
             <p className="rounded-xl bg-herb/10 px-3 py-2.5 text-[14px] text-crust">
-              Bedankt! Je voorstel ligt bij de beheerder. Na goedkeuring kies je “{typed}” hier uit de lijst; tot die tijd blijft het leeg.
+              {t('Bedankt! Je voorstel ligt bij de beheerder.')}
             </p>
           ) : proposing ? (
             <ProposeMaker
@@ -103,13 +104,10 @@ export function MakerPicker({
             />
           ) : (
             <div className="rounded-xl bg-paper px-3 py-2.5 text-[14px] text-muted">
-              <p>
-                “{typed}” staat niet in de lijst. Kies een maker uit de lijst
-                {communityEnabled ? ', of stel deze voor. Een beheerder kijkt het na.' : '; anders blijft het leeg.'}
-              </p>
+              <p>{t('“{naam}” staat niet in de lijst.', { naam: typed })}</p>
               {communityEnabled && (
                 <Button variant="secondary" size="sm" className="mt-2" onClick={() => setProposing(true)}>
-                  <Send size={16} /> Stel “{typed.length > 28 ? `${typed.slice(0, 27)}…` : typed}” voor
+                  <Send size={16} /> {t('Stel voor')}
                 </Button>
               )}
             </div>
@@ -147,10 +145,10 @@ function ProposeMaker({ name: initial, onCancel, onDone }: { name: string; onCan
 
   async function send() {
     setError(undefined);
-    if (name.trim().length < 2) return setError('Vul de naam van de maker in.');
-    if (web.trim() && !/^https?:\/\/\S+$/.test(web.trim())) return setError('Een website begint met https://');
+    if (name.trim().length < 2) return setError(t('Vul de naam van de maker in.'));
+    if (web.trim() && !/^https?:\/\/\S+$/.test(web.trim())) return setError(t('Een website begint met https://'));
     const dupe = findMaker(name);
-    if (dupe) return setError(`“${dupe.name}” staat al in de lijst: kies die.`);
+    if (dupe) return setError(t('“{naam}” staat al in de lijst.', { naam: dupe.name }));
     setBusy(true);
     try {
       await submitContribution(
@@ -169,31 +167,31 @@ function ProposeMaker({ name: initial, onCancel, onDone }: { name: string; onCan
   return (
     // Wit met een rand: de invoervelden zelf zijn al papierkleurig.
     <div className="space-y-3 rounded-card border border-line bg-white p-4">
-      <div className="font-medium text-crust">Nieuwe kaasmaker voorstellen</div>
-      <Field label="Naam">
+      <div className="font-medium text-crust">{t('Nieuwe kaasmaker voorstellen')}</div>
+      <Field label={t('Naam')}>
         <Input value={name} onChange={(e) => setName(e.target.value)} autoCapitalize="words" maxLength={80} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Plaats">
+        <Field label={t('Plaats')}>
           <Input value={place} onChange={(e) => setPlace(e.target.value)} autoCapitalize="words" maxLength={120} />
         </Field>
-        <Field label="Land">
+        <Field label={t('Land')}>
           <Input value={country} onChange={(e) => setCountry(e.target.value)} autoCapitalize="words" maxLength={120} />
         </Field>
       </div>
-      <Field label="Website (optioneel)">
+      <Field label={t('Website (optioneel)')}>
         <Input value={web} onChange={(e) => setWeb(e.target.value)} type="url" inputMode="url" placeholder="https://" maxLength={120} />
       </Field>
-      <Field label="Toelichting voor de beheerder (optioneel)">
+      <Field label={t('Toelichting (optioneel)')}>
         <Textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} placeholder="bv. waar je de kaas kocht" />
       </Field>
       {error && <p className="text-[15px] font-medium text-wax">{error}</p>}
       <div className="flex flex-wrap gap-2">
         <Button size="md" disabled={busy} onClick={send}>
-          {busy ? 'Versturen…' : 'Voorstel versturen'}
+          {busy ? t('Versturen…') : t('Voorstel versturen')}
         </Button>
         <Button variant="ghost" size="md" onClick={onCancel}>
-          Annuleren
+          {t('Annuleren')}
         </Button>
       </div>
     </div>

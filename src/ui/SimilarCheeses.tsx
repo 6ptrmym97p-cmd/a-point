@@ -7,6 +7,7 @@ import { milkLabel, styleLabel } from '../lib/labels';
 import { similarCheeses } from '../lib/similar';
 import { Thumb } from './CheeseThumb';
 import { Section } from './layout';
+import { t } from '../i18n';
 
 type Traits = Parameters<typeof similarCheeses>[0];
 
@@ -17,7 +18,7 @@ export function SimilarCheeses({ base, catalog }: { base: Traits; catalog?: Cata
   const list = loaded ? similarCheeses(base, loaded) : [];
   if (list.length === 0) return null;
   return (
-    <Section title="Vergelijkbare kazen">
+    <Section title={t('Vergelijkbare kazen')}>
       <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0">
         {list.map((e) => {
           const img = catalogImage(e.id);

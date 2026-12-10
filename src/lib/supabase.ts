@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 /**
  * Verbinding met Supabase via de REST-API, zonder extra bibliotheek: sessie, tokens verversen en inloggen.
  * Gedeeld door de gedeelde catalogus (src/lib/community) en de recensies (src/lib/social).
@@ -36,17 +37,17 @@ export function explain(status: number, body: Record<string, unknown>): string {
   const code = String(body.error_code ?? body.code ?? '');
   const msg = String(body.msg ?? body.message ?? body.error_description ?? body.error ?? '');
   if (code === 'anonymous_provider_disabled' || /anonymous sign-ins are disabled/i.test(msg))
-    return 'Anoniem inloggen staat uit in Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins).';
-  if (code === 'otp_disabled' || /signups not allowed/i.test(msg)) return 'Dit e-mailadres heeft nog geen account. Maak het eerst aan in Supabase (Authentication → Users).';
-  if (code === 'otp_expired' || /token has expired or is invalid/i.test(msg)) return 'Deze code klopt niet of is verlopen. Vraag een nieuwe mail aan.';
-  if (code === 'flow_state_not_found' || code === 'flow_state_expired' || /code verifier|flow state/i.test(msg)) return 'Inloggen is verlopen. Probeer het nog een keer.';
-  if (code === 'provider_disabled' || /provider is not enabled|unsupported provider/i.test(msg)) return 'Inloggen met Google staat nog uit in Supabase (zie README, "Recensies").';
-  if (status === 429 || code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return 'Even te vaak geprobeerd. Wacht een paar minuten.';
-  if (code === '23514') return 'Dit past niet (onbekend veld of ongeldige waarde).';
-  if (code === '23505') return 'Deze bestaat al.';
-  if (code === '22P02') return 'Niet gevonden.';
-  if (code === 'P0001' && msg) return msg;
-  if (code === '42501') return msg && !/permission denied|row-level security/i.test(msg) ? msg : 'Dat mag dit account niet.';
+    return t('Anoniem inloggen staat uit in Supabase (Authentication → Sign In / Providers → Allow anonymous sign-ins).');
+  if (code === 'otp_disabled' || /signups not allowed/i.test(msg)) return t('Dit e-mailadres heeft nog geen account. Maak het eerst aan in Supabase (Authentication → Users).');
+  if (code === 'otp_expired' || /token has expired or is invalid/i.test(msg)) return t('Deze code klopt niet of is verlopen. Vraag een nieuwe mail aan.');
+  if (code === 'flow_state_not_found' || code === 'flow_state_expired' || /code verifier|flow state/i.test(msg)) return t('Inloggen is verlopen. Probeer het nog een keer.');
+  if (code === 'provider_disabled' || /provider is not enabled|unsupported provider/i.test(msg)) return t('Inloggen met Google staat nog uit in Supabase (zie README, "Recensies").');
+  if (status === 429 || code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return t('Even te vaak geprobeerd. Wacht een paar minuten.');
+  if (code === '23514') return t('Dit past niet (onbekend veld of ongeldige waarde).');
+  if (code === '23505') return t('Deze bestaat al.');
+  if (code === '22P02') return t('Niet gevonden.');
+  if (code === 'P0001' && msg) return t(msg);
+  if (code === '42501') return msg && !/permission denied|row-level security/i.test(msg) ? t(msg) : t('Dat mag dit account niet.');
   return msg || `Er ging iets mis (${status}).`;
 }
 
@@ -113,7 +114,7 @@ export function createSupabase(url: string, key: string) {
     try {
       res = await fetch(base + path, { ...init, headers });
     } catch {
-      throw new SupabaseError('Geen verbinding. Probeer het straks nog eens.');
+      throw new SupabaseError(t('Geen verbinding. Probeer het straks nog eens.'));
     }
     const text = await res.text();
     let body = null;
@@ -137,7 +138,7 @@ export function createSupabase(url: string, key: string) {
     try {
       return await fetch(base + path, { ...init, headers });
     } catch {
-      throw new SupabaseError('Geen verbinding. Probeer het straks nog eens.');
+      throw new SupabaseError(t('Geen verbinding. Probeer het straks nog eens.'));
     }
   }
 
@@ -229,7 +230,7 @@ export function createSupabase(url: string, key: string) {
       localStorage.removeItem(PKCE_KEY);
       history.replaceState(null, '', location.pathname + (saved?.returnTo ?? '#/account'));
       if (error || !code || !saved) {
-        loginError = error ? `Inloggen is niet gelukt: ${error}` : 'Inloggen is verlopen. Probeer het nog een keer.';
+        loginError = error ? `Inloggen is niet gelukt: ${error}` : t('Inloggen is verlopen. Probeer het nog een keer.');
       } else {
         pendingLogin = request<TokenReply>('/auth/v1/token?grant_type=pkce', {
           method: 'POST',

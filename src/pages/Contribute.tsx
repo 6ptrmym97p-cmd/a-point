@@ -9,11 +9,12 @@ import { communityEnabled, submitContribution } from '../lib/community';
 import { cleanData, COMMUNITY_PREFIX, diffData, type ContributionData, type ContributionKind } from '../lib/community/merge';
 import { normalize } from '../lib/format';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
+import { t } from '../i18n';
 import { findMaker, KIND_LABEL, makerById, makerOfEntry, MAKERS } from '../lib/makers';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { EmptyState, Page, Section } from '../ui/layout';
 
-const KINDS = (Object.keys(KIND_LABEL) as MakerKind[]).map((k) => ({ value: k, label: KIND_LABEL[k] }));
+const KINDS = (Object.keys(KIND_LABEL) as MakerKind[]).map((k) => ({ value: k, get label() { return KIND_LABEL[k]; } }));
 
 interface Form {
   name: string;
@@ -83,8 +84,8 @@ export default function Contribute() {
 
   if (!communityEnabled)
     return (
-      <Page back title="Aanvullen">
-        <EmptyState icon={<TriangleAlert />} title="De gedeelde catalogus staat nog uit" />
+      <Page back title={t('Aanvullen')}>
+        <EmptyState icon={<TriangleAlert />} title={t('De gedeelde catalogus staat nog uit')} />
       </Page>
     );
   if (!data) return null;
@@ -93,8 +94,8 @@ export default function Contribute() {
   const maker = kind === 'maker' && target ? makerById(target) : undefined;
   if (target && !entry && !maker)
     return (
-      <Page back title="Aanvullen">
-        <EmptyState icon={<TriangleAlert />} title="Niet gevonden" />
+      <Page back title={t('Aanvullen')}>
+        <EmptyState icon={<TriangleAlert />} title={t('Niet gevonden')} />
       </Page>
     );
 
@@ -170,15 +171,15 @@ function ContributeForm({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(undefined);
-    if (f.name.trim().length < 2) return setError('Vul een naam in.');
-    if (kind === 'maker' && f.web.trim() && !/^https?:\/\/\S+$/.test(f.web.trim())) return setError('Een website begint met https://');
+    if (f.name.trim().length < 2) return setError(t('Vul een naam in.'));
+    if (kind === 'maker' && f.web.trim() && !/^https?:\/\/\S+$/.test(f.web.trim())) return setError(t('Een website begint met https://'));
     setBusy(true);
     try {
       let makerId: string | null = knownMaker?.id ?? null;
       const current = entry ? { ...entry, makerId: makerOfEntry(entry)?.id } : maker;
       if (current && !newMaker && !Object.keys(diffData(current as unknown as Record<string, unknown>, cleanData(kind, values(makerId), true))).length) {
         setBusy(false);
-        return setError('Je hebt nog niets veranderd.');
+        return setError(t('Je hebt nog niets veranderd.'));
       }
       if (newMaker) {
         // De nieuwe maker gaat mee als eigen voorstel; de kaas verwijst ernaar.
@@ -195,7 +196,7 @@ function ContributeForm({
       const data: ContributionData = current
         ? diffData(current as unknown as Record<string, unknown>, cleanData(kind, values(makerId), true))
         : Object.fromEntries(Object.entries(cleanData(kind, values(makerId), false)).filter(([, v]) => v !== false));
-      const label = editing ? `Verbetering op ${entry?.name ?? maker?.name}` : f.name.trim();
+      const label = editing ? t('Verbetering op {naam}', { naam: entry?.name ?? maker?.name ?? '' }) : f.name.trim();
       await submitContribution({ kind, target, data, note: f.note.trim() || undefined }, label, cheese?.id);
       setDone(true);
     } catch (err) {
@@ -207,51 +208,41 @@ function ContributeForm({
 
   if (done)
     return (
-      <Page back title="Bedankt">
+      <Page back title={t('Bedankt')}>
         <div className="mt-10 text-center">
           <CircleCheck size={48} className="mx-auto text-herb" />
-          <h2 className="mt-4 font-serif text-[28px] text-crust">Bedankt!</h2>
-          <p className="mx-auto mt-2 max-w-sm text-[16px] text-muted">
-            Je voorstel wacht op nakijken. Daarna staat het voor iedereen in de catalogus.
-          </p>
+          <h2 className="mt-4 font-serif text-[28px] text-crust">{t('Bedankt!')}</h2>
+          <p className="mx-auto mt-2 max-w-sm text-[16px] text-muted">{t('Je voorstel wacht op nakijken.')}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Button variant="secondary" onClick={() => navigate('/aanvullingen', { replace: true })}>
-              Mijn voorstellen
+              {t('Mijn voorstellen')}
             </Button>
-            <Button onClick={() => navigate(-1)}>Terug</Button>
+            <Button onClick={() => navigate(-1)}>{t('Terug')}</Button>
           </div>
         </div>
       </Page>
     );
 
-  const title = editing ? (kind === 'maker' ? 'Maker verbeteren' : 'Kaas verbeteren') : kind === 'maker' ? 'Maker toevoegen' : 'Kaas toevoegen';
+  const title = editing ? (kind === 'maker' ? t('Maker verbeteren') : t('Kaas verbeteren')) : kind === 'maker' ? t('Maker voorstellen') : t('Kaas toevoegen');
   return (
     <Page
       back
       title={title}
       footer={
         <Button className="flex-1" type="submit" form="aanvullen" disabled={busy}>
-          {busy ? 'Versturen…' : 'Voorstel versturen'}
+          {busy ? t('Versturen…') : t('Voorstel versturen')}
         </Button>
       }
     >
       <form id="aanvullen" onSubmit={submit} className="space-y-5">
-        <p className="text-[15px] text-muted">
-          {editing
-            ? 'Pas aan wat niet klopt of vul aan wat ontbreekt. Wis een veld als het fout is.'
-            : kind === 'maker'
-              ? 'Een kaasboerderij, kaasmakerij, affineur of zuivelbedrijf die nog niet in de lijst staat.'
-              : 'Een kaas die nog niet in de catalogus staat.'}
-        </p>
-
-        <Field label="Naam">
+        <Field label={t('Naam')}>
           <Input value={f.name} onChange={(e) => set('name', e.target.value)} autoCapitalize="words" maxLength={80} required />
         </Field>
         {duplicate && (
           <p className="flex items-start gap-2 rounded-xl bg-curd px-4 py-3 text-[15px] text-crust">
             <TriangleAlert size={18} className="mt-0.5 shrink-0" />
             <span>
-              Staat er misschien al in:{' '}
+              {t('Staat er misschien al in:')}{' '}
               <button
                 type="button"
                 className="font-semibold underline"
@@ -266,41 +257,41 @@ function ContributeForm({
 
         {kind === 'maker' ? (
           <>
-            <Field label="Soort huis">
+            <Field label={t('Soort huis')}>
               <ChipSelect options={KINDS} value={f.kind} onChange={(v) => set('kind', v)} />
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Plaats">
+              <Field label={t('Plaats')}>
                 <Input value={f.place} onChange={(e) => set('place', e.target.value)} autoCapitalize="words" maxLength={120} />
               </Field>
-              <Field label="Provincie of streek">
+              <Field label={t('Provincie of streek')}>
                 <Input value={f.region} onChange={(e) => set('region', e.target.value)} autoCapitalize="words" maxLength={120} />
               </Field>
             </div>
-            <Field label="Land">
+            <Field label={t('Land')}>
               <Input value={f.country} onChange={(e) => set('country', e.target.value)} list="landen" autoCapitalize="words" maxLength={120} />
             </Field>
-            <Field label="Website">
+            <Field label={t('Website')}>
               <Input value={f.web} onChange={(e) => set('web', e.target.value)} type="url" inputMode="url" placeholder="https://" maxLength={120} />
             </Field>
           </>
         ) : (
           <>
             <Field
-              label="Maker"
-              hint={knownMaker ? `Bekend huis: ${knownMaker.name}` : newMaker ? 'Nieuwe maker: die gaat mee in je voorstel.' : 'Leeg laten voor een soort zonder vaste maker, zoals Comté.'}
+              label={t('Maker')}
+              hint={newMaker ? t('Nieuwe maker') : undefined}
             >
               <Input value={f.maker} onChange={(e) => set('maker', e.target.value)} list="makers" autoCapitalize="words" maxLength={80} />
             </Field>
             {newMaker && (
-              <Section title="Over de nieuwe maker">
+              <Section title={t('Over de nieuwe maker')}>
                 <div className="space-y-5">
                   <ChipSelect options={KINDS} value={f.makerKind} onChange={(v) => set('makerKind', v)} />
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Plaats">
+                    <Field label={t('Plaats')}>
                       <Input value={f.makerPlace} onChange={(e) => set('makerPlace', e.target.value)} autoCapitalize="words" maxLength={120} />
                     </Field>
-                    <Field label="Provincie of streek">
+                    <Field label={t('Provincie of streek')}>
                       <Input value={f.makerRegion} onChange={(e) => set('makerRegion', e.target.value)} autoCapitalize="words" maxLength={120} />
                     </Field>
                   </div>
@@ -308,42 +299,39 @@ function ContributeForm({
               </Section>
             )}
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Land">
+              <Field label={t('Land')}>
                 <Input value={f.country} onChange={(e) => set('country', e.target.value)} list="landen" autoCapitalize="words" maxLength={120} />
               </Field>
-              <Field label="Streek">
+              <Field label={t('Streek')}>
                 <Input value={f.region} onChange={(e) => set('region', e.target.value)} autoCapitalize="words" maxLength={120} />
               </Field>
             </div>
-            <Field label="Melk">
+            <Field label={t('Melk')}>
               <ChipSelect options={MILK_ANIMALS} value={f.milkAnimal} onChange={(v) => set('milkAnimal', v)} />
             </Field>
-            <Field label="Soort kaas">
+            <Field label={t('Soort kaas')}>
               <ChipSelect options={STYLES} value={f.style} onChange={(v) => set('style', v)} />
             </Field>
             <div className="flex flex-wrap gap-2">
               <Chip selected={f.raw} onClick={() => set('raw', !f.raw)}>
-                Rauwe melk
+                {t('Rauwe melk')}
               </Chip>
               <Chip selected={f.pdo} onClick={() => set('pdo', !f.pdo)}>
-                Beschermde naam (BOB/AOP)
+                {t('Beschermde naam (BOB/AOP)')}
               </Chip>
               <Chip selected={f.isGouda} onClick={() => set('isGouda', !f.isGouda)}>
-                Goudse kaas
+                {t('Goudse kaas')}
               </Chip>
             </div>
           </>
         )}
 
-        <Field label="Bron of toelichting (mag leeg)" hint="Bijvoorbeeld de website van de maker of waar je het zag. Helpt bij het nakijken.">
+        <Field label={t('Bron of toelichting (mag leeg)')}>
           <Textarea value={f.note} onChange={(e) => set('note', e.target.value)} maxLength={500} />
         </Field>
 
         {error && <p className="text-[15px] font-medium text-wax">{error}</p>}
-        <p className="text-[13px] text-muted">
-          Je voorstel gaat zonder naam of e-mail naar de gedeelde catalogus. Na nakijken ziet iedereen het (vrij te gebruiken, CC0). Zet er geen
-          persoonlijke gegevens in.
-        </p>
+        <p className="text-[13px] text-muted">{t('Na nakijken openbaar (CC0). Zet er geen persoonlijke gegevens in.')}</p>
       </form>
       <datalist id="landen">
         {countries.map((c) => (

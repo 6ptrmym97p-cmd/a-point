@@ -8,6 +8,7 @@ import { addToUserCatalog, fromCatalog, loadCatalog, type Suggestion } from '../
 import { canonicalId } from '../lib/catalogOverlay';
 import { lookupBatch, type BatchMatch } from '../lib/batch';
 import { formatStatedAge } from '../lib/age';
+import { t } from '../i18n';
 import { formatDate, today } from '../lib/format';
 import { houseOf, sameHouse } from '../lib/house';
 import { findMaker, makerById, makerOfEntry } from '../lib/makers';
@@ -178,50 +179,49 @@ export default function QuickAdd() {
   return (
     <Page
       back
-      title={tasting ? 'Nieuwe proefnotitie' : 'Kaas toevoegen'}
+      title={tasting ? t('Nieuwe proefnotitie') : t('Kaas toevoegen')}
       footer={
         tasting ? (
           <>
             <Button variant="secondary" disabled={!name.trim() || busy} onClick={() => submit(false)}>
-              Alleen opslaan
+              {t('Alleen opslaan')}
             </Button>
             <Button className="flex-1" disabled={!name.trim() || busy} onClick={() => submit(true)}>
-              Proeven
+              {t('Proeven')}
             </Button>
           </>
         ) : (
           <Button className="flex-1" disabled={!name.trim() || busy} onClick={() => submit(false)}>
-            Opslaan
+            {t('Opslaan')}
           </Button>
         )
       }
     >
-      {tasting && <p className="mb-3 text-[15px] text-muted">Welke kaas proef je? Daarna geef je sterren, smaak en wat je erbij dronk.</p>}
       <NameAutocomplete value={name} onChange={changeName} onPick={pick} picked={!!picked} />
-      {name.trim() && !picked && <p className="mt-2 text-[13px] text-muted">Nieuw: komt in je eigen catalogus.</p>}
+      {name.trim() && !picked && <p className="mt-2 text-[13px] text-muted">{t('Nieuwe kaas')}</p>}
       {picked?.kind === 'cheese' && (
         <p className="mt-2 text-sm text-muted">
           {chosenHouse && houseOf(picked.cheese) && !sameHouse(picked.cheese, { maker: chosenHouse })
-            ? `Ander huis dan je ${picked.cheese.name} van ${houseOf(picked.cheese)}: wordt een aparte kaas.`
+            ? t('Ander huis: wordt een aparte kaas.')
             : tasting && !bought
-              ? 'Al op je plank: je proefnotitie komt erbij.'
-              : 'Al op je plank: nieuwe aankoop.'}
+              ? t('Al op je plank.')
+              : t('Al op je plank: nieuwe aankoop.')}
         </p>
       )}
 
       <div className="mt-4">
         <MakerPicker
-          label="Huis: maker of affineur"
+          label={t('Maker of affineur')}
           value={maker}
           onChange={setMaker}
           legacy={picked?.kind === 'cheese' ? picked.cheese.maker : undefined}
-          placeholder="Zoek, bv. Marcel Petite of Captein"
+          placeholder={t('Zoek een maker')}
         />
       </div>
 
       <Section>
-        <Field label="Batchcode / kaasmerk (optioneel)">
-          <Input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder="Code op etiket of kaasmerk" autoCapitalize="characters" autoCorrect="off" />
+        <Field label={t('Batchcode / kaasmerk (optioneel)')}>
+          <Input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder={t('Code op etiket of kaasmerk')} autoCapitalize="characters" autoCorrect="off" />
         </Field>
         {match && (
           <button
@@ -231,27 +231,27 @@ export default function QuickAdd() {
           >
             <History size={22} className="shrink-0 text-herb" />
             <span className="flex-1 text-[15px] text-crust">
-              Bekende code ({match.source}):{' '}
+              {t('Bekende code')} ({match.source}):{' '}
               <span className="font-semibold">
                 {[
                   match.cheese?.name,
-                  match.productionDate && `gemaakt ${formatDate(match.productionDate)}`,
-                  match.statedAge && `nu ± ${formatStatedAge(match.statedAge)}`,
+                  match.productionDate && t('gemaakt {datum}', { datum: formatDate(match.productionDate) }),
+                  match.statedAge && t('nu ± {leeftijd}', { leeftijd: formatStatedAge(match.statedAge) }),
                 ]
                   .filter(Boolean)
                   .join(' · ')}
               </span>
             </span>
-            <span className="text-sm font-semibold text-herb">Neem over</span>
+            <span className="text-sm font-semibold text-herb">{t('Neem over')}</span>
           </button>
         )}
       </Section>
 
-      <Section title="Foto">
+      <Section title={t('Foto')}>
         {photoUrl ? (
           <div className="relative">
             <img src={photoUrl} alt="" className="h-48 w-full rounded-card object-cover" />
-            <IconButton label="Foto weghalen" className="absolute top-2 right-2 bg-paper/90" onClick={() => setPhoto(undefined)}>
+            <IconButton label={t('Foto weghalen')} className="absolute top-2 right-2 bg-paper/90" onClick={() => setPhoto(undefined)}>
               <X size={20} />
             </IconButton>
           </div>
@@ -260,19 +260,19 @@ export default function QuickAdd() {
         )}
       </Section>
 
-      <Section title="Kaasboer">
+      <Section title={t('Kaasboer')}>
         <ShopPicker value={shopId} onChange={setShopId} newName={newShop} onNewName={setNewShop} />
       </Section>
 
-      <Section title="Leeftijd">
+      <Section title={t('Leeftijd')}>
         <AgeInput key={ageKey} value={age} onChange={setAge} />
       </Section>
 
-      <Section title="Melk">
+      <Section title={t('Melk')}>
         <ChipSelect options={MILK_TREATMENTS} value={treatment} onChange={setTreatment} />
       </Section>
 
-      <Section title="Betaald">
+      <Section title={t('Betaald')}>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-32 shrink-0">
           <Input
@@ -283,14 +283,14 @@ export default function QuickAdd() {
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             placeholder="€ 0,00"
-            aria-label="Prijs"
+            aria-label={t('Prijs')}
           />
           </div>
           <Chip selected={!perKg} onClick={() => setPerKg(false)}>
-            totaal
+            {t('totaal')}
           </Chip>
           <Chip selected={perKg} onClick={() => setPerKg(true)}>
-            per kg
+            {t('per kg')}
           </Chip>
         </div>
       </Section>
