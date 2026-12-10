@@ -1,17 +1,23 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, Heart, Plus, Trash2, Undo2 } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { alive, create, db, save, softDelete } from '../db/db';
 import type { WishItem } from '../db/types';
 import type { Suggestion } from '../lib/catalog';
 import { Button, Field, IconButton, Input, Textarea } from '../ui/controls';
 import { KaasstressCard } from '../ui/KaasstressCard';
-import { Card, EmptyState, Page, Section } from '../ui/layout';
+import { Card, EmptyState, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
 import { Stars } from '../ui/Stars';
 
+/** Oude links naar de verlanglijst: die staat nu als tab onder Mijn kazen. */
 export default function Wishlist() {
+  return <Navigate to="/plank?tab=verlanglijst" replace />;
+}
+
+/** De verlanglijst, als tab onder Mijn kazen: wat je nog wilt proeven, met Kaasstress als je niet kunt kiezen. */
+export function WishlistTab() {
   const navigate = useNavigate();
   const items = useLiveQuery(async () => alive(await db.wishlist.toArray()).sort((a, b) => b.createdAt - a.createdAt), []);
   const [adding, setAdding] = useState(false);
@@ -26,25 +32,30 @@ export default function Wishlist() {
   }
 
   return (
-    <Page
-      wide
-      title="Verlanglijst"
-      actions={
-        <IconButton label="Toevoegen" onClick={() => setAdding(true)}>
-          <Plus size={24} />
-        </IconButton>
-      }
-    >
-      {/* Weet je niet wat je nog wilt proeven? Kaasstress helpt kiezen. */}
-      <KaasstressCard className="mb-5 lg:max-w-xl" />
+    <>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">{open.length === 1 ? '1 kaas om te proberen' : `${open.length} kazen om te proberen`}</p>
+        {!adding && (
+          <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
+            <Plus size={16} /> Kaas op je lijst
+          </Button>
+        )}
+      </div>
       {adding && <AddWish onDone={() => setAdding(false)} />}
 
       {items.length === 0 && !adding ? (
         <EmptyState
           icon={<Heart size={34} />}
           title="Nog niets op je verlanglijst"
-          text="Tipt iemand je een kaas, of krijg je een stinkertje? Zet hem hier, dan vergeet je hem niet."
-          action={<Button onClick={() => setAdding(true)}>Kaas toevoegen</Button>}
+          text="Tipt iemand je een kaas, of zie je er een bij Ontdekken? Zet hem op je lijst, dan vergeet je hem niet."
+          action={
+            <div className="flex flex-col gap-3">
+              <Button onClick={() => setAdding(true)}>Kaas op je lijst</Button>
+              <Button variant="secondary" onClick={() => navigate('/')}>
+                Ontdek kazen
+              </Button>
+            </div>
+          }
         />
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">
@@ -61,6 +72,9 @@ export default function Wishlist() {
         </div>
       )}
 
+      {/* Weet je niet wat je nog wilt proeven? Kaasstress helpt kiezen. */}
+      <KaasstressCard className="mt-6 lg:max-w-xl" />
+
       {done.length > 0 && (
         <Section title="Al geprobeerd">
           <div className="grid gap-3 opacity-70 lg:grid-cols-2">
@@ -74,7 +88,7 @@ export default function Wishlist() {
           </div>
         </Section>
       )}
-    </Page>
+    </>
   );
 }
 

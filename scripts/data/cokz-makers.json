@@ -1,0 +1,357 @@
+{
+ "_uitleg": "Uit de COKZ-registers van 3 december 2026 (boerderij) en 3 december 2026 (fabrieken); zie scripts/cokz-makers.py.",
+ "makers": [
+  {
+   "name": "Alhasan Kaas",
+   "kind": "kaasmakerij",
+   "place": "Schalkhaar",
+   "region": "Overijssel",
+   "cokz": "Z2308",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Almuluk Kaas",
+   "kind": "kaasmakerij",
+   "place": "Haaksbergen",
+   "region": "Overijssel",
+   "cokz": "Z2319",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Bastiaansen Kaasspecialiteiten",
+   "kind": "kaasmakerij",
+   "place": "Molenschot",
+   "region": "Noord-Brabant",
+   "cokz": "Z1466",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-zuivelbedrijven/"
+  },
+  {
+   "name": "De Kaasheuvel",
+   "kind": "boerderij",
+   "place": "Doorn",
+   "region": "Utrecht",
+   "cokz": "Z2445",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "De Kaasmeesters",
+   "kind": "kaasmakerij",
+   "place": "Schipluiden",
+   "region": "Zuid-Holland",
+   "cokz": "Z2340",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "De Kaastobbe",
+   "kind": "boerderij",
+   "place": "Duiven",
+   "region": "Gelderland",
+   "cokz": "Z2225",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "De Molkerei Geitenkaas",
+   "kind": "kaasmakerij",
+   "place": "Oudebildtzijl",
+   "region": "Friesland",
+   "cokz": "Z1207",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Dijkgoud Kaas",
+   "kind": "boerderij",
+   "place": "Blankenham",
+   "region": "Overijssel",
+   "cokz": "Z2372",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Ebla Kaas",
+   "kind": "kaasmakerij",
+   "place": "Aarle-Rixtel",
+   "region": "Noord-Brabant",
+   "cokz": "Z2264",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Erfkazer",
+   "kind": "kaasmakerij",
+   "place": "Meppel",
+   "region": "Drenthe",
+   "cokz": "Z2182",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Geitenkaasmakerij De Bokkesprong",
+   "kind": "kaasmakerij",
+   "place": "Veulen",
+   "region": "Limburg",
+   "cokz": "Z1757",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "In Petto Kaasmakerij",
+   "kind": "kaasmakerij",
+   "place": "Hilversum",
+   "region": "Noord-Holland",
+   "cokz": "Z2376",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaas van Boer Slob",
+   "kind": "boerderij",
+   "place": "Giessenburg",
+   "region": "Zuid-Holland",
+   "cokz": "Z1244",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaas- en Zuivelboerderij De Diervoort",
+   "kind": "boerderij",
+   "place": "Wijchen",
+   "region": "Gelderland",
+   "cokz": "Z2239",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Bennesse",
+   "kind": "boerderij",
+   "place": "Zeewolde",
+   "region": "Flevoland",
+   "cokz": "Z2100",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Berkhout",
+   "kind": "boerderij",
+   "place": "Hoogwoud",
+   "region": "Noord-Holland",
+   "cokz": "Z1173",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij De Kopermolen",
+   "kind": "boerderij",
+   "place": "Stoutenburg",
+   "region": "Utrecht",
+   "cokz": "Z1728",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij De Vliethoeve",
+   "kind": "boerderij",
+   "place": "Snelrewaard",
+   "region": "Utrecht",
+   "cokz": "Z1672",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij De Westplaat",
+   "kind": "boerderij",
+   "place": "Sommelsdijk",
+   "region": "Zuid-Holland",
+   "cokz": "Z1186",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Doruvael",
+   "kind": "boerderij",
+   "place": "Montfoort",
+   "region": "Utrecht",
+   "cokz": "Z1470",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Elizabethhoeve",
+   "kind": "boerderij",
+   "place": "IJsselstein",
+   "region": "Utrecht",
+   "cokz": "Z1863",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Houdycker",
+   "kind": "boerderij",
+   "place": "Kamerik",
+   "region": "Utrecht",
+   "cokz": "Z1362",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Justa",
+   "kind": "boerderij",
+   "place": "Stuifzand",
+   "region": "Drenthe",
+   "cokz": "Z1733",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Langelaan",
+   "kind": "boerderij",
+   "place": "Blesdijke",
+   "region": "Friesland",
+   "cokz": "Z2131",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Mariekerke",
+   "kind": "boerderij",
+   "place": "Meliskerke",
+   "region": "Zeeland",
+   "cokz": "Z2054",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Olieman",
+   "kind": "boerderij",
+   "place": "Driebruggen",
+   "region": "Zuid-Holland",
+   "cokz": "Z1213",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Poldergenot",
+   "kind": "boerderij",
+   "place": "Rutten",
+   "region": "Flevoland",
+   "cokz": "Z2045",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Ravenswaard",
+   "kind": "boerderij",
+   "place": "Afferden",
+   "region": "Gelderland",
+   "cokz": "Z1006",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Van Zeeburg",
+   "kind": "boerderij",
+   "place": "Doornspijk",
+   "region": "Gelderland",
+   "cokz": "Z1201",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasboerderij Verweij",
+   "kind": "boerderij",
+   "place": "Polsbroek",
+   "region": "Utrecht",
+   "cokz": "Z1593",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij Buurvrouw Durkje",
+   "kind": "kaasmakerij",
+   "place": "Nij Beets",
+   "region": "Friesland",
+   "cokz": "Z2262",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij De Kiefte",
+   "kind": "kaasmakerij",
+   "place": "Holtheme",
+   "region": "Overijssel",
+   "cokz": "Z4172",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij Henri Willig",
+   "kind": "kaasmakerij",
+   "place": "Katwoude",
+   "region": "Noord-Holland",
+   "cokz": "Z1366",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij Nylander",
+   "kind": "kaasmakerij",
+   "place": "It Heidenskip",
+   "region": "Friesland",
+   "cokz": "Z1137",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij Oosterwolde",
+   "kind": "kaasmakerij",
+   "place": "Oosterwolde",
+   "region": "Friesland",
+   "cokz": "Z1559",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij Utopia",
+   "kind": "kaasmakerij",
+   "place": "Schagerbrug",
+   "region": "Noord-Holland",
+   "cokz": "Z1930",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Kaasmakerij Özgazi",
+   "kind": "kaasmakerij",
+   "place": "Etten-Leur",
+   "region": "Noord-Brabant",
+   "cokz": "Z1667",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-zuivelbedrijven/"
+  },
+  {
+   "name": "Mierkaas",
+   "kind": "kaasmakerij",
+   "place": "Halle",
+   "region": "Gelderland",
+   "cokz": "Z4161",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "P&M Kaasmakerij",
+   "kind": "kaasmakerij",
+   "place": "Hoogwoud",
+   "region": "Noord-Holland",
+   "cokz": "Z2157",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Rouveen Kaasspecialiteiten",
+   "kind": "zuivelbedrijf",
+   "place": "Rouveen",
+   "region": "Overijssel",
+   "cokz": "Z0022",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-zuivelbedrijven/"
+  },
+  {
+   "name": "Schapenkaasboerderij Tusken Bosk en Mar",
+   "kind": "boerderij",
+   "place": "Oudega",
+   "region": "Friesland",
+   "cokz": "Z1419",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Schep Kaasmakers",
+   "kind": "boerderij",
+   "place": "Bergambacht",
+   "region": "Zuid-Holland",
+   "cokz": "Z2404",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Stassen Kaas",
+   "kind": "kaasmakerij",
+   "place": "Eijsden",
+   "region": "Limburg",
+   "cokz": "Z2200",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  },
+  {
+   "name": "Syrische Kaas Nederland",
+   "kind": "kaasmakerij",
+   "place": "Berkel en Rodenrijs",
+   "region": "Zuid-Holland",
+   "cokz": "Z2315",
+   "bron": "https://cokz.nl/zuivel/register/register-erkende-boerderij-zuivelbedrijven/"
+  }
+ ]
+}

@@ -1,0 +1,4058 @@
+{
+"_bron": "Wikidata (CC0), 2026-12-10",
+"kazen": {
+"Q101208157": {
+"countries": "Q43",
+"descs": "en=Turkish cheese|ca=formatge turc",
+"labels": "ca=dil peyniri|en=dil peyniri",
+"p279ls": "cheese",
+"p31ls": "food",
+"sl": "1"
+},
+"Q102119196": {
+"labels": "en=ayibe",
+"p31ls": "cottage cheese",
+"sl": "0"
+},
+"Q10289216": {
+"descs": "pt=tipo de queijo ricota artesanal de origem italiana tradicional na culinária do estado do Paraná",
+"labels": "pt=gericota",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q1034893": {
+"descs": "de=Ziegenkäsesorte aus der Schweiz",
+"labels": "de=Capreggio",
+"p31ls": "Swiss cheeses",
+"sl": "1"
+},
+"Q10356078": {
+"descs": "pt=queijo curado de casca vermelha em formato esférico tradicional no Nordeste do Brasil",
+"labels": "pt=queijo-do-reino",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q10356080": {
+"countries": "Q45",
+"labels": "es=queso de Tomar|fr=Tomar|pt=queijo de Tomar",
+"p279ls": "mixed milk cheese",
+"sl": "2"
+},
+"Q10370549": {
+"descs": "pt=queijo artesanal de leite cru de vaca produzido na região do Serro em Minas Gerais",
+"labels": "pt=serro",
+"p279ls": "medium-moisture cheese|cow's-milk cheese|fat cheese",
+"sl": "2"
+},
+"Q10426583": {
+"labels": "sv=Baron",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q10435041": {
+"labels": "sv=Bredsjö Blå",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q10469856": {
+"labels": "sv=dessertost",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q104758913": {
+"descs": "fr=camembert de Normandie",
+"labels": "fr=Jort",
+"p31ls": "camembert de Normandie",
+"sl": "0"
+},
+"Q105411167": {
+"countries": "Q34",
+"labels": "sv=Vålåloffen",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q10546944": {
+"countries": "Q34",
+"labels": "sv=Koggost",
+"mats": "cow's milk",
+"p31ls": "Swedish cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q105512381": {
+"descs": "en=Italian cheese from Piedmont",
+"labels": "ru=Збирро|uk=Збірро (сир)|en=Sbirro",
+"p31ls": "cheese",
+"sl": "3"
+},
+"Q10552364": {
+"labels": "sv=La Tur",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q105975757": {
+"labels": "en=Faixa Azul",
+"p31ls": "blue cheese",
+"sl": "1"
+},
+"Q106300633": {
+"descs": "pt=queijo artesanal de leite cru de vaca produzido na região dos Campos de Cima da Serra",
+"labels": "en=Queijo serrano|pt=queijo serrano",
+"p279ls": "cheese|fat cheese|medium-moisture cheese",
+"sl": "2"
+},
+"Q10638208": {
+"descs": "de=Käsespezialität, die aus Käseresten besteht",
+"labels": "da=potkæs|de=Pottkäse|nb=krukkeost|sv=potkes",
+"mats": "grated cheese|liquor",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q10648660": {
+"labels": "sv=Raketost",
+"p279ls": "soft cheese",
+"p31ls": "trademark",
+"sl": "1"
+},
+"Q106497753": {
+"countries": "Q41",
+"descs": "en=Greek cheese",
+"labels": "el=σφέλα|de=Sfela|en=Sfela",
+"mats": "goat milk|sheep milk",
+"p31ls": "Greek cheese",
+"sl": "2"
+},
+"Q106597731": {
+"descs": "it=tipo di formaggio|en=Italian pasta filata cheese|de=italienischer Filata Käse",
+"labels": "de=Moliterno|en=Moliterno|it=pecorino di Moliterno",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q106617354": {
+"descs": "en=Turkish cheese",
+"labels": "en=Tomas peyniri|tr=Tomas peyniri|ka=თომასის ყველი",
+"p279ls": "cheese",
+"sl": "4"
+},
+"Q106620118": {
+"descs": "en=Variety of cheese",
+"labels": "en=Saganaki cheese|tr=Saganaki peyniri",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q106689286": {
+"descs": "en=Turkish cheese used in Künefe",
+"labels": "en=Künefe peyniri|tr=Künefe peyniri",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q106689706": {
+"descs": "pt=prato servido com a raspagem do derretimento de queijo curado de Minas Gerais sobre acompanhamentos",
+"labels": "pt=raclette mineiro",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q10682456": {
+"labels": "sv=Stureost",
+"p279ls": "Hushållsost",
+"sl": "1"
+},
+"Q10684425": {
+"countries": "Q35",
+"labels": "sv=Svarta Sara (ost)",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q108315407": {
+"countries": "Q142",
+"descs": "fr=fromage du Vercors",
+"labels": "fr=Vercorais",
+"mats": "raw milk|cow's milk",
+"p279ls": "cow's-milk cheese|industrial cheese|pressed cooked cheese|raw-milk cheese",
+"p31ls": "French cheese",
+"sl": "1"
+},
+"Q10854293": {
+"descs": "en=Cheese from the Czech Republic|de=tschechischer Frischkäse",
+"labels": "cs=Apetito|de=Apetito|en=Apetito|ga=Apetito|sk=Apetito|sl=Apetito",
+"p279ls": "cheese",
+"p31ls": "trademark",
+"sl": "2"
+},
+"Q1086894": {
+"descs": "fr=fromage italien|es=Queso tradicional de Italia|en=mozzarella made from cow rather than buffalo milk|it=formaggio fresco italiano",
+"labels": "bg=Фиор ди лате|en=fior di latte|es=Fior di latte|eu=Fior di latte|fr=Fior di latte|it=fior di latte",
+"mats": "cow's milk",
+"p279ls": "mozzarella|cow's-milk cheese",
+"sl": "5"
+},
+"Q109017681": {
+"labels": "fr=Bray picard",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q109019562": {
+"labels": "fr=Cru des Fagnes",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q109042056": {
+"descs": "fr=Marque de fromage",
+"labels": "fr=L'Estival (marque fromagère)",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q109042764": {
+"countries": "Q16",
+"descs": "fr=fromage du Témiscamingue|en=Canadian raw milk cheese",
+"labels": "fr=Le Cru du Clocher",
+"p31ls": "cow's-milk cheese|raw-milk cheese|cheese from Quebec|cheese",
+"regCountries": "Q16",
+"regs": "Abitibi-Témiscamingue",
+"sl": "1"
+},
+"Q109378130": {
+"countries": "Q38",
+"descs": "it=formaggio tipico piemontese",
+"labels": "it=Robiola di Cocconato",
+"mats": "cow's milk",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q109391488": {
+"countries": "Q858|Q43",
+"labels": "de=Örgü Peyniri|tr=Örgü peyniri",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q109729155": {
+"labels": "da=Mycella",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q10980554": {
+"labels": "es=Queso Rozagás",
+"p279ls": "goat cheese|cow's-milk cheese|sheep milk cheese|Asturian cheese",
+"sl": "2"
+},
+"Q110447530": {
+"descs": "en=Polish Fromage blanc snack from Danone|de=Polnish käse-snack von Danone",
+"labels": "pl=Danio|de=Danio|en=Danio|fi=Danio|ru=Danio|sl=Danio",
+"p31ls": "brand|homogenized cheese",
+"sl": "1"
+},
+"Q11188147": {
+"labels": "en=6P cheese|ja=6Pチーズ",
+"p279ls": "processed cheese",
+"p31ls": "brand",
+"sl": "1"
+},
+"Q111914931": {
+"descs": "en=flavorant food additive",
+"labels": "en=Enzyme-modified cheese",
+"p279ls": "cheese|flavoring",
+"sl": "1"
+},
+"Q112404922": {
+"countries": "Q16",
+"descs": "fr=brie de Saint-Raymond-de-Portneuf, Québec, Canada",
+"labels": "fr=brie de Saint-Raymond",
+"p279ls": "brie",
+"p31ls": "cheese from Quebec",
+"sl": "0"
+},
+"Q11254981": {
+"countries": "Q29",
+"labels": "es=Queso de Piedra",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q112733211": {
+"descs": "de=Hartkäse",
+"labels": "de=Schwyzer",
+"p31ls": "Granular cheese",
+"sl": "1"
+},
+"Q113481959": {
+"countries": "Q142",
+"descs": "fr=marque de fromage bleu du Puy-de-Dôme",
+"labels": "fr=Bûche des Neiges",
+"mats": "cow's milk",
+"p279ls": "blue cheese|French cheese",
+"sl": "0"
+},
+"Q11348844": {
+"labels": "fr=Rouy|ja=ルイ (チーズ)",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q114212599": {
+"labels": "en=Ricotta affumicata|it=Ricotta affumicata",
+"p31ls": "smoked cheese|Italian cheese",
+"sl": "1"
+},
+"Q114328512": {
+"countries": "Q142",
+"descs": "fr=fromage français au lait cru de vache",
+"labels": "fr=Comtesse de Vichy",
+"p31ls": "raw-milk cheese|natural-rind soft cheese|cow's-milk cheese",
+"regCountries": "Q142",
+"regs": "Saint-Just-en-Chevalet|Creuzier-le-Vieux",
+"sl": "2"
+},
+"Q11570069": {
+"descs": "en=Japanese cheese",
+"labels": "en=Gyunyu doufu|ja=牛乳豆腐",
+"mats": "bittern|cow's milk|acid",
+"p31ls": "fresh cheese",
+"sl": "1"
+},
+"Q11579286": {
+"labels": "en=bloomy rind cheese|ja=白かびチーズ|uk=сир з білою пліснявою|ru=сыр с белой плесенью",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q115919940": {
+"labels": "sv=hemost",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q11604445": {
+"descs": "en=type of product",
+"labels": "de=Streukäse|en=powdered cheese|ja=粉チーズ|zh=芝士粉|ko=치즈 가루",
+"p279ls": "cheese",
+"sl": "6"
+},
+"Q116733837": {
+"labels": "eu=Otzara gazta",
+"mats": "sheep milk",
+"p279ls": "sheep milk cheese",
+"regCountries": "Q29",
+"regs": "Baskenland",
+"sl": "1"
+},
+"Q116785309": {
+"countries": "Q35",
+"labels": "da=Svenbo",
+"p31ls": "Danish cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q11696033": {
+"descs": "de=halbfeste Schnittkäse aus Schafmilch oder einem Gemisch von Kuh- und Schafmilch, deren Reifung nur mit Kulturen von Penicillium Roqueforti erzielt wird",
+"labels": "de=Edelpilzkäse|pl=Edelpilzkäse",
+"p279ls": "semi-solid semi-hard cheese",
+"sl": "2"
+},
+"Q11701578": {
+"labels": "es=Queso Cueva de Llonín|eu=Cueva de Llonín gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q11701592": {
+"labels": "es=Queso de Canal de Ciercos|eu=Canal de Ciercos gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q11701597": {
+"countries": "Q29",
+"labels": "es=Queso de Madelva|eu=Madelva gazta",
+"mats": "cow's milk|sheep milk",
+"p279ls": "blue cheese|Asturian cheese",
+"sl": "3"
+},
+"Q11706433": {
+"labels": "cs=Bánovecké syrečky",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q117319691": {
+"countries": "Q38",
+"descs": "it=formaggio italiano, tipico della provincia di Trento",
+"labels": "it=Canestrato",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q117662902": {
+"descs": "it=formaggio francese a pasta pressata cotta|fr=fromage français à pâte pressée cuite",
+"labels": "fr=meule de tarentaise",
+"p31ls": "pressed cooked cheese|cow's-milk cheese",
+"sl": "0"
+},
+"Q11880608": {
+"countries": "Q33",
+"labels": "fi=Maitojuusto",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q118903983": {
+"descs": "en=spreadable Israeli cheese from cow's milk",
+"labels": "en=Gvina levana",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q1192207": {
+"countries": "Q142",
+"descs": "es=quesería de la región de Córcega|de=französischer/korsischer Weichkäse aus Rohmilch von Ziege oder Hausschaf|fr=fromage français|en=French cheese",
+"labels": "de=A Filetta|en=A Filetta|es=A filetta|fr=A Filetta|it=A filetta|nl=A Filetta",
+"mats": "goat milk|sheep milk",
+"p279ls": "cheese|French cheese|dairy cheese",
+"p31ls": "brand",
+"sl": "4"
+},
+"Q11987355": {
+"labels": "nb=løpeost",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q11998741": {
+"labels": "da=Rygeost|it=Rygeost|nb=Rygeost",
+"p31ls": "cheese",
+"sl": "3"
+},
+"Q12034453": {
+"countries": "Q213",
+"labels": "cs=Lučina",
+"p279ls": "cheese",
+"p31ls": "brand",
+"sl": "1"
+},
+"Q12040362": {
+"labels": "cs=Nakládaný hermelín|en=Nakládaný hermelín|pl=Nakládaný hermelín|ru=маринованный гермелин",
+"p279ls": "cheese",
+"p31ls": "dish",
+"sl": "3"
+},
+"Q120446101": {
+"descs": "it=formaggio italiano",
+"labels": "it=Caciofiore aquilano",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q12046987": {
+"countries": "Q213",
+"labels": "cs=Pribina (sýr)",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q120961735": {
+"descs": "en=soft cheese made in Bath",
+"labels": "en=Bath Soft Cheese",
+"p279ls": "soft cheese",
+"sl": "0"
+},
+"Q122624863": {
+"descs": "de=in den USA als Pizzakäse verwendeter Mozzarella mit abweichendem Herstellungsverfahren",
+"labels": "de=feuchtigkeitsarmer Mozzarella|en=low-moisture mozzarella",
+"p279ls": "mozzarella",
+"sl": "0"
+},
+"Q122780697": {
+"descs": "en=cheese",
+"labels": "de=Bündner Bergkäse|en=Bündner Bergkäse",
+"p279ls": "Bergkäse",
+"sl": "0"
+},
+"Q12279211": {
+"countries": "Q219",
+"labels": "bg=Дунавия|ja=ドゥナヴィア|uk=Дунавія",
+"mats": "cow's milk",
+"p279ls": "cheese|dish",
+"p31ls": "Balkan cuisine|course|sirene",
+"sl": "2"
+},
+"Q122811070": {
+"countries": "Q142",
+"descs": "de=französischer Weichkäse aus Kuhmilch",
+"labels": "de=Vacherin du Haut-Doubs",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|French cheese",
+"p31ls": "French cheese",
+"sl": "1"
+},
+"Q12284060": {
+"labels": "uk=Крема (сир)|bg=Крема|es=Queso (crema)",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q12301995": {
+"descs": "de=Marke für Käseprodukte|en=Cheese brand",
+"labels": "da=Apetina|nb=Apetina",
+"p31ls": "brand|trademark|cheese",
+"sl": "1"
+},
+"Q123160920": {
+"countries": "Q36",
+"descs": "it=prodotto caseario fatto con formaggio fresco, classificato come formaggio fresco non stagionato|en=milk based food product, popular in Poland",
+"labels": "en=homogenized cheese|sl=homogenizirani sir|pl=serek homogenizowany",
+"mats": "skimmed milk",
+"p279ls": "curd cheese",
+"p31ls": "type of cheese",
+"sl": "2"
+},
+"Q123187468": {
+"descs": "de=in Salzlake gereifter Käse",
+"labels": "de=Salzlakenkäse|bg=Бяло саламурено сирене|en=brined white cheese",
+"p279ls": "brined cheese|white cheese",
+"sl": "1"
+},
+"Q123299191": {
+"countries": "Q794",
+"descs": "en=Traditional cheese made in Iran",
+"labels": "en=Siahmazgi cheese",
+"mats": "sheep milk",
+"p31ls": "type of cheese",
+"sl": "2"
+},
+"Q12330380": {
+"labels": "da=opstukket ost",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q1239079": {
+"countries": "Q142",
+"descs": "it=formaggio emmental francese IGP|fr=fromage de vache au lait cru fabriqué en France|en=cheese",
+"labels": "en=Emmental de Savoie|es=Emmental de Savoie|fr=emmental de Savoie|it=Emmental di Savoia|ru=Эмменталь де Савуа|uk=Ементаль де Савуа",
+"mats": "cow's milk",
+"p279ls": "Emmental|French cheese|industrial cheese|dairy cheese",
+"sl": "5"
+},
+"Q1239220": {
+"countries": "Q142",
+"descs": "fr=fromage industriel à base de lait de vache pasteurisé, à pâte molle et à croûte lavée",
+"labels": "fr=Vieux pané|ru=Вьё Пане|uk=Вьйо Пане",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese|industrial cheese",
+"sl": "5"
+},
+"Q124047868": {
+"descs": "en=American blue cheese made with sheep milk",
+"labels": "en=Big Woods Blue",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q124221704": {
+"descs": "nl=merk kaas|en=cheese brand",
+"labels": "en=Royal Hollandia|nl=Royal Hollandia",
+"p31ls": "brand|cheese",
+"sl": "0"
+},
+"Q124222017": {
+"descs": "en=brand of cheese",
+"labels": "en=Holland Master",
+"p31ls": "brand|cheese",
+"sl": "0"
+},
+"Q124434806": {
+"countries": "Q142",
+"labels": "fr=Baraka|ja=バラカ",
+"mats": "cow's milk",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q124528358": {
+"descs": "en=Minnesota blue cheese",
+"labels": "en=Amablu",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q124666564": {
+"countries": "Q155",
+"descs": "pt=queijo artesanal de massa cozida e filada tradicional na região de Alto Araguaia em Mato Grosso",
+"labels": "pt=queijo cabacinha",
+"p31ls": "food|cheese",
+"regCountries": "Q155",
+"regs": "Alto Araguaia",
+"sl": "0"
+},
+"Q125187794": {
+"descs": "de=deutsche Ziegenkäse-Marke der Rotkäppchen Peter Jülich GmbH & Co",
+"labels": "de=Der Grüne Altenburger",
+"p31ls": "Altenburger|brand|trademark",
+"sl": "0"
+},
+"Q12536549": {
+"countries": "Q219",
+"descs": "fr=Fromage bulgare, à l'origine fabriqué à partir de lait de brebis|en=Bulgarian cheese, originally made from sheep's milk|de=bulgarischer Käse, ursprünglich aus Schafsmilch",
+"labels": "de=Byalo|en=Byalo|fr=Byalo",
+"mats": "sheep milk",
+"p279ls": "sheep milk cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q125871252": {
+"labels": "fr=câilles",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q126326705": {
+"descs": "en=Swiss soft cheese, from raw cow's milk (Mountain Mont Crosin), Bern, Switzerland",
+"labels": "en=Galait",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|Swiss cheeses",
+"sl": "0"
+},
+"Q126372152": {
+"descs": "it=formaggio erborinato piemontese|en=Italian cheese",
+"labels": "en=Blu di Cuneo|it=Blu di Cuneo",
+"p31ls": "Italian cheese|blue cheese",
+"sl": "2"
+},
+"Q12659878": {
+"countries": "Q37",
+"descs": "fr=fromage de Žemaitija (Samogitie), en Lituanie|de=Milchprodukt der samogitischen Küche|it=formaggio fresco spalmabile della Lituania|en=sour cream product",
+"labels": "en=Žemaitiškas kastinys|it=Žemaitiškas kastinys|lt=Kastinys|pl=Kastinys|ru=Кастинис|de=Kastinys|fr=Žemaitiškas kastinys",
+"p279ls": "food|cheese",
+"sl": "7"
+},
+"Q12718854": {
+"countries": "Q20",
+"descs": "fr=type de fromage norvégien|en=Norwegian type of cheese|de=norwegische Käsesorte",
+"labels": "de=Sønnost|en=Sønnost|fr=Sønnost|nn=Sønnost",
+"mats": "whey",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q12901635": {
+"countries": "Q38",
+"descs": "en=Italian cheese|it=formaggio italiano",
+"labels": "de=Provolone Valpadana|en=Provolone Valpadana|fr=Provolone Valpadana|it=Provolone Valpadana|ru=Проволоне Вальпадана|uk=Проволоне Вальпадана",
+"mats": "cow's milk",
+"p279ls": "pasta filata|Provolone",
+"sl": "5"
+},
+"Q12901879": {
+"descs": "en=type of cheese|fr=type de fromage|de=Käsesorte",
+"labels": "de=Rustinu|en=Rustinu|fr=Rustinu",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q129328574": {
+"countries": "Q35",
+"labels": "da=Maribo",
+"p31ls": "Danish cheese",
+"sl": "1"
+},
+"Q130611730": {
+"countries": "Q45",
+"descs": "en=Portuguese dish",
+"labels": "en=Lanche|pt=Lanche",
+"p279ls": "cheese|snack",
+"p31ls": "food",
+"sl": "0"
+},
+"Q130752173": {
+"labels": "en=semi-soft cheese",
+"p279ls": "cheese",
+"sl": "0"
+},
+"Q13135670": {
+"descs": "nl=kaasmerk|en=cheese brand",
+"labels": "de=Frico|en=Frico|fr=Frico|nl=Frico",
+"p31ls": "agricultural cooperative|brand|cheese|cooperative",
+"sl": "2"
+},
+"Q13147323": {
+"countries": "Q29",
+"descs": "fr=Fromage de la province de León|en=Cheese from the province of León|de=Käse aus der Provinz León",
+"labels": "de=L'Armada|en=L'Armada|fr=L'Armada",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q131560883": {
+"countries": "Q142",
+"descs": "fr=fromage de chèvre français",
+"labels": "fr=Anneau des Gors",
+"mats": "goat milk|raw milk",
+"p279ls": "goat cheese|French cheese",
+"p31ls": "French cheese",
+"sl": "0"
+},
+"Q131588653": {
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q131989100": {
+"countries": "Q77",
+"descs": "es=queso de origen uruguayo",
+"labels": "es=queso Yamandú",
+"p279ls": "Gouda",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q132736069": {
+"countries": "Q142",
+"descs": "fr=fromage industriel français au lait de vache pasteurisé",
+"labels": "en=Gris du Périgord|fr=Gris du Périgord",
+"p31ls": "soft cheese|industrial cheese|cow's-milk cheese|French cheese",
+"sl": "1"
+},
+"Q133235403": {
+"countries": "Q399",
+"descs": "en=Armenian traditional cheese",
+"labels": "en=Mklats panir|ru=Чечил с плесенью",
+"p31ls": "type of cheese|cheese",
+"sl": "1"
+},
+"Q133974017": {
+"countries": "Q211",
+"descs": "en=a type of Latvian washed-rind cheese",
+"labels": "en=Latvian cheese|lt=Latvijos sūris|lv=Latvijas siers|ru=латвийский сыр",
+"p279ls": "cow's-milk cheese|washed-rind cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q134970556": {
+"labels": "en=red fat Cheddar cheese",
+"p279ls": "Cheddar cheese",
+"sl": "0"
+},
+"Q134970557": {
+"labels": "en=nonfat or fat-free Cheddar cheese",
+"p279ls": "Cheddar cheese",
+"sl": "0"
+},
+"Q134970558": {
+"labels": "en=sliced sharp Cheddar cheese",
+"p279ls": "Cheddar cheese",
+"sl": "0"
+},
+"Q135103419": {
+"descs": "de=schwedischer Käse (g.U.)",
+"labels": "de=Kaffeost|uk=Каффеост|ru=Каффеост",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q135982854": {
+"descs": "fr=fromage du Québec|en=cheese from Quebec",
+"labels": "fr=Religieuse|en=Religieuse",
+"p31ls": "cheese from Quebec",
+"sl": "1"
+},
+"Q136087957": {
+"descs": "it=formaggio della valle Varaita",
+"labels": "it=Toumin dal Mel",
+"p31ls": "food|cheese",
+"sl": "2"
+},
+"Q136689274": {
+"countries": "Q419",
+"descs": "es=queso de la región andina",
+"labels": "es=Queso andino",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q136759954": {
+"p279ls": "cheese",
+"p31ls": "type of cheese",
+"regCountries": "Q38",
+"regs": "Lombardije",
+"sl": "1"
+},
+"Q136814264": {
+"labels": "uk=Пекоріно Бріганте",
+"mats": "sheep milk",
+"p279ls": "sheep milk cheese|Italian cheese",
+"p31ls": "fresh cheese|pecorino",
+"sl": "1"
+},
+"Q136842707": {
+"countries": "Q219|Q217|Q212",
+"labels": "uk=Сушена бринза",
+"p279ls": "Bryndza",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q137719374": {
+"descs": "en=traditional cheese produced in northern Albania",
+"labels": "sq=Mishavina|en=Mishavin",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q137808644": {
+"countries": "Q142|Q55",
+"labels": "fr=tomme de Berry au pesto basilic",
+"mats": "cow's milk",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q138296509": {
+"countries": "Q155",
+"descs": "it=formaggio spalmabile brasiliano|en=Brazilian cream cheese|pt=queijo cremoso brasileiro",
+"labels": "pt=catupiry|en=catupiry|it=catupiry|pl=catupiry",
+"p279ls": "cream cheese|requeijão",
+"p31ls": "type of cheese",
+"sl": "0"
+},
+"Q138460940": {
+"countries": "Q155",
+"descs": "pt=queijo artesanal de massa filada em formato de cabaça tradicional do Vale do Jequitinhonha em Minas Gerais",
+"labels": "pt=queijo cabacinha",
+"mats": "curd|raw milk",
+"p279ls": "cheese",
+"sl": "0"
+},
+"Q138543606": {
+"descs": "en=hard grana-style cheese produced in the Czech Republic",
+"labels": "en=Gran Moravia",
+"p31ls": "cow's-milk cheese",
+"sl": "1"
+},
+"Q138710724": {
+"descs": "pt=classificação de queijo com teor de gordura no extrato seco entre 10% e 24,9%|fr=classification de fromage avec une teneur en matière grasse sur extrait sec entre 10% et 24,9%|es=clasificación de queso con un contenido de grasa en extracto seco entre 10% y 24,9%|en=cheese classification with a fat content in dry matter between 10% and 24.9%",
+"labels": "en=low-fat cheese|es=queso magro|fr=fromage maigre|pt=queijo magro",
+"p279ls": "cheese",
+"sl": "0"
+},
+"Q138710725": {
+"descs": "en=cheese classification with a fat content in dry matter below 10%|pt=classificação de queijo com teor de gordura no extrato seco inferior a 10%|fr=classification de fromage avec une teneur en matière grasse sur extrait sec inférieure à 10%|es=clasificación de queso con un contenido de grasa en extracto seco inferior al 10%",
+"labels": "en=skim milk cheese|es=queso desnatado|fr=fromage écrémé|pt=queijo desnatado",
+"p279ls": "cheese",
+"sl": "0"
+},
+"Q138722421": {
+"countries": "Q419",
+"descs": "es=queso",
+"labels": "es=Queso paria",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q138723230": {
+"labels": "es=Queso mantecoso de Cajamarca",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q1392479": {
+"descs": "it=centro abitato del comune di Château-d'Œx (Svizzera)|fr=hameau à Château-d'Oex dans le canton de Vaud, Suisse|en=hamlet in Château-d’Oex in the canton Vaud, Switzerland|de=Weiler in Château-d’Oex im Kanton Waadt, Schweiz",
+"labels": "fr=L’Etivaz|it=L’Etivaz|de=L’Etivaz|en=L’Etivaz|es=l’Etivaz|ga=L’Étivaz",
+"p279ls": "cheese",
+"p31ls": "trademark|hamlet",
+"regCountries": "Q39",
+"regs": "Château-d’Oex",
+"sl": "3"
+},
+"Q139890123": {
+"countries": "Q41",
+"labels": "el=Μελίχλωρο",
+"p279ls": "sheep milk cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q140066456": {
+"labels": "en=Category:Queijo Minas meia-cura|pt=Meia-Cura",
+"p279ls": "cow's-milk cheese",
+"sl": "2"
+},
+"Q140285853": {
+"descs": "fr=fromage frais algérien",
+"labels": "fr=gafs",
+"p31ls": "fromage frais",
+"sl": "1"
+},
+"Q140642229": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "it=Formaggio di Fossa di Sogliano DOP|en=Formaggio di Fossa di Sogliano PDO|fr=Formaggio di Fossa di Sogliano AOP|de=Formaggio di Fossa di Sogliano g.U.|es=Formaggio di Fossa di Sogliano DOP|pt=Formaggio di Fossa di Sogliano DOP|zh=Formaggio di Fossa di Sogliano DOP|ja=Formaggio di Fossa di Sogliano DOP|ko=Formaggio di Fossa di Sogliano DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642234": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "it=Gorgonzola DOP|en=Gorgonzola PDO|fr=Gorgonzola AOP|de=Gorgonzola g.U.|es=Gorgonzola DOP|pt=Gorgonzola DOP|zh=Gorgonzola DOP|ja=Gorgonzola DOP|ko=Gorgonzola DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642282": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "it=Montasio DOP|en=Montasio PDO|fr=Montasio AOP|de=Montasio g.U.|es=Montasio DOP|pt=Montasio DOP|zh=Montasio DOP|ja=Montasio DOP|ko=Montasio DOP",
+"p279ls": "Montasio",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642326": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "it=Pecorino delle Balze Volterrane DOP|en=Pecorino delle Balze Volterrane PDO|fr=Pecorino delle Balze Volterrane AOP|de=Pecorino delle Balze Volterrane g.U.|es=Pecorino delle Balze Volterrane DOP|pt=Pecorino delle Balze Volterrane DOP|zh=Pecorino delle Balze Volterrane DOP|ja=Pecorino delle Balze Volterrane DOP|ko=Pecorino delle Balze Volterrane DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642327": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "it=Pecorino del Monte Poro DOP|en=Pecorino del Monte Poro PDO|fr=Pecorino del Monte Poro AOP|de=Pecorino del Monte Poro g.U.|es=Pecorino del Monte Poro DOP|pt=Pecorino del Monte Poro DOP|zh=Pecorino del Monte Poro DOP|ja=Pecorino del Monte Poro DOP|ko=Pecorino del Monte Poro DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642329": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "en=Pecorino di Picinisco PDO|it=Pecorino di Picinisco DOP|fr=Pecorino di Picinisco AOP|de=Pecorino di Picinisco g.U.|es=Pecorino di Picinisco DOP|pt=Pecorino di Picinisco DOP|zh=Pecorino di Picinisco DOP|ja=Pecorino di Picinisco DOP|ko=Pecorino di Picinisco DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642332": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "en=Pecorino Siciliano PDO|it=Pecorino Siciliano DOP|fr=Pecorino Siciliano AOP|de=Pecorino Siciliano g.U.|es=Pecorino Siciliano DOP|pt=Pecorino Siciliano DOP|zh=Pecorino Siciliano DOP|ja=Pecorino Siciliano DOP|ko=Pecorino Siciliano DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642368": {
+"countries": "Q38",
+"descs": "pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano|es=queso DOP italiano",
+"labels": "it=Provola dei Nebrodi DOP|en=Provola dei Nebrodi PDO|fr=Provola dei Nebrodi AOP|de=Provola dei Nebrodi g.U.|es=Provola dei Nebrodi DOP|pt=Provola dei Nebrodi DOP|zh=Provola dei Nebrodi DOP|ja=Provola dei Nebrodi DOP|ko=Provola dei Nebrodi DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q140642370": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|en=Italian PDO cheese|it=formaggio DOP italiano",
+"labels": "it=Provolone Valpadana DOP|en=Provolone Valpadana PDO|fr=Provolone Valpadana AOP|de=Provolone Valpadana g.U.|es=Provolone Valpadana DOP|pt=Provolone Valpadana DOP|zh=Provolone Valpadana DOP|ja=Provolone Valpadana DOP|ko=Provolone Valpadana DOP",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q141832363": {
+"countries": "Q39",
+"descs": "it=formaggio fresco originario del Canton Ticino, in Svizzera",
+"labels": "it=Robiolino",
+"p31ls": "type of cheese",
+"regCountries": "Q39",
+"regs": "Ticino",
+"sl": "1"
+},
+"Q141869624": {
+"labels": "fr=Broucaou",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q141874486": {
+"labels": "fr=Jben el Djarra",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q141875786": {
+"labels": "fr=Boulette de Romedenne",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q142090039": {
+"countries": "Q45",
+"descs": "pt=queijo tradicional da Serra da Estrela com DOP",
+"labels": "pt=Queijo Serra da Estrela Velho",
+"mats": "Cynara cardunculus|sheep milk|raw milk|salt",
+"p279ls": "sheep milk cheese",
+"p31ls": "Portuguese cheese|cheese",
+"sl": "1"
+},
+"Q142242780": {
+"countries": "Q403",
+"labels": "sr=Вурда",
+"p31ls": "type of cheese|dairy product",
+"regCountries": "Q403",
+"regs": "Opština Babušnica",
+"sl": "1"
+},
+"Q14276981": {
+"labels": "nl=Rijkskaasmerk",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q1499852": {
+"descs": "de=Kärntner Käsespezialität",
+"labels": "de=Glundener Käse|en=Glundner Käse",
+"p31ls": "Austrian cheese",
+"sl": "2"
+},
+"Q1536529": {
+"countries": "Q29",
+"descs": "es=queso azul pasteurizado de Asturias, España|ca=formatge d'Astúries",
+"labels": "ca=Formatge de La Peral|de=Queso Peral|es=Queso de La Peral",
+"p279ls": "blue cheese|Asturian cheese|pasteurized milk cheese",
+"sl": "4"
+},
+"Q1551508": {
+"descs": "de=Käsesorte",
+"labels": "de=Grès des Vosges|fr=Grès des Vosges",
+"p279ls": "soft cheese",
+"sl": "0"
+},
+"Q15631263": {
+"countries": "Q38",
+"descs": "it=Formaggio italiano a pasta molle|en=Italian soft-ripened cheese of the Stracchino family|de=italienischer Weichkäse",
+"labels": "it=robiola|de=Robiola|en=Robiola|ko=로비올라|zh=罗比奥拉奶酪",
+"mats": "sheep milk",
+"p279ls": "Italian cheese",
+"sl": "7"
+},
+"Q15642837": {
+"countries": "Q142",
+"descs": "fr=fromage fort élaboré en Bresse|en=French cheese",
+"labels": "en=Pourri bressan|fr=Pourri bressan",
+"mats": "cow's milk",
+"p279ls": "Fromage fort|processed cheese|French cheese|farmstead cheese",
+"sl": "2"
+},
+"Q15666111": {
+"countries": "Q38",
+"descs": "it=formaggio fresco italiano",
+"labels": "it=Tosella",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q15695425": {
+"countries": "Q142",
+"labels": "fr=Fourmagée",
+"mats": "cow's milk",
+"p279ls": "processed cheese|French cheese|farmstead cheese",
+"sl": "1"
+},
+"Q15695547": {
+"countries": "Q142",
+"labels": "fr=Chèvre des Alpilles",
+"mats": "goat milk",
+"p279ls": "goat cheese|farmstead cheese|natural-rind soft cheese|fresh cheese",
+"sl": "1"
+},
+"Q15875509": {
+"descs": "nl=type kaas",
+"labels": "en=cheese with holes|es=queso de agujeros|nl=gatenkaas|sv=Rundpipig ost",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q15975844": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Contrin",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q16039766": {
+"countries": "Q142",
+"labels": "fr=Bosson macéré",
+"mats": "sheep milk",
+"p279ls": "processed cheese|French cheese|farmstead cheese|fresh cheese",
+"sl": "1"
+},
+"Q16131633": {
+"labels": "de=Gelbkäse|ja=イエロー・チーズ|en=yellow cheese|es=queso amarillo",
+"p279ls": "cheese",
+"p31ls": "food",
+"sl": "1"
+},
+"Q1649867": {
+"countries": "Q142",
+"descs": "es=queso francés de leche de vaca|nl=Franse kaas|fr=fromage|it=formaggio francese|de=Käse|en=cheese",
+"labels": "it=Saint-Paulin|nl=Saint-Paulin|de=Saint Paulin|en=Saint-Paulin cheese|es=Queso Saint-Paulin|fr=Saint-paulin|id=Saint Paulin|ja=サン・ポーラン|pl=Saint Paulin|ru=Сен-Полен|uk=Сен-Полен",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese|industrial cheese|cow's-milk cheese",
+"sl": "12"
+},
+"Q16531604": {
+"countries": "Q142",
+"labels": "fr=Bastilicacciu",
+"mats": "sheep milk",
+"p279ls": "goat cheese|natural-rind soft cheese",
+"sl": "1"
+},
+"Q16533826": {
+"countries": "Q38",
+"descs": "fr=fromage italien|it=formaggio italiano",
+"labels": "fr=Brossa|it=Brossa",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q16534194": {
+"countries": "Q142",
+"labels": "fr=Brous",
+"mats": "cow's milk|sheep milk",
+"p279ls": "French cheese|fresh cheese|farmstead cheese|processed cheese",
+"sl": "1"
+},
+"Q16534548": {
+"countries": "Q38",
+"descs": "it=Specialità gastronomica italiana.",
+"labels": "it=Caciocavallo di Agnone",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q16534963": {
+"countries": "Q142",
+"labels": "en=Cachaille|fr=Cachaille",
+"mats": "sheep milk",
+"p279ls": "French cheese|fresh cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q16536282": {
+"countries": "Q31",
+"descs": "fr=fromage belge",
+"labels": "fr=Carré de Liège",
+"mats": "cow's milk",
+"p279ls": "white mold-rind cheese|list of Belgian cheeses",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q16539743": {
+"countries": "Q142",
+"descs": "fr=fromage au lait cru de chèvre en forme de cône allongé",
+"labels": "fr=Chèvre du Mont-Ventoux",
+"mats": "goat milk",
+"p279ls": "goat cheese|fresh cheese|natural-rind soft cheese|farmstead cheese",
+"sl": "1"
+},
+"Q16544799": {
+"countries": "Q142",
+"labels": "en=Coussignous|fr=Coussignous",
+"mats": "sheep milk",
+"p279ls": "French cheese|fresh cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q16545657": {
+"countries": "Q142",
+"descs": "en=French cheese",
+"labels": "fr=Cœur de Lion",
+"mats": "cow's milk",
+"p279ls": "white mold-rind cheese|French cheese|industrial cheese",
+"sl": "1"
+},
+"Q16576840": {
+"countries": "Q38",
+"descs": "it=latticino",
+"labels": "it=Mascarpa",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q16587672": {
+"countries": "Q38",
+"labels": "it=Pecorino della Locride",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q16595600": {
+"countries": "Q38",
+"labels": "it=Renaz",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q16601654": {
+"countries": "Q38",
+"labels": "it=Seras|fr=Séras",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q16616127": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Toma di Balme",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q16623823": {
+"descs": "es=tipo de queso",
+"labels": "es=Qurut|en=Qurut",
+"mats": "milk",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q16627180": {
+"countries": "Q142",
+"descs": "fr=fromage",
+"labels": "en=Cachat|fr=Cachat",
+"mats": "sheep milk",
+"p279ls": "French cheese|fresh cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q16636809": {
+"countries": "Q142",
+"labels": "en=Foudjou|fr=Foudjou",
+"mats": "goat milk",
+"p279ls": "French cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q16637310": {
+"countries": "Q142",
+"descs": "fr=fromage français",
+"labels": "en=Fromage fort de la Croix-Rousse|fr=Fromage fort de la Croix-Rousse",
+"mats": "cow's milk",
+"p279ls": "French cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q16664711": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Miromando|fr=Miromando",
+"mats": "cow's milk",
+"p279ls": "French cheese|farmstead cheese|Fromage fort|processed cheese",
+"sl": "2"
+},
+"Q16670227": {
+"countries": "Q213",
+"descs": "fr=Fromage",
+"labels": "cs=Pivní sýr|fr=Pivní sýr",
+"p279ls": "cheese|pressed cooked cheese|farmstead cheese",
+"sl": "2"
+},
+"Q16671691": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "fr=Pétafine|en=Pétafine",
+"mats": "cow's milk",
+"p279ls": "French cheese|farmstead cheese|Fromage fort|processed cheese",
+"sl": "2"
+},
+"Q16673751": {
+"descs": "fr=fromage français",
+"labels": "en=Rovethym|fr=Rovethym",
+"mats": "goat milk",
+"p279ls": "cheese|white mold-rind cheese|fresh cheese",
+"sl": "2"
+},
+"Q16680372": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "fr=Tomme au foin",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese|dairy cheese|farmstead cheese",
+"sl": "2"
+},
+"Q16680374": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "fr=Tomme blanche",
+"mats": "cow's milk",
+"p279ls": "French cheese|soft cheese",
+"sl": "1"
+},
+"Q16680378": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Tomme forte de Savoie|fr=Tomme forte de Savoie",
+"mats": "cow's milk",
+"p279ls": "French cheese|farmstead cheese|Fromage fort|processed cheese",
+"sl": "2"
+},
+"Q16680850": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Tracle du Bugey|fr=Tracle",
+"mats": "cow's milk",
+"p279ls": "French cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q16840519": {
+"countries": "Q43",
+"descs": "it=Formaggio turco|en=Turkish cheese",
+"labels": "en=Golot cheese|it=Golot|tr=Kolot peyniri",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q16886629": {
+"countries": "Q31",
+"descs": "es=queso belga|fr=fromage belge",
+"labels": "fr=maquée|es=maquée",
+"mats": "cow's milk",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q16968944": {
+"descs": "en=type of cheese in Tibetan cuisine",
+"labels": "en=Shosha",
+"p279ls": "soft cheese",
+"sl": "2"
+},
+"Q17003572": {
+"countries": "Q30",
+"descs": "en=type of cheese spread",
+"labels": "en=Cold Pack Cheese Spread|es=queso para untar",
+"p279ls": "cheese spread",
+"sl": "1"
+},
+"Q17006995": {
+"descs": "fr=fromage fait entièrement ou significativement de lait de renne femelle|en=cheese made of the milk of reindeers",
+"labels": "ca=formatge de llet de ren|en=reindeer cheese|es=queso de reno|fr=fromage au lait de renne|fi=poronjuusto|sv=renost|nb=reinost",
+"mats": "reindeer milk",
+"p279ls": "cheese",
+"p31ls": "type of cheese",
+"sl": "3"
+},
+"Q17010024": {
+"descs": "es=queso fabricado en Egipto|en=cheeses made in Egypt|de=ägyptischer Käse",
+"labels": "de=Gebna|en=Egyptian cheese|es=Queso egipcio|ms=Keju Mesir|pt=Queijo egípcio|sl=egiptovski sir",
+"p31ls": "cheese",
+"sl": "7"
+},
+"Q1737615": {
+"countries": "Q43",
+"descs": "it=Formaggio Turco|de=türkischer Schnittkäse|en=Turkish cheese|ca=formatge turc",
+"labels": "ca=kaşar|de=Kaşar|en=kaşar|es=kaşar|it=Kaşar|pt=kaşar|tr=kaşar",
+"p279ls": "cheese",
+"p31ls": "food",
+"sl": "4"
+},
+"Q1755140": {
+"descs": "en=type of cheese",
+"labels": "en=wine cheese|pl=Weinkäse|de=Weinkäse",
+"p279ls": "semi-hard cheese|soft cheese",
+"sl": "2"
+},
+"Q17623807": {
+"countries": "Q142",
+"descs": "fr=préparation fromagère corse|en=French Cheese",
+"labels": "en=Casgiu merzu|fr=Casgiu merzu",
+"mats": "sheep milk|goat milk",
+"p279ls": "French cheese|farmstead cheese|processed cheese",
+"sl": "2"
+},
+"Q17636431": {
+"descs": "fr=fromage belge",
+"labels": "fr=Pas de Bleu",
+"p279ls": "blue cheese|list of Belgian cheeses|cow's-milk cheese",
+"p31ls": "cheese",
+"regCountries": "Q31|Q55|Q142",
+"regs": "Vlaanderen",
+"sl": "2"
+},
+"Q17638841": {
+"countries": "Q31",
+"descs": "fr=fromage belge",
+"labels": "fr=Saint-Feuillien",
+"mats": "cow's milk",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q17639154": {
+"labels": "fr=Savaron",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed uncooked cheese",
+"sl": "1"
+},
+"Q17640338": {
+"countries": "Q38",
+"labels": "it=Pecorino di Norcia del pastore",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q182523": {
+"countries": "Q183",
+"descs": "es=queso de leche pasteurizada de vaca alemán|en=soft cheese from Germany|de=Weichkäse mit Rotkultur",
+"labels": "de=Odenwälder Frühstückskäse|en=Odenwälder Frühstückskäse|es=Odenwälder Frühstückskäse|fr=Odenwälder Frühstückskäse|ga=Odenwälder Frühstückskäse|uk=Оденвельдер Фрюштюкскезе|ru=Оденвельдер Фрюштюкскезе",
+"mats": "washed-rind cheese",
+"p279ls": "white mold-rind cheese|pasteurized milk cheese",
+"p31ls": "trademark",
+"sl": "2"
+},
+"Q18468898": {
+"countries": "Q155",
+"descs": "pt=queijo de leite de búfala produzido artesanalmente na Ilha de Marajó no estado do Pará",
+"labels": "pt=queijo do marajó",
+"p279ls": "buffalo's milk-cheese|extra-fat cheese|very high-moisture cheese",
+"sl": "2"
+},
+"Q18470448": {
+"descs": "en=Portuguese cottage cheese",
+"labels": "en=requeijão da Beira Baixa|pt=Requeijão da Beira Baixa",
+"p279ls": "requeijão",
+"sl": "1"
+},
+"Q18639154": {
+"countries": "Q40",
+"descs": "en=cheese variety from Tyrol, Austria",
+"labels": "en=Chorherrenkäse",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q19284029": {
+"descs": "nl=smeerbare of vaste kaassoort met kruiden",
+"labels": "de=Gewürzkäse|nl=kruidenkaas",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q19341080": {
+"descs": "es=tipo de queso blando|en=creamy, soft, and mild unaged white cheese",
+"labels": "zh=白芝士|el=κέσο μπλάνκο|en=queso blanco|es=queso fresco|fr=queso blanco|id=Queso blanco|ja=ケソ・ブランコ",
+"mats": "cow's milk",
+"p279ls": "cheese",
+"sl": "5"
+},
+"Q19341521": {
+"descs": "fr=fromage fait entièrement ou significativement de lait de chamelle|en=cheese made of camel milk",
+"labels": "ca=formatge de llet de camell|en=camel-milk cheese|es=queso de leche de camello|fr=fromage au lait de chamelle|ru=сыр из верблюжьего молока|sr=камиљи сир",
+"p279ls": "cheese",
+"sl": "0"
+},
+"Q19348479": {
+"countries": "Q142",
+"descs": "fr=marque française de fromage|en=French cheese",
+"labels": "en=Kidiboo|fr=Kidiboo",
+"mats": "cow's milk",
+"p279ls": "French cheese|fromage frais|pasteurized milk cheese|fresh cheese|cow's-milk cheese|industrial cheese",
+"p31ls": "trademark",
+"sl": "1"
+},
+"Q19381653": {
+"labels": "nb=Misværost",
+"p279ls": "Norwegian cheese",
+"sl": "1"
+},
+"Q19388968": {
+"labels": "nb=Skjørost",
+"p279ls": "Norwegian cheese",
+"sl": "1"
+},
+"Q19396369": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Trappe de Timadeuc|fr=Trappe de Timadeuc",
+"mats": "pasteurized milk|cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese|pasteurized milk cheese|cow's-milk cheese|industrial cheese",
+"sl": "1"
+},
+"Q19396383": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Timanoix|fr=Timanoix",
+"mats": "cow's milk",
+"p279ls": "French cheese|pasteurized milk cheese|cow's-milk cheese|industrial cheese",
+"sl": "0"
+},
+"Q19521297": {
+"countries": "Q142",
+"labels": "fr=Fourme de Pierre-sur-Haute",
+"mats": "cow's milk",
+"p279ls": "blue cheese|French cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q19521298": {
+"countries": "Q142",
+"descs": "fr=fromage français",
+"labels": "fr=Bleu du Dévoluy",
+"mats": "cow's milk",
+"p279ls": "blue cheese|French cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q19543749": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=cheese",
+"labels": "fr=Abbaye de la Pierre-qui-Vire|ru=Аббеи де ла Пьер-ки-Вир",
+"mats": "cow's milk",
+"p279ls": "abbey cheese|French cheese|cow's-milk cheese",
+"sl": "4"
+},
+"Q19606287": {
+"countries": "Q262",
+"labels": "fr=Aghoughlou",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q19833850": {
+"descs": "pt=queijo francês|en=cheese from France|de=französischer Käse|fr=fromage français",
+"labels": "nl=Rouelle du Tarn|oc=Rouelle du Tarn|pl=Rouelle du Tarn|pt=Rouelle du Tarn|de=Rouelle du Tarn|en=Rouelle du Tarn|es=Rouelle du Tarn|fr=Rouelle du Tarn|it=Rouelle du Tarn",
+"mats": "goat milk",
+"p279ls": "goat cheese|French cheese|raw-milk cheese",
+"sl": "2"
+},
+"Q19838149": {
+"descs": "en=cheese from France|fr=fromage français",
+"labels": "fr=Joséphine|en=Joséphine",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q19952364": {
+"descs": "fr=fromage|en=cheese",
+"labels": "en=Doré de Lathuy|fr=Doré de Lathuy",
+"mats": "cow's milk",
+"p279ls": "artisan cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q19955899": {
+"countries": "Q142",
+"descs": "fr=fromage",
+"labels": "fr=colombier",
+"mats": "cow's milk|goat milk",
+"p279ls": "pressed uncooked cheese|French cheese",
+"sl": "1"
+},
+"Q20009623": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Caciotta al tartufo",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q20061555": {
+"descs": "en=Portuguese whey cheese",
+"labels": "en=Travia da Beira Baixa|pt=Travia da Beira Baixa",
+"p279ls": "whey cheese",
+"sl": "1"
+},
+"Q20108763": {
+"descs": "es=Tipo de queso|ca=tipus de formatge",
+"labels": "ca=Recuit de drap|es=Recuit de drap",
+"mats": "milk",
+"p279ls": "fresh cheese",
+"p31ls": "dessert",
+"sl": "2"
+},
+"Q2036856": {
+"countries": "Q38",
+"descs": "fr=fromage italien|nl=kaas|en=Italian cheese",
+"labels": "en=Magor|fr=Magor|nl=Magor",
+"mats": "cow's milk",
+"p279ls": "industrial cheese|Italian cheese",
+"sl": "2"
+},
+"Q20620506": {
+"mats": "sheep milk",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q20672110": {
+"labels": "fr=Camembert au lait thermisé",
+"p279ls": "Camembert",
+"sl": "0"
+},
+"Q20678885": {
+"labels": "en=Scottish cheese|es=queso escocés",
+"p279ls": "British cheese",
+"sl": "0"
+},
+"Q20724435": {
+"countries": "Q31",
+"labels": "fr=Collégial de Ciney",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|raw-milk cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q20727684": {
+"countries": "Q29",
+"descs": "es=queso de Asturias, España",
+"labels": "en=Queso de Bota o de Vexiga|es=Queso de Bota o de Vexiga|eu=Bota edo Vexiga gazta",
+"p279ls": "processed cheese",
+"sl": "4"
+},
+"Q20732539": {
+"countries": "Q29",
+"labels": "es=Queso de cabra La Collada|eu=La Collada gazta",
+"p279ls": "goat cheese|Asturian cheese",
+"sl": "2"
+},
+"Q20734978": {
+"countries": "Q29",
+"labels": "es=Queso de La Chivita o Buelles|eu=Buelles gazta",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q2076941": {
+"descs": "es=queso portugués|en=Portuguese cheese",
+"labels": "en=Saloio|es=Saloio|fr=Saloio|nl=Saloio|ru=Салойо|uk=Салойо|eu=Saloioa gazta",
+"mats": "sheep milk",
+"p279ls": "fresh cheese",
+"p31ls": "company",
+"sl": "8"
+},
+"Q2079846": {
+"descs": "en=French goats-milk cheese",
+"labels": "de=Petit Quercy|en=Petit Quercy|fr=Petit Quercy",
+"p31ls": "type of cheese|cheese",
+"sl": "1"
+},
+"Q2085762": {
+"descs": "nl=Roomkaas|it=nome commerciale di un formaggio spalmabile|fr=marque commerciale d'un fromage américain industriel|en=brand of cheese product|de=Frischkäse-Marke von Kraft Foods",
+"labels": "de=Philadelphia|it=Philadelphia|nb=Philadelphia|nl=Philadelphia|tr=Philadelphia|uk=Філадельфія|cs=Philadelphia|ca=formatge philadelphia|en=Philadelphia Cream Cheese|es=Queso Philadelphia|eu=Philadelphia gazta|fr=Philadelphia cream cheese|ga=Philadelphia Cream Cheese|hy=Philadelphia cream cheese|ja=フィラデルフィア・クリームチーズ|pl=Philadelphia cream cheese|ru=Philadelphia cream cheese|sr=Филаделфија крем сир|el=Τυρί κρέμα Φιλαδέλφεια|zh=菲力忌廉芝士|pt=Cream Cheese Philadelphia",
+"p279ls": "cream cheese|industrial cheese|fromage blanc",
+"p31ls": "trade name|trademark|food brand",
+"sl": "20"
+},
+"Q209044": {
+"countries": "Q38",
+"descs": "fr=fromage Italien AOP|en=pungent Italian blue cheese made from unskimmed cow's milk|ca=formatge italià|es=queso italiano|de=Blauschimmelkäse|it=formaggio erborinato italiano, originario della Lombardia|nl=Italiaanse schimmelkaas",
+"labels": "ja=ゴルゴンゾーラ|ko=고르곤졸라|mk=Горгонѕола|nb=gorgonzola|pt=Gorgonzola|sk=Gorgonzola|sl=gorgonzola|sr=горгонзола|sv=Gorgonzola|tr=Gorgonzola|uk=Ґорґонцола|zh=古岡左拉芝士|ro=Gorgonzola|az=Qorqonzola|it=gorgonzola|en=Gorgonzola|fr=Gorgonzola|nl=Gorgonzola|pl=Gorgonzola|ru=Горгондзола|bg=Горгондзола|ca=gorgonzola|cs=Gorgonzola|cy=Gorgonzola|da=Gorgonzola|de=Gorgonzola|el=Γκοργκοντζόλα|es=Gorgonzola|et=Gorgonzola juust|eu=Gorgonzola|fi=Gorgonzola|gl=Gorgonzola|hr=Gorgonzola|hu=gorgonzola|hy=Գորգոնձոլա|id=Gorgonzola",
+"mats": "cow's milk",
+"p279ls": "blue cheese|Italian cheese|cow's-milk cheese",
+"sl": "60"
+},
+"Q2096655": {
+"countries": "Q34",
+"descs": "en=Hard Swedish cheese|de=Schwedischer Hartkäse",
+"labels": "da=Västerbottensost|de=Västerbotten-Käse|en=Västerbottenost cheese|es=Queso Västerbotten|eu=Västerbotten gazta|fi=västerbottenjuusto|fr=Västerbottensost|id=Keju Västerbotten|ja=ヴェステルボッテン・チーズ|pt=Västerbottensost|ro=Brânza Västerbotten|sv=Västerbottensost|uk=Вестерботтенський сир",
+"mats": "cow's milk",
+"p279ls": "food|Swedish cheese|cow's-milk cheese",
+"sl": "17"
+},
+"Q2105448": {
+"countries": "Q45",
+"descs": "de=Portugiesischer Käse|fr=fromage portugais AOP",
+"labels": "es=Rabaçal|cs=Rabaçal|de=Queijo Rabaçal|en=Queijo Rabaçal|fr=rabaçal|ga=Queijo Rabaçal|ko=하바살 치즈|pt=Queijo Rabaçal|eu=Rabaçal gazta|uk=сир Рабасал|ru=сыр Рабасал",
+"p279ls": "fresh cheese|mixed milk cheese",
+"p31ls": "trademark",
+"sl": "6"
+},
+"Q2106784": {
+"countries": "Q142",
+"descs": "fr=Fromage au lait cru français à base de lait de chèvre|en=French raw milk cheese made from goat's milk|de=französischer Rohmilchkäse aus Ziegenmilch",
+"labels": "de=Pourly|en=Pourly|fr=Pourly",
+"mats": "goat milk",
+"p279ls": "raw-milk cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q21086869": {
+"labels": "ca=Formatge estiuenc dels prats alpins|fr=Fromage d'alpage|it=Formaggio d'alpeggio",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q2122960": {
+"descs": "de=spanischer Käse",
+"labels": "de=Queso de Abredo|es=Queso de Abredo|eu=Abredoko gazta|gl=queixo de Abredo",
+"p279ls": "Spanish cheese",
+"sl": "4"
+},
+"Q2122964": {
+"countries": "Q29",
+"descs": "de=Käserei in Asturien",
+"labels": "de=Queso de Ovín|es=Queso Ovín|eu=Ovín gazta",
+"p279ls": "Asturian cheese",
+"sl": "4"
+},
+"Q21772266": {
+"countries": "Q142",
+"descs": "fr=fromage français à base de lait de vache|en=cheese",
+"labels": "fr=Saint-Julien|en=Saint-Julien",
+"mats": "cow's milk|walnut",
+"p279ls": "processed cheese|French cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q2234158": {
+"descs": "ca=tipus de formatge|en=type of cheese",
+"labels": "de=Schichtkäse|en=schichtkäse|ca=Schichtkäse",
+"p279ls": "cow's-milk cheese|fresh cheese",
+"sl": "2"
+},
+"Q22829744": {
+"countries": "Q142",
+"descs": "fr=fromage français",
+"labels": "fr=Fouchtra",
+"mats": "cow's milk|goat milk",
+"p279ls": "pressed uncooked cheese|French cheese",
+"sl": "0"
+},
+"Q2309084": {
+"descs": "en=English hard cheese|de=englischer Käse aus Schafsmilch",
+"labels": "de=Spenwood|en=Spenwood",
+"p279ls": "sheep milk cheese|raw-milk cheese",
+"sl": "1"
+},
+"Q2339375": {
+"descs": "nl=kaas-merk uit Nederland|de=niederländischer Käsehändler",
+"labels": "de=Westland Kaasspecialiteiten|en=Westland Kaasspecialiteiten|nl=Westland Kaasspecialiteiten",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|Dutch cheese",
+"p31ls": "business|enterprise",
+"sl": "1"
+},
+"Q2385063": {
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Brouère|fr=Brouère|nl=Brouère",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|French cheese",
+"sl": "2"
+},
+"Q2400579": {
+"countries": "Q25",
+"descs": "de=Käsesorte",
+"labels": "de=Teifi (Käse)",
+"p279ls": "cow's-milk cheese",
+"sl": "1"
+},
+"Q24192245": {
+"descs": "es=queso austríaco",
+"labels": "ca=Engelszell|es=Engelszell",
+"p279ls": "abbey cheese|Austrian cheese",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q2445968": {
+"countries": "Q224",
+"descs": "de=Käsesorte aus dem Ort Tounj in Kroatien",
+"labels": "de=Tounjer Käse",
+"p279ls": "cow's-milk cheese|raw-milk cheese",
+"sl": "1"
+},
+"Q25395598": {
+"descs": "de=deutsche Käsesorte|fr=fromage français|en=French cheese",
+"labels": "de=Bresso|fr=Tartare|en=Tartare|cy=Tartare",
+"p31ls": "industrial cheese",
+"sl": "2"
+},
+"Q25399729": {
+"labels": "it=Scimudin",
+"p279ls": "cow's-milk cheese|soft cheese",
+"sl": "1"
+},
+"Q25403380": {
+"countries": "Q38",
+"labels": "it=Pecorino marchigiano",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q25687933": {
+"countries": "Q142",
+"descs": "fr=marque de fromage",
+"labels": "fr=Le sire de Crequy",
+"mats": "cow's milk",
+"p279ls": "washed-rind cheese|French cheese|farmstead cheese",
+"sl": "1"
+},
+"Q2569808": {
+"descs": "de=halbfester Schafskäse aus der Region Berkshire, England",
+"labels": "de=Wigmore",
+"p279ls": "sheep milk cheese",
+"sl": "1"
+},
+"Q25706007": {
+"descs": "de=Adygäischer Käse",
+"labels": "de=Adyge schchyncher",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q2590385": {
+"descs": "nl=instrument voor kaasbereiding",
+"labels": "nl=Kaaskop",
+"p279ls": "mold|cheese mold|Dutch cheese",
+"sl": "2"
+},
+"Q2596034": {
+"descs": "nl=klooster in Frankrijk",
+"labels": "nl=Abdij van Belval|fr=Trappiste de Belval",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|French cheese",
+"sl": "1"
+},
+"Q2729808": {
+"descs": "nl=witschimmelkaas",
+"labels": "nl=Damse Mokke",
+"sl": "2"
+},
+"Q27862138": {
+"countries": "Q142",
+"descs": "fr=fromage français",
+"labels": "fr=camembert Le Kergall",
+"p279ls": "Camembert",
+"sl": "0"
+},
+"Q27926485": {
+"descs": "de=Käsegruppe",
+"labels": "de=Extrahartkäse",
+"p31ls": "cheese type",
+"sl": "1"
+},
+"Q27950567": {
+"labels": "ru=Продукты молочные составные - сыры рассольные",
+"p279ls": "cheese|brined cheese",
+"sl": "0"
+},
+"Q27950582": {
+"labels": "ru=Продукты молочные - сыры рассольные",
+"p279ls": "cheese|brined cheese",
+"sl": "0"
+},
+"Q28002255": {
+"countries": "Q145",
+"descs": "en=soft cheese made in Suffolk",
+"labels": "en=Baron Bigod",
+"p279ls": "English cheese|soft cheese",
+"sl": "0"
+},
+"Q28003909": {
+"countries": "Q39",
+"descs": "nl=kaassoort|en=type of cheese|fr=type de fromage|de=Käsesorte",
+"labels": "de=Mont Vully|en=Mont Vully|fr=Mont Vully|nl=Mont Vully",
+"mats": "cow's milk|red wine",
+"p279ls": "Swiss cheeses|cow's-milk cheese",
+"p31ls": "type of cheese",
+"sl": "2"
+},
+"Q28057184": {
+"descs": "nl=kaassoort",
+"labels": "en=Flandrien|nl=Flandrien",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q2808430": {
+"countries": "Q16",
+"descs": "fr=fromage à pâte cuite",
+"labels": "fr=1608",
+"p279ls": "pressed cooked cheese",
+"sl": "1"
+},
+"Q28135696": {
+"labels": "en=Serbian cheese|sl=srbski sir|sr=Српски сиреви",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q2828784": {
+"descs": "fr=marque de fromage en France|de=Käsemarke in Frankreich",
+"labels": "fr=Aisy|de=Aisy",
+"p279ls": "cheese",
+"p31ls": "trademark",
+"sl": "1"
+},
+"Q2829940": {
+"descs": "en=food staple known as chura loenpa (soft cheese) or chura kampo",
+"labels": "en=Tibetan cheese|es=queso tibetano|nl=Tibetaanse kaas",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q28452957": {
+"descs": "en=Philippines cheese brand",
+"labels": "en=Eden",
+"p279ls": "processed cheese",
+"sl": "1"
+},
+"Q28493422": {
+"countries": "Q142",
+"descs": "es=tipo de queso francés|en=type of French cheese|nl=Franse kaassoort|de=französische Käsesorte|fr=type de fromage français",
+"labels": "en=Rambol|es=Rambol|fr=Rambol|nl=Rambol|de=Rambol",
+"p31ls": "type of cheese|cheese",
+"sl": "1"
+},
+"Q28495800": {
+"descs": "fr=type de fromage traditionnel",
+"labels": "de=Jben|fr=Jben",
+"p279ls": "fromage frais",
+"sl": "2"
+},
+"Q2851769": {
+"descs": "en=French cheese made in the Nice area",
+"labels": "en=Annot|fr=Annot",
+"mats": "sheep milk",
+"p279ls": "cheese|fresh cheese|pressed uncooked cheese",
+"sl": "1"
+},
+"Q2859083": {
+"countries": "Q142",
+"descs": "it=Marchio francese|fr=fromage",
+"labels": "fr=Apéricube|it=Apéricube",
+"p279ls": "processed cheese|French cheese|industrial cheese",
+"p31ls": "trademark",
+"sl": "2"
+},
+"Q2863620": {
+"labels": "fr=Arrigny",
+"mats": "cow's milk",
+"p279ls": "cheese|washed-rind cheese",
+"sl": "1"
+},
+"Q28771804": {
+"countries": "Q215",
+"labels": "fi=Kraški ovčji sir|sl=Kraški ovčji sir",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q2897093": {
+"countries": "Q16",
+"labels": "fr=Bergeron classique",
+"p279ls": "cow's-milk cheese|Cheese in Canada|pasteurized milk cheese",
+"sl": "1"
+},
+"Q2910338": {
+"countries": "Q142",
+"labels": "fr=Bons Mayennais",
+"mats": "cow's milk",
+"p279ls": "goat cheese|white mold-rind cheese|natural-rind soft cheese|French cheese|industrial cheese",
+"sl": "1"
+},
+"Q2921644": {
+"countries": "Q142",
+"descs": "fr=fromage de spécialité|en=specialty cheese|de=Käsespezialität",
+"labels": "de=Bouine|en=Bouine|fr=Bouine",
+"mats": "cow's milk",
+"p279ls": "Fromage fort",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q2921757": {
+"countries": "Q31",
+"descs": "fr=fromage belge",
+"labels": "fr=boulette de Huy",
+"mats": "cow's milk",
+"p279ls": "list of Belgian cheeses|washed-rind cheese",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q2922217": {
+"countries": "Q31",
+"descs": "fr=fromage belge",
+"labels": "fr=Bouquet des Moines",
+"mats": "cow's milk",
+"p279ls": "white mold-rind cheese|list of Belgian cheeses",
+"p31ls": "trademark",
+"sl": "1"
+},
+"Q2925149": {
+"countries": "Q142",
+"descs": "fr=marque de produits laitiers|nl=bedrijf uit Frankrijk",
+"labels": "es=Bridel|fr=Bridel",
+"p279ls": "white mold-rind cheese|industrial cheese",
+"p31ls": "trademark",
+"regCountries": "Q142",
+"regs": "Bretagne",
+"sl": "1"
+},
+"Q2925189": {
+"descs": "ca=formatge francès que pren el nom d'un formatge brie que ha estat madurat durant diversos mesos|fr=fromage français|en=French cheese",
+"labels": "en=brie noir|fr=Brie noir|ca=Brie negre",
+"mats": "cow's milk",
+"p279ls": "cheese|white mold-rind cheese",
+"sl": "3"
+},
+"Q2925622": {
+"countries": "Q142",
+"descs": "es=queso francés de leche de cabra",
+"labels": "es=Brique|fr=Brique (fromage)|sv=Brique",
+"mats": "cow's milk|sheep milk",
+"p279ls": "white mold-rind cheese",
+"sl": "3"
+},
+"Q2927316": {
+"countries": "Q142",
+"descs": "fr=Fromage fumé de Haute-Savoie|en=French cheese",
+"labels": "en=Brézain|fr=Brézain",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese|industrial cheese|Raclette du Valais",
+"sl": "2"
+},
+"Q2930178": {
+"countries": "Q142",
+"descs": "fr=Fromage français|es=queso francés de leche de cabra",
+"labels": "en=Bûche du Poitou|es=Bûche du Poitou|fr=Bûche du Poitou|uk=Бюше де Шевр",
+"mats": "goat milk",
+"p279ls": "goat cheese|natural-rind soft cheese|industrial cheese",
+"p31ls": "French cheese",
+"sl": "4"
+},
+"Q2932436": {
+"countries": "Q45",
+"descs": "fr=Fromage portugais",
+"labels": "fr=Cabreiro de Castelo Branco",
+"mats": "goat milk",
+"p279ls": "cheese|fresh cheese",
+"sl": "1"
+},
+"Q2934036": {
+"descs": "en=cheese|fr=fromage français",
+"labels": "en=Calinzanincu|fr=Calinzanincu",
+"mats": "sheep milk",
+"p279ls": "washed-rind cheese|cheese",
+"sl": "3"
+},
+"Q2934743": {
+"descs": "fr=fromage français",
+"labels": "en=Camembert with Calvados|fr=Camembert au calvados|it=Camembert al Calvados|nl=Camembert with Calvados",
+"p279ls": "white mold-rind cheese",
+"sl": "2"
+},
+"Q2934745": {
+"descs": "fr=fromage français",
+"labels": "fr=Camembert fermier|it=Camembert fermier|nl=Camembert fermier",
+"p279ls": "white mold-rind cheese",
+"sl": "2"
+},
+"Q2936862": {
+"countries": "Q16",
+"labels": "fr=Cantonnier (fromage)",
+"mats": "cow's milk",
+"p279ls": "cheese|washed-rind cheese",
+"sl": "1"
+},
+"Q2940367": {
+"countries": "Q142",
+"labels": "en=Carré Frais|fr=Carré Frais",
+"mats": "cow's milk",
+"p279ls": "fresh cheese|French cheese|industrial cheese",
+"sl": "2"
+},
+"Q2940385": {
+"descs": "fr=fromage français",
+"labels": "de=Carré de Bray|en=Carré de Bray|es=Carré de Bray|fr=Carré de Bray|it=Carré de Bray|nl=Carré de Bray|oc=Carré de Bray|pl=Carré de Bray|pt=Carré de Bray",
+"mats": "cow's milk",
+"p279ls": "cheese|fresh cheese",
+"sl": "1"
+},
+"Q2940390": {
+"countries": "Q31",
+"labels": "fr=Carré de tourpes",
+"mats": "cow's milk",
+"p279ls": "list of Belgian cheeses|washed-rind cheese",
+"sl": "1"
+},
+"Q2940396": {
+"labels": "fr=carré du Poitou|uk=Кер де Шевр",
+"mats": "cow's milk",
+"p279ls": "cheese|white mold-rind cheese",
+"sl": "2"
+},
+"Q2947221": {
+"countries": "Q142",
+"labels": "fr=Ch'ti Crémeux",
+"mats": "cow's milk",
+"p279ls": "white mold-rind cheese|farmstead cheese|French cheese",
+"sl": "1"
+},
+"Q2961668": {
+"countries": "Q142",
+"labels": "en=Chaussée aux Moines|fr=Chaussée aux moines",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese|industrial cheese",
+"sl": "2"
+},
+"Q2968136": {
+"countries": "Q31",
+"labels": "fr=château d'Arville",
+"p279ls": "blue cheese|list of Belgian cheeses",
+"sl": "1"
+},
+"Q2972016": {
+"countries": "Q142",
+"labels": "fr=Chèvreton",
+"mats": "cow's milk",
+"p279ls": "farmstead cheese|French cheese|dairy cheese",
+"sl": "1"
+},
+"Q2974924": {
+"countries": "Q142",
+"labels": "fr=Clacbitou",
+"mats": "goat milk",
+"p279ls": "fresh cheese|French cheese|fromage frais",
+"sl": "1"
+},
+"Q29956770": {
+"countries": "Q230",
+"descs": "en=cheese of Georgia",
+"labels": "ka=იმერული ყველი|ru=Имеретинский сыр|uk=Імеретинський сир|en=Imeretian cheese|hu=Imereti sajt",
+"mats": "milk",
+"p279ls": "cheese",
+"sl": "7"
+},
+"Q2998026": {
+"countries": "Q142",
+"descs": "it=formaggio francese",
+"labels": "it=Corsica|fr=Corsica",
+"mats": "sheep milk",
+"p279ls": "goat cheese|natural-rind soft cheese|French cheese|industrial cheese",
+"sl": "1"
+},
+"Q3022124": {
+"countries": "Q142",
+"descs": "fr=appellation fromagère",
+"labels": "fr=Demi-sel",
+"mats": "cow's milk",
+"p279ls": "fresh cheese|French cheese",
+"sl": "1"
+},
+"Q3041452": {
+"countries": "Q45",
+"labels": "fr=Duprado",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|Portuguese cheese",
+"sl": "1"
+},
+"Q3061795": {
+"descs": "fr=ancienne marque commerciale",
+"labels": "fr=Excelsior",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed uncooked cheese",
+"sl": "1"
+},
+"Q30738969": {
+"countries": "Q142",
+"labels": "fr=Cabécou d'Autan",
+"p279ls": "Cabécou",
+"sl": "1"
+},
+"Q3080065": {
+"countries": "Q142",
+"descs": "fr=type de fromage français",
+"labels": "fr=Fourme",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3087635": {
+"countries": "Q39",
+"labels": "ca=fricâlin|fr=Fricâlin",
+"p279ls": "cheese|pressed cooked cheese|Swiss cheeses",
+"sl": "1"
+},
+"Q3088301": {
+"countries": "Q142",
+"descs": "fr=fromage français",
+"labels": "fr=Fromage aux noix",
+"mats": "cow's milk",
+"p279ls": "processed cheese|French cheese",
+"sl": "1"
+},
+"Q3088307": {
+"countries": "Q22",
+"descs": "fr=fromage britannique",
+"labels": "ca=Ayrshire|es=Queso Ayrshire|eu=Ayrshire gazta|fr=Fromage d'Ayrshire",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese",
+"sl": "4"
+},
+"Q3088311": {
+"countries": "Q39",
+"labels": "fr=fromage de Bagnes|pl=Bagnes (ser)",
+"mats": "cow's milk",
+"p279ls": "cheese|Swiss cheeses",
+"sl": "2"
+},
+"Q3088315": {
+"countries": "Q142",
+"labels": "fr=Fromage de pays",
+"mats": "cow's milk",
+"p279ls": "blue cheese|French cheese",
+"sl": "1"
+},
+"Q3088320": {
+"countries": "Q142",
+"descs": "fr=fromage français",
+"labels": "fr=fromage fermier de Corse|id=Fromage Corse",
+"mats": "sheep milk",
+"p279ls": "French cheese",
+"sl": "2"
+},
+"Q3088336": {
+"descs": "it=tipo di formaggio|en=type of cheese|es=tipo de queso|fr=type de fromage",
+"labels": "de=Reibekäse|ca=formatge ratllat|en=grated cheese|es=queso rallado|eu=Gazta birrindu|fr=fromage râpé|gl=queixo relado|hu=reszelt sajt|it=formaggio grattugiato|ja=すりおろしチーズ|ko=간 치즈|nl=geraspte kaas|sv=riven ost",
+"p279ls": "cheese|grated food",
+"sl": "11"
+},
+"Q3088354": {
+"countries": "Q229",
+"labels": "es=queso chipriota|fr=fromage chypriote",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q30908866": {
+"countries": "Q29",
+"descs": "es=queso español de leche de oveja",
+"labels": "es=queso de rosca",
+"p279ls": "Spanish cheese|sheep milk cheese",
+"sl": "1"
+},
+"Q30908992": {
+"countries": "Q29",
+"labels": "es=Queso de La Siberia",
+"p279ls": "Spanish cheese",
+"sl": "1"
+},
+"Q3099350": {
+"countries": "Q39",
+"descs": "en=Swiss alp cheese|de=Schweizer Alpkäse|ca=classe de formatge suís|es=queso suizo|fr=fromage suisse",
+"labels": "es=L'Etivaz|ca=L'Etivaz|de=L'Étivaz|en=L'Étivaz|fr=L'Étivaz|nl=L'Etivaz|pt=L'Etivaz|eu=L'Etivaz|it=L'Etivaz",
+"mats": "cow's milk",
+"p279ls": "Swiss cheeses|pressed cooked cheese|Alpine cheese",
+"p31ls": "Swiss cheeses",
+"sl": "10"
+},
+"Q3099801": {
+"countries": "Q142",
+"labels": "es=cuajada|eu=Gaztanbera|fr=Gaztanbera",
+"mats": "sheep milk",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3111390": {
+"countries": "Q27",
+"labels": "fr=Gortnamona",
+"mats": "goat milk",
+"p279ls": "cheese|white mold-rind cheese",
+"sl": "1"
+},
+"Q3111568": {
+"labels": "fr=Gouda français",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed uncooked cheese",
+"sl": "1"
+},
+"Q3114836": {
+"countries": "Q142",
+"labels": "fr=Grand tomachon",
+"mats": "cow's milk",
+"p279ls": "French cheese|pressed uncooked cheese",
+"sl": "1"
+},
+"Q3115711": {
+"countries": "Q142",
+"descs": "en=French triple cream cheese|fr=marque de fromage",
+"labels": "en=Gratte-Paille|fr=Gratte Paille|it=Gratte-Paille|ru=Гратт-Пай",
+"mats": "cow's milk",
+"p279ls": "French cheese|industrial cheese|white mold-rind cheese",
+"sl": "3"
+},
+"Q3115731": {
+"countries": "Q142",
+"labels": "fr=Graval",
+"mats": "cow's milk",
+"p279ls": "French cheese|farmstead cheese|white mold-rind cheese",
+"sl": "1"
+},
+"Q3115900": {
+"countries": "Q142",
+"labels": "fr=Graçay",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3116970": {
+"countries": "Q39",
+"labels": "fr=Gros-de-vaud",
+"mats": "cow's milk",
+"p279ls": "cheese|Swiss cheeses",
+"sl": "1"
+},
+"Q3184038": {
+"descs": "fr=Marque de produits laitiers|en=French dairy brand owned by the Laval-based Lactalis company|de=Lebensmittelmarke",
+"labels": "ja=プレジデント|fr=Président|ka=Président|en=Président|de=Président|ga=Président|ru=Président|tr=Président|uk=Président|hy=Président",
+"mats": "cow's milk",
+"p279ls": "industrial cheese|white mold-rind cheese",
+"p31ls": "brand|trademark",
+"sl": "11"
+},
+"Q31896174": {
+"labels": "sv=Sötost",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q3194531": {
+"countries": "Q142",
+"labels": "fr=Kaïkou",
+"mats": "sheep milk",
+"p279ls": "French cheese|industrial cheese|pressed cooked cheese",
+"sl": "1"
+},
+"Q3197332": {
+"countries": "Q142",
+"descs": "fr=marque de fromage industriel|es=marca de queso|en=brand of cheese",
+"labels": "en=Kiri|ja=キリ|ga=Kiri|fr=Kiri|es=Kiri",
+"mats": "cow's milk",
+"p279ls": "French cheese|industrial cheese|processed cheese",
+"p31ls": "trademark",
+"sl": "5"
+},
+"Q3201107": {
+"countries": "Q16",
+"descs": "fr=fromage du territoire québécois",
+"labels": "fr=Kénogami",
+"mats": "cow's milk",
+"p279ls": "cheese|washed-rind cheese",
+"sl": "2"
+},
+"Q3218006": {
+"countries": "Q142",
+"descs": "fr=fromage",
+"labels": "fr=Larron d'Ors",
+"mats": "cow's milk",
+"p279ls": "French cheese|washed-rind cheese",
+"sl": "1"
+},
+"Q3225331": {
+"countries": "Q142",
+"descs": "fr=marque commerciale de fromage",
+"labels": "fr=Le Pavé du Plessis",
+"mats": "cow's milk",
+"p279ls": "French cheese|industrial cheese|washed-rind cheese",
+"sl": "1"
+},
+"Q3228732": {
+"countries": "Q16",
+"descs": "fr=fromage de Portneuf",
+"labels": "fr=Lechevalier-Mailloux",
+"mats": "cow's milk",
+"p279ls": "cheese|farmstead cheese",
+"sl": "1"
+},
+"Q3237597": {
+"countries": "Q31",
+"labels": "fr=Li p'tit rossê",
+"mats": "cow's milk",
+"p279ls": "list of Belgian cheeses|washed-rind cheese",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q3259594": {
+"countries": "Q142",
+"descs": "fr=fromage de chèvre français",
+"labels": "fr=Lormes",
+"mats": "goat milk",
+"p279ls": "goat cheese|natural-rind soft cheese",
+"sl": "1"
+},
+"Q3272044": {
+"countries": "Q142",
+"labels": "fr=Lévéjac",
+"mats": "sheep milk",
+"p279ls": "French cheese|farmstead cheese",
+"sl": "1"
+},
+"Q3312879": {
+"countries": "Q16",
+"labels": "fr=Migneron de Charlevoix",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|Cheese in Canada",
+"sl": "1"
+},
+"Q3317334": {
+"descs": "fr=fromage français",
+"labels": "en=Mizotte|fr=Mizotte",
+"mats": "cow's milk",
+"p279ls": "French cheese|cow's-milk cheese",
+"sl": "2"
+},
+"Q3322118": {
+"countries": "Q16",
+"labels": "fr=Mont St-Benoît",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed cooked cheese",
+"sl": "1"
+},
+"Q3322475": {
+"countries": "Q142",
+"labels": "fr=Montbriac",
+"mats": "cow's milk",
+"p279ls": "blue cheese|French cheese|industrial cheese",
+"sl": "1"
+},
+"Q3322910": {
+"countries": "Q142",
+"descs": "fr=marque de fromage",
+"labels": "fr=Montrachet|ru=Мораше (сыр)|uk=Мораше",
+"mats": "goat milk",
+"p279ls": "goat cheese|French cheese|farmstead cheese|natural-rind soft cheese",
+"sl": "2"
+},
+"Q3362367": {
+"countries": "Q142",
+"descs": "fr=fromage du Loiret en France",
+"labels": "fr=Pannes cendré",
+"mats": "cow's milk",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3368619": {
+"countries": "Q31",
+"labels": "fr=Patachouffe",
+"p279ls": "pressed half-cooked cheese|list of Belgian cheeses",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q3368658": {
+"countries": "Q142",
+"labels": "fr=Patay",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3373165": {
+"countries": "Q142",
+"labels": "fr=Pavé aux Algues de Samer",
+"mats": "cow's milk",
+"p279ls": "French cheese",
+"sl": "2"
+},
+"Q3373167": {
+"labels": "fr=Pavé de Roubaix",
+"mats": "cow's milk",
+"p279ls": "French cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q3375682": {
+"countries": "Q142",
+"labels": "fr=Persillé du Mont-Cenis",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3377112": {
+"countries": "Q142",
+"descs": "fr=fromage|en=cheese",
+"labels": "de=Petit Billy|en=Petit Billy|fr=Petit Billy",
+"mats": "goat milk",
+"p279ls": "goat cheese|French cheese|industrial cheese|fresh cheese",
+"sl": "3"
+},
+"Q3377165": {
+"countries": "Q31",
+"labels": "fr=Petit Lathuy",
+"mats": "cow's milk",
+"p279ls": "list of Belgian cheeses|white mold-rind cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q3387785": {
+"countries": "Q142",
+"descs": "de=war die Marke eines französischen Industriekäses",
+"labels": "de=La Pierre Dorée|en=Pierre dorée|fr=Pierre dorée",
+"mats": "goat milk",
+"p279ls": "French cheese|industrial cheese|white mold-rind cheese",
+"sl": "3"
+},
+"Q3391051": {
+"countries": "Q38",
+"descs": "fr=fromage italien",
+"labels": "fr=Plaisentif|it=Plaisentif",
+"mats": "cow's milk",
+"p279ls": "cheese|Italian cheese",
+"sl": "2"
+},
+"Q3411884": {
+"countries": "Q142",
+"labels": "fr=Pérassu",
+"mats": "cow's milk",
+"p279ls": "blue cheese|French cheese",
+"sl": "1"
+},
+"Q3414261": {
+"countries": "Q419",
+"labels": "fr=Queso de Ancash",
+"p279ls": "Peruvian cheese",
+"sl": "1"
+},
+"Q3421671": {
+"countries": "Q142",
+"labels": "fr=Rebarbe",
+"mats": "sheep milk",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3431974": {
+"countries": "Q142",
+"descs": "fr=Fromage français",
+"labels": "fr=Rigotte de Pélussin",
+"mats": "goat milk",
+"p279ls": "goat cheese|French cheese",
+"sl": "1"
+},
+"Q3443104": {
+"countries": "Q142",
+"labels": "fr=Roue de Ris",
+"mats": "sheep milk",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3446098": {
+"countries": "Q39",
+"labels": "fr=Royalp",
+"mats": "cow's milk",
+"p279ls": "Swiss cheeses",
+"sl": "1"
+},
+"Q3463545": {
+"countries": "Q142",
+"descs": "fr=fromage au lait de chèvre",
+"labels": "ca=Saint-félicien (formatge de l'Ardecha)|fr=Saint-félicien",
+"mats": "goat milk",
+"p279ls": "white mold-rind cheese|French cheese",
+"sl": "2"
+},
+"Q3463549": {
+"countries": "Q142",
+"descs": "fr=Fromage français",
+"labels": "fr=Saint-laurent",
+"mats": "cow's milk",
+"p279ls": "French cheese|white mold-rind cheese",
+"sl": "1"
+},
+"Q3473001": {
+"countries": "Q142",
+"descs": "fr=fromage",
+"labels": "fr=Santranges-sancerre",
+"mats": "goat milk",
+"p279ls": "goat cheese|French cheese|natural-rind soft cheese",
+"sl": "1"
+},
+"Q3473732": {
+"countries": "Q142",
+"descs": "fr=nom d'un type de fromage ou de fromage de chèvre trouvé en Corse|en=Name of a type of cheese or goat cheese found in Corsica|de=Name einer auf Korsika vorkommenden Käse- oder Ziegenkäsesorte",
+"labels": "fr=Sartinese",
+"mats": "sheep milk",
+"p279ls": "French cheese|pressed uncooked cheese|farmstead cheese",
+"sl": "2"
+},
+"Q3487556": {
+"descs": "fr=marque du groupe Lactalis|en=trademark for a range of cheeses",
+"labels": "fr=Société|en=Société|ga=Société",
+"mats": "sheep milk",
+"p279ls": "blue cheese|industrial cheese",
+"p31ls": "trademark",
+"sl": "1"
+},
+"Q3495344": {
+"countries": "Q142",
+"descs": "fr=Marque commerciale de fromages à pâte fraiche|en=Commercial brand of cream cheese",
+"labels": "en=St Môret|fr=St Môret",
+"mats": "cow's milk",
+"p279ls": "French cheese|industrial cheese|fresh cheese",
+"sl": "1"
+},
+"Q3499388": {
+"countries": "Q145",
+"descs": "en=variety of Stilton cheese using unpasteurized milk|ca=formatge anglès|fr=fromage",
+"labels": "ca=stichelton|en=Stichelton|es=Stichelton|fi=stichelton|fr=Stichelton|nb=stichelton|nl=Stichelton",
+"mats": "cow's milk",
+"p279ls": "blue cheese|English cheese",
+"sl": "6"
+},
+"Q3515577": {
+"countries": "Q711",
+"descs": "fr=fromage à base de lait de Yak|de=mongolischer Käse",
+"labels": "de=Tarag|fr=Tarag",
+"mats": "yak milk",
+"p279ls": "yak's milk cheese",
+"sl": "1"
+},
+"Q3515867": {
+"labels": "fr=Tartinette",
+"p279ls": "processed cheese",
+"sl": "1"
+},
+"Q3531219": {
+"countries": "Q142",
+"labels": "fr=Tome du Champsaur|zh=尚索尔奶酪",
+"mats": "cow's milk",
+"p279ls": "French cheese|pressed uncooked cheese|white mold-rind cheese|farmstead cheese|dairy cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q3531226": {
+"countries": "Q142",
+"labels": "fr=Tomette de brebis",
+"mats": "sheep milk",
+"p279ls": "pressed uncooked cheese|French cheese",
+"sl": "1"
+},
+"Q3531278": {
+"countries": "Q142",
+"labels": "fr=Tomme de Gorze",
+"p279ls": "French cheese|pressed half-cooked cheese|dairy cheese",
+"sl": "1"
+},
+"Q3531281": {
+"labels": "en=Tomme de l'Ubaye|fr=Tomme de l'Ubaye",
+"mats": "cow's milk",
+"p279ls": "cheese|white mold-rind cheese|fresh cheese",
+"sl": "2"
+},
+"Q3531285": {
+"descs": "fr=fromage français",
+"labels": "en=Tomme du Jura|fr=Tomme du Jura",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed uncooked cheese",
+"sl": "2"
+},
+"Q3532512": {
+"countries": "Q38",
+"labels": "fr=Torta Mascarpone",
+"mats": "cow's milk",
+"p279ls": "cheese|fresh cheese",
+"sl": "1"
+},
+"Q3538049": {
+"descs": "fr=fromage français",
+"labels": "fr=Trappe de Bricquebec",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed uncooked cheese",
+"sl": "1"
+},
+"Q3538064": {
+"countries": "Q142",
+"labels": "fr=Trappiste de Laval",
+"p279ls": "French cheese",
+"p31ls": "brand",
+"sl": "1"
+},
+"Q3538065": {
+"countries": "Q142",
+"labels": "fr=Trappiste de Campénéac",
+"p279ls": "pressed uncooked cheese|French cheese",
+"p31ls": "trademark",
+"sl": "1"
+},
+"Q3538299": {
+"countries": "Q38",
+"labels": "fr=Trecce",
+"mats": "cow's milk",
+"p279ls": "cheese|pasta filata",
+"sl": "1"
+},
+"Q3539063": {
+"countries": "Q142",
+"descs": "fr=fronmage à pâte molle produit dans le département de la Charente-Maritime",
+"labels": "es=Tricorne de Marans|fr=Tricorne de Marans|ru=Трикорн де Маран",
+"mats": "sheep milk",
+"p279ls": "French cheese",
+"sl": "3"
+},
+"Q3540823": {
+"countries": "Q31",
+"descs": "fr=fromage belge",
+"labels": "fr=Trou d'Sottai",
+"mats": "cow's milk",
+"p279ls": "list of Belgian cheeses|washed-rind cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q3547589": {
+"countries": "Q142",
+"labels": "fr=U Muntagnolu",
+"mats": "sheep milk",
+"p279ls": "French cheese|industrial cheese|washed-rind cheese",
+"sl": "1"
+},
+"Q3553097": {
+"countries": "Q142",
+"descs": "fr=contrefaçon du fromage La vache qui rit",
+"labels": "fr=Vache Grosjean",
+"p279ls": "processed cheese|French cheese",
+"sl": "1"
+},
+"Q3553491": {
+"countries": "Q16",
+"labels": "fr=Valbert",
+"mats": "cow's milk",
+"p279ls": "pressed cooked cheese|cheese",
+"sl": "1"
+},
+"Q3555386": {
+"descs": "fr=fromage français|en=French cheese",
+"labels": "en=Venaco|fr=Venaco|uk=Венако|ru=Венако (сыр)",
+"mats": "sheep milk",
+"p279ls": "sheep milk cheese|washed-rind cheese",
+"sl": "4"
+},
+"Q3555471": {
+"countries": "Q142",
+"labels": "fr=Vendôme cendré",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q3557655": {
+"countries": "Q16",
+"descs": "en=Canadian cheese",
+"labels": "fr=Victor et Berthold",
+"mats": "cow's milk",
+"p279ls": "cheese|pressed uncooked cheese",
+"p31ls": "cheese from Quebec",
+"sl": "2"
+},
+"Q3578798": {
+"descs": "fr=fromage français",
+"labels": "en=Ecorce|fr=Écorce de sapin",
+"mats": "cow's milk",
+"p279ls": "French cheese|cow's-milk cheese",
+"sl": "1"
+},
+"Q3612948": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=alpeggio di Triora",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3637344": {
+"countries": "Q38",
+"labels": "it=Bebè di Sorrento",
+"p279ls": "pasta filata|Italian cheese",
+"sl": "1"
+},
+"Q3647442": {
+"descs": "it=formaggio a pasta filata italiano",
+"labels": "it=burrino",
+"p279ls": "pasta filata|Italian cheese",
+"sl": "1"
+},
+"Q3647449": {
+"countries": "Q38",
+"labels": "it=Burro di bufala",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3649384": {
+"countries": "Q38",
+"descs": "en=type of cheese",
+"labels": "en=Caciocavallo affumicato|it=caciocavallo affumicato",
+"p279ls": "pasta filata|smoked cheese|Italian cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q3649386": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=caciocavallo siciliano",
+"p279ls": "pasta filata|Italian cheese",
+"sl": "2"
+},
+"Q3649387": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "fi=Caciocavallo Podolico|it=Caciocavallo podolico",
+"p279ls": "Italian cheese",
+"sl": "3"
+},
+"Q3649391": {
+"countries": "Q38",
+"descs": "it=formaggio tipico siciliano",
+"labels": "it=Caciotta degli Elimi",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3649393": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Caciottina canestrata di Sorrento",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3655109": {
+"countries": "Q39",
+"descs": "it=formaggio di latte bovino pastorizzato",
+"labels": "it=Canaria",
+"p279ls": "cow's-milk cheese|pasteurized milk cheese|Swiss cheeses",
+"sl": "1"
+},
+"Q3655319": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Canestrato vacchino",
+"p279ls": "Canestrato",
+"sl": "1"
+},
+"Q3657893": {
+"countries": "Q38",
+"labels": "it=Caprini bergamaschi",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3657894": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Caprino a coagulazione lattica",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3661490": {
+"countries": "Q38",
+"labels": "it=Casatella romagnola",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3661509": {
+"countries": "Q38",
+"labels": "it=Casatta di Corteno Golgi",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3661865": {
+"countries": "Q38",
+"labels": "it=Casolet",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3665612": {
+"countries": "Q38",
+"labels": "it=Cesio",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3695014": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Caciocavallo ibleo",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3712702": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Dolomiti",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3738722": {
+"countries": "Q38",
+"labels": "es=Fallone di Gravina|it=Fallone di Gravina",
+"p279ls": "Italian cheese",
+"sl": "3"
+},
+"Q3748113": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Formaggella della Val Trompia",
+"p279ls": "cow's-milk cheese|Italian cheese|soft cheese",
+"sl": "1"
+},
+"Q3748114": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Formaggella di Scalve",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3748116": {
+"descs": "it=specialità casearie della Sardegna",
+"labels": "it=Formaggi sardi",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3748120": {
+"countries": "Q38",
+"labels": "it=Formaggio agordino di malga",
+"p279ls": "Italian cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q3748122": {
+"countries": "Q38",
+"descs": "it=tipologia di formaggio della Sicilia|en=Sicilian type of goat cheese",
+"labels": "it=Formaggio di capra siciliana",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3748125": {
+"countries": "Q38",
+"labels": "de=Sextner Almkäse|it=Formaggio di montagna di Sesto",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3748127": {
+"countries": "Q38",
+"descs": "it=formaggio pecorino della zona di Atri",
+"labels": "it=pecorino di Atri",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q3754819": {
+"countries": "Q38",
+"descs": "it=formaggio",
+"labels": "it=Furmain",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3769822": {
+"countries": "Q38",
+"labels": "it=Giuncata",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3769823": {
+"countries": "Q38",
+"labels": "it=Giuncatella abruzzese",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3775641": {
+"countries": "Q38",
+"labels": "it=Grande vecchio di Montefollonico",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3786090": {
+"countries": "Q38",
+"labels": "it=Hochpustertaler",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3831327": {
+"countries": "Q39",
+"descs": "it=formaggio svizzero",
+"labels": "it=Leventina",
+"p279ls": "cow's-milk cheese|Swiss cheeses",
+"sl": "1"
+},
+"Q3843559": {
+"descs": "en=Italian cheese|it=formaggio italiano",
+"labels": "fi=Maiorchino|it=Maiorchino|en=Maiorchino",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3860264": {
+"countries": "Q38",
+"labels": "it=Mollana della Val Borbera",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3892901": {
+"descs": "it=formaggio italiano",
+"labels": "it=Pampanella",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3893347": {
+"countries": "Q38",
+"labels": "it=Pannerone",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3898539": {
+"countries": "Q38",
+"labels": "it=Pecoricco",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3898542": {
+"countries": "Q38",
+"labels": "it=Pecorino bagnolese",
+"p279ls": "pecorino",
+"sl": "2"
+},
+"Q3898545": {
+"countries": "Q38",
+"labels": "it=Pecorino d'Abruzzo",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q3898546": {
+"countries": "Q38",
+"labels": "it=Pecorino di Farindola",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q3898550": {
+"countries": "Q38",
+"labels": "it=Pecorino stagionato in foglie di noce",
+"p279ls": "pecorino",
+"sl": "1"
+},
+"Q390266": {
+"countries": "Q142",
+"descs": "it=formaggio emmental francese IGP|fr=fromage français IGP|en=French cheese",
+"labels": "en=Emmental français est-central|es=Emmental français est-central|fr=emmental français est-central|it=Emmental français Est-Central|ru=Эмменталь французский восточно-центральный|uk=Ементаль французький східно-центральний",
+"mats": "cow's milk",
+"p279ls": "Emmental|French cheese|industrial cheese",
+"sl": "4"
+},
+"Q3902713": {
+"countries": "Q38",
+"descs": "en=Italian cheese|it=formaggio italiano",
+"labels": "it=Piddiato",
+"p279ls": "pasta filata|Italian cheese",
+"sl": "1"
+},
+"Q39047337": {
+"countries": "Q21",
+"descs": "en=type of British cheese",
+"labels": "en=Berkswell Cheese",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q392118": {
+"descs": "en=Croatian cheese|de=regionale Käsesorte rund um die historische Landschaft Lika in Kroatien|nl=Franse kaas",
+"labels": "de=Škripavac|en=Škripavac|hr=Škripavac|nl=Škripavac",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese",
+"sl": "3"
+},
+"Q3930582": {
+"countries": "Q38",
+"labels": "fr=Raviggiolo|it=Raviggiolo",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q3935155": {
+"countries": "Q38",
+"labels": "en=Ricotta affumicata di Mammola|it=Ricotta affumicata di Mammola",
+"p279ls": "smoked cheese|Italian cheese",
+"p31ls": "type of cheese",
+"sl": "2"
+},
+"Q3935160": {
+"countries": "Q38",
+"descs": "it=ricotta siciliana, infornata due giorni dopo la sua creazione",
+"labels": "it=Ricotta infornata",
+"p279ls": "ricotta",
+"sl": "1"
+},
+"Q3950398": {
+"countries": "Q38",
+"labels": "it=Saras del fen",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q3954050": {
+"countries": "Q38",
+"descs": "it=formaggio italiano a pasta filata",
+"labels": "it=secondo sale|sl=secondo sale",
+"mats": "sheep milk",
+"p279ls": "pasta filata|Italian cheese",
+"sl": "1"
+},
+"Q3955149": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=semuda",
+"p279ls": "cow's-milk cheese|Italian cheese",
+"sl": "2"
+},
+"Q3965203": {
+"countries": "Q30",
+"descs": "it=nome commerciale di vari tipi di formaggio fuso|en=Processed cheese product|de=Schmelzkäsescheiben",
+"labels": "de=Scheibletten|en=Kraft Singles|ga=Kraft Singles|it=Sottilette|ja=クラフトシングルス|tr=Kraft Singles|fi=Kraft Singles|uk=Крафт Сінглз|ru=Крафт Синглз",
+"p279ls": "processed cheese",
+"p31ls": "food brand|trademark",
+"sl": "5"
+},
+"Q3992110": {
+"countries": "Q38",
+"labels": "es=Toblacher Stangenkäse|it=Toblacher Stangenkäse",
+"p279ls": "Italian cheese",
+"sl": "3"
+},
+"Q3992634": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Tombea",
+"p279ls": "Italian cheese",
+"p31ls": "Italian cheese",
+"sl": "1"
+},
+"Q3998244": {
+"countries": "Q39",
+"descs": "it=formaggio svizzero",
+"labels": "it=tremola",
+"p279ls": "cow's-milk cheese|Swiss cheeses",
+"sl": "1"
+},
+"Q4002413": {
+"countries": "Q38",
+"labels": "it=U Cabanin",
+"p279ls": "Italian cheese",
+"sl": "1"
+},
+"Q4117114": {
+"descs": "it=formaggio industriale statunitense|fr=nom générique désignant aux États-Unis et au Canada des fromages|es=nombre genérico usado en Norteamérica para referirse a varios tipos de queso|en=Generic North American name for a variety of cheeses similar to the Swiss Emmental cheese",
+"labels": "en=Swiss cheese|fr=fromage suisse|it=formaggio svizzero|es=queso suizo|nn=Sveitserost|sl=švicarski sir|sv=Schweizerost|da=Schweizerost|hu=amerikai svájci sajt|hy=Շվեյցարական պանիր|ja=スイスチーズ|ko=스위스 치즈|ms=Keju Swiss|ru=швейцарский сыр|tr=İsviçre peyniri|uk=Швейцарський сир|zh=瑞士起司|nb=Sveitserost",
+"p279ls": "imitation food|Alpine cheese",
+"sl": "18"
+},
+"Q41713559": {
+"descs": "es=tipo de queso",
+"labels": "en=vegetarian cheese|es=queso vegetariano|nl=vegetarische kaas",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q4251439": {
+"labels": "ru=Кёр-де-Шевр",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q4251441": {
+"labels": "ru=Кёр-сандре",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q427786": {
+"countries": "Q38",
+"descs": "en=Italian cheese|it=formaggio DOP italiano",
+"labels": "de=Pecorino siciliano|el=Πεκορίνο Σικελίας|en=Pecorino Siciliano|es=Pecorino siciliano|fi=Pecorino siciliano|it=Pecorino siciliano|ja=ペコリーノ・シチリアーノ|nl=Pecorino Siciliano|ru=Сицилийский пекорино|uk=Сицилійський пекоріно|zh=西西里绵羊奶酪",
+"mats": "sheep milk",
+"p279ls": "pecorino",
+"sl": "11"
+},
+"Q4375641": {
+"descs": "fr=fromage russe",
+"labels": "en=Poshekhonye cheese|fr=Fromage de Pochekhonié|ru=Пошехонский сыр",
+"p31ls": "cheese",
+"sl": "3"
+},
+"Q45136345": {
+"countries": "Q176",
+"descs": "fr=fromage québécois",
+"labels": "fr=Paillasson de l'Isle d'Orléans",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese|pasteurized milk cheese|artisan cheese|Cheese in Canada",
+"p31ls": "cheese from Quebec",
+"sl": "1"
+},
+"Q461451": {
+"countries": "Q34",
+"descs": "de=schwedischer Schnittkäse",
+"labels": "sv=gräddost|de=Gräddost|fi=kermajuusto|nb=Gräddost",
+"p279ls": "Swedish cheese|cow's-milk cheese",
+"sl": "5"
+},
+"Q4667307": {
+"countries": "Q40",
+"labels": "en=Abgereifter",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q4734660": {
+"descs": "en=American brand of cheese",
+"labels": "en=Alouette cheese",
+"p279ls": "cheese",
+"p31ls": "brand",
+"sl": "1"
+},
+"Q47472053": {
+"labels": "en=Pasteurized camembert",
+"p279ls": "Camembert",
+"sl": "0"
+},
+"Q48748451": {
+"descs": "fr=fromage québécois|en=cheese from Quebec",
+"labels": "fr=Tomme du Kamouraska|en=Tomme du Kamouraska",
+"p31ls": "cheese from Quebec",
+"sl": "2"
+},
+"Q48780552": {
+"descs": "fr=fromage de chèvre canadien à pâte molle et à croûte fleurie",
+"labels": "fr=Chèvre à ma manière",
+"p31ls": "cheese from Quebec",
+"sl": "1"
+},
+"Q48995825": {
+"descs": "en=soft cheese spread",
+"labels": "en=Pub cheese",
+"p279ls": "cheese spread",
+"sl": "1"
+},
+"Q48999210": {
+"descs": "en=form of string cheese originating in Syria",
+"labels": "en=Tresse cheese|es=Queso tresse|eu=Tresse gazta",
+"p279ls": "cheese",
+"sl": "4"
+},
+"Q4981796": {
+"countries": "Q218",
+"descs": "en=Romanian salty cheese",
+"labels": "en=Brânză de coşuleţ|ro=brânză de coșuleț",
+"p31ls": "type of cheese",
+"sl": "3"
+},
+"Q5028474": {
+"descs": "en=Spanish cheese made from a blend of cows', sheep's and goats' milk in La Mancha|es=queso español",
+"labels": "en=Campo de Montalban|es=Campo de Montalbán",
+"p279ls": "Spanish cheese",
+"sl": "2"
+},
+"Q5092963": {
+"descs": "en=giant cheese sent to Thomas Jefferson",
+"labels": "en=Cheshire Mammoth Cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q5167660": {
+"descs": "en=A cheese brand sold in Australia",
+"labels": "en=Cheer cheese",
+"p279ls": "cheese",
+"p31ls": "brand",
+"sl": "2"
+},
+"Q5209593": {
+"descs": "en=Processed cheese brands produced by Mondelez",
+"labels": "en=Dairylea|tr=Dairylea (marka)",
+"p279ls": "processed cheese",
+"p31ls": "food brand",
+"sl": "2"
+},
+"Q53097623": {
+"countries": "Q29",
+"descs": "es=queso del País Vasco y Navarra",
+"labels": "es=Gaztazarra|eu=Gazta Zaharra",
+"p279ls": "Spanish cheese|sheep milk cheese",
+"sl": "2"
+},
+"Q534043": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|fr=fromage AOP italien|en=Italian PDO cheese|ca=formatge italià|nl=Italiaanse kaas|it=formaggio DOP italiano",
+"labels": "ca=fontina|cs=Fontina|fi=Fontina|hu=fontina|hy=Ֆոնտինա|id=Fontina|nb=Fontina|nl=Fontina|pl=Fontina|ru=Фонтина|sv=Fontina|uk=Фонтіна|en=Fontina PDO|it=Fontina DOP|de=Fontina g.U.|fr=Fontina AOP|es=Fontina DOP|pt=Fontina DOP|zh=Fontina DOP|ja=Fontina DOP|ko=Fontina DOP",
+"mats": "cow's milk",
+"p279ls": "pressed half-cooked cheese|cow's-milk cheese|Italian cheese",
+"p31ls": "cheese",
+"sl": "28"
+},
+"Q536691": {
+"countries": "Q30",
+"descs": "en=brand of processed cheese sauce from the United States|es=Marca de salsa de queso procesado",
+"labels": "en=Cheez Whiz|es=Cheez Whiz|fr=Cheez Whiz|ga=Cheez Whiz|gl=Cheez Whiz|hy=Cheez Whiz|it=Cheez Whiz|ja=チーズ・ウィズ|ko=치즈 위즈|nl=Cheez Whiz|pl=Cheez Whiz|ru=Cheez Whiz|tr=Cheez Whiz|zh=奶酪whiz",
+"p279ls": "sauce|processed cheese",
+"p31ls": "food brand|trademark",
+"sl": "11"
+},
+"Q5392528": {
+"countries": "Q16",
+"descs": "en=Canadian cheese",
+"labels": "en=Ermite",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q5407537": {
+"countries": "Q29",
+"descs": "ca=formatge del País Valencià",
+"labels": "ca=Formatge de cassoleta|es=Queso de cassoleta",
+"p279ls": "Spanish cheese",
+"sl": "2"
+},
+"Q5492332": {
+"countries": "Q29",
+"descs": "es=queso producido en el municipio de Villalón de Campos (provincia de Valladolid)",
+"labels": "ja=ビリャロンのチーズ|es=Queso de Villalón|eu=Villalón gazta",
+"p279ls": "Spanish cheese",
+"sl": "2"
+},
+"Q5493317": {
+"descs": "es=tipo de queso asturiano",
+"labels": "es=queso de Pría",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q55235305": {
+"countries": "Q38",
+"descs": "it=formaggio della Valtellina",
+"labels": "it=Storico ribelle",
+"p279ls": "Italian cheese",
+"p31ls": "Italian cheese",
+"sl": "2"
+},
+"Q55503457": {
+"descs": "de=Schweizer Käsetyp",
+"labels": "de=Halbhartkäse",
+"p31ls": "cheese type",
+"sl": "1"
+},
+"Q55503867": {
+"descs": "de=Käse aus der Schweiz",
+"labels": "de=Walliser Raclette Hobelkäse",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q55600216": {
+"descs": "fr=fromage de la fromagerie de la Nouvelle-France|en=cheese from Quebec",
+"labels": "en=Zacharie Cloutier|fr=Zacharie Cloutier",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q55657702": {
+"descs": "en=Georgian cheese",
+"labels": "ru=Гуда|hy=Գուդա (պանիր)|en=Guda cheese|ka=თუშური გუდა",
+"p279ls": "cheese",
+"sl": "5"
+},
+"Q5603491": {
+"descs": "en=fresh cheese that has not thoroughly dried nor aged, which is white in colour and usually round in shape|de=Käseart",
+"labels": "de=Grünkäse|en=green cheese|id=Keju hijau|sl=zeleni sir|uk=Зелений сир",
+"p279ls": "fresh cheese",
+"p31ls": "type of cheese",
+"sl": "4"
+},
+"Q56257599": {
+"labels": "el=Μαστέλο Χίου",
+"mats": "cow's milk",
+"p31ls": "Greek cheese",
+"sl": "1"
+},
+"Q56257633": {
+"countries": "Q41",
+"labels": "el=Αρμεξιά",
+"mats": "sheep milk|goat milk",
+"p31ls": "Greek cheese",
+"sl": "1"
+},
+"Q56317812": {
+"countries": "Q717",
+"labels": "es=Queso de año",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q5647339": {
+"labels": "es=Queso de El Carballo|eu=Carballo gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q5650427": {
+"countries": "Q29",
+"descs": "ca=formatge alacantí",
+"labels": "ca=Formatge blanquet|es=Queso blanquet|eu=Blanquet gazta",
+"p279ls": "goat cheese|Spanish cheese",
+"sl": "3"
+},
+"Q56877598": {
+"countries": "Q399",
+"descs": "en=type of Armenian cheese",
+"labels": "ru=Лори|en=Lori|hy=Լոռի (պանիր)|eu=Lori (gazta)|uk=Лорі (сир)",
+"mats": "cow's milk",
+"p31ls": "type of cheese|cheese",
+"sl": "5"
+},
+"Q5714501": {
+"labels": "es=Awshari",
+"mats": "sheep milk",
+"p31ls": "sheep milk cheese",
+"sl": "2"
+},
+"Q572557": {
+"countries": "Q145",
+"descs": "en=washed rind cheese|fr=fromage anglais",
+"labels": "de=Stinking Bishop|en=Stinking Bishop cheese|es=Stinking Bishop|fr=Stinking bishop|id=Keju Stinking Bishop|it=Stinking Bishop|ja=スティンキング・ビショップ|pl=Śmierdzący Biskup|ru=Зловонный епископ",
+"mats": "cow's milk",
+"p279ls": "British cheese|washed-rind cheese",
+"p31ls": "food",
+"sl": "9"
+},
+"Q582674": {
+"countries": "Q38",
+"descs": "it=Latticino",
+"labels": "it=Fioreta",
+"p279ls": "Italian cheese",
+"sl": "2"
+},
+"Q58414430": {
+"countries": "Q142",
+"descs": "fr=marque commerciale utilisée pour un fromage de lait de chèvre originaire de Saône-et-Loire, France",
+"labels": "en=Satonnay aux fleurs|fr=Satonnay aux fleurs",
+"mats": "edible flower|goat milk",
+"p279ls": "trademark|goat cheese|raw-milk cheese|French cheese",
+"sl": "2"
+},
+"Q6058154": {
+"labels": "en=İzmir tulum cheese|tr=İzmir tulum peyniri",
+"p279ls": "tulum cheese",
+"sl": "1"
+},
+"Q60852147": {
+"labels": "ru=балкарский сыр|uk=балкарський сир",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q6094372": {
+"descs": "de=portugiesischer Käse (g.U.)|en=Portuguese cheeses from Beira Baixa",
+"labels": "en=queijos da Beira Baixa|es=Queijos da Beira Baixa|pt=Queijos da Beira Baixa|de=Queijo da Beira Baixa|eu=Beira Baixako gaztak|uk=сир Бейра-Байша|ru=сыр Бейра-Байша",
+"p279ls": "cheese|sheep milk cheese",
+"sl": "4"
+},
+"Q6094556": {
+"descs": "es=Queso semiduro argentino",
+"labels": "en=Chubut cheese|es=Queso Chubut|eu=Chubut gazta",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q6094559": {
+"descs": "es=tipo de queso español",
+"labels": "es=Queso Monje|eu=Monje gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q6094561": {
+"countries": "Q29",
+"labels": "es=Queso Monje Picón|fr=Monje Picón|eu=Monje Picón gazta",
+"p279ls": "Asturian cheese",
+"sl": "4"
+},
+"Q6094584": {
+"countries": "Q29",
+"labels": "es=Queso de Arangas|eu=Arangasko gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q6094587": {
+"countries": "Q29",
+"labels": "es=Queso de El Boxu",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q6094590": {
+"countries": "Q29",
+"labels": "es=Queso de Jalón|eu=Xalón gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q6094592": {
+"countries": "Q29",
+"labels": "es=Queso de La Peña",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q6094594": {
+"countries": "Q29",
+"labels": "es=Queso de Los Carriles|eu=Los Carrilesko gazta",
+"p279ls": "artisan cheese|Asturian cheese",
+"sl": "3"
+},
+"Q6094596": {
+"countries": "Q29",
+"labels": "es=Queso de Miranda|eu=Mirandako gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q6094602": {
+"countries": "Q29",
+"labels": "es=Queso de Peña Tú",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q6094605": {
+"countries": "Q29",
+"descs": "en=type of soft cheese from Spain|ca=formatge del Maestrat",
+"labels": "en=Tronchon|ca=formatge de Tronchón|es=Queso de Tronchón|fr=Fromage de Tronchón|pl=Tronchón (ser)",
+"p279ls": "food|cheese|mixed milk cheese",
+"p31ls": "type of cheese|cheese",
+"sl": "6"
+},
+"Q6094612": {
+"countries": "Q29",
+"descs": "es=tipo de queso",
+"labels": "ca=formatge de tovalló|es=queso de servilleta",
+"p279ls": "goat cheese|sheep milk cheese|Spanish cheese",
+"sl": "2"
+},
+"Q6094617": {
+"countries": "Q29",
+"descs": "es=queso asturiano",
+"labels": "es=Queso del Valle del Narcea",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q61354754": {
+"countries": "Q142",
+"descs": "fr=fromage corse",
+"labels": "fr=Bastelicaccia",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q61497867": {
+"countries": "Q230",
+"labels": "en=Dambalkhacho|hy=Դամբալխաչո|ka=დამბალხაჭო|ru=дамбалхачо|tr=Dambalkhacho",
+"p279ls": "dish",
+"p31ls": "Georgian cheese",
+"sl": "8"
+},
+"Q6345284": {
+"descs": "en=pashtun cheese",
+"labels": "en=Kadchgall|uk=Кадчгалл|zh=普什圖芝士",
+"p279ls": "cheese",
+"sl": "3"
+},
+"Q6383415": {
+"descs": "en=Type of cheese",
+"labels": "en=Kefir cheese",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q643697": {
+"descs": "fr=fromage français, à l’origine affiné dans la Flandre française mais où il est aujourd'hui disparu, aujourd'hui produit dans les départements de la Loire-Atlantique et de la Manche|en=French cheese",
+"labels": "en=mimolette vieille|fr=mimolette vieille",
+"mats": "cow's milk",
+"p279ls": "Mimolette",
+"p31ls": "French cheese",
+"sl": "2"
+},
+"Q647180": {
+"countries": "Q142",
+"descs": "fr=marque commerciale d'une série de fromages industriels|en=brand of French cheese",
+"labels": "cs=Le Rustique|en=Le Rustique|fr=Le Rustique|ga=Le Rustique|pl=Le Rustique|ru=Ле Рюстик|uk=Ле Рюстік",
+"mats": "cow's milk",
+"p279ls": "cheese|Granular cheese|French cheese|white mold-rind cheese|industrial cheese",
+"p31ls": "trademark",
+"sl": "5"
+},
+"Q6507021": {
+"descs": "en=organic Raw Cheese",
+"labels": "en=Le Gré des Champs",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q65234851": {
+"countries": "Q17",
+"descs": "en=brand",
+"labels": "en=sakeru cheese|ja=さけるチーズ",
+"p31ls": "string cheese|brand",
+"sl": "1"
+},
+"Q65238489": {
+"descs": "en=type of cheese",
+"labels": "fi=kypsytetty juusto",
+"p279ls": "cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q65242480": {
+"labels": "fi=Piimäjuusto",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q65267599": {
+"countries": "Q191",
+"descs": "en=type of cheese, originated from Estonia",
+"labels": "et=Eesti juust",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q658846": {
+"countries": "Q142",
+"descs": "en=soft, triple-cream, pasteurized French cheese|fr=fromage français",
+"labels": "de=Délice de Saint-Cyr|en=Délice de Saint-Cyr|fr=Délice de Saint-Cyr|ja=デリス・ド・サン＝シール|sv=Délice de Saint-Cyr",
+"mats": "sheep milk|cow's milk|goat milk",
+"p279ls": "goat cheese|sheep milk cheese|French cheese|cow's-milk cheese|pasteurized milk cheese|white mold-rind cheese|industrial cheese|triple cream",
+"p31ls": "trademark",
+"sl": "3"
+},
+"Q66363908": {
+"descs": "de=italienischer halbfester Schnittkäse aus pasteurisierter Milch vom Hausschaf",
+"labels": "de=Marzolino",
+"p31ls": "semi-hard cheese",
+"sl": "1"
+},
+"Q66385590": {
+"countries": "Q214",
+"labels": "sk=Encián|it=Encián",
+"mats": "cow's milk",
+"p279ls": "cow's-milk cheese",
+"sl": "2"
+},
+"Q6753073": {
+"descs": "en=process of cheddaring, which makes this cheese unique.",
+"labels": "bg=Чедеризация|en=Manufacture of Cheddar cheese|ja=チェダリング",
+"p31ls": "Cheddar cheese|dairy product",
+"sl": "3"
+},
+"Q677647": {
+"countries": "Q142",
+"descs": "en=Semi-hard cheese from Switzerland|de=Halbhartkäse meist aus Rohmilch|fr=fromage suisse AOP|nl=Zwitserse kaas|it=formaggio svizzero AOP",
+"labels": "en=Vacherin fribourgeois|fr=vacherin fribourgeois|it=Vacherin fribourgeois|ja=ヴァシュラン・フリブール|ko=바슈랭 프리부르주아|nl=Vacherin Fribourgeois|sv=Vacherin fribourgeois|de=Vacherin fribourgeois",
+"mats": "cow's milk",
+"p279ls": "washed-rind cheese|Swiss cheeses",
+"sl": "10"
+},
+"Q67861753": {
+"countries": "Q38",
+"descs": "en=type of cheese",
+"labels": "de=Fontina|en=fontina cheese",
+"p279ls": "cow's-milk cheese|Italian cheese",
+"sl": "0"
+},
+"Q67863852": {
+"countries": "Q39",
+"descs": "en=type of cheese|fr=type de fromage",
+"labels": "de=Gomser Käse|en=gomser|fr=gomser",
+"p279ls": "Granular cheese|cow's-milk cheese|type of cheese",
+"sl": "0"
+},
+"Q6789614": {
+"countries": "Q668",
+"descs": "en=Indian cheese and peas dish",
+"labels": "en=Mattar paneer|es=Mattar paneer|ms=Mattar paneer|uk=Маттар панір",
+"p279ls": "paneer|pea",
+"p31ls": "dish",
+"sl": "13"
+},
+"Q67992448": {
+"descs": "en=cream cheese with herbs",
+"labels": "de=Kräuterfrishkäse|en=herb cream cheese|nl=kruidenroomkaas",
+"p279ls": "cream cheese|herb",
+"sl": "0"
+},
+"Q68004581": {
+"labels": "de=Magerquark|en=low-fat quark",
+"p279ls": "quark",
+"sl": "1"
+},
+"Q68431631": {
+"countries": "Q183",
+"descs": "en=type of cheese",
+"labels": "de=Rottaler|en=rottaler cheese",
+"p279ls": "cow's-milk cheese|type of cheese",
+"sl": "0"
+},
+"Q719217": {
+"countries": "Q142",
+"descs": "fr=fromage français|en=French cheese",
+"labels": "de=Arômes au Vin Blanc|fr=Arôme au vin blanc",
+"mats": "cow's milk",
+"p279ls": "French cheese",
+"sl": "2"
+},
+"Q7231312": {
+"descs": "en=cheese or cheese spread made with port wine",
+"labels": "en=Port wine cheese|fr=Fromage au porto",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q7234583": {
+"descs": "en=type of cheese",
+"labels": "en=Pot cheese|ja=ポットチーズ",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q7370939": {
+"descs": "en=variety of French soft cheese",
+"labels": "en=Roule Cheese",
+"p279ls": "French cheese",
+"sl": "1"
+},
+"Q747119": {
+"countries": "Q41",
+"descs": "en=type of Greek cheese|fr=fromage grec AOP",
+"labels": "en=Galotyri|es=Galotyri|fr=galotyri|uk=Галотірі|ru=Галотири",
+"p31ls": "type of cheese|cheese",
+"sl": "3"
+},
+"Q7705939": {
+"descs": "en=Egyptian sheep or goat cheese",
+"labels": "en=Testouri|pt=Testouri",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q7724204": {
+"descs": "nl=merkteken in kaas",
+"labels": "nl=kaasmerk",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q776758": {
+"countries": "Q38",
+"descs": "it=formaggio palermitano",
+"labels": "fi=Caciocavallo Palermitano|it=caciocavallo palermitano",
+"p279ls": "caciocavallo",
+"sl": "3"
+},
+"Q7780958": {
+"countries": "Q252",
+"descs": "en=Batak traditional cheese",
+"labels": "id=Dali ni Horbo|ms=Dali ni Horbo|en=Dali ni Horbo",
+"mats": "Ananas comosus|bromelain|papain",
+"p279ls": "traditional food|food ingredient|cheese",
+"p31ls": "type of food or dish|Batak cuisine|human food|dish",
+"sl": "5"
+},
+"Q79087543": {
+"descs": "it=formaggio",
+"labels": "en=Camoscio d'oro|it=Camoscio d'oro",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q8027362": {
+"descs": "en=Cheese made in the U.S. state of Wisconsin",
+"labels": "en=Wisconsin cheese|es=Queso de Wisconsin",
+"p279ls": "cheese",
+"sl": "2"
+},
+"Q80632571": {
+"descs": "en=caerphilly cheese made on Gorwydd Farm",
+"labels": "en=Gorwydd Caerphilly",
+"p279ls": "Caerphilly cheese",
+"sl": "0"
+},
+"Q808158": {
+"descs": "fr=fromage français|de=Käsesorte|en=cheese",
+"labels": "de=Bargkass|en=Bargkass|fr=Bargkass|nb=Bargkass",
+"mats": "cow's milk",
+"p279ls": "pressed uncooked cheese|French cheese",
+"sl": "4"
+},
+"Q80933664": {
+"labels": "en=Pitchfork Organic Cheddar",
+"p279ls": "Cheddar cheese",
+"sl": "0"
+},
+"Q82550420": {
+"labels": "en=slice of cheese",
+"p279ls": "cheese",
+"sl": "0"
+},
+"Q84264477": {
+"labels": "de=Adler|ru=Adler (сыр)",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q84759802": {
+"descs": "it=formaggio tipico piemontese|en=Italian cheese",
+"labels": "en=seirass|it=seirass",
+"mats": "cow's milk",
+"p279ls": "whey cheese|Italian cheese",
+"sl": "2"
+},
+"Q848331": {
+"countries": "Q38",
+"descs": "es=queso DOP italiano|pt=queijo DOP italiano|fr=fromage AOP italien|en=Italian PDO cheese|de=Käse mit geschützter Ursprungsbezeichnung (g.U.) aus Italien|it=formaggio DOP italiano",
+"labels": "ga=Canestrato Pugliese|nl=Canestrato Pugliese|de=Canestrato Pugliese g.U.|en=Canestrato Pugliese PDO|es=Canestrato Pugliese DOP|fr=Canestrato Pugliese AOP|it=Canestrato Pugliese DOP|pt=Canestrato Pugliese DOP|ja=Canestrato Pugliese DOP|zh=Canestrato Pugliese DOP|ko=Canestrato Pugliese DOP|uk=Канестрато Пулієзе|ru=Канестрато Пульезе",
+"p279ls": "sheep milk cheese|Italian cheese",
+"p31ls": "trademark|cheese",
+"sl": "5"
+},
+"Q85776492": {
+"descs": "en=Type of Yemeni cheese",
+"labels": "en=Libba|pt=Libba",
+"p279ls": "Yemeni cheese",
+"sl": "2"
+},
+"Q85862852": {
+"countries": "Q38",
+"labels": "it=Formaggini di Montevecchia",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q85991120": {
+"descs": "en=sheep cheese typical of the Hutsul culinary tradition",
+"labels": "ja=フツルのブリンドザチーズ|uk=Гуцульська овеча бриндзя|en=Hutsul sheep bryndzya|ms=Biri-biri Hutsul bryndzya",
+"p279ls": "cheese|Hutsul bryndza|Bryndza|sheep milk cheese",
+"p31ls": "traditional food",
+"regCountries": "Q212",
+"regs": "Oblast Tsjernivtsi|Oblast Transkarpatië|Oblast Ivano-Frankivsk",
+"sl": "4"
+},
+"Q879133": {
+"countries": "Q183",
+"descs": "fr=préparation de fromages frais|en=rhenish Hessian cheese specialty|de=Frischkäsezubereitung",
+"labels": "de=Spundekäs|en=Spundekäs|es=Spundekäs|fr=spundekäs|ru=Шпундекес",
+"mats": "quark|fresh cheese",
+"p279ls": "German cheese|fresh cheese",
+"p31ls": "dish",
+"sl": "7"
+},
+"Q89889766": {
+"countries": "Q37",
+"descs": "es=tipo de queso|fr=fromage lituanien IGP|en=type of cheese",
+"labels": "ru=Джюгас|fr=Džiugas|cs=Džiugas|es=Džiugas|pl=Džiugas|en=Džiugas cheese|eu=Džiugas gazta|lt=Džiugas (sūris)|uk=Джюгас",
+"p31ls": "type of cheese|pasteurized milk cheese",
+"sl": "5"
+},
+"Q899688": {
+"descs": "en=Swiss semi-hard cheese|de=Halbhartkäse aus der Schweiz",
+"labels": "de=Bratkäse|en=Bratkäse",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q9065196": {
+"countries": "Q29",
+"labels": "es=Queso Cuevas del Mar|eu=Cuevas del Mar gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q9065206": {
+"labels": "es=Queso de Caxigón|eu=Caxigón gazta",
+"p279ls": "cow's-milk cheese|pasteurized milk cheese|Asturian cheese",
+"sl": "3"
+},
+"Q9065213": {
+"descs": "en=type of Spanish cheese",
+"labels": "en=Cabra La Collada|es=Queso de Collada",
+"p31ls": "type of cheese|cheese",
+"sl": "2"
+},
+"Q9065214": {
+"countries": "Q29",
+"labels": "es=Queso de Genestoso|eu=Xinestosuko gazta",
+"p279ls": "Asturian cheese",
+"sl": "3"
+},
+"Q9065215": {
+"labels": "es=Queso de Fuente|eu=Fuente gazta",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q9065216": {
+"descs": "en=type of Spanish cheese",
+"labels": "en=La Chivita|es=Queso de La Chivita",
+"p31ls": "type of cheese|cheese",
+"sl": "2"
+},
+"Q9065218": {
+"descs": "en=Spanish cheese art",
+"labels": "en=Oscos cheese|es=Queso de Oscos|eu=Ozcos gazta",
+"p279ls": "cow's-milk cheese|Asturian cheese",
+"sl": "3"
+},
+"Q9065225": {
+"labels": "es=Queso de Porrúa",
+"p279ls": "artisan cheese|Asturian cheese",
+"sl": "2"
+},
+"Q9065228": {
+"countries": "Q29",
+"labels": "es=Queso de Urriellu",
+"p279ls": "Asturian cheese",
+"sl": "2"
+},
+"Q91901758": {
+"labels": "en=Cookbook:Cheese|es=Artes culinarias/Ingredientes/Queso",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q92183882": {
+"descs": "en=cheese",
+"labels": "en=Gioddu",
+"p31ls": "cheese",
+"sl": "0"
+},
+"Q92198680": {
+"descs": "fr=Fromage de Savoie",
+"labels": "fr=tomme céronnée",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q9250284": {
+"descs": "fr=Fromage danois au lait de vache et de brebis|en=Danish cheese made from cow's and sheep's milk|de=dänische Käsesorte aus Kuh- und Schafsmilch",
+"labels": "de=Edelpilz|en=Edelpilz|fr=Edelpilz|pl=Edelpilz",
+"p279ls": "rennet cheese",
+"p31ls": "type of cheese",
+"sl": "1"
+},
+"Q93521114": {
+"countries": "Q219",
+"labels": "bg=Черничево",
+"mats": "milk",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q94527984": {
+"labels": "sv=svenska ostar",
+"p279ls": "cheese",
+"sl": "1"
+},
+"Q958233": {
+"countries": "Q142",
+"descs": "fr=fromage industriel français|en=French industrial cheese",
+"labels": "de=Chavroux|en=Chavroux|es=Chavroux|fr=Chavroux|hy=Շավրու|ja=シャヴルー|nl=Chavroux",
+"mats": "goat milk",
+"p279ls": "French cheese|industrial cheese",
+"sl": "5"
+},
+"Q961463": {
+"countries": "Q28",
+"labels": "hu=gomolya|pl=Gomolya",
+"p31ls": "cheese",
+"sl": "2"
+},
+"Q96177292": {
+"countries": "Q38",
+"labels": "it=caciocavallo di Ciminà",
+"p279ls": "pasta filata|Italian cheese",
+"sl": "1"
+},
+"Q97274510": {
+"countries": "Q38",
+"descs": "it=formaggio italiano",
+"labels": "it=Caciotta di Brugnato",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q97599035": {
+"countries": "Q43",
+"labels": "tr=Antakya sürkü",
+"p279ls": "cottage cheese",
+"p31ls": "cheese",
+"sl": "1"
+},
+"Q9788727": {
+"descs": "pt=tipo de queijo brasileiro de leite de vaca com formato cilíndrico originário do estado de Pernambuco",
+"labels": "pt=cobocó",
+"p279ls": "cheese",
+"sl": "1"
+}
+},
+"landen": {
+"Q142": {
+"nl": "Frankrijk",
+"talen": "fr"
+},
+"Q145": {
+"nl": "Verenigd Koninkrijk",
+"talen": "en"
+},
+"Q155": {
+"nl": "Brazilië",
+"talen": "pt"
+},
+"Q16": {
+"nl": "Canada",
+"talen": "fr|en"
+},
+"Q17": {
+"nl": "Japan",
+"talen": "ja"
+},
+"Q176": {
+"nl": "Québec",
+"talen": "fr"
+},
+"Q183": {
+"nl": "Duitsland",
+"talen": "de"
+},
+"Q191": {
+"nl": "Estland",
+"talen": "et"
+},
+"Q20": {
+"nl": "Noorwegen",
+"talen": "no|nn|nb"
+},
+"Q21": {
+"nl": "Engeland",
+"talen": "en"
+},
+"Q211": {
+"nl": "Letland",
+"talen": "lv"
+},
+"Q212": {
+"nl": "Oekraïne",
+"talen": "uk"
+},
+"Q213": {
+"nl": "Tsjechië",
+"talen": "cs"
+},
+"Q214": {
+"nl": "Slowakije",
+"talen": "sk"
+},
+"Q215": {
+"nl": "Slovenië",
+"talen": "sl"
+},
+"Q217": {
+"nl": "Moldavië",
+"talen": "ro"
+},
+"Q218": {
+"nl": "Roemenië",
+"talen": "ro"
+},
+"Q219": {
+"nl": "Bulgarije",
+"talen": "bg"
+},
+"Q22": {
+"nl": "Schotland",
+"talen": "gd|sco"
+},
+"Q224": {
+"nl": "Kroatië",
+"talen": "hr"
+},
+"Q229": {
+"nl": "Cyprus",
+"talen": "tr|el"
+},
+"Q230": {
+"nl": "Georgië",
+"talen": "ka"
+},
+"Q25": {
+"nl": "Wales",
+"talen": "en-gb|cy"
+},
+"Q252": {
+"nl": "Indonesië",
+"talen": "id"
+},
+"Q262": {
+"nl": "Algerije",
+"talen": "ar"
+},
+"Q27": {
+"nl": "Ierland",
+"talen": "en|ga"
+},
+"Q28": {
+"nl": "Hongarije",
+"talen": "hu"
+},
+"Q29": {
+"nl": "Spanje",
+"talen": "es"
+},
+"Q30": {
+"nl": "Verenigde Staten",
+"talen": "es|cal|ch|haw|sm"
+},
+"Q31": {
+"nl": "België",
+"talen": "fr|de|nl"
+},
+"Q33": {
+"nl": "Finland",
+"talen": "fi|sv"
+},
+"Q34": {
+"nl": "Zweden",
+"talen": "sv"
+},
+"Q35": {
+"nl": "Denemarken",
+"talen": "da"
+},
+"Q36": {
+"nl": "Polen",
+"talen": "pl"
+},
+"Q37": {
+"nl": "Litouwen",
+"talen": "lt"
+},
+"Q38": {
+"nl": "Italië",
+"talen": "it"
+},
+"Q39": {
+"nl": "Zwitserland",
+"talen": "fr|de|it|rm"
+},
+"Q399": {
+"nl": "Armenië",
+"talen": "hy"
+},
+"Q40": {
+"nl": "Oostenrijk",
+"talen": "de"
+},
+"Q403": {
+"nl": "Servië",
+"talen": "sr"
+},
+"Q41": {
+"nl": "Griekenland",
+"talen": "el"
+},
+"Q419": {
+"nl": "Peru",
+"talen": "es|ay|qu"
+},
+"Q43": {
+"nl": "Turkije",
+"talen": "tr"
+},
+"Q45": {
+"nl": "Portugal",
+"talen": "pt"
+},
+"Q55": {
+"nl": "Nederland",
+"talen": "nl"
+},
+"Q668": {
+"nl": "India",
+"talen": "hi|en"
+},
+"Q711": {
+"nl": "Mongolië",
+"talen": "mn"
+},
+"Q717": {
+"nl": "Venezuela",
+"talen": "es"
+},
+"Q77": {
+"nl": "Uruguay",
+"talen": ""
+},
+"Q794": {
+"nl": "Iran",
+"talen": "fa"
+},
+"Q858": {
+"nl": "Syrië",
+"talen": "ar"
+}
+}
+}

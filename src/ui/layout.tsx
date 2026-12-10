@@ -1,8 +1,9 @@
-import { ChartColumn, ChevronLeft, Heart, LayoutGrid, Plus, Settings, Store, UsersRound } from 'lucide-react';
+import { ChevronLeft, CircleUserRound, Compass, Heart, LayoutGrid, type LucideIcon, Plus, UsersRound } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/community';
 import { IconButton } from './controls';
+import { Wordmark } from './Logo';
 
 /**
  * Elk scherm gebruikt Page: dezelfde kop, marges en onderkant.
@@ -18,7 +19,10 @@ export function Page({
   children,
   hero,
   wide,
+  brand,
 }: {
+  /** Op de telefoon het logo in de kopbalk; de titel is er dan alleen voor schermlezers (op desktop staat het logo links). */
+  brand?: boolean;
   title?: ReactNode;
   back?: boolean;
   actions?: ReactNode;
@@ -42,8 +46,17 @@ export function Page({
             ) : (
               <span className="w-2 lg:hidden" />
             )}
+            {brand && (
+              <Link to="/" aria-label="à point" className="mr-auto px-1 lg:hidden">
+                <Wordmark />
+              </Link>
+            )}
             {title ? (
-              <h1 className="min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em]">{title}</h1>
+              <h1
+                className={`min-w-0 flex-1 truncate font-serif text-[22px] text-crust lg:text-[34px] lg:tracking-[-0.01em] ${brand ? 'max-lg:sr-only' : ''}`}
+              >
+                {title}
+              </h1>
             ) : (
               <span className="flex-1" />
             )}
@@ -92,7 +105,8 @@ export function Card({ children, className = '', onClick }: { children: ReactNod
 export function EmptyState({ icon, title, text, action }: { icon: ReactNode; title: string; text?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <div className="mb-3 text-muted [&_svg]:h-7 [&_svg]:w-7">{icon}</div>
+      {/* Een pictogram klein; een kaastekening (art) op ware grootte. */}
+      <div className="mb-3 text-muted [&_svg:not(.art)]:h-7 [&_svg:not(.art)]:w-7">{icon}</div>
       <h2 className="font-serif text-[22px] text-crust">{title}</h2>
       {text && <p className="mt-2 max-w-xs text-muted">{text}</p>}
       {action && <div className="mt-6">{action}</div>}
@@ -110,21 +124,54 @@ export function Pill({ children, tone = 'curd' }: { children: ReactNode; tone?: 
   return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-medium ${tones[tone]}`}>{children}</span>;
 }
 
-const NAV = [
-  { to: '/', label: 'Kaasplank', icon: LayoutGrid },
-  { to: '/kaasboeren', label: 'Kaasboeren', icon: Store },
-  { to: '/verlanglijst', label: 'Verlanglijst', icon: Heart },
-  { to: '/statistiek', label: 'Jouw smaak', icon: ChartColumn },
+/**
+ * De hoofdplekken, op de telefoon (tabbalk) en desktop (zijbalk) hetzelfde, zoals bij Vivino:
+ * Ontdekken (alle kazen en makers), Proevers (het sociale deel), de plus, Mijn kazen (wat jij proefde, je verlanglijst en
+ * je kaasboeren) en Profiel (jij, jouw smaak, je account). Zonder gedeelde recensies is er geen Proevers.
+ */
+const NAV: { to: string; label: string; icon: LucideIcon; match: RegExp }[] = [
+  { to: '/', label: 'Ontdekken', icon: Compass, match: /^\/($|catalogus\/|maker\/|aanvullen)/ },
+  ...(supabase ? [{ to: '/proevers', label: 'Proevers', icon: UsersRound, match: /^\/proever/ }] : []),
+  { to: '/plank', label: 'Mijn kazen', icon: LayoutGrid, match: /^\/(plank|kaas\/|proef\/|aankoop\/|kaasboer|nieuw|stinkertje)/ },
+  ...(supabase ? [] : [{ to: '/plank?tab=verlanglijst', label: 'Verlanglijst', icon: Heart, match: /^$/ }]),
+  { to: '/profiel', label: 'Profiel', icon: CircleUserRound, match: /^\/(profiel|account|statistiek|over|aanvullingen|beheer)/ },
 ];
+
+/** Bij welke hoofdplek hoort dit scherm? Een kaaspagina hoort bij Mijn kazen, een makerpagina bij Ontdekken. */
+function useSection(): string | undefined {
+  const { pathname } = useLocation();
+  return NAV.find((n) => n.match.test(pathname))?.to;
+}
+
+/** Tabs boven een overzicht (kaasplank, proevers). De keuze staat in de URL, zodat terug en delen werken. */
+export function Tabs<K extends string>({ tabs, value, onChange }: { tabs: { key: K; label: string }[]; value: K; onChange: (key: K) => void }) {
+  return (
+    // Past het op een heel smalle telefoon niet, dan schuift alleen deze rij; de lijn eronder is een schaduw, zodat de
+    // rode streep van de gekozen tab er niet afgeknipt wordt.
+    <div className="no-scrollbar mb-4 flex gap-5 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-line)] sm:gap-6">
+      {tabs.map((t) => (
+        <button
+          key={t.key}
+          type="button"
+          aria-pressed={value === t.key}
+          onClick={() => onChange(t.key)}
+          className={`h-11 shrink-0 border-b-2 text-[15px] font-semibold whitespace-nowrap transition sm:text-[16px] ${value === t.key ? 'border-wax text-crust' : 'border-transparent text-muted hover:text-crust'}`}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** Desktop: merknaam, grote knop voor een nieuwe proefnotitie en de hoofdplekken. */
 function SideNav() {
   const navigate = useNavigate();
+  const section = useSection();
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line bg-white px-4 py-6 lg:flex">
-      <NavLink to="/" className="flex items-center gap-3 px-3">
-        <img src="favicon.svg" alt="" className="h-10 w-10" />
-        <span className="font-serif text-[26px] leading-none text-crust">à point</span>
+      <NavLink to="/" aria-label="à point" className="px-3">
+        <Wordmark size="lg" />
       </NavLink>
       <button
         type="button"
@@ -134,70 +181,57 @@ function SideNav() {
         <Plus size={22} strokeWidth={2.4} /> Nieuwe proefnotitie
       </button>
       <nav className="mt-6 flex flex-col gap-1">
-        {NAV.map((n) => (
-          <NavLink
-            key={n.to}
-            to={n.to}
-            end={n.to === '/'}
-            className={({ isActive }) =>
-              `flex h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition ${
-                isActive ? 'bg-paper text-crust' : 'text-muted hover:bg-paper hover:text-crust'
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <n.icon size={22} strokeWidth={1.8} className={isActive ? 'text-wax' : ''} />
-                {n.label}
-              </>
-            )}
-          </NavLink>
-        ))}
-        {supabase && (
-          <NavLink
-            to="/proevers"
-            className={({ isActive }) =>
-              `flex h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition ${
-                isActive ? 'bg-paper text-crust' : 'text-muted hover:bg-paper hover:text-crust'
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <UsersRound size={22} strokeWidth={1.8} className={isActive ? 'text-wax' : ''} />
-                Proevers
-              </>
-            )}
-          </NavLink>
-        )}
+        {NAV.map((n) => {
+          const active = section === n.to;
+          return (
+            <Link
+              key={n.to}
+              to={n.to}
+              aria-current={active ? 'page' : undefined}
+              className={`flex h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition ${
+                active ? 'bg-paper text-crust' : 'text-muted hover:bg-paper hover:text-crust'
+              }`}
+            >
+              <n.icon size={22} strokeWidth={1.8} className={active ? 'text-wax' : ''} />
+              {n.label}
+            </Link>
+          );
+        })}
       </nav>
-      <NavLink
-        to="/instellingen"
-        className={({ isActive }) =>
-          `mt-auto flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition ${isActive ? 'bg-paper text-crust' : 'text-muted hover:bg-paper hover:text-crust'}`
-        }
-      >
-        <Settings size={20} strokeWidth={1.8} /> Instellingen
-      </NavLink>
+      <div className="mt-auto px-3 text-[13px] leading-relaxed text-muted">
+        <NavLink to="/over" className="hover:text-crust">
+          Over à point
+        </NavLink>
+        {' · '}
+        <NavLink to="/over/privacy" className="hover:text-crust">
+          Privacy
+        </NavLink>
+        {' · '}
+        <NavLink to="/over/bronnen" className="hover:text-crust">
+          Bronnen
+        </NavLink>
+      </div>
     </aside>
   );
 }
 
 function BottomNav() {
   const navigate = useNavigate();
-  const item = (n: (typeof NAV)[number]) => (
-    <NavLink
-      key={n.to}
-      to={n.to}
-      end={n.to === '/'}
-      className={({ isActive }) =>
-        `flex flex-1 flex-col items-center gap-0.5 pt-2 text-[11px] font-medium ${isActive ? 'text-wax' : 'text-muted'}`
-      }
-    >
-      <n.icon size={24} strokeWidth={1.8} />
-      {n.label}
-    </NavLink>
-  );
+  const section = useSection();
+  const item = (n: (typeof NAV)[number] | undefined) =>
+    n ? (
+      <Link
+        key={n.to}
+        to={n.to}
+        aria-current={section === n.to ? 'page' : undefined}
+        className={`flex flex-1 flex-col items-center gap-0.5 pt-2 text-[11px] font-medium ${section === n.to ? 'text-wax' : 'text-muted'}`}
+      >
+        <n.icon size={24} strokeWidth={1.8} />
+        {n.label}
+      </Link>
+    ) : (
+      <span className="flex-1" />
+    );
   return (
     <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur-md lg:hidden">
       <div className="mx-auto flex h-16 max-w-xl items-start">

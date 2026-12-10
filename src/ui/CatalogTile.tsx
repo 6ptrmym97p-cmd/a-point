@@ -13,6 +13,7 @@ export function CatalogTile({
   onBoard,
   wished,
   score,
+  rating,
   onClick,
 }: {
   e: CatalogEntry;
@@ -22,6 +23,7 @@ export function CatalogTile({
   onBoard: boolean;
   wished: boolean;
   score?: number;
+  rating?: { average: number; count: number };
   onClick: () => void;
 }) {
   const img = catalogImage(e.id);
@@ -31,6 +33,7 @@ export function CatalogTile({
       name={title ?? e.name}
       sub={sub ?? makerOfEntry(e)?.name ?? e.region ?? e.country}
       score={score}
+      rating={rating}
       onClick={onClick}
       marker={
         onBoard ? (

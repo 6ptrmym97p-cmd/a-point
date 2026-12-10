@@ -1,21 +1,21 @@
-import { Search, Settings, SlidersHorizontal, SquareCheck, Trash2, X } from 'lucide-react';
+import { Plus, Search, SlidersHorizontal, SquareCheck, Trash2, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { DiscoverList } from './Discover';
 import { type CheeseSummary, useBoard } from '../db/queries';
-import { supabase } from '../lib/community';
 import type { MilkAnimal, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { compareNl, normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
-import { Button, ChipSelect, IconButton, Input } from '../ui/controls';
+import { Button, ChipSelect, Input } from '../ui/controls';
+import { CheeseArt } from '../ui/CheeseArt';
 import { CheeseThumb } from '../ui/CheeseThumb';
-import { EmptyState, Page, Section } from '../ui/layout';
+import { EmptyState, Page, Section, Tabs } from '../ui/layout';
 import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
 
-// De tab Volgend (recensies van wie je volgt) laadt pas als je hem opent.
-const FollowingTab = lazy(() => import('./Following'));
+// De tabs Verlanglijst en Kaasboeren laden pas als je ze opent.
+const ShopsTab = lazy(() => import('./Shops').then((m) => ({ default: m.ShopsTab })));
+const WishlistTab = lazy(() => import('./Wishlist').then((m) => ({ default: m.WishlistTab })));
 
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
@@ -73,7 +73,7 @@ export default function Board() {
   }, [board, query, filters, sort]);
 
   if (!board) return null;
-  const tab = params.get('tab') ?? (board.summaries.length ? 'plank' : 'ontdek');
+  const tab = params.get('tab') ?? 'plank';
   const activeFilters = Object.values(filters).filter(Boolean).length;
   const setF = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters((f) => ({ ...f, [k]: v }));
   const picking = tab === 'plank' && picked !== undefined;
@@ -94,7 +94,7 @@ export default function Board() {
   return (
     <Page
       wide
-      title="Kaasplank"
+      title="Mijn kazen"
       footer={
         picking ? (
           <>
@@ -107,46 +107,30 @@ export default function Board() {
           </>
         ) : undefined
       }
-      actions={
-        <span className="lg:hidden">
-          <IconButton label="Instellingen" onClick={() => navigate('/instellingen')}>
-            <Settings size={22} />
-          </IconButton>
-        </span>
-      }
     >
-      <div className="mb-4 flex gap-6 border-b border-line">
-        {[
-          { key: 'plank', label: `Mijn plank${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
-          { key: 'ontdek', label: 'Ontdekken' },
-          ...(supabase ? [{ key: 'volgend', label: 'Volgend' }] : []),
-        ].map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setParams({ tab: t.key }, { replace: true })}
-            className={`-mb-px h-11 border-b-2 text-[16px] font-semibold transition ${tab === t.key ? 'border-wax text-crust' : 'border-transparent text-muted hover:text-crust'}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-      {tab === 'ontdek' ? (
-        <DiscoverList />
-      ) : tab === 'volgend' && supabase ? (
-        <Suspense fallback={<p className="mt-6 text-center text-muted">Laden…</p>}>
-          <FollowingTab />
-        </Suspense>
+      <Tabs
+        tabs={[
+          { key: 'plank', label: `Geproefd${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
+          { key: 'verlanglijst', label: 'Verlanglijst' },
+          { key: 'kaasboeren', label: 'Kaasboeren' },
+        ]}
+        value={tab}
+        onChange={(key) => setParams(key === 'plank' ? {} : { tab: key }, { replace: true })}
+      />
+      {tab === 'verlanglijst' || tab === 'kaasboeren' ? (
+        <Suspense fallback={<p className="mt-6 text-center text-muted">Laden…</p>}>{tab === 'verlanglijst' ? <WishlistTab /> : <ShopsTab />}</Suspense>
       ) : board.summaries.length === 0 ? (
         <EmptyState
-          icon={<span className="font-serif text-4xl">K</span>}
-          title="Je kaasplank is nog leeg"
-          text="Proef je een kaas? Tik op de rode plus en schrijf je eerste proefnotitie."
+          icon={<CheeseArt style="halfhard" className="art h-auto w-32" />}
+          title="Nog geen kazen geproefd"
+          text="Proef je een kaas? Schrijf een proefnotitie: sterren, smaak en wat je erbij dronk. Zo bouw je je eigen kaasplank op."
           action={
             <div className="flex flex-col gap-3">
-              <Button onClick={() => navigate('/nieuw')}>Eerste proefnotitie</Button>
-              <Button variant="secondary" onClick={() => setParams({ tab: 'ontdek' }, { replace: true })}>
-                Blader door alle kazen
+              <Button onClick={() => navigate('/nieuw')}>
+                <Plus size={20} /> Nieuwe proefnotitie
+              </Button>
+              <Button variant="secondary" onClick={() => navigate('/')}>
+                Ontdek kazen
               </Button>
             </div>
           }

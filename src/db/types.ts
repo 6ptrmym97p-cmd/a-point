@@ -102,6 +102,10 @@ export interface CatalogEntry {
   milkAnimal?: MilkAnimal;
   style?: Style;
   pdo?: boolean;
+  /** Beschermde geografische aanduiding (BGA, IGP): losser dan een BOB. */
+  pgi?: boolean;
+  /** Dossiernummer in eAmbrosia, het EU-register van beschermde benamingen (zie src/lib/catalogOverlay.ts). */
+  gi?: string;
   isGouda?: boolean;
   /** De kaas van één maker (zoals een wijn van één domaine); zonder maker is het een soort, zoals Comté. */
   makerId?: string;
@@ -129,7 +133,9 @@ export interface Maker {
   bron?: string;
   /** OpenStreetMap-object, bv. 'node/123'. */
   osm?: string;
-  src?: 'handmatig' | 'osm' | 'wikipedia' | 'wikidata' | 'gemeenschap';
+  src?: 'handmatig' | 'osm' | 'cokz' | 'traces' | 'wikipedia' | 'wikidata' | 'gemeenschap';
+  /** Erkenningsnummer als zuivelbedrijf: in Nederland van het COKZ, elders in de EU van de eigen keuringsdienst. */
+  erk?: string;
   /** Door gebruikers aangevuld via de gedeelde catalogus. */
   aangevuld?: boolean;
   /** Kazen uit de catalogus die deze maker maakt maar daar zonder maker in staan. */

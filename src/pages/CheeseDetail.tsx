@@ -14,7 +14,7 @@ import { makerOfCheese } from '../lib/makers';
 import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb } from '../ui/CheeseThumb';
-import { useCheeseImage } from '../ui/hooks';
+import { useAllMakers, useCheeseImage } from '../ui/hooks';
 import { ImageCredit } from '../ui/ImageCredit';
 import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { CheeseInfo } from '../ui/CheeseInfo';
@@ -61,7 +61,7 @@ export default function CheeseDetail() {
           <IconButton
             label="Van je plank halen"
             onClick={async () => {
-              if (await removeCheese(cheese)) navigate('/?tab=plank', { replace: true });
+              if (await removeCheese(cheese)) navigate('/plank', { replace: true });
             }}
           >
             <Trash2 size={20} />
@@ -237,6 +237,7 @@ function countTags(tastings: Tasting[]): [string, number][] {
 }
 
 function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: string; onAddHouse: () => void }) {
+  useAllMakers();
   const house = houseOf(cheese);
   const maker = makerOfCheese(cheese);
   const navigate = useNavigate();

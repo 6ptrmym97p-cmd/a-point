@@ -1,10 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowUpRight, ChevronRight, Heart, MapPin, Plus, Search, Store } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, MapPin, Plus, Search, Store } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { alive, db } from '../db/db';
 import { loadBoard } from '../db/queries';
-import type { CatalogEntry, Maker, Shop } from '../db/types';
+import type { CatalogEntry, Maker } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { average, compareNl, formatRating, normalize } from '../lib/format';
@@ -19,6 +19,8 @@ import { EmptyState, Page, Pill, Section } from '../ui/layout';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
 
 const PAGE = 60;
+/** De openbare EU-lijsten van erkende bedrijven per lidstaat (TRACES, Europese Commissie). */
+const TRACES = 'https://webgate.ec.europa.eu/tracesnt/directory/publication/establishment/index';
 
 /** Per maker: zijn kazen in de catalogus en wat jij van zijn kazen vond. */
 function useMakerStats() {
@@ -40,18 +42,11 @@ function useMakerStats() {
   }, []);
 }
 
-/** Een eigen kaasboer (waar je koopt), met wat je er kocht. */
-export interface ShopRow {
-  shop: Shop;
-  bought: number;
-  avg?: number;
-}
-
 /**
- * Alle kaasboeren en makers om in te bladeren, zoals de wijnhuizen bij Vivino. Zoeken werkt ook op kaas:
- * "Texelse" vindt de makers van Texelse kazen en de kazen zelf. Met `shops` staan je eigen kaasboeren erboven.
+ * Alle kaasmakers om in te bladeren, zoals de wijnhuizen bij Vivino. Zoeken werkt ook op kaas:
+ * "Texelse" vindt de makers van Texelse kazen en de kazen zelf.
  */
-export function MakerList({ shops }: { shops?: ShopRow[] }) {
+export function MakerList() {
   const data = useMakerStats();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -63,7 +58,10 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
   const countries = useMemo(() => {
     const c = new Map<string, number>();
     MAKERS.forEach((m) => m.country && c.set(m.country, (c.get(m.country) ?? 0) + 1));
-    return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => ({ value: v, label: v }));
+    // Nederland voorop, dan de landen met de meeste makers.
+    return [...c.entries()]
+      .sort((a, b) => Number(b[0] === 'Nederland') - Number(a[0] === 'Nederland') || b[1] - a[1])
+      .map(([v]) => ({ value: v, label: v }));
     // data: na bijwerken van de gedeelde catalogus kan de makerslijst gegroeid zijn.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
@@ -109,7 +107,6 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, country, region, data, viaCheese]);
 
-  const myShops = shops?.filter((r) => !q || normalize(`${r.shop.name} ${r.shop.place ?? ''}`).includes(q));
   const reset = () => setLimit(PAGE);
 
   return (
@@ -120,8 +117,8 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
           type="search"
           value={query}
           onChange={(e) => (setQuery(e.target.value), reset())}
-          placeholder="Zoek een kaasboer, plaats of kaas"
-          aria-label={`Zoek in ${MAKERS.length} kaasboeren en hun kazen`}
+          placeholder="Zoek een maker, plaats of kaas"
+          aria-label={`Zoek in ${MAKERS.length} makers en hun kazen`}
           className="pl-11"
         />
       </div>
@@ -130,7 +127,6 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
         {regions.length > 1 && <ChipSelect scroll options={regions} value={region} onChange={(v) => (setRegion(v), reset())} />}
       </div>
 
-      {shops && !country && (myShops!.length > 0 || !q) && <YourShops rows={myShops!} />}
 
       {cheeseHits.length > 0 && data && (
         <Section
@@ -139,7 +135,7 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
             cheeseHits.length > 6 && (
               <button
                 type="button"
-                onClick={() => navigate(`/?tab=ontdek&q=${encodeURIComponent(query.trim())}`)}
+                onClick={() => navigate(`/?q=${encodeURIComponent(query.trim())}`)}
                 className="flex items-center gap-0.5 text-[15px] font-semibold text-crust underline-offset-4 hover:underline"
               >
                 Alle {cheeseHits.length} <ChevronRight size={16} />
@@ -165,9 +161,9 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
         </Section>
       )}
 
-      {(shops || cheeseHits.length > 0) && <h2 className="mt-7 font-serif text-xl text-crust">{q ? 'Kaasboeren' : 'Alle kaasboeren en makers'}</h2>}
-      <p className={`${shops || cheeseHits.length > 0 ? 'mt-1' : 'mt-3'} text-sm text-muted`}>
-        {list.length} {list.length === 1 ? 'kaasboer' : 'kaasboeren'}
+      {cheeseHits.length > 0 && <h2 className="mt-7 font-serif text-xl text-crust">Makers</h2>}
+      <p className={`${cheeseHits.length > 0 ? 'mt-1' : 'mt-3'} text-sm text-muted`}>
+        {list.length.toLocaleString('nl-NL')} {list.length === 1 ? 'maker' : 'makers'}
         {!q && ' · tik er een aan voor zijn kazen'}
       </p>
       <ul className="mt-2 divide-y divide-line border-y border-line lg:grid lg:grid-cols-2 lg:gap-x-8 lg:divide-y-0 lg:border-0">
@@ -188,7 +184,7 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
       ) : (
         <div className="mt-4">
           <SuggestLink to={`/aanvullen?wat=maker${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
-            Staat je kaasboer er niet tussen? Voeg hem toe
+            Staat je kaasmaker er niet tussen? Stel hem voor
           </SuggestLink>
         </div>
       )}
@@ -197,48 +193,6 @@ export function MakerList({ shops }: { shops?: ShopRow[] }) {
 }
 
 /** Je eigen kaasboeren, waar je kaas koopt; zonder: een uitnodiging om er een vast te leggen. */
-function YourShops({ rows }: { rows: ShopRow[] }) {
-  const navigate = useNavigate();
-  return (
-    <Section
-      title="Waar jij koopt"
-      action={
-        <Button variant="ghost" size="sm" onClick={() => navigate('/kaasboer/nieuw')}>
-          <Plus size={16} /> Toevoegen
-        </Button>
-      }
-    >
-      {rows.length === 0 ? (
-        <p className="text-[15px] text-muted">Leg je eigen kaasboer vast, dan zie je wat je daar kocht en hoe je het vond.</p>
-      ) : (
-        <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
-          {[...rows]
-            .sort((a, b) => Number(!!b.shop.favorite) - Number(!!a.shop.favorite) || b.bought - a.bought)
-            .map(({ shop, bought, avg }) => (
-              <button
-                key={shop.id}
-                type="button"
-                onClick={() => navigate(`/kaasboer/${shop.id}`)}
-                className="flex w-60 shrink-0 items-center gap-3 rounded-card bg-paper px-3.5 py-3 text-left transition hover:bg-[#ece7de] active:scale-[0.99] lg:w-auto"
-              >
-                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${shop.favorite ? 'bg-wax/10 text-wax' : 'bg-white text-crust'}`}>
-                  {shop.favorite ? <Heart size={19} fill="currentColor" /> : <Store size={19} />}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[16px] font-semibold text-crust">{shop.name}</span>
-                  <span className="block truncate text-[13px] text-muted">
-                    {[shop.place, `${bought} ${bought === 1 ? 'aankoop' : 'aankopen'}`].filter(Boolean).join(' · ')}
-                  </span>
-                </span>
-                {avg !== undefined && <span className="text-[15px] font-bold text-wax">{formatRating(avg)}</span>}
-              </button>
-            ))}
-        </div>
-      )}
-    </Section>
-  );
-}
-
 function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: CatalogEntry[]; makes?: string[]; avg?: number; onClick: () => void }) {
   const count = cheeses.length;
   // Een paar kazen met foto, zodat je ziet dat er kazen onder dit huis hangen.
@@ -257,7 +211,15 @@ function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: Cata
       {shown.length > 0 && (
         <span className="flex shrink-0 -space-x-2.5" aria-hidden="true">
           {shown.map((e) => (
-            <img key={e.id} src={imageUrl(catalogImage(e.id)!)} alt="" loading="lazy" className="h-8 w-8 rounded-full border-2 border-white bg-paper object-cover" />
+            <img
+              key={e.id}
+              src={imageUrl(catalogImage(e.id)!)}
+              alt=""
+              loading="lazy"
+              // Laadt een foto niet (offline, of de fotobron is even weg), dan geen kapot plaatje.
+              onError={(ev) => (ev.currentTarget.style.display = 'none')}
+              className="h-8 w-8 rounded-full border-2 border-white bg-paper object-cover"
+            />
           ))}
         </span>
       )}
@@ -267,9 +229,10 @@ function MakerRow({ m, cheeses, makes, avg, onClick }: { m: Maker; cheeses: Cata
   );
 }
 
-/** Twee letters zonder "Kaasboerderij" ervoor: "Kaasboerderij Captein" wordt "CA". */
+/** Twee letters zonder "Kaasboerderij" (of "Fromagerie", "Caseificio") ervoor: "Kaasboerderij Captein" wordt "CA". */
 function initials(name: string): string {
-  const words = name.replace(/^(kaasboerderij|kaasmakerij|boerderij|geitenkaasboerderij|de|het)\s+/i, '').split(/\s+/);
+  const rest = name.replace(/^((kaasboerderij|kaasmakerij|boerderij|geitenkaasboerderij|de|het|fromagerie|caseificio|queser[ií]a|k[äa]serei|sennerei|du|des|di|del|della)\s+)+/i, '');
+  const words = (rest || name).split(/\s+/);
   return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
 }
 
@@ -299,6 +262,7 @@ export function MakerDetail() {
     m.web && { label: 'Website', href: m.web },
     m.osm && { label: 'Op de kaart', href: `https://www.openstreetmap.org/${m.osm}` },
     m.bron && m.bron !== m.web && { label: 'Bron', href: m.bron },
+    m.src === 'traces' && !m.bron && { label: 'EU-lijst', href: TRACES },
   ].filter(Boolean) as { label: string; href: string }[];
   const total = fromCatalog.length + ownOnly.length;
   // Bij een huis met veel kazen: zoeken binnen zijn kazen.
@@ -401,6 +365,10 @@ export function MakerDetail() {
       <p className="mt-6 text-[13px] text-muted">
         {m.src === 'osm'
           ? 'Gegevens: © OpenStreetMap-bijdragers (ODbL).'
+          : m.src === 'cokz'
+            ? `Erkend zuivelbedrijf volgens het openbare register van het COKZ${m.erk ? ` (erkenningsnummer ${m.erk})` : ''}.`
+          : m.src === 'traces'
+            ? `Erkend zuivelbedrijf volgens de EU-lijst van erkende zuivelbedrijven in TRACES (Europese Commissie)${m.erk ? `, erkenningsnummer ${m.erk}` : ''}.`
           : m.src === 'wikipedia'
             ? 'Gegevens uit een Wikipedia-lijst (CC BY-SA).'
             : m.src === 'wikidata'

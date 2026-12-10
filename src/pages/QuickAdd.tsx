@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { alive, create, db, save } from '../db/db';
 import type { Cheese, MilkTreatment } from '../db/types';
 import { addToUserCatalog, fromCatalog, loadCatalog, type Suggestion } from '../lib/catalog';
+import { canonicalId } from '../lib/catalogOverlay';
 import { lookupBatch, type BatchMatch } from '../lib/batch';
 import { formatStatedAge } from '../lib/age';
 import { formatDate, today } from '../lib/format';
@@ -50,7 +51,7 @@ export default function QuickAdd() {
     const id = params.get('catalogus');
     if (!id) return;
     loadCatalog().then((all) => {
-      const entry = all.find((e) => e.id === id);
+      const entry = all.find((e) => e.id === canonicalId(id));
       if (entry) pick({ kind: 'catalog', entry, own: id.startsWith('u:') });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps

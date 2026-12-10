@@ -18,7 +18,7 @@ cands = json.load(open('candidates.json'))
 res = json.load(open('resolved.json'))
 title_q, items, clabel = res['title_q'], res['items'], res['countries']
 curated = json.load(open(f'{root}/src/data/catalog.json'))
-wikidata = json.load(open(f'{root}/src/data/catalog-wikidata.json'))
+wikidata = json.load(open(f'{root}/src/data/catalog-wikidata.json')) + json.load(open(f'{root}/src/data/catalog-wikidata-meer.json'))
 details = json.load(open(f'{root}/src/data/catalog-details.json'))
 
 
