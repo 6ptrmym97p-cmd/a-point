@@ -3,6 +3,7 @@ import { ChevronRight, PencilLine, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../db/db';
+import { t } from '../i18n';
 import type { Cheese } from '../db/types';
 import { communityEnabled } from '../lib/community';
 import { resolveCatalogId } from '../lib/details';
@@ -29,7 +30,7 @@ export function CommunityCredit({ kind }: { kind?: 'nieuw' | 'aangevuld' }) {
   if (!kind) return null;
   return (
     <p className="mt-6 flex items-center gap-1.5 text-[13px] text-muted">
-      <Users size={14} /> {kind === 'nieuw' ? 'Toegevoegd' : 'Aangevuld'} door gebruikers van à point (CC0).
+      <Users size={14} /> {kind === 'nieuw' ? t('Toegevoegd door gebruikers (CC0)') : t('Aangevuld door gebruikers (CC0)')}
     </p>
   );
 }
@@ -49,8 +50,8 @@ export function ShareCheeseCard({ cheese }: { cheese: Cheese }) {
     >
       <Users size={22} className="shrink-0" />
       <span className="min-w-0 flex-1">
-        <span className="block text-[16px] font-semibold">Zet deze kaas in de catalogus</span>
-        <span className="block text-[14px]">Dan vinden anderen hem ook. Alleen naam, maker en kenmerken; je scores en notities blijven van jou.</span>
+        <span className="block text-[16px] font-semibold">{t('Zet deze kaas in de catalogus')}</span>
+        <span className="block text-[14px]">{t('Dan vinden anderen hem ook.')}</span>
       </span>
       <ChevronRight size={20} className="shrink-0" />
     </button>
@@ -59,10 +60,10 @@ export function ShareCheeseCard({ cheese }: { cheese: Cheese }) {
 
 export function StatusPill({ status }: { status: ContributionStatus }) {
   return status === 'approved' ? (
-    <Pill tone="herb">Opgenomen</Pill>
+    <Pill tone="herb">{t('Opgenomen')}</Pill>
   ) : status === 'rejected' ? (
-    <Pill tone="line">Niet opgenomen</Pill>
+    <Pill tone="line">{t('Niet opgenomen')}</Pill>
   ) : (
-    <Pill>Wacht op nakijken</Pill>
+    <Pill>{t('Wacht op nakijken')}</Pill>
   );
 }

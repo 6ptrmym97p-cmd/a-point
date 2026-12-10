@@ -2,7 +2,7 @@ import type { Page, Route } from '@playwright/test';
 
 /**
  * Een nep-Supabase in het geheugen, voor schermtests van inloggen en recensies zonder echte server.
- * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen, proosten, voorstellen, je kaasplank
+ * Doet na wat de app gebruikt: inloggen met Google (PKCE), profielen, recensies, volgen, reageren (stinkerig) met meldingen, voorstellen, je kaasplank
  * in je account (sync_push/sync_pull) en foto's in Storage, zoals in supabase/migrations. De regels zelf testen de
  * SQL-tests in supabase/tests.
  */
@@ -16,7 +16,7 @@ export class FakeSupabase {
   reviews = new Map<string, Row>();
   reports: { review_id: string; reason: string | null }[] = [];
   follows: { follower: string; followee: string; created_at: string }[] = [];
-  cheers: { review_id: string; user_id: string }[] = [];
+  cheers: { review_id: string; user_id: string; at?: string }[] = [];
   contributions: Record<string, unknown>[] = [];
   admin = false;
   /** Doen alsof de server even onbereikbaar is voor je kaasplank. */
@@ -277,10 +277,21 @@ export class FakeSupabase {
       }
       return this.json(route, out);
     }
+    if (path === '/rest/v1/rpc/my_cheers') {
+      if (!signedIn) return this.json(route, { code: '42501', message: 'permission denied' }, 401);
+      const notes = this.cheers
+        .filter((c) => this.reviews.get(c.review_id)?.user_id === this.me.id)
+        .map((c) => {
+          const r = this.reviews.get(c.review_id)!;
+          return { reviewId: c.review_id, cheeseKey: r.cheese_key, cheese: r.cheese_name, userId: c.user_id, name: this.profiles.get(c.user_id)!.name, at: c.at ?? new Date().toISOString() };
+        })
+        .sort((a, b) => b.at.localeCompare(a.at));
+      return this.json(route, notes);
+    }
     if (path === '/rest/v1/review_cheers') {
       if (!signedIn) return this.json(route, { code: '42501', message: 'permission denied' }, 401);
       if (method === 'POST') {
-        if (this.reviews.get(body.review_id)?.user_id === this.me.id) return this.json(route, { code: 'P0001', message: 'Op je eigen recensie proost je niet' }, 400);
+        if (this.reviews.get(body.review_id)?.user_id === this.me.id) return this.json(route, { code: 'P0001', message: 'Op je eigen recensie reageer je niet' }, 400);
         if (!this.cheers.some((c) => c.review_id === body.review_id && c.user_id === this.me.id)) this.cheers.push({ review_id: body.review_id, user_id: this.me.id });
         return this.json(route, undefined, 201);
       }
@@ -293,8 +304,9 @@ export class FakeSupabase {
       this.profiles.delete(this.me.id);
       this.userRows.clear();
       this.follows = this.follows.filter((f) => f.follower !== this.me.id && f.followee !== this.me.id);
-      this.cheers = this.cheers.filter((c) => c.user_id !== this.me.id);
       for (const r of [...this.reviews.values()]) if (r.user_id === this.me.id) this.reviews.delete(r.id);
+      // Zoals "on delete cascade": jouw reacties, en reacties van anderen op jouw recensies.
+      this.cheers = this.cheers.filter((c) => c.user_id !== this.me.id && this.reviews.has(c.review_id));
       return this.json(route, 'alles');
     }
     return this.json(route, { message: `Onbekend in nep-Supabase: ${method} ${path}` }, 404);

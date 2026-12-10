@@ -1,30 +1,32 @@
 import type { MakerKind, MilkAnimal, Style } from '../../db/types';
+import { t } from '../../i18n';
 import { milkLabel, styleLabel } from '../labels';
 import { KIND_LABEL, makerById } from '../makers';
 
 export const FIELD_LABEL: Record<string, string> = {
-  name: 'Naam',
-  makerId: 'Maker',
-  kind: 'Soort huis',
-  place: 'Plaats',
-  region: 'Streek of provincie',
-  country: 'Land',
-  web: 'Website',
-  milkAnimal: 'Melk',
-  style: 'Soort kaas',
-  raw: 'Rauwe melk',
-  pdo: 'Beschermde naam (BOB/AOP)',
-  isGouda: 'Goudse kaas',
-  soort: 'Versie van',
+  get name() { return t('Naam'); },
+  get makerId() { return t('Maker'); },
+  get kind() { return t('Soort huis'); },
+  get place() { return t('Plaats'); },
+  get region() { return t('Streek of provincie'); },
+  get country() { return t('Land'); },
+  get web() { return t('Website'); },
+  get milkAnimal() { return t('Melk'); },
+  get style() { return t('Soort kaas'); },
+  get raw() { return t('Rauwe melk'); },
+  get pdo() { return t('Beschermde naam (BOB/AOP)'); },
+  get isGouda() { return t('Goudse kaas'); },
+  get soort() { return t('Versie van'); },
 };
 
 /** Een veldwaarde zoals een mens hem leest. */
 export function showValue(field: string, v: unknown): string {
-  if (v === null || v === undefined || v === '') return 'leeg';
-  if (typeof v === 'boolean') return v ? 'ja' : 'nee';
+  if (v === null || v === undefined || v === '') return t('leeg');
+  if (typeof v === 'boolean') return v ? t('ja') : t('nee');
   if (field === 'milkAnimal') return milkLabel(v as MilkAnimal) ?? String(v);
   if (field === 'style') return styleLabel(v as Style) ?? String(v);
   if (field === 'kind') return KIND_LABEL[v as MakerKind] ?? String(v);
-  if (field === 'makerId') return makerById(String(v))?.name ?? (String(v).startsWith('c:') ? 'nieuwe maker (wacht ook op nakijken)' : String(v));
+  if (field === 'country') return t(String(v));
+  if (field === 'makerId') return makerById(String(v))?.name ?? (String(v).startsWith('c:') ? t('nieuwe maker (wacht ook op nakijken)') : String(v));
   return String(v);
 }

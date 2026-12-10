@@ -6,6 +6,7 @@ import type {
   TextareaHTMLAttributes,
 } from 'react';
 import { forwardRef } from 'react';
+import { t } from '../i18n';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'lg' | 'md' | 'sm';
@@ -137,17 +138,20 @@ export function ChipMulti({
   options,
   value,
   onChange,
+  label = (o) => o,
 }: {
   options: string[];
   value: string[];
   onChange: (v: string[]) => void;
+  /** Wat er op de chip staat; de waarde zelf blijft zoals hij is (bv. een Nederlands woord, vertaald getoond). */
+  label?: (o: string) => string;
 }) {
   const toggle = (o: string) => onChange(value.includes(o) ? value.filter((x) => x !== o) : [...value, o]);
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((o) => (
         <Chip key={o} selected={value.includes(o)} onClick={() => toggle(o)}>
-          {o}
+          {label(o)}
         </Chip>
       ))}
     </div>
@@ -182,7 +186,7 @@ export function ProfileSlider({
         onPointerDown={() => value === undefined && onChange(3)}
         onDoubleClick={() => onChange(undefined)}
         className={`h-8 w-full ${value === undefined ? 'opacity-40' : ''}`}
-        aria-label={`${left} tot ${right}`}
+        aria-label={t('{links} tot {rechts}', { links: left, rechts: right })}
       />
     </div>
   );

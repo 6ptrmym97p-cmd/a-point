@@ -1,8 +1,11 @@
 import { ChevronLeft, CircleUserRound, Compass, Heart, LayoutGrid, type LucideIcon, Plus, UsersRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { t } from '../i18n';
 import { supabase } from '../lib/community';
+import { useUnread } from '../lib/unread';
 import { IconButton } from './controls';
+import { LanguageButton } from './LanguageSwitch';
 import { Wordmark } from './Logo';
 
 /**
@@ -40,7 +43,7 @@ export function Page({
         <header className="pt-safe sticky top-0 z-20 bg-white/90 backdrop-blur-md">
           <div className="flex h-14 items-center gap-1 px-2 lg:h-20 lg:px-8">
             {back ? (
-              <IconButton label="Terug" onClick={() => navigate(-1)}>
+              <IconButton label={t('Terug')} onClick={() => navigate(-1)}>
                 <ChevronLeft size={28} />
               </IconButton>
             ) : (
@@ -130,12 +133,24 @@ export function Pill({ children, tone = 'curd' }: { children: ReactNode; tone?: 
  * je kaasboeren) en Profiel (jij, jouw smaak, je account). Zonder gedeelde recensies is er geen Proevers.
  */
 const NAV: { to: string; label: string; icon: LucideIcon; match: RegExp }[] = [
-  { to: '/', label: 'Ontdekken', icon: Compass, match: /^\/($|catalogus\/|maker\/|aanvullen)/ },
-  ...(supabase ? [{ to: '/proevers', label: 'Proevers', icon: UsersRound, match: /^\/proever/ }] : []),
-  { to: '/plank', label: 'Mijn kazen', icon: LayoutGrid, match: /^\/(plank|kaas\/|proef\/|aankoop\/|kaasboer|nieuw|stinkertje)/ },
-  ...(supabase ? [] : [{ to: '/plank?tab=verlanglijst', label: 'Verlanglijst', icon: Heart, match: /^$/ }]),
-  { to: '/profiel', label: 'Profiel', icon: CircleUserRound, match: /^\/(profiel|account|statistiek|over|aanvullingen|beheer)/ },
+  { to: '/', get label() { return t('Ontdekken'); }, icon: Compass, match: /^\/($|catalogus\/|maker\/|aanvullen)/ },
+  ...(supabase ? [{ to: '/proevers', get label() { return t('Proevers'); }, icon: UsersRound, match: /^\/proever/ }] : []),
+  { to: '/plank', get label() { return t('Mijn kazen'); }, icon: LayoutGrid, match: /^\/(plank|kaas\/|proef\/|aankoop\/|kaasboer|nieuw|stinkertje)/ },
+  ...(supabase ? [] : [{ to: '/plank?tab=verlanglijst', get label() { return t('Verlanglijst'); }, icon: Heart, match: /^$/ }]),
+  { to: '/profiel', get label() { return t('Profiel'); }, icon: CircleUserRound, match: /^\/(profiel|account|statistiek|over|aanvullingen|beheer|meldingen)/ },
 ];
+
+/** Bolletje met het aantal nieuwe meldingen, bij Profiel. */
+function Badge({ to }: { to: string }) {
+  const unread = useUnread();
+  if (to !== '/profiel' || !unread) return null;
+  return (
+    <span className="absolute -top-1 left-[calc(50%+4px)] grid h-[18px] min-w-[18px] place-items-center rounded-full bg-wax px-1 text-[11px] leading-none font-semibold text-white lg:static lg:ml-auto">
+      {unread > 9 ? '9+' : unread}
+      <span className="sr-only"> {t('nieuwe meldingen')}</span>
+    </span>
+  );
+}
 
 /** Bij welke hoofdplek hoort dit scherm? Een kaaspagina hoort bij Mijn kazen, een makerpagina bij Ontdekken. */
 function useSection(): string | undefined {
@@ -178,7 +193,7 @@ function SideNav() {
         onClick={() => navigate('/nieuw')}
         className="mt-8 flex h-12 items-center justify-center gap-2 rounded-xl bg-wax text-[16px] font-semibold text-white transition hover:bg-wax-dark active:scale-[0.98]"
       >
-        <Plus size={22} strokeWidth={2.4} /> Nieuwe proefnotitie
+        <Plus size={22} strokeWidth={2.4} /> {t('Nieuwe proefnotitie')}
       </button>
       <nav className="mt-6 flex flex-col gap-1">
         {NAV.map((n) => {
@@ -194,22 +209,26 @@ function SideNav() {
             >
               <n.icon size={22} strokeWidth={1.8} className={active ? 'text-wax' : ''} />
               {n.label}
+              <Badge to={n.to} />
             </Link>
           );
         })}
       </nav>
-      <div className="mt-auto px-3 text-[13px] leading-relaxed text-muted">
-        <NavLink to="/over" className="hover:text-crust">
-          Over à point
-        </NavLink>
-        {' · '}
-        <NavLink to="/over/privacy" className="hover:text-crust">
-          Privacy
-        </NavLink>
-        {' · '}
-        <NavLink to="/over/bronnen" className="hover:text-crust">
-          Bronnen
-        </NavLink>
+      <div className="mt-auto flex items-end justify-between gap-2 pl-3">
+        <p className="pb-2.5 text-[13px] leading-relaxed text-muted">
+          <NavLink to="/over" className="hover:text-crust">
+            {t('Over à point')}
+          </NavLink>
+          {' · '}
+          <NavLink to="/over/privacy" className="hover:text-crust">
+            {t('Privacy')}
+          </NavLink>
+          {' · '}
+          <NavLink to="/over/bronnen" className="hover:text-crust">
+            {t('Bronnen')}
+          </NavLink>
+        </p>
+        <LanguageButton className="shrink-0" />
       </div>
     </aside>
   );
@@ -226,7 +245,10 @@ function BottomNav() {
         aria-current={section === n.to ? 'page' : undefined}
         className={`flex flex-1 flex-col items-center gap-0.5 pt-2 text-[11px] font-medium ${section === n.to ? 'text-wax' : 'text-muted'}`}
       >
-        <n.icon size={24} strokeWidth={1.8} />
+        <span className="relative w-full">
+          <n.icon size={24} strokeWidth={1.8} className="mx-auto" />
+          <Badge to={n.to} />
+        </span>
         {n.label}
       </Link>
     ) : (
@@ -240,7 +262,7 @@ function BottomNav() {
         <div className="flex flex-1 justify-center">
           <button
             type="button"
-            aria-label="Nieuwe proefnotitie"
+            aria-label={t('Nieuwe proefnotitie')}
             onClick={() => navigate('/nieuw')}
             className="-mt-5 grid h-14 w-14 place-items-center rounded-2xl bg-wax text-white ring-4 ring-white active:scale-95 active:bg-wax-dark"
           >

@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { formatRating } from '../lib/format';
+import { t } from '../i18n';
 
 function StarShape({ fill, size }: { fill: number; size: number }) {
   return (
@@ -39,7 +40,7 @@ export function StarInput({ value, onChange }: { value: number; onChange: (v: nu
     <div className="flex flex-col items-center gap-2">
       <div
         role="slider"
-        aria-label="Score"
+        aria-label={t('Score')}
         aria-valuemin={0.5}
         aria-valuemax={5}
         aria-valuenow={value}
@@ -67,7 +68,7 @@ export function StarInput({ value, onChange }: { value: number; onChange: (v: nu
         ))}
       </div>
       <span className="font-serif text-2xl text-crust tabular-nums">
-        {value ? formatRating(value) : 'Tik om te scoren'}
+        {value ? formatRating(value) : t('Tik om te scoren')}
       </span>
     </div>
   );

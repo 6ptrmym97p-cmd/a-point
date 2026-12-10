@@ -6,7 +6,8 @@ import type { TasteProfile, Tasting } from '../db/types';
 import { ageOn } from '../lib/age';
 import { formatDate, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
-import { PAIRINGS, PROFILE_AXES, TAG_GROUPS, TEXTURES } from '../lib/labels';
+import { PAIRINGS, PROFILE_AXES, TAG_GROUPS, TEXTURES, word } from '../lib/labels';
+import { t } from '../i18n';
 import { Button, Chip, ChipMulti, ChipSelect, Field, Input, ProfileSlider, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
 import { StarInput } from '../ui/Stars';
@@ -56,11 +57,11 @@ export default function TastingForm() {
   const setProfile = (k: keyof TasteProfile, v?: number) => set('profile', { ...draft.profile, [k]: v });
 
   const allKnownTags = TAG_GROUPS.flatMap((g) => g.tags);
-  const extraTags = draft.tags.filter((t) => !allKnownTags.includes(t));
+  const extraTags = draft.tags.filter((x) => !allKnownTags.includes(x));
 
   function addCustomTag() {
-    const t = customTag.trim().toLowerCase();
-    if (t && !draft.tags.includes(t)) set('tags', [...draft.tags, t]);
+    const tag = customTag.trim().toLowerCase();
+    if (tag && !draft.tags.includes(tag)) set('tags', [...draft.tags, tag]);
     setCustomTag('');
   }
 
@@ -81,7 +82,7 @@ export default function TastingForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(original.shared ? 'Dit proefmoment verwijderen? De gedeelde recensie verdwijnt dan ook.' : 'Dit proefmoment verwijderen?')) return;
+    if (!original || !confirm(original.shared ? t('Dit proefmoment en de gedeelde recensie verwijderen?') : t('Dit proefmoment verwijderen?'))) return;
     await softDelete(db.tastings, original.id);
     if (original.shared) syncReviews();
     navigate(-1);
@@ -90,10 +91,10 @@ export default function TastingForm() {
   return (
     <Page
       back
-      title={cheese?.name ?? 'Proefmoment'}
+      title={cheese?.name ?? t('Proefmoment')}
       footer={
         <Button className="flex-1" disabled={!draft.rating} onClick={submit}>
-          {original ? 'Opslaan' : 'Proefmoment opslaan'}
+          {original ? t('Opslaan') : t('Proefmoment opslaan')}
         </Button>
       }
     >
@@ -101,12 +102,12 @@ export default function TastingForm() {
         <StarInput value={draft.rating} onChange={(v) => set('rating', v)} />
       </div>
 
-      <Field label="Gegeten op">
+      <Field label={t('Gegeten op')}>
         <Input type="date" value={draft.date} onChange={(e) => set('date', e.target.value || today())} />
       </Field>
 
       {pieces && pieces.length > 0 && (
-        <Section title="Welk stuk?">
+        <Section title={t('Welk stuk?')}>
           {pieces.length > 1 && (
             <div className="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
               {pieces.map(({ p, label }) => (
@@ -116,18 +117,18 @@ export default function TastingForm() {
               ))}
             </div>
           )}
-          {pieces.length === 1 && <p className="mb-2 text-sm text-muted">Gekocht {pieces[0].label}</p>}
-          <AgeBadge age={age} gouda={cheese?.isGouda} prefix="Leeftijd bij het eten: " />
+          {pieces.length === 1 && <p className="mb-2 text-sm text-muted">{t('Gekocht {wanneer}', { wanneer: pieces[0].label })}</p>}
+          <AgeBadge age={age} gouda={cheese?.isGouda} prefix={`${t('Leeftijd bij het eten')}: `} />
         </Section>
       )}
 
-      <Section title="Smaakprofiel">
+      <Section title={t('Smaakprofiel')}>
         <div className="space-y-3">
           {PROFILE_AXES.map((a) => (
             <ProfileSlider
               key={a.key}
-              left={a.left}
-              right={a.right}
+              left={t(a.left)}
+              right={t(a.right)}
               value={draft.profile?.[a.key]}
               onChange={(v) => setProfile(a.key, v)}
             />
@@ -135,12 +136,12 @@ export default function TastingForm() {
         </div>
       </Section>
 
-      <Section title="Smaaknoten">
+      <Section title={t('Smaaknoten')}>
         <div className="space-y-4">
           {TAG_GROUPS.map((g) => (
             <div key={g.name}>
-              <div className="mb-2 text-sm font-medium text-muted">{g.name}</div>
-              <ChipMulti options={g.tags} value={draft.tags} onChange={(v) => set('tags', v)} />
+              <div className="mb-2 text-sm font-medium text-muted">{t(g.name)}</div>
+              <ChipMulti options={g.tags} label={word} value={draft.tags} onChange={(v) => set('tags', v)} />
             </div>
           ))}
           {extraTags.length > 0 && <ChipMulti options={extraTags} value={draft.tags} onChange={(v) => set('tags', v)} />}
@@ -149,35 +150,35 @@ export default function TastingForm() {
               value={customTag}
               onChange={(e) => setCustomTag(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTag())}
-              placeholder="Eigen smaaknoot"
+              placeholder={t('Eigen smaaknoot')}
             />
             <Button variant="secondary" size="md" className="h-12" onClick={addCustomTag}>
-              Voeg toe
+              {t('Voeg toe')}
             </Button>
           </div>
         </div>
       </Section>
 
-      <Section title="Textuur">
-        <ChipSelect options={TEXTURES.map((t) => ({ value: t, label: t }))} value={draft.texture} onChange={(v) => set('texture', v)} />
+      <Section title={t('Textuur')}>
+        <ChipSelect options={TEXTURES.map((x) => ({ value: x, label: t(x) }))} value={draft.texture} onChange={(v) => set('texture', v)} />
       </Section>
 
-      <Section title="Waarbij">
-        <ChipMulti options={PAIRINGS} value={draft.pairing} onChange={(v) => set('pairing', v)} />
+      <Section title={t('Waarbij')}>
+        <ChipMulti options={PAIRINGS} label={word} value={draft.pairing} onChange={(v) => set('pairing', v)} />
         <div className="mt-4">
-          <Field label="Erbij gedronken">
-            <Input value={draft.drink ?? ''} onChange={(e) => set('drink', e.target.value || undefined)} placeholder="bv. Chablis 2022 of een tripel" maxLength={120} />
+          <Field label={t('Erbij gedronken')}>
+            <Input value={draft.drink ?? ''} onChange={(e) => set('drink', e.target.value || undefined)} placeholder={t('bv. Chablis 2022 of een tripel')} maxLength={120} />
           </Field>
         </div>
       </Section>
 
       <Section>
         <div className="space-y-4">
-          <Field label="Met wie">
-            <Input value={draft.company ?? ''} onChange={(e) => set('company', e.target.value || undefined)} placeholder="bv. Anna en Sem" />
+          <Field label={t('Met wie')}>
+            <Input value={draft.company ?? ''} onChange={(e) => set('company', e.target.value || undefined)} placeholder={t('bv. Anna en Sem')} />
           </Field>
-          <Field label="Notities">
-            <Textarea value={draft.notes ?? ''} onChange={(e) => set('notes', e.target.value || undefined)} placeholder="Hoe was hij?" />
+          <Field label={t('Notities')}>
+            <Textarea value={draft.notes ?? ''} onChange={(e) => set('notes', e.target.value || undefined)} placeholder={t('Hoe was hij?')} />
           </Field>
         </div>
       </Section>
@@ -189,7 +190,7 @@ export default function TastingForm() {
       {original && (
         <Section>
           <Button variant="danger" size="md" className="w-full" onClick={remove}>
-            Proefmoment verwijderen
+            {t('Proefmoment verwijderen')}
           </Button>
         </Section>
       )}

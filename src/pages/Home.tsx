@@ -1,7 +1,9 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/community';
+import { t } from '../i18n';
 import { KaasstressCard } from '../ui/KaasstressCard';
+import { LanguageButton } from '../ui/LanguageSwitch';
 import { Page } from '../ui/layout';
 import { DiscoverList } from './Discover';
 
@@ -22,7 +24,7 @@ export default function Home() {
   const legacy = LEGACY[params.get('tab') ?? ''];
   if (legacy) return <Navigate to={legacy} replace />;
   return (
-    <Page title="Ontdekken" brand wide>
+    <Page title={t('Ontdekken')} brand wide actions={<LanguageButton className="lg:hidden" />}>
       <DiscoverList
         top={
           <>

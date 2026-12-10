@@ -7,6 +7,7 @@ import { MakerDetail } from './pages/Makers';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { MemberOnly } from './ui/SignInPrompt';
 import { WhatsNew } from './ui/WhatsNew';
+import { t } from './i18n';
 
 // Ontdekken laadt meteen; andere schermen pas als je ze opent. De service worker bewaart ze daarna voor offline.
 const Board = lazy(() => import('./pages/Board'));
@@ -30,6 +31,7 @@ const Mood = lazy(() => import('./pages/Mood'));
 const StinkertjeReceive = lazy(() => import('./pages/StinkertjeReceive'));
 const Account = lazy(() => import('./pages/Account'));
 const Reviewer = lazy(() => import('./pages/Reviewer'));
+const Notifications = lazy(() => import('./pages/Notifications'));
 const FollowList = lazy(() => import('./pages/Following').then((m) => ({ default: m.FollowList })));
 const Proevers = lazy(() => import('./pages/Following'));
 
@@ -53,20 +55,20 @@ export default function App() {
         <Suspense fallback={<div className="min-h-dvh lg:pl-64" />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/plank" element={mine('Mijn kazen', <Board />)} />
-            <Route path="/nieuw" element={mine('Nieuwe proefnotitie', <QuickAdd />)} />
-            <Route path="/kaas/:id" element={mine('Kaas', <CheeseDetail />)} />
-            <Route path="/kaas/:id/bewerken" element={mine('Kaas', <CheeseForm />)} />
-            <Route path="/kaas/:cheeseId/proef" element={mine('Proefnotitie', <TastingForm />)} />
-            <Route path="/proef/:tastingId" element={mine('Proefnotitie', <TastingForm />)} />
-            <Route path="/kaas/:cheeseId/aankoop" element={mine('Aankoop', <PurchaseForm />)} />
-            <Route path="/aankoop/:purchaseId" element={mine('Aankoop', <PurchaseForm />)} />
+            <Route path="/plank" element={mine(t('Mijn kazen'), <Board />)} />
+            <Route path="/nieuw" element={mine(t('Nieuwe proefnotitie'), <QuickAdd />)} />
+            <Route path="/kaas/:id" element={mine(t('Kaas'), <CheeseDetail />)} />
+            <Route path="/kaas/:id/bewerken" element={mine(t('Kaas'), <CheeseForm />)} />
+            <Route path="/kaas/:cheeseId/proef" element={mine(t('Proefnotitie'), <TastingForm />)} />
+            <Route path="/proef/:tastingId" element={mine(t('Proefnotitie'), <TastingForm />)} />
+            <Route path="/kaas/:cheeseId/aankoop" element={mine(t('Aankoop'), <PurchaseForm />)} />
+            <Route path="/aankoop/:purchaseId" element={mine(t('Aankoop'), <PurchaseForm />)} />
             <Route path="/kaasboeren" element={<ShopList />} />
-            <Route path="/kaasboer/nieuw" element={mine('Kaasboer', <ShopForm />)} />
-            <Route path="/kaasboer/:id" element={mine('Kaasboer', <ShopDetail />)} />
-            <Route path="/kaasboer/:id/bewerken" element={mine('Kaasboer', <ShopForm />)} />
+            <Route path="/kaasboer/nieuw" element={mine(t('Kaasboer'), <ShopForm />)} />
+            <Route path="/kaasboer/:id" element={mine(t('Kaasboer'), <ShopDetail />)} />
+            <Route path="/kaasboer/:id/bewerken" element={mine(t('Kaasboer'), <ShopForm />)} />
             <Route path="/verlanglijst" element={<Wishlist />} />
-            <Route path="/statistiek" element={mine('Jouw smaak', <Stats />)} />
+            <Route path="/statistiek" element={mine(t('Jouw smaak'), <Stats />)} />
             <Route path="/profiel" element={<Profile />} />
             <Route path="/instellingen" element={<Navigate to="/profiel" replace />} />
             <Route path="/inloggen" element={<SignInPage />} />
@@ -81,6 +83,7 @@ export default function App() {
             <Route path="/stinkertje" element={<StinkertjeReceive />} />
             <Route path="/account" element={<Account />} />
             <Route path="/proevers" element={<Proevers />} />
+            <Route path="/meldingen" element={<Notifications />} />
             <Route path="/proever/:id" element={<Reviewer />} />
             <Route path="/proever/:id/:kind" element={<FollowList />} />
             <Route path="*" element={<Home />} />

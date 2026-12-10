@@ -4,7 +4,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { type CheeseSummary, useBoard } from '../db/queries';
 import type { MilkAnimal, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
-import { compareNl, normalize } from '../lib/format';
+import { locale, t, tn } from '../i18n';
+import { cheeseCount, compareNl, normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, Input } from '../ui/controls';
@@ -28,12 +29,12 @@ interface Filters {
 }
 
 const SORTS: { value: Sort; label: string }[] = [
-  { value: 'recent', label: 'Recent' },
-  { value: 'score', label: 'Score' },
-  { value: 'naam', label: 'Naam' },
+  { value: 'recent', get label() { return t('Recent'); } },
+  { value: 'score', get label() { return t('Score'); } },
+  { value: 'naam', get label() { return t('Naam'); } },
 ];
-const AGES = AGE_GROUPS.map((g) => ({ value: g.key, label: g.label }));
-const SCORES = ['3', '3.5', '4', '4.5'].map((v) => ({ value: v, label: `≥ ${v.replace('.', ',')}★` }));
+const AGES = AGE_GROUPS.map((g) => ({ value: g.key, get label() { return g.label; } }));
+const SCORES = ['3', '3.5', '4', '4.5'].map((v) => ({ value: v, label: `≥ ${Number(v).toLocaleString(locale)}★` }));
 
 export default function Board() {
   const board = useBoard();
@@ -94,15 +95,15 @@ export default function Board() {
   return (
     <Page
       wide
-      title="Mijn kazen"
+      title={t('Mijn kazen')}
       footer={
         picking ? (
           <>
             <Button variant="secondary" onClick={() => setPicked(undefined)}>
-              Annuleren
+              {t('Annuleren')}
             </Button>
             <Button className="flex-1" disabled={picked.size === 0} onClick={removePicked}>
-              <Trash2 size={20} /> {picked.size === 0 ? 'Kies kazen' : `${picked.size === 1 ? '1 kaas' : `${picked.size} kazen`} weghalen`}
+              <Trash2 size={20} /> {picked.size === 0 ? t('Kies kazen') : tn(picked.size, '{n} kaas weghalen', '{n} kazen weghalen')}
             </Button>
           </>
         ) : undefined
@@ -110,27 +111,26 @@ export default function Board() {
     >
       <Tabs
         tabs={[
-          { key: 'plank', label: `Geproefd${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
-          { key: 'verlanglijst', label: 'Verlanglijst' },
-          { key: 'kaasboeren', label: 'Kaasboeren' },
+          { key: 'plank', label: `${t('Geproefd')}${board.summaries.length ? ` (${board.summaries.length})` : ''}` },
+          { key: 'verlanglijst', label: t('Verlanglijst') },
+          { key: 'kaasboeren', label: t('Kaasboeren') },
         ]}
         value={tab}
         onChange={(key) => setParams(key === 'plank' ? {} : { tab: key }, { replace: true })}
       />
       {tab === 'verlanglijst' || tab === 'kaasboeren' ? (
-        <Suspense fallback={<p className="mt-6 text-center text-muted">Laden…</p>}>{tab === 'verlanglijst' ? <WishlistTab /> : <ShopsTab />}</Suspense>
+        <Suspense fallback={<p className="mt-6 text-center text-muted">{t('Laden…')}</p>}>{tab === 'verlanglijst' ? <WishlistTab /> : <ShopsTab />}</Suspense>
       ) : board.summaries.length === 0 ? (
         <EmptyState
           icon={<CheeseArt style="halfhard" className="art h-auto w-32" />}
-          title="Nog geen kazen geproefd"
-          text="Proef je een kaas? Schrijf een proefnotitie: sterren, smaak en wat je erbij dronk. Zo bouw je je eigen kaasplank op."
+          title={t('Nog geen kazen geproefd')}
           action={
             <div className="flex flex-col gap-3">
               <Button onClick={() => navigate('/nieuw')}>
-                <Plus size={20} /> Nieuwe proefnotitie
+                <Plus size={20} /> {t('Nieuwe proefnotitie')}
               </Button>
               <Button variant="secondary" onClick={() => navigate('/')}>
-                Ontdek kazen
+                {t('Ontdek kazen')}
               </Button>
             </div>
           }
@@ -140,11 +140,11 @@ export default function Board() {
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
-              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek kaas, maker, regio, batch" className="pl-11" type="search" />
+              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Zoek kaas, maker, regio, batch')} className="pl-11" type="search" />
             </div>
             <button
               type="button"
-              aria-label="Filters"
+              aria-label={t('Filters')}
               onClick={() => setShowFilters((v) => !v)}
               className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl ${showFilters || activeFilters ? 'bg-crust text-white' : 'bg-paper text-crust'}`}
             >
@@ -157,31 +157,31 @@ export default function Board() {
 
           {showFilters && (
             <div className="mt-2 space-y-4 rounded-card bg-paper p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
-              <FilterRow label="Stijl">
+              <FilterRow label={t('Stijl')}>
                 <ChipSelect scroll options={STYLES} value={filters.style} onChange={(v) => setF('style', v)} />
               </FilterRow>
-              <FilterRow label="Melkdier">
+              <FilterRow label={t('Melkdier')}>
                 <ChipSelect scroll options={MILK_ANIMALS} value={filters.milk} onChange={(v) => setF('milk', v)} />
               </FilterRow>
               {countries.length > 0 && (
-                <FilterRow label="Land">
-                  <ChipSelect scroll options={countries.map((c) => ({ value: c, label: c }))} value={filters.country} onChange={(v) => setF('country', v)} />
+                <FilterRow label={t('Land')}>
+                  <ChipSelect scroll options={countries.map((c) => ({ value: c, label: t(c) }))} value={filters.country} onChange={(v) => setF('country', v)} />
                 </FilterRow>
               )}
               {board.shops.length > 0 && (
-                <FilterRow label="Kaasboer">
+                <FilterRow label={t('Kaasboer')}>
                   <ChipSelect scroll options={board.shops.map((s) => ({ value: s.id, label: s.name }))} value={filters.shop} onChange={(v) => setF('shop', v)} />
                 </FilterRow>
               )}
-              <FilterRow label="Score">
+              <FilterRow label={t('Score')}>
                 <ChipSelect scroll options={SCORES} value={filters.minScore} onChange={(v) => setF('minScore', v)} />
               </FilterRow>
-              <FilterRow label="Leeftijd bij het eten">
+              <FilterRow label={t('Leeftijd bij het eten')}>
                 <ChipSelect scroll options={AGES} value={filters.age} onChange={(v) => setF('age', v)} />
               </FilterRow>
               {activeFilters > 0 && (
                 <Button variant="ghost" size="sm" onClick={() => setFilters({})}>
-                  <X size={16} /> Wis filters
+                  <X size={16} /> {t('Wis filters')}
                 </Button>
               )}
             </div>
@@ -190,16 +190,16 @@ export default function Board() {
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-1">
               <span className="text-sm text-muted">
-                {picking ? `${picked.size} gekozen` : `${list.length} ${list.length === 1 ? 'kaas' : 'kazen'}`}
+                {picking ? t('{n} gekozen', { n: picked.size }) : cheeseCount(list.length)}
               </span>
               <button
                 type="button"
                 onClick={() => setPicked((p) => (p ? undefined : new Set()))}
                 aria-pressed={picking}
-                title="Kazen kiezen om van je plank te halen"
+                title={t('Kazen kiezen om weg te halen')}
                 className={`ml-1 inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium ${picking ? 'bg-crust text-white' : 'text-muted hover:text-crust'}`}
               >
-                <SquareCheck size={16} aria-hidden /> Kiezen
+                <SquareCheck size={16} aria-hidden /> {t('Kiezen')}
               </button>
             </div>
             <div className="flex gap-1">
@@ -227,7 +227,7 @@ export default function Board() {
                 />
               ))}
             </div>
-            {list.length === 0 && <p className="py-10 text-center text-muted">Geen kazen gevonden.</p>}
+            {list.length === 0 && <p className="py-10 text-center text-muted">{t('Geen kazen gevonden.')}</p>}
           </Section>
         </>
       )}

@@ -4,6 +4,7 @@ import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-
 import { create, db, save, softDelete } from '../db/db';
 import { type Board, useBoard } from '../db/queries';
 import type { Shop } from '../db/types';
+import { t, tn } from '../i18n';
 import { average, formatDate, formatEuro, formatRating } from '../lib/format';
 import { Button, Chip, Field, IconButton, Input, Textarea } from '../ui/controls';
 import { CheeseThumb } from '../ui/CheeseThumb';
@@ -45,21 +46,20 @@ export function ShopsTab() {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">{rows.length === 1 ? '1 kaasboer' : `${rows.length} kaasboeren`} waar jij koopt</p>
+        <p className="text-sm text-muted">{tn(rows.length, '{n} kaasboer', '{n} kaasboeren')}</p>
         <Button variant="secondary" size="sm" onClick={() => navigate('/kaasboer/nieuw')}>
-          <Plus size={16} /> Kaasboer toevoegen
+          <Plus size={16} /> {t('Kaasboer toevoegen')}
         </Button>
       </div>
       {rows.length === 0 ? (
         <EmptyState
           icon={<Store />}
-          title="Nog geen kaasboeren"
-          text="Leg vast waar je kaas koopt: de markt, de boerderij, je speciaalzaak. Dan zie je per kaasboer wat je er kocht en hoe je het vond."
+          title={t('Nog geen kaasboeren')}
           action={
             <div className="flex flex-col gap-3">
-              <Button onClick={() => navigate('/kaasboer/nieuw')}>Kaasboer toevoegen</Button>
+              <Button onClick={() => navigate('/kaasboer/nieuw')}>{t('Kaasboer toevoegen')}</Button>
               <Button variant="secondary" onClick={() => navigate('/?wat=makers')}>
-                Ontdek kaasmakers
+                {t('Ontdek kaasmakers')}
               </Button>
             </div>
           }
@@ -79,7 +79,7 @@ export function ShopsTab() {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-semibold text-crust">{shop.name}</span>
                 <span className="block truncate text-[13px] text-muted">
-                  {[shop.place, `${bought} ${bought === 1 ? 'aankoop' : 'aankopen'}`].filter(Boolean).join(' · ')}
+                  {[shop.place, tn(bought, '{n} aankoop', '{n} aankopen')].filter(Boolean).join(' · ')}
                 </span>
               </span>
               {avg !== undefined && <span className="text-[16px] font-bold text-wax">{formatRating(avg)}</span>}
@@ -89,7 +89,7 @@ export function ShopsTab() {
       )}
       {rows.length > 0 && (
         <button type="button" onClick={() => navigate('/?wat=makers')} className="mt-6 text-[15px] font-semibold text-crust underline-offset-4 hover:underline">
-          Alle kaasmakers ontdekken →
+          {t('Alle kaasmakers')} →
         </button>
       )}
     </>
@@ -104,8 +104,8 @@ export function ShopDetail() {
   const shop = board.shopById.get(id!);
   if (!shop)
     return (
-      <Page back title="Kaasboer">
-        <EmptyState icon={<Store />} title="Niet gevonden" />
+      <Page back title={t('Kaasboer')}>
+        <EmptyState icon={<Store />} title={t('Niet gevonden')} />
       </Page>
     );
   const { bought, avg } = shopStats(board, shop.id);
@@ -116,10 +116,10 @@ export function ShopDetail() {
       title={shop.name}
       actions={
         <>
-          <IconButton label={shop.favorite ? 'Geen favoriet meer' : 'Favoriet'} onClick={() => save(db.shops, { ...shop, favorite: !shop.favorite || undefined })}>
+          <IconButton label={shop.favorite ? t('Geen favoriet meer') : t('Favoriet')} onClick={() => save(db.shops, { ...shop, favorite: !shop.favorite || undefined })}>
             <Heart size={22} className={shop.favorite ? 'text-wax' : ''} fill={shop.favorite ? 'currentColor' : 'none'} />
           </IconButton>
-          <IconButton label="Bewerken" onClick={() => navigate(`/kaasboer/${shop.id}/bewerken`)}>
+          <IconButton label={t('Bewerken')} onClick={() => navigate(`/kaasboer/${shop.id}/bewerken`)}>
             <Pencil size={20} />
           </IconButton>
         </>
@@ -135,19 +135,19 @@ export function ShopDetail() {
           <div className="font-serif text-4xl text-crust tabular-nums">{formatRating(avg)}</div>
           <div>
             <Stars value={avg} size={20} />
-            <div className="mt-1 text-sm text-muted">gemiddeld voor kaas van hier</div>
+            <div className="mt-1 text-sm text-muted">{t('gemiddeld')}</div>
           </div>
         </Card>
       )}
       {shop.note && <p className="mt-4 whitespace-pre-line text-crust">{shop.note}</p>}
 
-      <Section title="Hier gekocht">
+      <Section title={t('Hier gekocht')}>
         {bought.length === 0 ? (
-          <p className="text-muted">Nog niets gekocht bij deze kaasboer.</p>
+          <p className="text-muted">{t('Nog niets gekocht.')}</p>
         ) : (
           <div className="space-y-3">
             {bought.map(({ s, p }) => {
-              const ratings = s.tastings.filter((t) => t.purchaseId === p.id).map((t) => t.rating);
+              const ratings = s.tastings.filter((x) => x.purchaseId === p.id).map((x) => x.rating);
               const r = average(ratings);
               return (
                 <Card key={p.id} className="flex items-center gap-3 p-3" onClick={() => navigate(`/kaas/${s.cheese.id}`)}>
@@ -158,7 +158,7 @@ export function ShopDetail() {
                       {[formatDate(p.date), p.pricePaid && formatEuro(p.pricePaid), p.pricePerKg && `${formatEuro(p.pricePerKg)}/kg`].filter(Boolean).join(' · ')}
                     </div>
                   </div>
-                  {r !== undefined ? <Stars value={r} size={14} showNumber /> : <span className="text-sm text-muted">nog niet geproefd</span>}
+                  {r !== undefined ? <Stars value={r} size={14} showNumber /> : <span className="text-sm text-muted">{t('nog niet geproefd')}</span>}
                 </Card>
               );
             })}
@@ -193,7 +193,7 @@ export function ShopForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(`"${original.name}" verwijderen? Je aankopen blijven bestaan, zonder kaasboer.`)) return;
+    if (!original || !confirm(t('"{naam}" verwijderen?', { naam: original.name }))) return;
     await softDelete(db.shops, original.id);
     navigate('/plank?tab=kaasboeren', { replace: true });
   }
@@ -201,33 +201,33 @@ export function ShopForm() {
   return (
     <Page
       back
-      title={original ? 'Kaasboer bewerken' : 'Nieuwe kaasboer'}
+      title={original ? t('Kaasboer bewerken') : t('Nieuwe kaasboer')}
       footer={
         <Button className="flex-1" disabled={!draft.name.trim()} onClick={submit}>
-          Opslaan
+          {t('Opslaan')}
         </Button>
       }
     >
       <div className="space-y-4">
-        <Field label="Naam">
-          <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} autoCapitalize="words" placeholder="bv. De Kaaskamer" />
+        <Field label={t('Naam')}>
+          <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} autoCapitalize="words" placeholder={t('bv. De Kaaskamer')} />
         </Field>
-        <Field label="Plaats">
-          <Input value={draft.place ?? ''} onChange={(e) => setDraft({ ...draft, place: e.target.value || undefined })} placeholder="bv. Utrecht, markt op zaterdag" />
+        <Field label={t('Plaats')}>
+          <Input value={draft.place ?? ''} onChange={(e) => setDraft({ ...draft, place: e.target.value || undefined })} placeholder={t('bv. Utrecht, markt op zaterdag')} />
         </Field>
-        <Field label="Notitie">
-          <Textarea value={draft.note ?? ''} onChange={(e) => setDraft({ ...draft, note: e.target.value || undefined })} placeholder="Wat is er lekker of leuk? Specialiteiten, openingstijden…" />
+        <Field label={t('Notitie')}>
+          <Textarea value={draft.note ?? ''} onChange={(e) => setDraft({ ...draft, note: e.target.value || undefined })} placeholder={t('Specialiteiten, openingstijden…')} />
         </Field>
         <Chip selected={!!draft.favorite} onClick={() => setDraft({ ...draft, favorite: !draft.favorite || undefined })}>
           <span className="inline-flex items-center gap-1.5">
-            <Heart size={16} fill={draft.favorite ? 'currentColor' : 'none'} /> Favoriete kaasboer
+            <Heart size={16} fill={draft.favorite ? 'currentColor' : 'none'} /> {t('Favoriete kaasboer')}
           </span>
         </Chip>
       </div>
       {original && (
         <Section>
           <Button variant="danger" size="md" className="w-full" onClick={remove}>
-            Kaasboer verwijderen
+            {t('Kaasboer verwijderen')}
           </Button>
         </Section>
       )}

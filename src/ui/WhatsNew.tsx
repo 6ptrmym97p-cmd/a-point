@@ -1,8 +1,9 @@
 import { Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { db, getSetting, setSetting } from '../db/db';
-import { type Release, unseenReleases, VERSION } from '../lib/version';
+import { type Release, releaseItems, unseenReleases, VERSION } from '../lib/version';
 import { Button, IconButton } from './controls';
+import { t } from '../i18n';
 
 const KEY = 'lastSeenVersion';
 
@@ -43,25 +44,25 @@ export function WhatsNew() {
       >
         <div className="flex items-center justify-between px-4 pt-4">
           <h2 id="wat-is-nieuw" className="flex items-center gap-2 font-serif text-2xl text-crust">
-            <Sparkles size={22} className="text-curd" /> Nieuw in à point
+            <Sparkles size={22} className="text-curd" /> {t('Nieuw in à point')}
           </h2>
-          <IconButton label="Sluiten" onClick={close}>
+          <IconButton label={t('Sluiten')} onClick={close}>
             <X size={24} />
           </IconButton>
         </div>
         <div className="px-4 pt-1 pb-4">
           {releases.map((r) => (
             <section key={r.version} className="mt-3">
-              <h3 className="text-sm font-medium text-muted">Versie {r.version}</h3>
+              <h3 className="text-sm font-medium text-muted">{t('Versie {v}', { v: r.version })}</h3>
               <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] text-crust">
-                {r.items.map((it) => (
+                {releaseItems(r).map((it) => (
                   <li key={it}>{it}</li>
                 ))}
               </ul>
             </section>
           ))}
           <Button className="mt-6 w-full" onClick={close}>
-            Fijn
+            {t('Fijn')}
           </Button>
         </div>
       </div>

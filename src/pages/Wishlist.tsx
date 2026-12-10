@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { alive, create, db, save, softDelete } from '../db/db';
 import type { WishItem } from '../db/types';
 import type { Suggestion } from '../lib/catalog';
+import { t, tn } from '../i18n';
 import { Button, Field, IconButton, Input, Textarea } from '../ui/controls';
 import { KaasstressCard } from '../ui/KaasstressCard';
 import { Card, EmptyState, Section } from '../ui/layout';
@@ -34,10 +35,10 @@ export function WishlistTab() {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">{open.length === 1 ? '1 kaas om te proberen' : `${open.length} kazen om te proberen`}</p>
+        <p className="text-sm text-muted">{tn(open.length, '{n} kaas om te proberen', '{n} kazen om te proberen')}</p>
         {!adding && (
           <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-            <Plus size={16} /> Kaas op je lijst
+            <Plus size={16} /> {t('Kaas op je lijst')}
           </Button>
         )}
       </div>
@@ -46,13 +47,12 @@ export function WishlistTab() {
       {items.length === 0 && !adding ? (
         <EmptyState
           icon={<Heart size={34} />}
-          title="Nog niets op je verlanglijst"
-          text="Tipt iemand je een kaas, of zie je er een bij Ontdekken? Zet hem op je lijst, dan vergeet je hem niet."
+          title={t('Nog niets op je verlanglijst')}
           action={
             <div className="flex flex-col gap-3">
-              <Button onClick={() => setAdding(true)}>Kaas op je lijst</Button>
+              <Button onClick={() => setAdding(true)}>{t('Kaas op je lijst')}</Button>
               <Button variant="secondary" onClick={() => navigate('/')}>
-                Ontdek kazen
+                {t('Ontdek kazen')}
               </Button>
             </div>
           }
@@ -62,9 +62,9 @@ export function WishlistTab() {
           {open.map((i) => (
             <WishCard key={i.id} item={i}>
               <Button size="md" className="flex-1" onClick={() => addToBoard(i)}>
-                <Check size={18} /> Gekocht
+                <Check size={18} /> {t('Gekocht')}
               </Button>
-              <IconButton label="Verwijderen" onClick={() => confirm(`"${i.name}" van je verlanglijst halen?`) && softDelete(db.wishlist, i.id)}>
+              <IconButton label={t('Verwijderen')} onClick={() => confirm(t('"{naam}" van je verlanglijst halen?', { naam: i.name })) && softDelete(db.wishlist, i.id)}>
                 <Trash2 size={20} />
               </IconButton>
             </WishCard>
@@ -76,12 +76,12 @@ export function WishlistTab() {
       <KaasstressCard className="mt-6 lg:max-w-xl" />
 
       {done.length > 0 && (
-        <Section title="Al geprobeerd">
+        <Section title={t('Al geprobeerd')}>
           <div className="grid gap-3 opacity-70 lg:grid-cols-2">
             {done.map((i) => (
               <WishCard key={i.id} item={i}>
                 <Button variant="ghost" size="sm" onClick={() => save(db.wishlist, { ...i, done: false })}>
-                  <Undo2 size={16} /> Terug op de lijst
+                  <Undo2 size={16} /> {t('Terug op de lijst')}
                 </Button>
               </WishCard>
             ))}
@@ -97,7 +97,7 @@ function WishCard({ item, children }: { item: WishItem; children: React.ReactNod
     <Card className="p-4">
       <div className="font-serif text-lg text-crust">{item.name}</div>
       {item.maker && <div className="text-sm text-muted">{item.maker}</div>}
-      {item.tippedBy && <div className="mt-1 text-sm text-rind">Getipt door {item.tippedBy}</div>}
+      {item.tippedBy && <div className="mt-1 text-sm text-rind">{t('Getipt door {naam}', { naam: item.tippedBy })}</div>}
       {item.rating && (
         <div className="mt-1">
           <Stars value={item.rating} size={14} showNumber />
@@ -135,22 +135,22 @@ function AddWish({ onDone }: { onDone: () => void }) {
 
   return (
     <Card className="mb-5 space-y-4 p-4">
-      <NameAutocomplete value={name} onChange={(v) => (setName(v), setPicked(undefined))} onPick={pick} picked={!!picked} placeholder="Welke kaas wil je proberen?" />
-      <Field label="Maker (optioneel)">
+      <NameAutocomplete value={name} onChange={(v) => (setName(v), setPicked(undefined))} onPick={pick} picked={!!picked} placeholder={t('Welke kaas wil je proberen?')} />
+      <Field label={t('Maker (optioneel)')}>
         <Input value={maker} onChange={(e) => setMaker(e.target.value)} autoCapitalize="words" />
       </Field>
-      <Field label="Getipt door">
-        <Input value={tippedBy} onChange={(e) => setTippedBy(e.target.value)} placeholder="bv. Marieke" autoCapitalize="words" />
+      <Field label={t('Getipt door')}>
+        <Input value={tippedBy} onChange={(e) => setTippedBy(e.target.value)} placeholder={t('bv. Marieke')} autoCapitalize="words" />
       </Field>
-      <Field label="Notitie">
-        <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Waar te koop, waarom proberen…" />
+      <Field label={t('Notitie')}>
+        <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Waar te koop, waarom…')} />
       </Field>
       <div className="flex gap-3">
         <Button variant="secondary" size="md" className="flex-1" onClick={onDone}>
-          Annuleer
+          {t('Annuleer')}
         </Button>
         <Button size="md" className="flex-1" disabled={!name.trim()} onClick={submit}>
-          Op de lijst
+          {t('Op de lijst')}
         </Button>
       </div>
     </Card>

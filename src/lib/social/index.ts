@@ -4,6 +4,7 @@ import { supabase } from '../community';
 import { SupabaseError } from '../supabase';
 import { socialApi, type CheeseReviews, type Feed, type Profile } from './api';
 import { cheeseKeyOf, toReviewRow } from './review';
+import { t } from '../../i18n';
 
 /**
  * Het sociale deel: inloggen met Google, een weergavenaam, en proefmomenten delen als recensie.
@@ -115,7 +116,7 @@ export async function signIn(returnTo = '#/profiel'): Promise<void> {
 /** Een naam kiezen of wijzigen. Daarna gaat wat je al wilde delen alsnog online. */
 export async function chooseName(name: string, listed = true): Promise<void> {
   const m = supabase?.member();
-  if (!social || !m) throw new SupabaseError('Log eerst in met Google.');
+  if (!social || !m) throw new SupabaseError(t('Log eerst in met Google.'));
   const profile = known?.userId === m.userId && known.profile ? await social.renameProfile(name) : await social.createProfile(name, listed);
   remember(m.userId, profile);
   notify();
@@ -125,7 +126,7 @@ export async function chooseName(name: string, listed = true): Promise<void> {
 /** In de lijst met proevers staan (vindbaar voor anderen), of niet. */
 export async function setListed(listed: boolean): Promise<void> {
   const m = supabase?.member();
-  if (!social || !m) throw new SupabaseError('Log eerst in met Google.');
+  if (!social || !m) throw new SupabaseError(t('Log eerst in met Google.'));
   remember(m.userId, await social.setListed(listed));
   notify();
 }
@@ -143,7 +144,7 @@ export async function signOut(everywhere = false): Promise<void> {
  * Account weg: profiel, recensies, volgen en je bewaarde kaasplank (met foto's) online weg, en ook van dit apparaat.
  */
 export async function deleteAccount(): Promise<'alles' | 'profiel'> {
-  if (!social) throw new Error('Delen staat uit.');
+  if (!social) throw new Error(t('Delen staat uit.'));
   const sync = await import('../sync');
   // Eerst de foto's: Storage ruimt de database niet zelf op.
   await sync.forgetAccount();
@@ -219,7 +220,7 @@ export function useFollowing(): ReadonlySet<string> {
 /** Volgen of ontvolgen; de knop verspringt meteen en springt terug als het niet lukt. */
 export async function setFollow(userId: string, on: boolean): Promise<void> {
   const m = supabase?.member();
-  if (!social || !m) throw new SupabaseError('Log eerst in met Google.');
+  if (!social || !m) throw new SupabaseError(t('Log eerst in met Google.'));
   const before = new Set(followSnapshot);
   const next = new Set(before);
   if (on) next.add(userId);
@@ -245,7 +246,7 @@ export function cachedFeed(): { data: Feed; fetchedAt: number } | undefined {
 
 /** Recensies van wie je volgt; zonder `before` de nieuwste (en die bewaren we). */
 export async function fetchFeed(before?: string): Promise<Feed> {
-  if (!social) throw new Error('Delen staat uit.');
+  if (!social) throw new Error(t('Delen staat uit.'));
   const data = await social.feed(before);
   const userId = supabase?.member()?.userId;
   if (!before && userId) localStorage.setItem(FEED_KEY, JSON.stringify({ userId, data, fetchedAt: Date.now() }));
@@ -266,7 +267,7 @@ export async function cachedReviews(key: string): Promise<{ data: CheeseReviews;
 }
 
 export async function fetchReviews(key: string): Promise<CheeseReviews> {
-  if (!social) throw new Error('Delen staat uit.');
+  if (!social) throw new Error(t('Delen staat uit.'));
   const data = await social.cheeseReviews(key);
   await db.reviewCache.put({ key, data, fetchedAt: Date.now() });
   return data;
@@ -335,6 +336,7 @@ export function syncReviews(): Promise<void> {
 /** Bij het openen van de app, als je weer online komt en als je terugkeert naar de app. */
 export function startSocialSync(): void {
   if (!social) return;
+  import('./inbox').then((m) => m.startInbox());
   if (supabase?.member()) refreshProfile().then(() => (syncReviews(), refreshFollowing()));
   window.addEventListener('online', () => syncReviews());
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncReviews());

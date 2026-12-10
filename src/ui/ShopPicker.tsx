@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { alive, db } from '../db/db';
 import { Button, Chip, Input } from './controls';
 import { compareNl } from '../lib/format';
+import { t } from '../i18n';
 
 /** Kaasboeren als chips, de laatst gebruikte eerst. Een nieuwe kaasboer typ je er direct bij. */
 export function ShopPicker({
@@ -51,15 +52,15 @@ export function ShopPicker({
           }}
         >
           <span className="inline-flex items-center gap-1">
-            <Plus size={18} /> Nieuw
+            <Plus size={18} /> {t('Nieuw')}
           </span>
         </Chip>
       </div>
       {adding && (
         <div className="flex gap-2">
-          <Input value={newName} onChange={(e) => onNewName(e.target.value)} placeholder="Naam van de kaasboer" autoCapitalize="words" autoFocus />
+          <Input value={newName} onChange={(e) => onNewName(e.target.value)} placeholder={t('Naam van de kaasboer')} autoCapitalize="words" autoFocus />
           <Button variant="secondary" size="md" className="h-12" onClick={() => (setAdding(false), onNewName(''))}>
-            Annuleer
+            {t('Annuleer')}
           </Button>
         </div>
       )}

@@ -1,5 +1,6 @@
 import { RIPENESS_CLASSES } from '../config/ripeness';
 import type { AgeUnit, DateStr, Purchase, StatedAge } from '../db/types';
+import { t, tn } from '../i18n';
 
 /** Gemiddelde lengtes, zodat "18 maanden" altijd hetzelfde aantal dagen is. */
 export const UNIT_DAYS: Record<AgeUnit, number> = {
@@ -42,33 +43,36 @@ export function ageOn(p: Pick<Purchase, 'date' | 'statedAge' | 'productionDate'>
 
 /** Onder de 10 weken in weken (of dagen), daarna in maanden. */
 export function formatAge(days: number): string {
-  if (days < 0) return 'nog niet gemaakt?';
-  if (days < 14) return days === 1 ? '1 dag' : `${days} dagen`;
-  if (days < 70) return `${Math.round(days / 7)} weken`;
-  const months = Math.round(days / UNIT_DAYS.maanden);
-  return months === 1 ? '1 maand' : `${months} maanden`;
+  if (days < 0) return t('nog niet gemaakt?');
+  if (days < 14) return tn(days, '{n} dag', '{n} dagen');
+  if (days < 70) return t('{n} weken', { n: Math.round(days / 7) });
+  return tn(Math.round(days / UNIT_DAYS.maanden), '{n} maand', '{n} maanden');
 }
 
 export function formatStatedAge(a: StatedAge): string {
-  const n = a.value.toLocaleString('nl-NL');
-  const singular: Record<AgeUnit, string> = { dagen: 'dag', weken: 'week', maanden: 'maand', jaren: 'jaar' };
-  return `${n} ${a.value === 1 ? singular[a.unit] : a.unit}`;
+  const forms: Record<AgeUnit, [string, string]> = {
+    dagen: ['{n} dag', '{n} dagen'],
+    weken: ['{n} week', '{n} weken'],
+    maanden: ['{n} maand', '{n} maanden'],
+    jaren: ['{n} jaar', '{n} jaren'],
+  };
+  return tn(a.value, ...forms[a.unit]);
 }
 
 /** Hoogste klasse waarvan de minimumleeftijd is bereikt; undefined als hij jonger is dan "jong". */
 export function ripenessClass(days: number): string | undefined {
   let label: string | undefined;
   for (const c of RIPENESS_CLASSES) if (days >= toDays(c.min)) label = c.label;
-  return label;
+  return label && t(label);
 }
 
 /** Leeftijdsgroepen voor filters en statistieken. */
 export const AGE_GROUPS: { key: string; label: string; maxDays: number }[] = [
-  { key: 'lt2', label: '< 2 mnd', maxDays: 61 },
-  { key: '2-6', label: '2–6 mnd', maxDays: 183 },
-  { key: '6-12', label: '6–12 mnd', maxDays: 365 },
-  { key: '12-24', label: '1–2 jaar', maxDays: 730 },
-  { key: 'gt24', label: '> 2 jaar', maxDays: Infinity },
+  { key: 'lt2', get label() { return t('< 2 mnd'); }, maxDays: 61 },
+  { key: '2-6', get label() { return t('2–6 mnd'); }, maxDays: 183 },
+  { key: '6-12', get label() { return t('6–12 mnd'); }, maxDays: 365 },
+  { key: '12-24', get label() { return t('1–2 jaar'); }, maxDays: 730 },
+  { key: 'gt24', get label() { return t('> 2 jaar'); }, maxDays: Infinity },
 ];
 
 export function ageGroup(days: number): string {

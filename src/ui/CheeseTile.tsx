@@ -1,4 +1,5 @@
 import { Check, Star } from 'lucide-react';
+import { t } from '../i18n';
 import { formatRating } from '../lib/format';
 import type { ReactNode } from 'react';
 import { ScoreMark } from './ScoreMark';
@@ -54,7 +55,7 @@ export function CheeseTile({
       <div className="mt-1.5 line-clamp-2 text-[13px] leading-tight font-semibold text-crust lg:text-[14px]">{name}</div>
       {sub && <div className="truncate text-[12px] leading-tight text-muted lg:text-[13px]">{sub}</div>}
       {rating && (
-        <div className="mt-0.5 flex items-center gap-1 text-[12px] leading-tight text-muted lg:text-[13px]" aria-label={`${formatRating(rating.average)} sterren uit ${rating.count} recensies`}>
+        <div className="mt-0.5 flex items-center gap-1 text-[12px] leading-tight text-muted lg:text-[13px]" aria-label={t('{score} sterren uit {n} recensies', { score: formatRating(rating.average), n: rating.count })}>
           <Star size={12} className="shrink-0 fill-wax text-wax" aria-hidden />
           <span className="font-semibold text-crust">{formatRating(rating.average)}</span>
           <span>({rating.count})</span>

@@ -5,11 +5,12 @@ import type { Photo, PhotoKind } from '../db/types';
 import { addPhoto, useObjectUrl, usePhotos } from '../lib/images';
 import { Button, ChipSelect } from './controls';
 import { PhotoInput } from './PhotoInput';
+import { t } from '../i18n';
 
 const KINDS: { value: PhotoKind; label: string }[] = [
-  { value: 'kaas', label: 'Kaas' },
-  { value: 'etiket', label: 'Etiket' },
-  { value: 'korst', label: 'Korst' },
+  { value: 'kaas', get label() { return t('Kaas'); } },
+  { value: 'etiket', get label() { return t('Etiket'); } },
+  { value: 'korst', get label() { return t('Korst'); } },
 ];
 const kindLabel = (k: PhotoKind) => KINDS.find((x) => x.value === k)!.label;
 
@@ -49,14 +50,14 @@ function Thumb({ photo, onClick }: { photo: Photo; onClick: () => void }) {
 function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
   const url = useObjectUrl(photo.blob);
   async function remove() {
-    if (!confirm('Deze foto verwijderen?')) return;
+    if (!confirm(t('Deze foto verwijderen?'))) return;
     await db.photos.delete(photo.id);
     onClose();
   }
   return (
     <div className="pt-safe pb-safe fixed inset-0 z-50 flex flex-col bg-ink/95" onClick={onClose}>
       <div className="flex justify-end p-2">
-        <button type="button" aria-label="Sluiten" className="grid h-12 w-12 place-items-center rounded-full text-white">
+        <button type="button" aria-label={t('Sluiten')} className="grid h-12 w-12 place-items-center rounded-full text-white">
           <X size={28} />
         </button>
       </div>
@@ -65,7 +66,7 @@ function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
       </div>
       <div className="flex justify-center p-4" onClick={(e) => e.stopPropagation()}>
         <Button variant="danger" size="md" onClick={remove}>
-          <Trash2 size={18} /> Verwijderen
+          <Trash2 size={18} /> {t('Verwijderen')}
         </Button>
       </div>
     </div>

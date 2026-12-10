@@ -8,7 +8,8 @@ import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { canonicalId } from '../lib/catalogOverlay';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
-import { compareNl, formatRating, normalize } from '../lib/format';
+import { t } from '../i18n';
+import { cheeseCount, compareNl, formatRating, normalize, reviewCount } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
 import { Thumb } from '../ui/CheeseThumb';
@@ -64,7 +65,7 @@ export function DiscoverList({ top }: { top?: ReactNode }) {
             onClick={() => setMode(m)}
             className={`h-9 rounded-lg px-4 text-[15px] font-semibold transition ${makers === (m === 'makers') ? 'bg-white text-crust shadow-sm' : 'text-muted hover:text-crust'}`}
           >
-            {m === 'kazen' ? 'Kazen' : 'Makers'}
+            {m === 'kazen' ? t('Kazen') : t('Makers')}
           </button>
         ))}
       </div>
@@ -130,15 +131,15 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
           type="search"
           value={query}
           onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
-          placeholder={`Zoek in ${data.catalog.length.toLocaleString('nl-NL')} kazen of op maker`}
-          aria-label="Zoek kazen"
+          placeholder={t('Zoek in {n} kazen of op maker', { n: data.catalog.length })}
+          aria-label={t('Zoek kazen')}
           className="pl-11"
         />
       </div>
       {top && !query.trim() && (
         <>
           <div className="mt-8">{top}</div>
-          <h2 className="mt-10 font-serif text-[22px] leading-tight text-crust lg:text-[26px]">Alle kazen</h2>
+          <h2 className="mt-10 font-serif text-[22px] leading-tight text-crust lg:text-[26px]">{t('Alle kazen')}</h2>
         </>
       )}
       <div className="mt-3 space-y-2">
@@ -151,46 +152,46 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
               country ? 'border-crust bg-crust text-white' : 'border-transparent bg-paper text-crust hover:border-line'
             }`}
           >
-            {country ?? `Alle ${allCountries.length} landen`}
+            {country ? t(country) : t('Alle {n} landen', { n: allCountries.length })}
             <ChevronDown size={16} className={country ? 'text-white' : 'text-muted'} aria-hidden />
             <select
-              aria-label="Land"
+              aria-label={t('Land')}
               value={country ?? ''}
               onChange={(ev) => (setCountry(ev.target.value || undefined), setLimit(PAGE))}
               className="absolute inset-0 cursor-pointer appearance-none opacity-0"
             >
-              <option value="">Alle landen</option>
+              <option value="">{t('Alle landen')}</option>
               {allCountries.map(([c, n]) => (
                 <option key={c} value={c}>
-                  {c} ({n.toLocaleString('nl-NL')})
+                  {t(c)} ({n.toLocaleString()})
                 </option>
               ))}
             </select>
           </label>
           {countries.map((c) => (
             <Chip key={c.value} selected={country === c.value} onClick={() => (setCountry(country === c.value ? undefined : c.value), setLimit(PAGE))}>
-              {c.label}
+              {t(c.label)}
             </Chip>
           ))}
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
         <p className="text-sm text-muted">
-          {list.length.toLocaleString('nl-NL')} {list.length === 1 ? 'kaas' : 'kazen'}
+          {cheeseCount(list.length)}
         </p>
         <div className="flex items-center gap-2">
           <Chip selected={guarded} onClick={() => (setGuarded((g) => !g), setLimit(PAGE))}>
-            <span title="Beschermde naam in de EU: AOP (BOB) of IGP (BGA)">Beschermd</span>
+            <span title={t('Beschermde naam in de EU: AOP (BOB) of IGP (BGA)')}>{t('Beschermd')}</span>
           </Chip>
           <label className="flex items-center gap-2 text-sm text-muted">
-            <span className="max-sm:sr-only">Sorteer</span>
+            <span className="max-sm:sr-only">{t('Sorteer')}</span>
             <select
               value={sort}
               onChange={(e) => (setSort(e.target.value as typeof sort), setLimit(PAGE))}
               className="h-10 rounded-lg border border-line bg-white px-2 text-[15px] font-medium text-crust"
             >
-              <option value="aanbevolen">Aanbevolen</option>
-              {scores.size > 0 && <option value="sterren">Best beoordeeld</option>}
+              <option value="aanbevolen">{t('Aanbevolen')}</option>
+              {scores.size > 0 && <option value="sterren">{t('Best beoordeeld')}</option>}
               <option value="az">A–Z</option>
             </select>
           </label>
@@ -213,7 +214,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
       ) : (
         <div className="mt-6">
           <SuggestLink to={`/aanvullen?wat=kaas${query.trim() ? `&naam=${encodeURIComponent(query.trim())}` : ''}`}>
-            Kaas niet gevonden? Zet hem in de catalogus
+            {t('Kaas niet gevonden? Voeg hem toe')}
           </SuggestLink>
         </div>
       )}
@@ -233,7 +234,7 @@ function RatingSummary({ average, count }: { average: number; count: number }) {
       <span className="flex flex-col gap-0.5">
         <Stars value={average} size={17} />
         <span className="text-[14px] text-muted underline-offset-4 hover:underline">
-          {count} {count === 1 ? 'recensie' : 'recensies'} van proevers
+          {reviewCount(count)}
         </span>
       </span>
     </button>
@@ -251,8 +252,8 @@ export function CatalogDetail() {
   const e = id ? data.catalog.find((x) => x.id === canonicalId(id)) : undefined;
   if (!e)
     return (
-      <Page back title="Kaas">
-        <EmptyState icon={<Search />} title="Niet gevonden" />
+      <Page back title={t('Kaas')}>
+        <EmptyState icon={<Search />} title={t('Niet gevonden')} />
       </Page>
     );
   const boardId = data.onBoard.get(e.id);
@@ -265,13 +266,13 @@ export function CatalogDetail() {
 
   /** Beoordelen zonder aankoop: de kaas komt op je plank en je gaat meteen naar het proefmoment. */
   async function rate() {
-    if (!requireMember('Log in om deze kaas te beoordelen en op je kaasplank te zetten.')) return;
+    if (!requireMember(t('Log in om te beoordelen.'))) return;
     const cheese = await create(db.cheeses, { ...fromCatalog(e!) } as Parameters<typeof create<Cheese>>[1]);
     navigate(`/kaas/${cheese.id}/proef`, { replace: true });
   }
 
   async function wish() {
-    if (!requireMember('Log in om kazen op je verlanglijst te zetten.')) return;
+    if (!requireMember(t('Log in voor je verlanglijst.'))) return;
     await create(db.wishlist, { name: e!.name, catalogId: e!.id, maker: maker?.name });
     setJustWished(true);
   }
@@ -283,19 +284,19 @@ export function CatalogDetail() {
       footer={
         boardId ? (
           <Button className="flex-1" onClick={() => navigate(`/kaas/${boardId}`)}>
-            Bekijk in Mijn kazen
+            {t('Bekijk in Mijn kazen')}
           </Button>
         ) : (
           <>
-            <Button variant="secondary" onClick={wish} disabled={wished} aria-label={wished ? 'Op verlanglijst' : 'Op verlanglijst zetten'} className="w-14 shrink-0 px-0! sm:w-auto sm:px-6!">
+            <Button variant="secondary" onClick={wish} disabled={wished} aria-label={wished ? t('Op verlanglijst') : t('Op verlanglijst zetten')} className="w-14 shrink-0 px-0! sm:w-auto sm:px-6!">
               {wished ? <Check size={20} /> : <Heart size={20} />}
-              <span className="hidden sm:inline">{wished ? 'Op verlanglijst' : 'Verlanglijst'}</span>
+              <span className="hidden sm:inline">{wished ? t('Op verlanglijst') : t('Verlanglijst')}</span>
             </Button>
-            <Button variant="secondary" onClick={() => requireMember('Log in om bij te houden wat je kocht.') && navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)} className="shrink-0 px-5!">
-              <Plus size={20} className="hidden sm:block" /> Gekocht
+            <Button variant="secondary" onClick={() => requireMember(t('Log in om aankopen bij te houden.')) && navigate(`/nieuw?catalogus=${encodeURIComponent(e.id)}`)} className="shrink-0 px-5!">
+              <Plus size={20} className="hidden sm:block" /> {t('Gekocht')}
             </Button>
             <Button className="min-w-0 flex-1" onClick={rate}>
-              <Star size={20} /> Beoordeel
+              <Star size={20} /> {t('Beoordeel')}
             </Button>
           </>
         )
@@ -314,19 +315,19 @@ export function CatalogDetail() {
         )}
         <div>
           <h1 className="font-serif text-[32px] leading-[1.05] text-crust lg:text-[46px]">{e.name}</h1>
-          <p className="mt-1.5 text-[17px] text-muted">{[e.region, e.country].filter(Boolean).join(', ')}</p>
+          <p className="mt-1.5 text-[17px] text-muted">{[e.region, e.country && t(e.country)].filter(Boolean).join(', ')}</p>
           {rating && <RatingSummary average={rating.average} count={rating.count} />}
           <div className="mt-4 flex flex-wrap gap-1.5">
             {e.style && <Pill>{styleLabel(e.style)}</Pill>}
             {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
-            {e.raw && <Pill>Rauwe melk</Pill>}
-            {e.pdo && <Pill tone="wax">AOP</Pill>}
-            {e.pgi && <Pill tone="wax">IGP</Pill>}
-            {e.isGouda && <Pill>Goudse kaas</Pill>}
+            {e.raw && <Pill>{t('Rauwe melk')}</Pill>}
+            {e.pdo && <Pill tone="wax">{t('AOP')}</Pill>}
+            {e.pgi && <Pill tone="wax">{t('IGP')}</Pill>}
+            {e.isGouda && <Pill>{t('Goudse kaas')}</Pill>}
           </div>
           {e.gi && (
             <p className="mt-2 text-[14px] text-muted">
-              {e.pdo ? 'Beschermde oorsprongsbenaming (BOB)' : 'Beschermde geografische aanduiding (BGA)'} in de EU, dossier <span className="whitespace-nowrap">{e.gi}</span>
+              {e.pdo ? t('Beschermde oorsprongsbenaming') : t('Beschermde geografische aanduiding')} · <span className="whitespace-nowrap">{e.gi}</span>
             </p>
           )}
           {maker && (
@@ -336,7 +337,7 @@ export function CatalogDetail() {
               className="mt-5 flex w-full items-center gap-3 rounded-card bg-paper px-4 py-3 text-left transition hover:bg-[#ece7de] active:scale-[0.99]"
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] text-muted">{maker.kind ? KIND_LABEL[maker.kind] : 'Maker'}</span>
+                <span className="block text-[13px] text-muted">{maker.kind ? KIND_LABEL[maker.kind] : t('Maker')}</span>
                 <span className="block truncate text-[17px] font-semibold text-crust">{maker.name}</span>
                 {makerPlace(maker) && <span className="block truncate text-[14px] text-muted">{makerPlace(maker)}</span>}
               </span>
@@ -349,13 +350,13 @@ export function CatalogDetail() {
               onClick={() => navigate(`/catalogus/${encodeURIComponent(soort.id)}`)}
               className="mt-2 flex items-center gap-1 text-[15px] font-medium text-crust underline-offset-4 hover:underline"
             >
-              Meer {soort.name} van andere makers <ChevronRight size={16} />
+              {t('Meer {naam} van andere makers', { naam: soort.name })} <ChevronRight size={16} />
             </button>
           )}
         </div>
       </div>
       {versions.length > 0 && (
-        <Section title="Gemaakt door">
+        <Section title={t('Gemaakt door')}>
           <div className={TILE_GRID}>
             {versions.map((v) => (
               <CatalogTile
@@ -379,7 +380,7 @@ export function CatalogDetail() {
       </div>
       <SimilarCheeses base={e} catalog={data.catalog} />
       <div className="mt-8 border-t border-line pt-3">
-        <SuggestLink to={`/aanvullen?wat=kaas&doel=${encodeURIComponent(e.id)}`}>Klopt er iets niet of weet je meer? Vul aan</SuggestLink>
+        <SuggestLink to={`/aanvullen?wat=kaas&doel=${encodeURIComponent(e.id)}`}>{t('Iets aanvullen of verbeteren')}</SuggestLink>
       </div>
       <CommunityCredit kind={e.community} />
     </Page>

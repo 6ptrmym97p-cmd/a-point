@@ -2,6 +2,7 @@ import { db, getSetting, setSetting } from '../../db/db';
 import { createSupabase, type Supabase } from '../supabase';
 import { localBackend, supabaseBackend, type Backend, type NewContribution } from './backend';
 import type { Contribution } from './merge';
+import { t } from '../../i18n';
 
 /**
  * De gedeelde catalogus in de app: staat aan zodra er een Supabase-project is ingesteld (zie README).
@@ -58,7 +59,7 @@ export async function refreshMine(): Promise<void> {
 
 /** Stuurt een voorstel in en onthoudt het, zodat je de stand kunt volgen. */
 export async function submitContribution(c: NewContribution, label: string, cheeseId?: string): Promise<Contribution> {
-  if (!community) throw new Error('De gedeelde catalogus staat uit.');
+  if (!community) throw new Error(t('De gedeelde catalogus staat uit.'));
   const row = await community.submit(c);
   await db.myContributions.put({ ...row, label, ...(cheeseId ? { cheeseId } : {}) });
   return row;

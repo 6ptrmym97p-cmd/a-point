@@ -1,4 +1,5 @@
 import type { DateStr } from '../db/types';
+import { locale, tn } from '../i18n';
 
 export function today(): DateStr {
   return toDateStr(new Date());
@@ -13,7 +14,7 @@ export function toDateStr(d: Date): DateStr {
 export function formatDate(d?: DateStr): string {
   if (!d) return '';
   const [y, m, day] = d.split('-').map(Number);
-  return new Date(y, m - 1, day).toLocaleDateString('nl-NL', {
+  return new Date(y, m - 1, day).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -21,11 +22,11 @@ export function formatDate(d?: DateStr): string {
 }
 
 export function formatRating(r: number): string {
-  return r.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return r.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 export function formatEuro(n: number): string {
-  return n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR' });
+  return n.toLocaleString(locale, { style: 'currency', currency: 'EUR' });
 }
 
 export function average(nums: number[]): number | undefined {
@@ -47,9 +48,25 @@ export const compareNl = (a: string, b: string): number => collator.compare(a, b
 
 /** '1 recensie', '12 recensies'. */
 export function reviewCount(n: number): string {
-  return `${n.toLocaleString('nl-NL')} ${n === 1 ? 'recensie' : 'recensies'}`;
+  return tn(n, '{n} recensie', '{n} recensies');
 }
 
 export function followerCount(n: number): string {
-  return `${n.toLocaleString('nl-NL')} ${n === 1 ? 'volger' : 'volgers'}`;
+  return tn(n, '{n} volger', '{n} volgers');
+}
+
+/** '1 kaas', '3.065 kazen'. */
+export function cheeseCount(n: number): string {
+  return tn(n, '{n} kaas', '{n} kazen');
+}
+
+/** "5 minuten geleden", "gisteren"; na een week de datum. */
+export function timeAgo(iso: string, now = Date.now()): string {
+  const s = Math.max(0, (now - new Date(iso).getTime()) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  if (s < 60) return rtf.format(0, 'second');
+  if (s < 3600) return rtf.format(-Math.floor(s / 60), 'minute');
+  if (s < 86400) return rtf.format(-Math.floor(s / 3600), 'hour');
+  if (s < 7 * 86400) return rtf.format(-Math.floor(s / 86400), 'day');
+  return formatDate(toDateStr(new Date(iso)));
 }

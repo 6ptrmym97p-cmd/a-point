@@ -3,7 +3,13 @@
 Gebruik:
   python3 scripts/build-catalog-details.py <base.json> <values.json>
 met de uitkomst van scripts/wikidata-details-base.rq en scripts/wikidata-details-values.rq.
-Schrijft src/data/catalog-details.json: { catalogId: { q, d, wp, t, m, o, c, n, s, k, mk, y, ta, ea, inao, w } }.
+Schrijft src/data/catalog-details.json: { catalogId: { q, d, wp, t, m, o, c, n, s, k, mk, y, ta, ea, inao, w } }, in het Nederlands,
+en src/data/catalog-details-en.json met de Engelse teksten (d, wp, t, m, o, n, s, k, x) waar die anders zijn; de app laadt dat
+tweede bestand alleen als hij in het Engels staat.
+
+Omschrijvingen: de Nederlandse uit Wikidata, anders de Engelse vertaald met scripts/data/omschrijvingen-nl.json. Een omschrijving
+die alleen het land noemt ("Franse kaas", "Italian cheese") laten we weg: het land staat er al. Staat een nieuwe Engelse
+omschrijving nog niet in de vertaallijst, dan meldt het script dat; vul de lijst aan ("" = weglaten).
 
 Wikidata-kazen koppelen we via hun Q-nummer. Handmatige kazen alleen als naam én land overeenkomen
 en de naam niet bij meerdere Wikidata-items hoort; liever niets dan iets verkeerds.
@@ -30,9 +36,52 @@ def qid(b):
     return b['item']['value'].rsplit('/', 1)[1]
 
 
-def label(b, nl='vnl', en='ven'):
-    v = b.get(nl, b.get(en, {})).get('value', '')
-    return '' if re.fullmatch(r'Q\d+', v) else v
+def clean(v):
+    return '' if re.fullmatch(r'Q\d+', v or '') else (v or '')
+
+
+# Kenmerken waar Wikidata alleen een Engelse naam heeft: de Nederlandse.
+VALUE_NL = {'pasteurized milk': 'gepasteuriseerde melk', 'soft cow dairy product': 'zacht zuivelproduct van koemelk',
+            'triple cream': 'driedubbelroom', 'frustum': 'afgeknotte kegel', 'Lyon region': 'streek rond Lyon',
+            'Maroilles Abbey': 'abdij van Maroilles', 'Jarlsberg Manor': 'landgoed Jarlsberg', 'forest of Bébour': 'woud van Bébour',
+            'Tremola Valley': 'Val Tremola', 'cord': 'koord', 'Municipality of Nueva Helvecia': 'Nueva Helvecia'}
+
+
+def labels(b):
+    """(Nederlands, Engels) van een kenmerk; ontbreekt er een, dan de andere taal."""
+    nl, en = clean(b.get('vnl', {}).get('value')), clean(b.get('ven', {}).get('value'))
+    return (nl or VALUE_NL.get(en, en)), (en or nl)
+
+
+GENERIC_NL = re.compile(r"(een )?(soort |type )?([\w-]+(se|sche) )?(traditionele )?kaas(soort)?( ?soort)?|(soort |type )[\w-]+(se|sche) kaas", re.I)
+COUNTRIES_EN = r"(Italy|Turkey|Venezuela|Costa Rica|France|Slovenia|Spain|Switzerland|Argentina|DR Congo|Greece|Yemen|England)"
+GENERIC_EN = re.compile(r"(an? )?(type of |kind of |variety of )?(traditional )?([A-Z]\w+ )?(traditional )?(type of )?cheese( variety)?|"
+                        rf"(type of |variety of )?cheese (from|of|made in|produced in) {COUNTRIES_EN}|(type of )?cheese|[\w ]*\b(trademark|brand)", re.I)
+DESC_NL = json.load(open('scripts/data/omschrijvingen-nl.json'))
+# Nederlandse omschrijvingen zonder Engelse; de rest is algemeen en valt weg.
+DESC_EN = {'schapenkaas': "sheep's milk cheese", 'Nederlands kaasmerk': 'Dutch cheese brand'}
+missing = set()
+unknown = set()  # per kaas opnieuw gevuld
+missing_q = {}
+
+
+def descriptions(nl, en):
+    """(Nederlands, Engels) of None, zonder omschrijvingen die alleen 'kaas uit <land>' zeggen."""
+    if en in DESC_NL and not DESC_NL[en]:
+        en = ''
+    elif en and GENERIC_EN.fullmatch(en) and en not in DESC_NL:
+        en = ''
+    if nl and GENERIC_NL.fullmatch(nl):
+        nl = ''
+    if not nl and en:
+        if en in DESC_NL:
+            nl = DESC_NL[en]
+        else:
+            missing.add(en)
+            unknown.add(en)
+    if nl and not en:
+        en = DESC_EN.get(nl, '')
+    return nl or None, en or None
 
 
 # Te algemene "soorten" zeggen niets over déze kaas.
@@ -52,14 +101,15 @@ ENGLISH_REST = re.compile(r"[\w' -]+ cheese|[\w' -]+-cheese|cheese (from|in) .+|
 
 values = defaultdict(lambda: defaultdict(list))
 for b in value_rows:
-    v = label(b)
-    if not v:
+    v = labels(b)
+    if not v[0]:
         continue
     lst = values[qid(b)][b['p']['value']]
-    if v not in lst:
+    if v[0] not in [x[0] for x in lst]:
         lst.append(v)
 
 details = {}
+details_en = {}
 names = defaultdict(set)
 for b in base_rows:
     q = qid(b)
@@ -69,47 +119,62 @@ for b in base_rows:
             names[norm(get(k))].add(q)
     v = values[q]
     d = {'q': q}
-    desc = get('nlDesc') or get('enDesc')
-    if desc and norm(desc) not in GENERIC:
-        d['d'] = desc
+    e = {}
+    unknown.clear()
+    dnl, den = descriptions(get('nlDesc'), get('enDesc'))
+    if unknown:
+        missing_q[q] = next(iter(unknown))
+    if dnl:
+        d['d'] = dnl
+    if den and den != dnl:
+        e['d'] = den
     if get('nlwiki'):
         d['wp'] = ['nl', get('nlwiki')]
     elif get('enwiki'):
         d['wp'] = ['en', get('enwiki')]
+    if get('enwiki') and get('nlwiki'):
+        e['wp'] = ['en', get('enwiki')]
     types = []
-    for t in v['t']:
+    for t, t_en in v['t']:
         t = NL.get(t.lower(), t)
-        if ENGLISH_REST.fullmatch(t.lower()):
+        if ENGLISH_REST.fullmatch(t.lower()) or t.lower().startswith('list of ') or t.lower() == 'traditional food':
             continue
-        if norm(t) not in GENERIC and not REPEATS.fullmatch(norm(t)) and t not in types:
-            types.append(t)
+        if norm(t) not in GENERIC and not REPEATS.fullmatch(norm(t)) and t not in [x[0] for x in types]:
+            types.append((t, t_en))
     types = types[:3]
+    # De maker (mk) en het keurmerk (c) blijven zoals ze zijn: namen vertalen we niet, keurmerken vertaalt de app.
     for key, vals in (('t', types), ('m', v['m'][:4]), ('o', v['o'][:3]), ('c', v['c'][:3]), ('n', v['n'][:2]),
                       ('s', v['s'][:2]), ('k', v['k'][:3]), ('mk', v['mk'][:2])):
         if vals:
-            d[key] = vals
+            d[key] = [x[0] for x in vals]
+            if key not in ('c', 'mk') and [x[1] for x in vals] != d[key]:
+                e[key] = [x[1] for x in vals]
     if get('year') and get('year').lstrip('-').isdigit():
         d['y'] = int(get('year'))
     for key, src in (('ta', 'tasteatlas'), ('ea', 'eambrosia'), ('inao', 'inaoId'), ('w', 'website')):
         if get(src):
             d[key] = get(src)
     details[q] = d
+    details_en[q] = e
 
 out = {}
+out_q = {}  # catalogId -> Q-nummer, voor de Engelse laag
 for e in wikidata:
     d = details.get(e['id'][3:].upper())
     if d:
         out[e['id']] = d
+        out_q[e['id']] = e['id'][3:].upper()
 matched = 0
 for e in curated:
     qs = names.get(norm(e['name']), set())
     if len(qs) != 1:
         continue
     q = next(iter(qs))
-    lands = {norm(x) for x in values[q]['land']}
+    lands = {norm(x) for pair in values[q]['land'] for x in pair}
     if e.get('country') and lands and norm(e['country']) not in lands:
         continue
     out[e['id']] = details[q]
+    out_q[e['id']] = q
     matched += 1
 
 # Kazen uit de Wikipedia-lijsten (scripts/lists): Wikidata-gegevens als ze een item hebben, anders het artikel;
@@ -117,6 +182,8 @@ for e in curated:
 lists_extra = json.load(open('scripts/data/catalog-lists-extra.json'))
 for cid, x in lists_extra.items():
     d = dict(details.get(x['q'], {})) if 'q' in x else {}
+    if 'q' in x:
+        out_q[cid] = x['q']
     if 'wp' in x and 'wp' not in d:
         d['wp'] = x['wp']
     d['src'] = x['src']
@@ -152,5 +219,20 @@ print(filled, 'stijlen en melkdieren aangevuld bij lijstkazen')
 
 with open('src/data/catalog-details.json', 'w') as fh:
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+# De Engelse laag: alleen wat in het Engels anders is.
+out_en = {cid: details_en[q] for cid, q in out_q.items() if cid in out and details_en.get(q)}
+out_en['pindakaas'] = {
+    'd': 'spread made from finely ground peanuts', 'wp': ['en', 'Peanut butter'], 't': ['spread', 'not a cheese'], 'm': ['peanuts'],
+    'x': [['Why “cheese”?', 'In Dutch it is called pindakaas, “peanut cheese”: the Dutch butter law reserved “butter” for dairy, so Calvé launched it under that name in 1948.']],
+}
+with open('src/data/catalog-details-en.json', 'w') as fh:
+    json.dump(out_en, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+print(len(out_en), 'kazen met Engelse teksten')
+used = {missing_q[q] for cid, q in out_q.items() if cid in out and q in missing_q}
+if used:
+    print(len(used), 'Engelse omschrijvingen zonder vertaling (vul scripts/data/omschrijvingen-nl.json aan):')
+    for m in sorted(used):
+        print('  ', m)
 print(len(out), 'kazen met extra gegevens;', matched, 'handmatige kazen gekoppeld;',
       sum('wp' in v for v in out.values()), 'met Wikipedia-artikel')

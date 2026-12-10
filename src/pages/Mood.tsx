@@ -12,6 +12,7 @@ import { Thumb } from '../ui/CheeseThumb';
 import { EmptyState, Page } from '../ui/layout';
 import { CheeseTile } from '../ui/CheeseTile';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
+import { t } from '../i18n';
 
 const RESULTS_PAGE = 36;
 
@@ -81,11 +82,11 @@ export default function Mood() {
     <Page
       back
       wide
-      title="Kaasstress"
+      title={t('Kaasstress')}
       actions={
         steps > 0 && (
           <button type="button" onClick={() => undoFrom(Object.keys(answers)[0])} className="flex h-11 items-center gap-1.5 rounded-lg px-3 text-[15px] font-medium text-crust hover:bg-paper">
-            <RotateCcw size={17} /> Opnieuw
+            <RotateCcw size={17} /> {t('Opnieuw')}
           </button>
         )
       }
@@ -101,7 +102,7 @@ export default function Mood() {
                   type="button"
                   onClick={() => undoFrom(k)}
                   className="flex h-9 items-center gap-1 rounded-full bg-crust pr-2.5 pl-3.5 text-[14px] font-medium text-white"
-                  aria-label={`${answerLabel(k, v)} weghalen`}
+                  aria-label={t('{keuze} weghalen', { keuze: answerLabel(k, v) })}
                 >
                   {answerLabel(k, v)} <X size={15} />
                 </button>
@@ -126,12 +127,12 @@ export default function Mood() {
                 ))}
               </div>
               <button type="button" onClick={() => answer(null)} className="mt-2 h-11 px-1 text-[15px] font-medium text-muted hover:text-crust">
-                Maakt niet uit →
+                {t('Maakt niet uit →')}
               </button>
             </>
           ) : (
             <h2 className="font-serif text-[30px] leading-[1.05] text-crust lg:text-[40px]">
-              {left.length === 0 ? 'Niets meer over' : left.length === 1 ? 'Deze is het' : 'Kies maar uit'}
+              {left.length === 0 ? t('Niets meer over') : left.length === 1 ? t('Deze is het') : t('Kies maar uit')}
             </h2>
           )}
         </div>
@@ -160,16 +161,16 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
     <section className="mt-8 lg:mt-0" aria-live="polite">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[15px] text-crust">
-          <span className="text-[22px] font-bold tabular-nums">{items.length}</span> {items.length === 1 ? 'kaas' : 'kazen'} over
+          <span className="text-[22px] font-bold tabular-nums">{items.length}</span> {items.length === 1 ? t('kaas over') : t('kazen over')}
         </p>
-        <p className="text-[13px] text-muted tabular-nums">van {total}</p>
+        <p className="text-[13px] text-muted tabular-nums">{t('van {n}', { n: total })}</p>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper">
         <div className="h-full rounded-full bg-wax transition-[width] duration-500 ease-out" style={{ width: `${Math.max((items.length / total) * 100, items.length ? 1 : 0)}%` }} />
       </div>
 
       {items.length === 0 ? (
-        <EmptyState icon={<X />} title="Geen kaas gevonden" text="Haal een keuze weg om weer meer kazen te zien." />
+        <EmptyState icon={<X />} title={t('Geen kaas gevonden')} />
       ) : (
         <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-4 lg:gap-x-4">
           {sorted.slice(0, limit).map((i) => {
@@ -179,7 +180,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
                 key={i.key}
                 image={<Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="h-full w-full" />}
                 name={i.name}
-                sub={i.region ?? i.country}
+                sub={i.region ?? (i.country && t(i.country))}
                 score={i.rating}
                 onClick={() => navigate(i.href)}
               />

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { CatalogEntry } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
+import { t } from '../i18n';
 import { formatDate } from '../lib/format';
 import { useAccount } from '../lib/social';
 import type { Review } from '../lib/social/api';
@@ -50,20 +51,20 @@ export default function Highlights() {
   if (!recent?.length) return <Invite />;
   return (
     <div className="mb-10 space-y-10">
-      <Row title="Net geproefd" action={<MoreLink to="/proevers?tab=iedereen">Alle recensies</MoreLink>}>
+      <Row title={t('Net geproefd')} action={<MoreLink to="/proevers?tab=iedereen">{t('Alle recensies')}</MoreLink>}>
         {recent.slice(0, 12).map((r) => (
           <RecentCard key={r.id} r={r} />
         ))}
       </Row>
       {top.length >= 3 && (
-        <Row title="Best beoordeeld door proevers">
+        <Row title={t('Best beoordeeld')}>
           {top.map(({ key, rating }) => (
             <RatedTile key={key} e={byId.get(key)!} rating={rating} />
           ))}
         </Row>
       )}
       {popular.length >= 3 && (
-        <Row title="Populair deze maand">
+        <Row title={t('Populair deze maand')}>
           {popular.map(([key, rating]) => (
             <RatedTile key={key} e={byId.get(key)!} rating={rating} />
           ))}
@@ -139,11 +140,11 @@ function Invite() {
     <section className="mb-10 flex flex-col gap-4 rounded-card bg-crust p-5 text-white sm:flex-row sm:items-center lg:p-7">
       <UsersRound size={34} className="shrink-0 text-curd" aria-hidden />
       <div className="min-w-0 flex-1">
-        <h2 className="font-serif text-[22px] leading-tight lg:text-[26px]">Proef samen met andere kaasliefhebbers</h2>
-        <p className="mt-1 text-[15px] text-white/80">Lees wat anderen proefden, volg proevers met jouw smaak en deel je eigen proefnotities als recensie.</p>
+        <h2 className="font-serif text-[22px] leading-tight lg:text-[26px]">{t('Proef samen met andere kaasliefhebbers')}</h2>
+        <p className="mt-1 text-[15px] text-white/80">{t('Lees recensies, volg proevers en deel wat je proeft.')}</p>
       </div>
       <Button variant="secondary" className="shrink-0" onClick={() => navigate(account.status === 'gast' ? '/profiel' : '/proevers')}>
-        {account.status === 'gast' ? 'Doe mee' : 'Naar proevers'}
+        {account.status === 'gast' ? t('Doe mee') : t('Naar proevers')}
       </Button>
     </section>
   );

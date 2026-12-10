@@ -3,6 +3,7 @@ import { db, getSetting, setSetting, SYNC_TABLES } from '../../db/db';
 import { supabase } from '../community';
 import { forgetSync, pendingChanges, syncOnce, wipeDevice } from './engine';
 import { supabaseRemote } from './remote';
+import { t } from '../../i18n';
 
 /**
  * Je kaasplank in je account: ingelogd met Google synchroniseert de app op de achtergrond met Supabase.
@@ -64,7 +65,7 @@ async function runOnce(): Promise<void> {
   if (owner && owner !== m.userId) return setStatus({ state: 'ander-account' });
   const at = await getSetting<number | undefined>('sync.at', undefined);
   if (typeof navigator !== 'undefined' && navigator.onLine === false)
-    return setStatus({ state: 'fout', error: 'Geen verbinding. Je wijzigingen gaan mee zodra je weer online bent.', at });
+    return setStatus({ state: 'fout', error: t('Geen verbinding. Je wijzigingen gaan mee zodra je weer online bent.'), at });
   setStatus({ state: 'bezig', at });
   try {
     // Eerste keer op dit apparaat: wat hier al stond (ook als gast) komt bij je account.

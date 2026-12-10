@@ -1,6 +1,7 @@
 import { LogIn } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { t } from '../i18n';
 import { useMember } from './member';
 import { signIn, useAccount } from '../lib/social';
 import { CheeseArt } from './CheeseArt';
@@ -27,19 +28,18 @@ export function SignInPrompt({ title, text, back, children }: { title: string; t
           signIn(`#${back ?? pathname + search}`).catch(() => setBusy(false));
         }}
       >
-        <LogIn size={20} /> Inloggen met Google
+        <LogIn size={20} /> {t('Inloggen met Google')}
       </Button>
       {children}
       <p className="mt-5 text-sm text-muted">
-        Google geeft à point je naam en e-mailadres. Anderen zien alleen de naam die je zelf kiest. Lees de{' '}
+        {t('Anderen zien alleen de naam die je zelf kiest.')}{' '}
         <Link to="/over/privacy" className="underline underline-offset-4">
-          privacyverklaring
-        </Link>{' '}
-        en de{' '}
-        <Link to="/over/spelregels" className="underline underline-offset-4">
-          spelregels
+          {t('Privacy')}
         </Link>
-        .
+        {' · '}
+        <Link to="/over/spelregels" className="underline underline-offset-4">
+          {t('Spelregels')}
+        </Link>
       </p>
     </div>
   );
@@ -52,11 +52,11 @@ export function MemberOnly({ title, children }: { title: string; children: React
   return (
     <Page title={title}>
       {busy ? (
-        <p className="mt-10 text-center text-muted">Bezig met inloggen…</p>
+        <p className="mt-10 text-center text-muted">{t('Bezig met inloggen…')}</p>
       ) : (
         <SignInPrompt
-          title="Log in voor je eigen kaasplank"
-          text="Houd bij wat je proeft en wat je nog wilt proberen, met sterren, notities en waar je het kocht. Bewaard in je account, op al je apparaten."
+          title={t('Log in voor je eigen kaasplank')}
+          text={t('Houd bij wat je proeft en wat je nog wilt proberen.')}
         >
           <ExploreLink />
         </SignInPrompt>
@@ -69,7 +69,7 @@ function ExploreLink() {
   const navigate = useNavigate();
   return (
     <Button variant="ghost" className="mt-2 w-full" onClick={() => navigate('/')}>
-      Eerst rondkijken
+      {t('Eerst rondkijken')}
     </Button>
   );
 }

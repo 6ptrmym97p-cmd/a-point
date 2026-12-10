@@ -24,4 +24,8 @@ describe('versies', () => {
   it('de bovenste versie in de wijzigingen is die uit package.json', () => {
     expect(CHANGELOG[0].version).toBe(pkg.version);
   });
+
+  it('elke versie heeft evenveel Engelse als Nederlandse punten', () => {
+    for (const r of CHANGELOG) expect(r.en?.length, r.version).toBe(r.items.length);
+  });
 });

@@ -44,15 +44,15 @@ test('recensies lezen kan zonder account, met naam, aantal en wat iemand dronk',
   await expect(review).toBeVisible();
   await expect(page.getByText('Gedronken: Vin jaune')).toBeVisible();
   // Wat proevers samen proeven komt pas bij twee recensies; bij één staat het al in die recensie.
-  await expect(page.getByRole('group', { name: 'Wat proevers proeven' })).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Proevers proeven' })).toHaveCount(0);
   await expect(page.getByText('18 maanden oud', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: /Kaasliefhebber.*2 recensies/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Melden' })).toHaveCount(0);
 
-  // Proosten vraagt om inloggen, en brengt je daarna terug naar deze kaas.
-  await page.getByRole('button', { name: 'Proost' }).click();
+  // Reageren ("stinkerig") vraagt om inloggen, en brengt je daarna terug naar deze kaas.
+  await page.getByRole('button', { name: 'Stinkerig!' }).click();
   await expect(page).toHaveURL(/#\/inloggen\?terug=%2Fcatalogus%2Fcomte/);
-  await expect(page.getByText('Log in om te proosten op recensies van andere proevers.')).toBeVisible();
+  await expect(page.getByText('Log in om te reageren.')).toBeVisible();
   await page.getByRole('button', { name: 'Niet nu' }).click();
 
   await page.getByRole('button', { name: /Kaasliefhebber/ }).click();
@@ -102,16 +102,27 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   await page.goto('#/catalogus/comte');
   await expect(page.getByRole('button', { name: /Proever Piet\s*Jij/ })).toBeVisible();
   // Nu twee proevers nootachtig proefden, staat dat bij wat proevers proeven (de rest noemde maar één).
-  const taste = page.getByRole('group', { name: 'Wat proevers proeven' });
+  const taste = page.getByRole('group', { name: 'Proevers proeven' });
   await expect(taste).toContainText('nootachtig2');
   await expect(taste).not.toContainText('karamel');
 
-  // Proosten en melden kan bij een ander, niet bij jezelf.
-  await page.getByRole('button', { name: 'Proost' }).click();
-  await expect(page.getByRole('button', { name: 'Proost · 1' })).toHaveAttribute('aria-pressed', 'true');
+  // Reageren en melden kan bij een ander, niet bij jezelf.
+  await page.getByRole('button', { name: 'Stinkerig!' }).click();
+  await expect(page.getByRole('button', { name: 'Stinkerig! · 1' })).toHaveAttribute('aria-pressed', 'true');
   expect(fake.cheers).toEqual([{ review_id: 'r1', user_id: fake.me.id }]);
+
+  // Vindt een ander jouw recensie stinkerig, dan krijg je een melding, met wie het riep.
+  fake.cheers.push({ review_id: mine.id, user_id: '00000000-0000-4000-8000-00000000000b', at: new Date().toISOString() });
+  await page.goto('#/profiel');
+  await page.reload();
+  await page.getByRole('button', { name: 'Meldingen (1 nieuw)' }).click();
+  await expect(page.getByText('Kaasliefhebber: “Zo, dat ziet er stinkerig uit zeg!”')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Comté' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('button', { name: 'Meldingen', exact: true })).toBeVisible();
+  await page.goto('#/catalogus/comte');
   await page.getByRole('button', { name: 'Melden' }).click();
-  await expect(page.getByText('Gemeld. Dank je; een beheerder kijkt ernaar.')).toBeVisible();
+  await expect(page.getByText('Gemeld. Dank je.')).toBeVisible();
   expect(fake.reports).toEqual([{ review_id: 'r1', reason: 'reclame' }]);
 
   // De volgende keer staat delen meteen aan; uitzetten trekt de recensie in.
@@ -122,7 +133,7 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   await page.getByRole('button', { name: 'Opslaan' }).click();
   await expect.poll(() => fake.reviews.has(mine.id)).toBe(false);
 
-  // Account verwijderen: profiel, proosts en kaasplank weg, ook van dit apparaat.
+  // Account verwijderen: profiel, reacties en kaasplank weg, ook van dit apparaat.
   await page.goto('#/account');
   await page.getByRole('button', { name: 'Account verwijderen' }).click();
   await expect(page.getByRole('button', { name: 'Inloggen met Google' })).toBeVisible();
@@ -277,10 +288,11 @@ test('een onbekende kaasmaker stel je voor; die gaat naar de beheerder en staat 
 
   await page.goto('#/nieuw');
   await page.getByPlaceholder('Welke kaas?').fill('Boerenkaas van Henk');
-  await page.getByRole('textbox', { name: 'Huis: maker of affineur' }).fill('Boer Henk');
-  await page.getByRole('button', { name: 'Stel “Boer Henk” voor' }).click();
+  await page.getByRole('textbox', { name: 'Maker of affineur' }).fill('Boer Henk');
+  await expect(page.getByText('“Boer Henk” staat niet in de lijst.')).toBeVisible();
+  await page.getByRole('button', { name: 'Stel voor' }).click();
   await page.getByLabel('Plaats').fill('Stolwijk');
-  await page.getByLabel('Toelichting voor de beheerder (optioneel)').fill('Kaas van de markt');
+  await page.getByLabel('Toelichting (optioneel)').fill('Kaas van de markt');
   await page.getByRole('button', { name: 'Voorstel versturen' }).click();
   await expect(page.getByText('Bedankt! Je voorstel ligt bij de beheerder.')).toBeVisible();
   expect(fake.contributions).toMatchObject([{ kind: 'maker', target: null, data: { name: 'Boer Henk', place: 'Stolwijk' }, note: 'Kaas van de markt' }]);
@@ -394,7 +406,7 @@ test('uitloggen zonder verbinding: eerst opnieuw proberen; daarna eerst wissen v
   await expect(page.getByRole('heading', { name: 'Kaas zonder verbinding' })).toBeVisible();
   await page.goto('#/account');
   await page.getByRole('button', { name: 'Uitloggen', exact: true }).click();
-  await expect(page.getByText('Nog niet alles staat in je account')).toBeVisible();
+  await expect(page.getByText('Nog niet alles is bewaard. Geen verbinding?')).toBeVisible();
   await page.getByRole('button', { name: 'Toch uitloggen' }).click();
   await expect(page.getByRole('heading', { name: 'Ontdekken' })).toBeVisible();
   fake.failSync = false;
@@ -407,7 +419,7 @@ test('uitloggen zonder verbinding: eerst opnieuw proberen; daarna eerst wissen v
   await page.goto('#/account');
   await expect(page.getByText('Op dit apparaat staat de kaasplank van een ander account')).toBeVisible();
   expect(fake.userRows.size).toBe(0);
-  await page.getByRole('button', { name: 'Wis dit apparaat en haal mijn kaasplank op' }).click();
+  await page.getByRole('button', { name: 'Wis en haal mijn kaasplank op' }).click();
   await expect(page.getByText('Bewaard in je account')).toBeVisible();
   await page.goto('#/plank');
   await expect(page.getByText('Nog geen kazen geproefd')).toBeVisible();

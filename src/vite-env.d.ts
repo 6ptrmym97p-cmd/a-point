@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="vite-plugin-pwa/vanillajs" />
 
 interface ImportMetaEnv {
   /** Gedeelde catalogus: adres van het Supabase-project, bv. https://abcd.supabase.co. */

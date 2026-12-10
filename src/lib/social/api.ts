@@ -1,5 +1,6 @@
 import type { TasteProfile } from '../../db/types';
 import { SupabaseError, type Supabase } from '../supabase';
+import { t } from '../../i18n';
 
 /**
  * Recensies en profielen in Supabase (supabase/migrations/20261209000000_recensies.sql).
@@ -97,6 +98,16 @@ export interface ReportedReview extends Review {
   reasons: string[];
 }
 
+/** Een reactie op een van jouw recensies, voor de meldingen. */
+export interface CheerNote {
+  reviewId: string;
+  cheeseKey: string;
+  cheese: string;
+  userId: string;
+  name: string;
+  at: string;
+}
+
 export type SocialApi = ReturnType<typeof socialApi>;
 
 export function socialApi(sb: Supabase) {
@@ -104,9 +115,9 @@ export function socialApi(sb: Supabase) {
 
   /** Token van een echt account; anders een duidelijke fout. */
   async function memberToken(): Promise<string> {
-    const t = await sb.token();
-    if (!t || !sb.member()) throw new SupabaseError('Log eerst in met Google.', 401);
-    return t;
+    const tok = await sb.token();
+    if (!tok || !sb.member()) throw new SupabaseError(t('Log eerst in met Google.'), 401);
+    return tok;
   }
 
   const rpc = async <T>(name: string, args: object, t?: string) =>
@@ -121,16 +132,16 @@ export function socialApi(sb: Supabase) {
 
   /** Volgen zonder profiel of jezelf volgen, in gewone taal. */
   function followError(err: unknown): never {
-    if (err instanceof SupabaseError && err.code === '23503') throw new SupabaseError('Kies eerst een weergavenaam.', err.status, err.code);
-    if (err instanceof SupabaseError && err.code === '23514') throw new SupabaseError('Jezelf volgen kan niet.', err.status, err.code);
+    if (err instanceof SupabaseError && err.code === '23503') throw new SupabaseError(t('Kies eerst een weergavenaam.'), err.status, err.code);
+    if (err instanceof SupabaseError && err.code === '23514') throw new SupabaseError(t('Jezelf volgen kan niet.'), err.status, err.code);
     throw err;
   }
 
   /** Fout bij naam kiezen in gewone taal. */
   function nameError(err: unknown): never {
-    if (err instanceof SupabaseError && err.code === '23505') throw new SupabaseError('Deze naam is al bezet. Kies een andere.', err.status, err.code);
+    if (err instanceof SupabaseError && err.code === '23505') throw new SupabaseError(t('Deze naam is al bezet. Kies een andere.'), err.status, err.code);
     if (err instanceof SupabaseError && err.code === '23514')
-      throw new SupabaseError('Kies een naam van 2 tot 30 tekens, zonder e-mailadres of link.', err.status, err.code);
+      throw new SupabaseError(t('Kies een naam van 2 tot 30 tekens, zonder e-mailadres of link.'), err.status, err.code);
     throw err;
   }
 
@@ -182,7 +193,7 @@ export function socialApi(sb: Supabase) {
     recentReviews: (before?: string) => rpc<Review[]>('recent_reviews', { p_before: before ?? null, p_limit: FEED_PAGE }),
     /** Per kaas: [aantal, gemiddelde, aantal laatste 30 dagen]. */
     cheeseRatings: () => rpc<Record<string, [number, number, number]>>('cheese_ratings', {}),
-    /** Per recensie met proosts: [aantal, of jij proostte]. */
+    /** Per recensie met reacties ("stinkerig"): [aantal, of jij reageerde]. */
     cheerCounts: (ids: string[]) => rpc<Record<string, [number, boolean]>>('cheer_counts', { p_ids: ids }),
     async cheer(reviewId: string): Promise<void> {
       await request(
@@ -191,6 +202,8 @@ export function socialApi(sb: Supabase) {
         await memberToken(),
       );
     },
+    /** Wie er bij jouw recensies reageerde, nieuwste eerst (supabase/migrations/20261210120000_meldingen.sql). */
+    myCheers: async () => rpc<CheerNote[]>('my_cheers', { p_limit: 50 }, await memberToken()),
     async uncheer(reviewId: string): Promise<void> {
       const t = await memberToken();
       await request(`/rest/v1/review_cheers?review_id=eq.${encodeURIComponent(reviewId)}&user_id=eq.${sb.member()!.userId}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }, t);
@@ -221,7 +234,7 @@ export function socialApi(sb: Supabase) {
         { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(row) },
         await memberToken(),
       ).catch((err) => {
-        if (err instanceof SupabaseError && err.code === '23503') throw new SupabaseError('Kies eerst een weergavenaam.', err.status, err.code);
+        if (err instanceof SupabaseError && err.code === '23503') throw new SupabaseError(t('Kies eerst een weergavenaam.'), err.status, err.code);
         throw err;
       });
     },
