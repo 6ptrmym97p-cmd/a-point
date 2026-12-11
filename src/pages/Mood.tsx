@@ -163,7 +163,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
         <p className="text-[15px] text-crust">
           <span className="text-[22px] font-bold">{items.length.toLocaleString(locale)}</span> {items.length === 1 ? t('kaas over') : t('kazen over')}
         </p>
-        <p className="text-[13px] text-muted tabular-nums">{t('van {n}', { n: total.toLocaleString(locale) })}</p>
+        <p className="text-[13px] text-muted">{t('van {n}', { n: total.toLocaleString(locale) })}</p>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper">
         <div className="h-full rounded-full bg-wax transition-[width] duration-500 ease-out" style={{ width: `${Math.max((items.length / total) * 100, items.length ? 1 : 0)}%` }} />

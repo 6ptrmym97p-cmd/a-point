@@ -371,7 +371,7 @@ function RulesNl() {
       </Block>
       <Block title="Wat er gebeurt">
         <p>
-          Past een recensie niet? Tik op <strong>Melden</strong>. Een beheerder kan hem verbergen. Wie zich herhaaldelijk niet aan de afspraken houdt, kan niet
+          Past een recensie niet? Tik op <strong>…</strong> en <strong>Recensie melden</strong>. Een beheerder kan hem verbergen. Wie zich herhaaldelijk niet aan de afspraken houdt, kan niet
           meer delen.
         </p>
         <p>Je recensie blijft van jou. Door te delen mag à point hem tonen zolang hij gedeeld is.</p>
@@ -403,7 +403,7 @@ function RulesEn() {
       </Block>
       <Block title="What happens">
         <p>
-          See a review that doesn’t fit? Tap <strong>Report</strong>. An administrator can hide it. Anyone who repeatedly breaks the rules can no longer share.
+          See a review that doesn’t fit? Tap <strong>…</strong> and <strong>Report review</strong>. An administrator can hide it. Anyone who repeatedly breaks the rules can no longer share.
         </p>
         <p>Your review remains yours. By sharing it you allow à point to show it for as long as it is shared.</p>
       </Block>

@@ -173,7 +173,7 @@ function FavoriteShops({ board }: { board: NonNullable<ReturnType<typeof useBoar
                   <div className="truncate font-medium text-crust">{shop.name}</div>
                   {(shop.place || shop.note) && <div className="truncate text-sm text-muted">{shop.place ?? shop.note}</div>}
                 </div>
-                {avg !== undefined && <span className="font-semibold text-crust tabular-nums">★ {formatRating(avg)}</span>}
+                {avg !== undefined && <span className="font-semibold text-crust">★ {formatRating(avg)}</span>}
               </Card>
             );
           })}

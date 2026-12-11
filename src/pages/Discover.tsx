@@ -153,7 +153,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
             <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
           </FilterRow>
           <FilterRow label={t('Land')}>
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+            <div className="chip-scroll no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
               {/* Een gewone keuzelijst is zo breed als de langste landnaam; deze knop is zo breed als wat er gekozen is. */}
               <label
                 className={`relative inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border pr-3 pl-4 text-[15px] font-medium transition ${

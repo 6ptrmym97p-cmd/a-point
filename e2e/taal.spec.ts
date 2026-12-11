@@ -7,7 +7,7 @@ test('taalknop: de app in het Engels, namen van kazen blijven zoals ze zijn, en 
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByRole('link', { name: 'Discover' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByPlaceholder(/Search .* cheeses or by maker/)).toBeVisible();
+  await expect(page.getByPlaceholder(/Search .* cheeses or makers/)).toBeVisible();
 
   // Een kaaspagina: Engelse kopjes en het land in het Engels, de naam van de kaas niet vertaald.
   await page.goto('./#/catalogus/comte');

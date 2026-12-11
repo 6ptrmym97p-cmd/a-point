@@ -134,7 +134,10 @@ export function FilterButton({ open, active, onClick }: { open: boolean; active:
 /** Het vlak dat de filterknop opent: wit met een rand, zodat de chips erin goed zichtbaar zijn. */
 export function FilterPanel({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-2 space-y-4 rounded-card border border-line bg-white p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">{children}</div>
+    // Op een telefoon schuiven de chips zijwaarts; op een groot scherm is er plek en lopen ze door op een nieuwe regel.
+    <div className="mt-2 space-y-4 rounded-card border border-line bg-white p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0 lg:[&_.chip-scroll]:mx-0 lg:[&_.chip-scroll]:flex-wrap lg:[&_.chip-scroll]:overflow-visible lg:[&_.chip-scroll]:px-0">
+      {children}
+    </div>
   );
 }
 
@@ -179,7 +182,7 @@ export function ChipSelect<T extends string>({
   scroll?: boolean;
 }) {
   return (
-    <div className={`flex gap-2 ${scroll ? 'no-scrollbar -mx-4 overflow-x-auto px-4' : 'flex-wrap'}`}>
+    <div className={`flex gap-2 ${scroll ? 'chip-scroll no-scrollbar -mx-4 overflow-x-auto px-4' : 'flex-wrap'}`}>
       {options.map((o) => (
         <Chip key={o.value} selected={value === o.value} onClick={() => onChange(value === o.value ? undefined : o.value)}>
           {o.label}

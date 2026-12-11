@@ -130,7 +130,7 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
 function Stat({ n, label }: { n: number; label: string }) {
   return (
     <span className="block px-2">
-      <span className="block text-[22px] leading-tight font-bold text-crust tabular-nums">{n.toLocaleString(locale)}</span>{' '}
+      <span className="block text-[22px] leading-tight font-bold text-crust">{n.toLocaleString(locale)}</span>{' '}
       <span className="block text-[13px] text-muted">{label}</span>
     </span>
   );
