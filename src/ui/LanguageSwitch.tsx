@@ -1,8 +1,20 @@
+import { Globe } from 'lucide-react';
 import { lang, LANGS, setLang } from '../i18n';
 
 /** Klein: één knop naar de andere taal (NL of EN). Komen er meer talen, dan wordt het hier een keuzelijst. */
-export function LanguageButton({ className = '' }: { className?: string }) {
+export function LanguageButton({ className = '', full }: { className?: string; /** Met wereldbol en de naam van de taal (zijbalk). */ full?: boolean }) {
   const next = LANGS.find((l) => l.code !== lang)!;
+  if (full)
+    return (
+      <button
+        type="button"
+        lang={next.code}
+        onClick={() => setLang(next.code)}
+        className={`inline-flex h-10 items-center gap-2 rounded-lg px-2 text-[14px] font-medium text-muted transition hover:bg-paper hover:text-crust ${className}`}
+      >
+        <Globe size={17} aria-hidden /> {next.label}
+      </button>
+    );
   return (
     <button
       type="button"

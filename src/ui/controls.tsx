@@ -1,10 +1,12 @@
 import type {
   ButtonHTMLAttributes,
+  CSSProperties,
   InputHTMLAttributes,
   ReactNode,
   SelectHTMLAttributes,
   TextareaHTMLAttributes,
 } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
 import { forwardRef } from 'react';
 import { t } from '../i18n';
 
@@ -12,7 +14,7 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'lg' | 'md' | 'sm';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-wax text-white hover:bg-wax-dark active:bg-wax-dark',
+  primary: 'bg-wax text-white hover:bg-wax-dark active:bg-wax-dark disabled:bg-line disabled:text-muted disabled:opacity-100',
   secondary: 'bg-white text-crust border border-line hover:border-crust/30 active:bg-paper',
   ghost: 'text-crust hover:bg-paper active:bg-paper',
   danger: 'bg-white text-wax border border-wax/30 active:bg-wax/10',
@@ -111,6 +113,59 @@ export function Chip({
   );
 }
 
+/** De filterknop naast een zoekveld, met het aantal actieve filters. */
+export function FilterButton({ open, active, onClick }: { open: boolean; active: number; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={t('Filters')}
+      aria-expanded={open}
+      onClick={onClick}
+      className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl transition ${open || active ? 'bg-crust text-white' : 'bg-paper text-crust hover:bg-[#ece7de]'}`}
+    >
+      <SlidersHorizontal size={20} />
+      {active > 0 && (
+        <span className="absolute -top-1.5 -right-1.5 grid h-5 w-5 place-items-center rounded-full bg-wax text-[11px] font-bold text-white">{active}</span>
+      )}
+    </button>
+  );
+}
+
+/** Het vlak dat de filterknop opent: wit met een rand, zodat de chips erin goed zichtbaar zijn. */
+export function FilterPanel({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-2 space-y-4 rounded-card border border-line bg-white p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">{children}</div>
+  );
+}
+
+export function FilterRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <div className="mb-2 text-sm font-medium text-muted">{label}</div>
+      {children}
+    </div>
+  );
+}
+
+/** Sorteren als rij woorden; het gekozen woord staat op een vlakje. */
+export function SortPills<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div className="flex gap-1" role="group" aria-label={t('Sorteer')}>
+      {options.map((s) => (
+        <button
+          key={s.value}
+          type="button"
+          aria-pressed={value === s.value}
+          onClick={() => onChange(s.value)}
+          className={`h-8 rounded-lg px-3 text-sm font-medium transition ${value === s.value ? 'bg-paper text-crust' : 'text-muted hover:text-crust'}`}
+        >
+          {s.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** Eén keuze uit chips; nogmaals tikken wist de keuze. */
 export function ChipSelect<T extends string>({
   options,
@@ -185,7 +240,9 @@ export function ProfileSlider({
         onChange={(e) => onChange(Number(e.target.value))}
         onPointerDown={() => value === undefined && onChange(3)}
         onDoubleClick={() => onChange(undefined)}
-        className={`h-8 w-full ${value === undefined ? 'opacity-40' : ''}`}
+        className="h-8 w-full"
+        data-leeg={value === undefined ? '' : undefined}
+        style={{ '--pct': `${(((value ?? 3) - 1) / 4) * 100}%` } as CSSProperties}
         aria-label={t('{links} tot {rechts}', { links: left, rechts: right })}
       />
     </div>

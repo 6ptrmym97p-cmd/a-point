@@ -173,10 +173,11 @@ test('kaasmakers uit heel Europa en daarbuiten: kies een land en een regio, en z
 
 test('beschermde kazen uit het EU-register: filteren, alle landen, en oude links naar dubbele kazen', async ({ page }) => {
   await page.goto('./#/');
-  // Alle landen staan in de keuzelijst, ook die zonder eigen knop.
+  // De filters zitten achter één knop. Alle landen staan in de keuzelijst, ook die zonder eigen knop.
+  await page.getByRole('button', { name: 'Filters' }).click();
   const land = page.getByRole('combobox', { name: 'Land' });
   await land.selectOption('Zweden');
-  await page.getByRole('button', { name: 'Beschermd', exact: true }).click();
+  await page.getByRole('button', { name: 'AOP of IGP', exact: true }).click();
   await page.getByRole('button', { name: /^Kaffeost/ }).click();
   await expect(page.getByRole('heading', { name: 'Kaffeost' })).toBeVisible();
   await expect(page.getByText('Zweden', { exact: false }).first()).toBeVisible();
@@ -201,6 +202,7 @@ test('extra kazen uit Wikidata: te vinden, en onder een echt land', async ({ pag
 
   // Engelse en Schotse kazen staan onder het Verenigd Koninkrijk, niet onder een eigen "land".
   await page.goto('./#/');
+  await page.getByRole('button', { name: 'Filters' }).click();
   const land = page.getByRole('combobox', { name: 'Land' });
   await expect(land.locator('option', { hasText: /^Engeland/ })).toHaveCount(0);
   await expect(land.locator('option', { hasText: /^Indonesië/ })).toHaveCount(1);

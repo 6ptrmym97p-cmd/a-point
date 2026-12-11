@@ -36,7 +36,7 @@ export default function Proevers() {
         tabs={[
           { key: 'volgend', label: me && following.size > 0 ? `${t('Volgend')} (${following.size})` : t('Volgend') },
           { key: 'iedereen', label: t('Iedereen') },
-          { key: 'alle', label: t('Proevers') },
+          { key: 'alle', label: t('Zoeken') },
         ]}
         value={tab}
         onChange={show}
@@ -124,12 +124,12 @@ function AllReviews({ onPeople }: { onPeople: () => void }) {
           </Button>
         </>
       ) : (
-        <div className="space-y-3">
+        <div className="[&>article+article]:border-t [&>article+article]:border-line">
           {state.reviews.map((r) => (
             <ReviewCard key={r.id} r={r} withAuthor showCheese own={r.userId === me} canReport={!!me} />
           ))}
           {!state.done && (
-            <Button variant="secondary" size="md" className="w-full" disabled={state.more} onClick={more}>
+            <Button variant="secondary" size="md" className="mt-3 w-full" disabled={state.more} onClick={more}>
               {state.more ? t('Laden…') : t('Meer laden')}
             </Button>
           )}
@@ -429,12 +429,12 @@ function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
           <AllPeople more onAll={onAll} />
         </>
       ) : (
-        <div className="mt-3 space-y-3">
+        <div className="mt-3 [&>article+article]:border-t [&>article+article]:border-line">
           {data.reviews.map((r) => (
             <ReviewCard key={r.id} r={r} withAuthor showCheese canReport />
           ))}
           {!state.done && (
-            <Button variant="secondary" size="md" className="w-full" disabled={state.more} onClick={more}>
+            <Button variant="secondary" size="md" className="mt-3 w-full" disabled={state.more} onClick={more}>
               {state.more ? t('Laden…') : t('Meer laden')}
             </Button>
           )}

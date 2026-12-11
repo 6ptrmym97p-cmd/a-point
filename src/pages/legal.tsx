@@ -85,10 +85,10 @@ function SourcesNl() {
           {socialEnabled && <li>Recensies: van de proevers die ze schreven.</li>}
         </ul>
       </Block>
-      <Block title="Foto's">
+      <Block title="Foto’s">
         <p>
-          Catalogusfoto's komen van <Ext href="https://commons.wikimedia.org">Wikimedia Commons</Ext>, met de maker en de licentie bij elke foto. Je eigen
-          foto's blijven van jou{socialEnabled ? ' en staan privé in je account' : ' en staan alleen op je toestel'}.
+          Catalogusfoto’s komen van <Ext href="https://commons.wikimedia.org">Wikimedia Commons</Ext>, met de maker en de licentie bij elke foto. Je eigen
+          foto’s blijven van jou{socialEnabled ? ' en staan privé in je account' : ' en staan alleen op je toestel'}.
         </p>
       </Block>
       <Block title="Lettertype, pictogrammen en software">
@@ -195,7 +195,7 @@ function PrivacyNl() {
             <strong>Openen.</strong> De server van de app ziet, zoals bij elke website, je IP-adres en browser.
           </li>
           <li>
-            <strong>Foto's en Wikipedia-teksten.</strong> Die haalt je browser rechtstreeks bij Wikimedia, dat je IP-adres ziet (
+            <strong>Foto’s en Wikipedia-teksten.</strong> Die haalt je browser rechtstreeks bij Wikimedia, dat je IP-adres ziet (
             <Ext href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">privacybeleid</Ext>). Daarna komen ze uit de opslag op je toestel.
           </li>
           <li>
@@ -234,12 +234,12 @@ function PrivacyNl() {
               <strong>Lijst met proevers.</strong> Standaard sta je erin. Uitzetten kan onder Profiel › Account en privacy.
             </li>
             <li>
-              <strong>Nooit gedeeld.</strong> Met wie je at, waar je kocht, wat je betaalde, je foto's en de rest van je kaasplank.
+              <strong>Nooit gedeeld.</strong> Met wie je at, waar je kocht, wat je betaalde, je foto’s en de rest van je kaasplank.
             </li>
             <li>
               <strong>Jij bepaalt.</strong> Delen kies je per proefmoment. Zet je het uit, of verwijder je het proefmoment of de kaas, dan verdwijnt de recensie
               ook online. Verwijder je je account (Profiel › Account en privacy), dan gaat alles weg: profiel, recensies, reacties, wie je volgt, je kaasplank met
-              foto's en je inlog.
+              foto’s en je inlog.
             </li>
             <li>
               <strong>Melden.</strong> Meld je een recensie, dan bewaren we wie meldde en waarom, alleen voor de beheerder.

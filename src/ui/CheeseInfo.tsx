@@ -5,25 +5,37 @@ import { certLabels, detailLinks, useDetails, useWikipedia, yearLabel } from '..
 import { Section } from './layout';
 
 /**
- * "Over deze kaas": inleiding uit Wikipedia, kenmerken uit Wikidata en links naar andere databases.
- * Verschijnt alleen als er iets bekend is. De inleiding alleen als het artikel in de taal van de app is; anders de korte
- * omschrijving en een link naar het artikel.
+ * Korte omschrijvingen uit Wikidata als "Italiaanse kaas met BOB" of "kaas uit de Jura, Frankrijk" zijn bedoeld om
+ * namen uit elkaar te houden, niet om te lezen: ze herhalen wat al bovenaan staat. Pas een langere omschrijving zegt iets.
  */
-export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: string }) {
-  const d = useDetails(catalogId, name);
+const READABLE = 60;
+
+/**
+ * "Over deze kaas": inleiding uit Wikipedia, kenmerken uit Wikidata, de EU-bescherming en links naar andere databases.
+ * Verschijnt alleen als er iets bekend is. De inleiding alleen als het artikel in de taal van de app is; anders een
+ * langere omschrijving (als die er is) en een link naar het artikel.
+ */
+export function CheeseInfo({ catalogId, name, gi }: { catalogId?: string; name: string; gi?: { pdo: boolean; code: string } }) {
+  const found = useDetails(catalogId, name);
+  const d = found ?? (gi ? {} : undefined);
   const wp = d?.wp;
   const wiki = useWikipedia(wp?.[0] === lang ? wp : undefined);
   const [open, setOpen] = useState(false);
   if (!d) return null;
+  const description = d.d && d.d.length >= READABLE ? d.d : undefined;
+  const protection = gi && `${gi.pdo ? t('Beschermde oorsprongsbenaming') : t('Beschermde geografische aanduiding')} · ${gi.code}`;
 
+  // Wikidata schrijft soorten en kleuren klein ("koemelk, rauwe melk"); in een tabel begint een waarde met een hoofdletter.
+  const sentence = (v?: string) => v && v.charAt(0).toLocaleUpperCase(lang) + v.slice(1);
   const facts: [string, string | undefined][] = [
-    [t('Soort'), d.t?.join(', ')],
-    [t('Gemaakt van'), d.m?.join(', ')],
+    [t('Soort'), sentence(d.t?.join(', '))],
+    [t('Gemaakt van'), sentence(d.m?.join(', '))],
     [t('Herkomst'), d.o?.join(', ')],
-    [t('Keurmerk'), certLabels(d.c).join(', ')],
+    // De EU-bescherming met dossiernummer zegt meer dan de keurmerken uit Wikidata (AOC, BOB, …).
+    [t('Keurmerk'), protection || certLabels(d.c).join(', ')],
     [t('Vernoemd naar'), d.n?.join(', ')],
-    [t('Vorm'), d.s?.join(', ')],
-    [t('Kleur'), d.k?.join(', ')],
+    [t('Vorm'), sentence(d.s?.join(', '))],
+    [t('Kleur'), sentence(d.k?.join(', '))],
     [t('Maker'), d.mk?.join(', ')],
     [t('Sinds'), d.y !== undefined ? yearLabel(d.y) : undefined],
     ...(d.x ?? []),
@@ -44,7 +56,7 @@ export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: stri
     </p>
   );
   // Alleen een bronvermelding en verder niets: geen leeg blok, wel de naamsvermelding.
-  if (!wp && !d.d && shown.length === 0 && links.length === 0) return credit ? <div className="mt-6">{credit}</div> : null;
+  if (!wp && !description && shown.length === 0 && links.length === 0) return credit ? <div className="mt-6">{credit}</div> : null;
 
   return (
     <Section title={t('Over deze kaas')}>
@@ -71,11 +83,11 @@ export function CheeseInfo({ catalogId, name }: { catalogId?: string; name: stri
           <div className="h-4 w-2/3 animate-pulse rounded bg-paper" />
         </div>
       ) : (
-        d.d && <p className="text-[16px] text-crust">{d.d.charAt(0).toUpperCase() + d.d.slice(1).replace(/\.$/, '')}.</p>
+        description && <p className="text-[16px] leading-relaxed text-crust">{description.charAt(0).toUpperCase() + description.slice(1).replace(/\.$/, '')}.</p>
       )}
 
       {shown.length > 0 && (
-        <dl className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 border-t border-line text-[15px]">
+        <dl className="mt-5 first:mt-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 border-t border-line text-[15px]">
           {shown.map(([label, value]) => (
             <div key={label} className="col-span-2 grid grid-cols-subgrid border-b border-line py-2.5">
               <dt className="text-muted">{label}</dt>

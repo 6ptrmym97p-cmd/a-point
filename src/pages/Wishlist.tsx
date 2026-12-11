@@ -34,14 +34,17 @@ export function WishlistTab() {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">{tn(open.length, '{n} kaas om te proberen', '{n} kazen om te proberen')}</p>
-        {!adding && (
-          <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-            <Plus size={16} /> {t('Kaas op je lijst')}
-          </Button>
-        )}
-      </div>
+      {/* Een lege lijst heeft zijn eigen knoppen; dan geen teller "0 kazen" en geen tweede knop. */}
+      {items.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted">{tn(open.length, '{n} kaas om te proberen', '{n} kazen om te proberen')}</p>
+          {!adding && (
+            <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
+              <Plus size={16} /> {t('Kaas op je lijst')}
+            </Button>
+          )}
+        </div>
+      )}
       {adding && <AddWish onDone={() => setAdding(false)} />}
 
       {items.length === 0 && !adding ? (
@@ -64,7 +67,7 @@ export function WishlistTab() {
               <Button size="md" className="flex-1" onClick={() => addToBoard(i)}>
                 <Check size={18} /> {t('Gekocht')}
               </Button>
-              <IconButton label={t('Verwijderen')} onClick={() => confirm(t('"{naam}" van je verlanglijst halen?', { naam: i.name })) && softDelete(db.wishlist, i.id)}>
+              <IconButton label={t('Verwijderen')} onClick={() => confirm(t('“{naam}” van je verlanglijst halen?', { naam: i.name })) && softDelete(db.wishlist, i.id)}>
                 <Trash2 size={20} />
               </IconButton>
             </WishCard>

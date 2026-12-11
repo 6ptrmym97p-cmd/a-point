@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, ChevronDown, ChevronRight, Heart, Plus, Search, Star } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Heart, Plus, Search, Star, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
@@ -8,14 +8,14 @@ import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { canonicalId } from '../lib/catalogOverlay';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
 import { cheeseCount, compareNl, formatRating, normalize, reviewCount } from '../lib/format';
 import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
 import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
 import { Thumb } from '../ui/CheeseThumb';
 import { CatalogTile } from '../ui/CatalogTile';
 import { TILE_GRID } from '../ui/CheeseTile';
-import { Button, Chip, ChipSelect, Input } from '../ui/controls';
+import { Button, Chip, ChipSelect, FilterButton, FilterPanel, FilterRow, Input, SortPills } from '../ui/controls';
 import { ImageCredit } from '../ui/ImageCredit';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
 import { CheeseInfo } from '../ui/CheeseInfo';
@@ -84,6 +84,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
   const [country, setCountry] = useState<string>();
   const [guarded, setGuarded] = useState(false);
   const [sort, setSort] = useState<'aanbevolen' | 'sterren' | 'az'>('aanbevolen');
+  const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const scores = useMemo(() => new Map(ratings ? rankByRating(ratings, 1).map((x) => [x.key, x.score]) : []), [ratings]);
 
@@ -123,79 +124,94 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
   }, [data, query, style, milk, country, guarded, sort, scores]);
 
   if (!data) return null;
+  const active = [style, milk, country, guarded].filter(Boolean).length;
+  const reset = () => (setStyle(undefined), setMilk(undefined), setCountry(undefined), setGuarded(false), setLimit(PAGE));
+  // Bovenaan de startpagina (net geproefd, Kaasstress) alleen als je nog niet zoekt of filtert.
+  const browsing = !query.trim() && !showFilters && active === 0;
   return (
     <>
-      <div className="relative">
-        <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
-        <Input
-          type="search"
-          value={query}
-          onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
-          placeholder={t('Zoek in {n} kazen of op maker', { n: data.catalog.length })}
-          aria-label={t('Zoek kazen')}
-          className="pl-11"
-        />
+      <div className="flex gap-2">
+        <div className="relative flex-1">
+          <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
+            placeholder={t('Zoek in {n} kazen of op maker', { n: data.catalog.length.toLocaleString(locale) })}
+            aria-label={t('Zoek kazen')}
+            className="pl-11"
+          />
+        </div>
+        <FilterButton open={showFilters} active={active} onClick={() => setShowFilters((v) => !v)} />
       </div>
-      {top && !query.trim() && (
+      {showFilters && (
+        <FilterPanel>
+          <FilterRow label={t('Stijl')}>
+            <ChipSelect scroll options={STYLES} value={style} onChange={(v) => (setStyle(v), setLimit(PAGE))} />
+          </FilterRow>
+          <FilterRow label={t('Melkdier')}>
+            <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
+          </FilterRow>
+          <FilterRow label={t('Land')}>
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+              {/* Een gewone keuzelijst is zo breed als de langste landnaam; deze knop is zo breed als wat er gekozen is. */}
+              <label
+                className={`relative inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border pr-3 pl-4 text-[15px] font-medium transition ${
+                  country ? 'border-crust bg-crust text-white' : 'border-transparent bg-paper text-crust hover:border-line'
+                }`}
+              >
+                {country ? t(country) : t('Alle {n} landen', { n: allCountries.length })}
+                <ChevronDown size={16} className={country ? 'text-white' : 'text-muted'} aria-hidden />
+                <select
+                  aria-label={t('Land')}
+                  value={country ?? ''}
+                  onChange={(ev) => (setCountry(ev.target.value || undefined), setLimit(PAGE))}
+                  className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+                >
+                  <option value="">{t('Alle landen')}</option>
+                  {allCountries.map(([c, n]) => (
+                    <option key={c} value={c}>
+                      {t(c)} ({n.toLocaleString(locale)})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {countries.map((c) => (
+                <Chip key={c.value} selected={country === c.value} onClick={() => (setCountry(country === c.value ? undefined : c.value), setLimit(PAGE))}>
+                  {t(c.label)}
+                </Chip>
+              ))}
+            </div>
+          </FilterRow>
+          <FilterRow label={t('Bescherming')}>
+            <Chip selected={guarded} onClick={() => (setGuarded((g) => !g), setLimit(PAGE))}>
+              {t('AOP of IGP')}
+            </Chip>
+          </FilterRow>
+          {active > 0 && (
+            <Button variant="ghost" size="sm" onClick={reset}>
+              <X size={16} /> {t('Wis filters')}
+            </Button>
+          )}
+        </FilterPanel>
+      )}
+      {top && browsing && (
         <>
           <div className="mt-8">{top}</div>
           <h2 className="mt-10 font-serif text-[22px] leading-tight text-crust lg:text-[26px]">{t('Alle kazen')}</h2>
         </>
       )}
-      <div className="mt-3 space-y-2">
-        <ChipSelect scroll options={STYLES} value={style} onChange={(v) => (setStyle(v), setLimit(PAGE))} />
-        <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
-          {/* Een gewone keuzelijst is zo breed als de langste landnaam; deze knop is zo breed als wat er gekozen is. */}
-          <label
-            className={`relative inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border pr-3 pl-4 text-[15px] font-medium transition ${
-              country ? 'border-crust bg-crust text-white' : 'border-transparent bg-paper text-crust hover:border-line'
-            }`}
-          >
-            {country ? t(country) : t('Alle {n} landen', { n: allCountries.length })}
-            <ChevronDown size={16} className={country ? 'text-white' : 'text-muted'} aria-hidden />
-            <select
-              aria-label={t('Land')}
-              value={country ?? ''}
-              onChange={(ev) => (setCountry(ev.target.value || undefined), setLimit(PAGE))}
-              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-            >
-              <option value="">{t('Alle landen')}</option>
-              {allCountries.map(([c, n]) => (
-                <option key={c} value={c}>
-                  {t(c)} ({n.toLocaleString()})
-                </option>
-              ))}
-            </select>
-          </label>
-          {countries.map((c) => (
-            <Chip key={c.value} selected={country === c.value} onClick={() => (setCountry(country === c.value ? undefined : c.value), setLimit(PAGE))}>
-              {t(c.label)}
-            </Chip>
-          ))}
-        </div>
-      </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="text-sm text-muted">
-          {cheeseCount(list.length)}
-        </p>
-        <div className="flex items-center gap-2">
-          <Chip selected={guarded} onClick={() => (setGuarded((g) => !g), setLimit(PAGE))}>
-            <span title={t('Beschermde naam in de EU: AOP (BOB) of IGP (BGA)')}>{t('Beschermd')}</span>
-          </Chip>
-          <label className="flex items-center gap-2 text-sm text-muted">
-            <span className="max-sm:sr-only">{t('Sorteer')}</span>
-            <select
-              value={sort}
-              onChange={(e) => (setSort(e.target.value as typeof sort), setLimit(PAGE))}
-              className="h-10 rounded-lg border border-line bg-white px-2 text-[15px] font-medium text-crust"
-            >
-              <option value="aanbevolen">{t('Aanbevolen')}</option>
-              {scores.size > 0 && <option value="sterren">{t('Best beoordeeld')}</option>}
-              <option value="az">A–Z</option>
-            </select>
-          </label>
-        </div>
+        <p className="text-sm text-muted">{cheeseCount(list.length)}</p>
+        <SortPills
+          options={[
+            { value: 'aanbevolen', label: t('Aanbevolen') },
+            ...(scores.size > 0 ? [{ value: 'sterren' as const, label: t('Sterren') }] : []),
+            { value: 'az', label: 'A–Z' },
+          ]}
+          value={sort}
+          onChange={(v) => (setSort(v), setLimit(PAGE))}
+        />
       </div>
       <div className={`mt-3 ${TILE_GRID}`}>
         {list.slice(0, limit).map((e) => (
@@ -325,11 +341,6 @@ export function CatalogDetail() {
             {e.pgi && <Pill tone="wax">{t('IGP')}</Pill>}
             {e.isGouda && <Pill>{t('Goudse kaas')}</Pill>}
           </div>
-          {e.gi && (
-            <p className="mt-2 text-[14px] text-muted">
-              {e.pdo ? t('Beschermde oorsprongsbenaming') : t('Beschermde geografische aanduiding')} · <span className="whitespace-nowrap">{e.gi}</span>
-            </p>
-          )}
           {maker && (
             <button
               type="button"
@@ -376,10 +387,10 @@ export function CatalogDetail() {
         <Suspense fallback={null}>
           <CommunityReviews cheeseKey={e.id} />
         </Suspense>
-        <CheeseInfo catalogId={e.id} name={e.name} />
+        <CheeseInfo catalogId={e.id} name={e.name} gi={e.gi ? { pdo: !!e.pdo, code: e.gi } : undefined} />
       </div>
       <SimilarCheeses base={e} catalog={data.catalog} />
-      <div className="mt-8 border-t border-line pt-3">
+      <div className="mt-8 border-t border-line pt-3 empty:hidden">
         <SuggestLink to={`/aanvullen?wat=kaas&doel=${encodeURIComponent(e.id)}`}>{t('Iets aanvullen of verbeteren')}</SuggestLink>
       </div>
       <CommunityCredit kind={e.community} />

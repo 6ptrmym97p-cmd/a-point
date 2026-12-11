@@ -32,21 +32,28 @@ export class SupabaseError extends Error {
 const SESSION_KEY = 'a-point.gedeeld.sessie';
 const PKCE_KEY = 'a-point.inloggen';
 
+/** Meldingen uit de database van vóór 'Stinkerig!' (toen heette het proosten), in de huidige woorden. */
+const RENAMED: Record<string, string> = {
+  'Log in met Google om te proosten': 'Log in met Google om te reageren',
+  'Op je eigen recensie proost je niet': 'Op je eigen recensie reageer je niet',
+  'Je proostte vandaag al heel vaak; probeer het morgen weer': 'Je reageerde vandaag al heel vaak; probeer het morgen weer',
+};
+
 /** Foutmeldingen van Supabase in gewone taal. */
 export function explain(status: number, body: Record<string, unknown>): string {
   const code = String(body.error_code ?? body.code ?? '');
   const msg = String(body.msg ?? body.message ?? body.error_description ?? body.error ?? '');
-  if (code === 'otp_disabled' || /signups not allowed/i.test(msg)) return t('Dit e-mailadres heeft nog geen account. Maak het eerst aan in Supabase (Authentication → Users).');
+  if (code === 'otp_disabled' || /signups not allowed/i.test(msg)) return t('Dit e-mailadres heeft geen beheerdersaccount.');
   if (code === 'otp_expired' || /token has expired or is invalid/i.test(msg)) return t('Deze code klopt niet of is verlopen. Vraag een nieuwe mail aan.');
   if (code === 'flow_state_not_found' || code === 'flow_state_expired' || /code verifier|flow state/i.test(msg)) return t('Inloggen is verlopen. Probeer het nog een keer.');
-  if (code === 'provider_disabled' || /provider is not enabled|unsupported provider/i.test(msg)) return t('Inloggen met Google staat nog uit in Supabase (zie README, "Recensies").');
+  if (code === 'provider_disabled' || /provider is not enabled|unsupported provider/i.test(msg)) return t('Inloggen lukt nu niet. Probeer het later nog eens.');
   if (status === 429 || code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return t('Even te vaak geprobeerd. Wacht een paar minuten.');
-  if (code === '23514') return t('Dit past niet (onbekend veld of ongeldige waarde).');
+  if (code === '23514') return t('Dit kon niet worden opgeslagen. Kijk na wat je invulde.');
   if (code === '23505') return t('Deze bestaat al.');
   if (code === '22P02') return t('Niet gevonden.');
-  if (code === 'P0001' && msg) return t(msg);
-  if (code === '42501') return msg && !/permission denied|row-level security/i.test(msg) ? t(msg) : t('Dat mag dit account niet.');
-  return msg || `Er ging iets mis (${status}).`;
+  if (code === 'P0001' && msg) return t(RENAMED[msg] ?? msg);
+  if (code === '42501') return msg && !/permission denied|row-level security/i.test(msg) ? t(RENAMED[msg] ?? msg) : t('Dat mag dit account niet.');
+  return msg || `${t('Er ging iets mis')} (${status})`;
 }
 
 function readJson<T>(key: string): T | null {
@@ -128,7 +135,7 @@ export function createSupabase(url: string, key: string) {
     return body as T;
   }
 
-  /** Een verzoek zonder JSON-verwerking, bv. voor foto's in Storage. Gooit bij geen verbinding, niet bij een foutstatus. */
+  /** Een verzoek zonder JSON-verwerking, bv. voor foto’s in Storage. Gooit bij geen verbinding, niet bij een foutstatus. */
   async function raw(path: string, init: RequestInit = {}, token?: string): Promise<Response> {
     const headers = new Headers(init.headers);
     headers.set('apikey', key);

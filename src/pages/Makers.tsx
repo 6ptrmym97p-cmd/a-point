@@ -358,7 +358,7 @@ export function MakerDetail() {
         )}
       </Section>
 
-      <div className="mt-8 border-t border-line pt-3">
+      <div className="mt-8 border-t border-line pt-3 empty:hidden">
         <SuggestLink to={`/aanvullen?wat=kaas&maker=${encodeURIComponent(m.id)}`}>{t('Kaas toevoegen')}</SuggestLink>
         <SuggestLink to={`/aanvullen?wat=maker&doel=${encodeURIComponent(m.id)}`}>{t('Iets aanvullen of verbeteren')}</SuggestLink>
       </div>

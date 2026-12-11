@@ -75,7 +75,7 @@ export default function CheeseDetail() {
             <Send size={20} /> {t('Stinkertje')}
           </Button>
           <Button className="flex-1" onClick={() => navigate(`/kaas/${cheese.id}/proef`)}>
-            {t('Proef')}
+            {t('Proeven')}
           </Button>
         </>
       }
@@ -167,7 +167,7 @@ export default function CheeseDetail() {
       <ShareCheeseCard cheese={cheese} />
       <CheeseInfo catalogId={cheese.catalogId} name={cheese.name} />
 
-      <Section title={t("Foto's")}>
+      <Section title={t("Foto’s")}>
         <PhotoGallery cheeseId={cheese.id} />
       </Section>
 

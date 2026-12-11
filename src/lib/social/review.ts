@@ -7,7 +7,7 @@ const KEY = /^[a-z0-9][a-z0-9:._-]{0,119}$/;
 const AXES = ['intensity', 'salt', 'maturity', 'body'];
 
 /**
- * Waaronder een kaas recensies verzamelt: zijn id in de catalogus. Zo komen alle Comté's van alle proevers bij
+ * Waaronder een kaas recensies verzamelt: zijn id in de catalogus. Zo komen alle Comté’s van alle proevers bij
  * elkaar. Een eigen kaas die nergens in de catalogus staat, heeft (nog) geen gedeelde pagina.
  */
 export function cheeseKeyOf(c: Pick<Cheese, 'catalogId' | 'name'>): string | undefined {

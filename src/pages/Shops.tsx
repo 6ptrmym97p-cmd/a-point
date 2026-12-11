@@ -45,12 +45,14 @@ export function ShopsTab() {
   const sorted = [...rows].sort((a, b) => Number(!!b.shop.favorite) - Number(!!a.shop.favorite) || b.bought - a.bought || a.shop.name.localeCompare(b.shop.name, 'nl'));
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">{tn(rows.length, '{n} kaasboer', '{n} kaasboeren')}</p>
-        <Button variant="secondary" size="sm" onClick={() => navigate('/kaasboer/nieuw')}>
-          <Plus size={16} /> {t('Kaasboer toevoegen')}
-        </Button>
-      </div>
+      {rows.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted">{tn(rows.length, '{n} kaasboer', '{n} kaasboeren')}</p>
+          <Button variant="secondary" size="sm" onClick={() => navigate('/kaasboer/nieuw')}>
+            <Plus size={16} /> {t('Kaasboer toevoegen')}
+          </Button>
+        </div>
+      )}
       {rows.length === 0 ? (
         <EmptyState
           icon={<Store />}
@@ -132,7 +134,7 @@ export function ShopDetail() {
       )}
       {avg !== undefined && (
         <Card className="mt-4 flex items-center gap-4 p-4">
-          <div className="font-serif text-4xl text-crust tabular-nums">{formatRating(avg)}</div>
+          <div className="font-serif text-4xl text-crust">{formatRating(avg)}</div>
           <div>
             <Stars value={avg} size={20} />
             <div className="mt-1 text-sm text-muted">{t('gemiddeld')}</div>
@@ -193,7 +195,7 @@ export function ShopForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(t('"{naam}" verwijderen?', { naam: original.name }))) return;
+    if (!original || !confirm(t('“{naam}” verwijderen?', { naam: original.name }))) return;
     await softDelete(db.shops, original.id);
     navigate('/plank?tab=kaasboeren', { replace: true });
   }

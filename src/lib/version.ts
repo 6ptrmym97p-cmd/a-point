@@ -21,6 +21,24 @@ export const releaseItems = (r: Release) => (lang === 'en' && r.en ? r.en : r.it
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.14.0',
+    date: '2026-12-11',
+    items: [
+      'Ontdekken is rustiger: zoeken bovenaan, filters achter één knop.',
+      'Kaaspagina’s zonder dubbele informatie, en feiten netjes in een tabel.',
+      'Een proefnotitie is korter: kaasboer, prijs en foto voeg je toe als je wilt.',
+      'Profiel en Account als overzichtelijke lijsten, met schakelaars voor je privacy.',
+      'Alle teksten nagelopen, in het Nederlands en het Engels.',
+    ],
+    en: [
+      'Discover is calmer: search at the top, filters behind one button.',
+      'Cheese pages without repeated details, with the facts in a tidy table.',
+      'A tasting note is shorter: add the shop, price and photo only if you want.',
+      'Profile and Account as clear lists, with switches for your privacy.',
+      'Every text checked, in Dutch and English.',
+    ],
+  },
+  {
     version: '0.13.1',
     date: '2026-12-10',
     items: ['Een kaas of maker voorstellen kan alleen nog als je bent ingelogd.'],

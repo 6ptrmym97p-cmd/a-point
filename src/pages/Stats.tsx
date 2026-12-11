@@ -80,8 +80,8 @@ export default function Stats() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Tile value={String(board.summaries.length)} label={board.summaries.length === 1 ? t('kaas op je plank') : t('kazen op je plank')} />
         <Tile value={String(tastings.length)} label={tastings.length === 1 ? t('proefmoment') : t('proefmomenten')} />
-        <Tile value={formatRating(average(tastings.map(rating))!)} label="gemiddelde score" />
-        <Tile value={sweetSpot?.label ?? '–'} label="jouw lekkerste leeftijd" small />
+        <Tile value={formatRating(average(tastings.map(rating))!)} label={t('gemiddelde score')} />
+        <Tile value={sweetSpot?.label ?? '–'} label={t('jouw lekkerste leeftijd')} small />
       </div>
 
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:[&>section]:mt-9">
@@ -186,7 +186,7 @@ function FavoriteShops({ board }: { board: NonNullable<ReturnType<typeof useBoar
 function Tile({ value, label, small }: { value: string; label: string; small?: boolean }) {
   return (
     <Card className="p-4">
-      <div className={`font-serif text-crust tabular-nums ${small ? 'text-2xl leading-9' : 'text-4xl'}`}>{value}</div>
+      <div className={`font-serif text-crust ${small ? 'text-2xl leading-9' : 'text-4xl'}`}>{value}</div>
       <div className="mt-1 text-sm text-muted">{label}</div>
     </Card>
   );
@@ -202,7 +202,7 @@ function Bars({ rows }: { rows: Row[] }) {
           <div className="relative h-2 flex-1 rounded-full bg-paper">
             <div className="absolute inset-y-0 left-0 rounded-full bg-wax" style={{ width: `${(r.avg / 5) * 100}%` }} />
           </div>
-          <span className="w-9 text-right font-semibold text-crust tabular-nums">{formatRating(r.avg)}</span>
+          <span className="w-9 text-right font-semibold text-crust">{formatRating(r.avg)}</span>
           <span className="w-8 text-right text-[13px] text-muted tabular-nums">{t('×')}{r.n}</span>
         </div>
       ))}

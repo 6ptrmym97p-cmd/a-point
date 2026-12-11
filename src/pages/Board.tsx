@@ -1,4 +1,4 @@
-import { Plus, Search, SlidersHorizontal, SquareCheck, Trash2, X } from 'lucide-react';
+import { Plus, Search, SquareCheck, Trash2, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { type CheeseSummary, useBoard } from '../db/queries';
@@ -8,7 +8,7 @@ import { locale, t, tn } from '../i18n';
 import { cheeseCount, compareNl, normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, STYLES } from '../lib/labels';
-import { Button, ChipSelect, Input } from '../ui/controls';
+import { Button, ChipSelect, FilterButton, FilterPanel, FilterRow, Input, SortPills } from '../ui/controls';
 import { CheeseArt } from '../ui/CheeseArt';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { EmptyState, Page, Section, Tabs } from '../ui/layout';
@@ -142,21 +142,11 @@ export default function Board() {
               <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
               <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Zoek kaas, maker, regio, batch')} className="pl-11" type="search" />
             </div>
-            <button
-              type="button"
-              aria-label={t('Filters')}
-              onClick={() => setShowFilters((v) => !v)}
-              className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl ${showFilters || activeFilters ? 'bg-crust text-white' : 'bg-paper text-crust'}`}
-            >
-              <SlidersHorizontal size={20} />
-              {activeFilters > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 grid h-5 w-5 place-items-center rounded-full bg-wax text-[11px] font-bold text-white">{activeFilters}</span>
-              )}
-            </button>
+            <FilterButton open={showFilters} active={activeFilters} onClick={() => setShowFilters((v) => !v)} />
           </div>
 
           {showFilters && (
-            <div className="mt-2 space-y-4 rounded-card bg-paper p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
+            <FilterPanel>
               <FilterRow label={t('Stijl')}>
                 <ChipSelect scroll options={STYLES} value={filters.style} onChange={(v) => setF('style', v)} />
               </FilterRow>
@@ -184,7 +174,7 @@ export default function Board() {
                   <X size={16} /> {t('Wis filters')}
                 </Button>
               )}
-            </div>
+            </FilterPanel>
           )}
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -202,18 +192,7 @@ export default function Board() {
                 <SquareCheck size={16} aria-hidden /> {t('Kiezen')}
               </button>
             </div>
-            <div className="flex gap-1">
-              {SORTS.map((s) => (
-                <button
-                  key={s.value}
-                  type="button"
-                  onClick={() => setSort(s.value)}
-                  className={`h-8 rounded-lg px-3 text-sm font-medium ${sort === s.value ? 'bg-paper text-crust' : 'text-muted hover:text-crust'}`}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
+            <SortPills options={SORTS} value={sort} onChange={setSort} />
           </div>
 
           <Section>
@@ -232,15 +211,6 @@ export default function Board() {
         </>
       )}
     </Page>
-  );
-}
-
-function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div className="mb-2 text-sm font-medium text-muted">{label}</div>
-      {children}
-    </div>
   );
 }
 

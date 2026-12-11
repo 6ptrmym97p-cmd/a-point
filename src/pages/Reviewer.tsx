@@ -101,7 +101,7 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
             {data.reviews.length === 0 ? (
               <NoReviews text={t('Nog niets gedeeld.')} />
             ) : (
-              <div className="space-y-3">
+              <div className="[&>article+article]:border-t [&>article+article]:border-line">
                 {data.reviews.map((r) => (
                   <ReviewCard key={r.id} r={r} own={own} canReport={account.status === 'lid'} showCheese />
                 ))}

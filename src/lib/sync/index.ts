@@ -132,7 +132,7 @@ export async function wipeAfterSignOut(): Promise<void> {
   setStatus({ state: 'uit' });
 }
 
-/** Bij account verwijderen: je foto's uit Storage. Daarna wist deleteAccount ook dit apparaat. */
+/** Bij account verwijderen: je foto’s uit Storage. Daarna wist deleteAccount ook dit apparaat. */
 export async function forgetAccount(): Promise<void> {
   const m = supabase?.member();
   if (supabase && m) await supabaseRemote(supabase, m.userId).removeAllPhotos();

@@ -152,7 +152,7 @@ export default function TastingForm() {
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTag())}
               placeholder={t('Eigen smaaknoot')}
             />
-            <Button variant="secondary" size="md" className="h-12" onClick={addCustomTag}>
+            <Button variant="secondary" size="md" className="h-12 shrink-0 whitespace-nowrap" onClick={addCustomTag} disabled={!customTag.trim()}>
               {t('Voeg toe')}
             </Button>
           </div>

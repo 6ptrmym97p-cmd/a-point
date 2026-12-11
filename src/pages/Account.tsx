@@ -8,7 +8,7 @@ import { community } from '../lib/community';
 import { prepareSignOut, syncNow, takeOverDevice, useSyncStatus, wipeAfterSignOut } from '../lib/sync';
 import { chooseName, deleteAccount, lastSyncError, refreshProfile, setListed, setShareDefault, shareDefault, signIn, signOut, useAccount } from '../lib/social';
 import { Button, Field, Input } from '../ui/controls';
-import { Card, EmptyState, Page, Section } from '../ui/layout';
+import { Card, EmptyState, List, ListRow, Page, Section } from '../ui/layout';
 import { Avatar, Switch } from '../ui/Social';
 
 const NAMES = {
@@ -129,7 +129,7 @@ function NameForm({
       {askListed && <ListedSwitch checked={listed} onChange={setListedChoice} />}
       {error && <p className="text-[15px] font-medium text-wax">{error}</p>}
       <div className="flex gap-2">
-        <Button type="submit" size="md" disabled={busy || name.trim().length < 2}>
+        <Button type="submit" size={onCancel ? 'md' : 'lg'} className={onCancel ? '' : 'w-full'} disabled={busy || name.trim().length < 2}>
           {submitLabel}
         </Button>
         {onCancel && (
@@ -177,8 +177,8 @@ export function ChooseName({ email }: { email?: string }) {
         </p>
       </div>
       <NameForm initial={initial} submitLabel={t('Naam opslaan')} askListed />
-      <Button variant="ghost" size="sm" onClick={() => signOut()}>
-        <LogOut size={16} /> {t('Uitloggen')}
+      <Button variant="ghost" size="md" className="w-full text-muted" onClick={() => signOut()}>
+        {t('Uitloggen')}
       </Button>
     </div>
   );
@@ -238,60 +238,62 @@ function Member({ name, listed, email }: { name: string; listed?: boolean; email
         <SyncCard />
       </Section>
 
-      {listed !== undefined && (
-        <Section title={t('Zichtbaarheid')}>
-          <ListedSwitch
-            checked={listed}
-            disabled={listedBusy}
-            onChange={async (v) => {
-              setListedBusy(true);
-              setListedError(undefined);
-              try {
-                await setListed(v);
-              } catch (err) {
-                setListedError((err as Error).message);
-              } finally {
-                setListedBusy(false);
+      <Section title={t('Privacy')}>
+        <List>
+          {listed !== undefined && (
+            <ListRow
+              id="lijst-label"
+              title={t('Zichtbaar in de lijst met proevers')}
+              detail={<span id="lijst-uitleg">{t('Anderen kunnen je vinden en volgen.')}</span>}
+              trailing={
+                <Switch
+                  checked={listed}
+                  disabled={listedBusy}
+                  labelledBy="lijst-label"
+                  describedBy="lijst-uitleg"
+                  onChange={async (v) => {
+                    setListedBusy(true);
+                    setListedError(undefined);
+                    try {
+                      await setListed(v);
+                    } catch (err) {
+                      setListedError((err as Error).message);
+                    } finally {
+                      setListedBusy(false);
+                    }
+                  }}
+                />
               }
-            }}
+            />
+          )}
+          <ListRow
+            id="standaard-label"
+            title={t('Nieuwe proefmomenten standaard delen')}
+            trailing={
+              byDefault !== undefined && (
+                <Switch
+                  checked={byDefault}
+                  onChange={(v) => {
+                    setByDefault(v);
+                    setShareDefault(v);
+                  }}
+                  labelledBy="standaard-label"
+                />
+              )
+            }
           />
-          {listedError && <p className="mt-3 text-[15px] text-wax">{listedError}</p>}
-        </Section>
-      )}
-
-      <Section title={t('Delen')}>
-        <Card className="p-4">
-          <div className="flex items-start gap-4">
-            <div className="min-w-0 flex-1">
-              <div id="standaard-label" className="font-medium text-crust">
-                {t('Nieuwe proefmomenten standaard delen')}
-              </div>
-            </div>
-            {byDefault !== undefined && (
-              <Switch
-                checked={byDefault}
-                onChange={(v) => {
-                  setByDefault(v);
-                  setShareDefault(v);
-                }}
-                labelledBy="standaard-label"
-              />
-            )}
-          </div>
-        </Card>
+        </List>
+        {listedError && <p className="mt-3 text-[15px] text-wax">{listedError}</p>}
         {syncError && <p className="mt-3 text-[15px] text-wax">{t('Niet alles kon gedeeld worden:')} {syncError}</p>}
       </Section>
 
-      <Section title={t('Uitloggen')}>
+      <div className="mt-10 space-y-2">
         <SignOut />
-      </Section>
-
-      <Section title={t('Account verwijderen')}>
-        <Button variant="danger" size="md" className="w-full" disabled={busy} onClick={remove}>
+        <Button variant="ghost" size="md" className="w-full text-wax hover:bg-wax/5" disabled={busy} onClick={remove}>
           <Trash2 size={18} /> {t('Account verwijderen')}
         </Button>
         {message && <p className="mt-3 text-[15px] text-muted">{message}</p>}
-      </Section>
+      </div>
     </>
   );
 }

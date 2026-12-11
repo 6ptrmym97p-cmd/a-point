@@ -38,7 +38,7 @@ export function Switch({
       aria-describedby={describedBy}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60 ${checked ? 'bg-herb' : 'bg-line'}`}
+      className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60 ${checked ? 'bg-crust' : 'bg-line'}`}
     >
       <span className={`absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-6' : ''}`} />
     </button>
@@ -147,9 +147,10 @@ export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
         <p className="text-[15px] text-muted">{t('Nog geen recensies.')}</p>
       ) : (
         <>
-          <Summary data={data} />
+          {/* Bij een of twee recensies zegt de verdeling niets; het gemiddelde staat al bovenaan de kaas. */}
+          {data.count >= 3 && <Summary data={data} />}
           <TasteNotes reviews={data.reviews} />
-          <div className="mt-4 space-y-3">
+          <div className="[&>article+article]:border-t [&>article+article]:border-line">
             {(all ? data.reviews : data.reviews.slice(0, SHOWN)).map((r) => (
               <ReviewCard key={r.id} r={r} own={r.userId === me} canReport={account.status === 'lid'} />
             ))}
@@ -273,7 +274,7 @@ export function ReviewCard({
   }
 
   return (
-    <Card className="p-4">
+    <article className="py-5">
       {(!showCheese || withAuthor) && (
         <div className="flex items-center gap-3">
           <Avatar name={r.author} />
@@ -289,7 +290,7 @@ export function ReviewCard({
         <button
           type="button"
           onClick={() => navigate(`/catalogus/${encodeURIComponent(r.cheeseKey)}`)}
-          className={`text-left text-[17px] font-semibold text-crust underline decoration-line underline-offset-4 hover:decoration-crust ${withAuthor ? 'mt-3 block' : ''}`}
+          className={`text-left text-[17px] font-semibold text-crust underline-offset-4 hover:underline ${withAuthor ? 'mt-3 block' : ''}`}
         >
           {r.cheeseName}
         </button>
@@ -322,7 +323,7 @@ export function ReviewCard({
         )}
       </div>
       {reported && <p className="mt-2 text-[13px] text-muted">{reported}</p>}
-    </Card>
+    </article>
   );
 }
 

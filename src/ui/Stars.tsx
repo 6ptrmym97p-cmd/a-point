@@ -67,7 +67,7 @@ export function StarInput({ value, onChange }: { value: number; onChange: (v: nu
           </span>
         ))}
       </div>
-      <span className="font-serif text-2xl text-crust tabular-nums">
+      <span className="font-serif text-2xl text-crust">
         {value ? formatRating(value) : t('Tik om te scoren')}
       </span>
     </div>

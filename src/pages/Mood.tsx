@@ -12,7 +12,7 @@ import { Thumb } from '../ui/CheeseThumb';
 import { EmptyState, Page } from '../ui/layout';
 import { CheeseTile } from '../ui/CheeseTile';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
 
 const RESULTS_PAGE = 36;
 
@@ -161,9 +161,9 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
     <section className="mt-8 lg:mt-0" aria-live="polite">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[15px] text-crust">
-          <span className="text-[22px] font-bold tabular-nums">{items.length}</span> {items.length === 1 ? t('kaas over') : t('kazen over')}
+          <span className="text-[22px] font-bold">{items.length.toLocaleString(locale)}</span> {items.length === 1 ? t('kaas over') : t('kazen over')}
         </p>
-        <p className="text-[13px] text-muted tabular-nums">{t('van {n}', { n: total })}</p>
+        <p className="text-[13px] text-muted tabular-nums">{t('van {n}', { n: total.toLocaleString(locale) })}</p>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper">
         <div className="h-full rounded-full bg-wax transition-[width] duration-500 ease-out" style={{ width: `${Math.max((items.length / total) * 100, items.length ? 1 : 0)}%` }} />

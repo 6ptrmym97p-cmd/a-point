@@ -16,7 +16,7 @@ async function login(page: Page, name = 'Proever Piet', { listed = true } = {}) 
   await page.getByLabel('Weergavenaam').fill(name);
   if (!listed) await page.getByRole('switch', { name: 'Zichtbaar in de lijst met proevers' }).click();
   await page.getByRole('button', { name: 'Naam opslaan' }).click();
-  await expect(page.getByRole('button', { name: 'Account en privacy' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Account en privacy' })).toBeVisible();
 }
 
 /** Een kaas die er al stond van vóór je account (toen à point nog zonder inlog werkte), rechtstreeks in de database. */
@@ -89,7 +89,7 @@ test('inloggen met Google, naam kiezen, delen, melden, intrekken en account verw
   await expect(page.getByText('Deze naam is al bezet. Kies een andere.')).toBeVisible();
   await page.getByLabel('Weergavenaam').fill('Proever Piet');
   await page.getByRole('button', { name: 'Naam opslaan' }).click();
-  await expect(page.getByRole('button', { name: 'Account en privacy' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Account en privacy' })).toBeVisible();
 
   // Delen: de schakelaar staat de eerste keer uit.
   await page.goto('#/catalogus/comte');
@@ -170,7 +170,7 @@ test('Proevers staat in de tabbalk; volgen, en hun recensies staan dan onder Vol
   await expect(page).toHaveURL(/#\/proevers$/);
   await expect(page.getByText('Volg andere kaasliefhebbers')).toBeVisible();
   await expect(page.getByText('Diep nootachtig, met kristallen.')).toBeVisible();
-  await page.getByRole('button', { name: 'Proevers', exact: true }).click();
+  await page.getByRole('button', { name: 'Zoeken', exact: true }).click();
   await expect(page.getByRole('button', { name: /Kaasliefhebber.*2 recensies · 0 volgers/ })).toBeVisible();
   await page.getByRole('button', { name: 'Volgen Kaasliefhebber' }).click();
   await expect(page).toHaveURL(/#\/inloggen\?/);
@@ -194,8 +194,8 @@ test('Proevers staat in de tabbalk; volgen, en hun recensies staan dan onder Vol
   await page.goto('#/proevers');
   await expect(page.getByText('Diep nootachtig, met kristallen.')).toBeVisible();
 
-  // Zoeken op naam, bij Proevers.
-  await page.getByRole('button', { name: 'Proevers', exact: true }).click();
+  // Zoeken op naam, onder Zoeken.
+  await page.getByRole('button', { name: 'Zoeken', exact: true }).click();
   await page.getByLabel('Zoek proevers op naam').fill('liefhebber');
   await expect(page.getByRole('button', { name: /^Volgend\W+tik om Kaasliefhebber te ontvolgen/i })).toBeVisible();
 
@@ -343,6 +343,8 @@ test('je kaasplank staat in je account: met foto terug op een tweede apparaat, e
   // Een kaas met foto.
   await page.goto('#/nieuw');
   await page.getByPlaceholder('Welke kaas?').fill('Fotokaas');
+  // Kaasboer, prijs en foto zitten achter één regel; zo blijft een snelle proefnotitie kort.
+  await page.getByRole('button', { name: /^Aankoop toevoegen/ }).click();
   await page.locator('input[type=file]:not([capture])').setInputFiles({ name: 'kaas.png', mimeType: 'image/png', buffer: readFileSync('public/icon-192.png') });
   await expect(page.getByRole('button', { name: 'Foto weghalen' })).toBeVisible();
   await page.getByRole('button', { name: 'Alleen opslaan' }).click();
@@ -358,7 +360,7 @@ test('je kaasplank staat in je account: met foto terug op een tweede apparaat, e
   await fake.install(second);
   await second.goto('#/profiel');
   await second.getByRole('button', { name: 'Inloggen met Google' }).click();
-  await expect(second.getByRole('button', { name: 'Account en privacy' })).toBeVisible();
+  await expect(second.getByRole('link', { name: 'Account en privacy' })).toBeVisible();
   await second.goto('#/plank');
   await expect(second.getByRole('button', { name: 'Geproefd (2)' })).toBeVisible();
   await second.getByText('Fotokaas').first().click();
@@ -394,7 +396,7 @@ test('je kaasplank staat in je account: met foto terug op een tweede apparaat, e
   // Weer inloggen: alles is er weer.
   await page.goto('#/profiel');
   await page.getByRole('button', { name: 'Inloggen met Google' }).click();
-  await expect(page.getByRole('button', { name: 'Account en privacy' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Account en privacy' })).toBeVisible();
   await page.goto('#/plank');
   await expect(page.getByRole('button', { name: 'Geproefd (3)' })).toBeVisible();
 });
