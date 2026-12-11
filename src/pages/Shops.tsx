@@ -10,6 +10,7 @@ import { Button, Chip, Field, IconButton, Input, Textarea } from '../ui/controls
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
 import { Stars } from '../ui/Stars';
+import { ask } from '../ui/ask';
 
 function shopStats(board: Board, shopId: string) {
   const bought = board.summaries.flatMap((s) => s.purchases.filter((p) => p.shopId === shopId).map((p) => ({ s, p })));
@@ -195,7 +196,7 @@ export function ShopForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(t('“{naam}” verwijderen?', { naam: original.name }))) return;
+    if (!original || !(await ask({ title: t('“{naam}” verwijderen?', { naam: original.name }), ok: t('Verwijderen'), danger: true }))) return;
     await softDelete(db.shops, original.id);
     navigate('/plank?tab=kaasboeren', { replace: true });
   }

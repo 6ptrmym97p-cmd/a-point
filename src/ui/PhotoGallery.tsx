@@ -6,6 +6,7 @@ import { addPhoto, useObjectUrl, usePhotos } from '../lib/images';
 import { Button, ChipSelect } from './controls';
 import { PhotoInput } from './PhotoInput';
 import { t } from '../i18n';
+import { ask } from './ask';
 
 const KINDS: { value: PhotoKind; label: string }[] = [
   { value: 'kaas', get label() { return t('Kaas'); } },
@@ -50,7 +51,7 @@ function Thumb({ photo, onClick }: { photo: Photo; onClick: () => void }) {
 function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
   const url = useObjectUrl(photo.blob);
   async function remove() {
-    if (!confirm(t('Deze foto verwijderen?'))) return;
+    if (!(await ask({ title: t('Deze foto verwijderen?'), ok: t('Verwijderen'), danger: true }))) return;
     await db.photos.delete(photo.id);
     onClose();
   }

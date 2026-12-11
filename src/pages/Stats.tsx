@@ -194,16 +194,20 @@ function Tile({ value, label, small }: { value: string; label: string; small?: b
 
 /** Gemiddelde score (0–5) als dunne balk, met het getal en het aantal proefmomenten als tekst. */
 function Bars({ rows }: { rows: Row[] }) {
+  // Naam boven de balk, zodat lange namen van makers en kaasboeren niet afgekapt worden.
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {rows.map((r) => (
-        <div key={r.key} className="flex items-center gap-3" title={`${r.label}: ${formatRating(r.avg)} · ${tn(r.n, '{n} proefmoment', '{n} proefmomenten')}`}>
-          <span className="w-24 shrink-0 truncate text-[15px] text-crust">{r.label}</span>
-          <div className="relative h-2 flex-1 rounded-full bg-paper">
+        <div key={r.key}>
+          <div className="flex items-baseline justify-between gap-3 text-[15px]">
+            <span className="min-w-0 truncate text-crust">{r.label}</span>
+            <span className="shrink-0 text-[13px] text-muted">
+              <span className="text-[15px] font-semibold text-crust">{formatRating(r.avg)}</span> · {tn(r.n, '{n} proefmoment', '{n} proefmomenten')}
+            </span>
+          </div>
+          <div className="relative mt-1.5 h-1.5 rounded-full bg-paper">
             <div className="absolute inset-y-0 left-0 rounded-full bg-wax" style={{ width: `${(r.avg / 5) * 100}%` }} />
           </div>
-          <span className="w-9 text-right font-semibold text-crust">{formatRating(r.avg)}</span>
-          <span className="w-8 text-right text-[13px] text-muted tabular-nums">{t('×')}{r.n}</span>
         </div>
       ))}
     </div>

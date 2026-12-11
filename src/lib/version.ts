@@ -28,6 +28,7 @@ export const CHANGELOG: Release[] = [
       'Kaaspagina’s zonder dubbele informatie, en feiten netjes in een tabel.',
       'Een proefnotitie is korter: kaasboer, prijs en foto voeg je toe als je wilt.',
       'Profiel en Account als overzichtelijke lijsten, met schakelaars voor je privacy.',
+      'Verwijderen en melden vraagt de app zelf, niet meer met een grijs venster van de browser.',
       'Alle teksten nagelopen, in het Nederlands en het Engels.',
     ],
     en: [
@@ -35,6 +36,7 @@ export const CHANGELOG: Release[] = [
       'Cheese pages without repeated details, with the facts in a tidy table.',
       'A tasting note is shorter: add the shop, price and photo only if you want.',
       'Profile and Account as clear lists, with switches for your privacy.',
+      'Deleting and reporting are confirmed in the app itself, no longer in a grey browser window.',
       'Every text checked, in Dutch and English.',
     ],
   },

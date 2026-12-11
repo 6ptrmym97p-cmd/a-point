@@ -10,6 +10,7 @@ import { chooseName, deleteAccount, lastSyncError, refreshProfile, setListed, se
 import { Button, Field, Input } from '../ui/controls';
 import { Card, EmptyState, List, ListRow, Page, Section } from '../ui/layout';
 import { Avatar, Switch } from '../ui/Social';
+import { ask, tell } from '../ui/ask';
 
 const NAMES = {
   nl: [
@@ -199,13 +200,18 @@ function Member({ name, listed, email }: { name: string; listed?: boolean; email
 
   async function remove() {
     if (
-      !confirm(t('Je account en alles erin verwijderen? Dit kun je niet ongedaan maken.'))
+      !(await ask({
+        title: t('Account verwijderen?'),
+        text: t('Je profiel, recensies en kaasplank met foto’s gaan weg. Dit kun je niet ongedaan maken.'),
+        ok: t('Account verwijderen'),
+        danger: true,
+      }))
     )
       return;
     setBusy(true);
     try {
       const r = await deleteAccount();
-      alert(
+      await tell(
         r === 'alles' ? t('Je account is verwijderd.') : t('Je profiel en recensies zijn verwijderd, je inlog nog niet. Neem contact op via Over à point.'),
       );
     } catch (err) {
@@ -353,7 +359,7 @@ function SyncCard() {
               className="mt-3"
               disabled={busy}
               onClick={async () => {
-                if (!confirm(t('Alles van dit apparaat wissen en je eigen kaasplank ophalen?'))) return;
+                if (!(await ask({ title: t('Alles van dit apparaat wissen en je eigen kaasplank ophalen?'), ok: t('Wis en haal mijn kaasplank op'), danger: true }))) return;
                 setBusy(true);
                 await takeOverDevice().finally(() => setBusy(false));
               }}

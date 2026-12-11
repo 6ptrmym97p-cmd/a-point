@@ -1,9 +1,10 @@
-import { MessageSquareText } from 'lucide-react';
+import { MessageSquareText, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { locale, t } from '../i18n';
 import { social, useAccount, useFollowing } from '../lib/social';
 import type { Reviewer as ReviewerData } from '../lib/social/api';
+import { Button } from '../ui/controls';
 import { EmptyState, Page, Section } from '../ui/layout';
 import { Avatar, FollowButton, NoReviews, ReviewCard } from '../ui/Social';
 
@@ -30,6 +31,7 @@ function NotFound() {
 /** Kop, volgers en gedeelde recensies van een proever; ook je eigen profiel gebruikt dit. */
 export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?: (name: string) => void; own?: boolean }) {
   const account = useAccount();
+  const navigate = useNavigate();
   const following = useFollowing();
   const [state, setState] = useState<{ id: string; data?: ReviewerData | null; error?: string }>();
 
@@ -99,7 +101,18 @@ export function ReviewerView({ id, onLoad, own: ownPage }: { id: string; onLoad?
           )}
           <Section title={own ? t('Gedeeld') : t('Geproefd')}>
             {data.reviews.length === 0 ? (
-              <NoReviews text={t('Nog niets gedeeld.')} />
+              own ? (
+                <NoReviews
+                  text={t('Wat je deelt, staat hier.')}
+                  action={
+                    <Button variant="secondary" size="md" onClick={() => navigate('/nieuw')}>
+                      <Plus size={18} /> {t('Nieuwe proefnotitie')}
+                    </Button>
+                  }
+                />
+              ) : (
+                <NoReviews text={t('Nog niets gedeeld.')} />
+              )
             ) : (
               <div className="[&>article+article]:border-t [&>article+article]:border-line">
                 {data.reviews.map((r) => (

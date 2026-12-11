@@ -1,8 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { lang, t } from '../i18n';
 import { certLabels, detailLinks, useDetails, useWikipedia, yearLabel } from '../lib/details';
-import { Section } from './layout';
+import { LinkLine, Section } from './layout';
 
 /**
  * Korte omschrijvingen uit Wikidata als "Italiaanse kaas met BOB" of "kaas uit de Jura, Frankrijk" zijn bedoeld om
@@ -23,11 +22,16 @@ export function CheeseInfo({ catalogId, name, gi }: { catalogId?: string; name: 
   const [open, setOpen] = useState(false);
   if (!d) return null;
   const description = d.d && d.d.length >= READABLE ? d.d : undefined;
-  const protection = gi && `${gi.pdo ? t('Beschermde oorsprongsbenaming') : t('Beschermde geografische aanduiding')} · ${gi.code}`;
+  // Het dossiernummer (PDO-FR-0116) breekt niet midden in een regel af.
+  const protection = gi && (
+    <>
+      {gi.pdo ? t('Beschermde oorsprongsbenaming') : t('Beschermde geografische aanduiding')} · <span className="whitespace-nowrap">{gi.code}</span>
+    </>
+  );
 
   // Wikidata schrijft soorten en kleuren klein ("koemelk, rauwe melk"); in een tabel begint een waarde met een hoofdletter.
   const sentence = (v?: string) => v && v.charAt(0).toLocaleUpperCase(lang) + v.slice(1);
-  const facts: [string, string | undefined][] = [
+  const facts: [string, ReactNode][] = [
     [t('Soort'), sentence(d.t?.join(', '))],
     [t('Gemaakt van'), sentence(d.m?.join(', '))],
     [t('Herkomst'), d.o?.join(', ')],
@@ -40,7 +44,7 @@ export function CheeseInfo({ catalogId, name, gi }: { catalogId?: string; name: 
     [t('Sinds'), d.y !== undefined ? yearLabel(d.y) : undefined],
     ...(d.x ?? []),
   ];
-  const shown = facts.filter((f): f is [string, string] => !!f[1]);
+  const shown = facts.filter(([, v]) => !!v);
   const long = (wiki?.extract.length ?? 0) > 420;
   const links = detailLinks(d);
   // Artikel in een andere taal dan de app: geen inleiding, wel een link.
@@ -97,19 +101,7 @@ export function CheeseInfo({ catalogId, name, gi }: { catalogId?: string; name: 
         </dl>
       )}
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {links.map((l) => (
-          <a
-            key={l.label}
-            href={l.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1 rounded-lg bg-paper px-3 text-[14px] font-medium text-crust hover:bg-[#ece7de]"
-          >
-            {l.label} <ArrowUpRight size={14} className="text-muted" />
-          </a>
-        ))}
-      </div>
+      <LinkLine links={links} lead={t('Meer op')} className="mt-4" />
       {credit}
     </Section>
   );

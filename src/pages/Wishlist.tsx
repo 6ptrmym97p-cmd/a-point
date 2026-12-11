@@ -11,6 +11,7 @@ import { KaasstressCard } from '../ui/KaasstressCard';
 import { Card, EmptyState, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
 import { Stars } from '../ui/Stars';
+import { ask } from '../ui/ask';
 
 /** Oude links naar de verlanglijst: die staat nu als tab onder Mijn kazen. */
 export default function Wishlist() {
@@ -67,7 +68,7 @@ export function WishlistTab() {
               <Button size="md" className="flex-1" onClick={() => addToBoard(i)}>
                 <Check size={18} /> {t('Gekocht')}
               </Button>
-              <IconButton label={t('Verwijderen')} onClick={() => confirm(t('“{naam}” van je verlanglijst halen?', { naam: i.name })) && softDelete(db.wishlist, i.id)}>
+              <IconButton label={t('Verwijderen')} onClick={async () => (await ask({ title: t('“{naam}” van je verlanglijst halen?', { naam: i.name }), ok: t('Verwijderen'), danger: true })) && softDelete(db.wishlist, i.id)}>
                 <Trash2 size={20} />
               </IconButton>
             </WishCard>

@@ -334,3 +334,26 @@ function BottomNav() {
     </nav>
   );
 }
+
+/** Links naar andere sites als één rustige regel ("Meer op TasteAtlas · Wikidata"), geen rij knoppen. */
+export function LinkLine({ links, lead, className = '' }: { links: { label: string; href: string }[]; lead?: string; className?: string }) {
+  if (links.length === 0) return null;
+  return (
+    <p className={`text-[14px] leading-relaxed text-muted ${className}`}>
+      {lead && `${lead} `}
+      {links.map((l, i) => (
+        <span key={l.label}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-crust underline decoration-line decoration-1 underline-offset-4 hover:decoration-crust"
+          >
+            {l.label}
+          </a>
+          {i < links.length - 1 && <span aria-hidden> · </span>}
+        </span>
+      ))}
+    </p>
+  );
+}
