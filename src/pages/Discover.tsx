@@ -163,7 +163,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
           <FilterRow label={t('Korst')}>
             <ChipSelect scroll options={RINDS} value={rind} onChange={(v) => (setRind(v), setLimit(PAGE))} />
           </FilterRow>
-          <FilterRow label={t('Melkdier')}>
+          <FilterRow label={t('Dier')}>
             <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
           </FilterRow>
           <FilterRow label={t('Land')}>

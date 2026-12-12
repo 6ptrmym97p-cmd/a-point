@@ -170,7 +170,7 @@ export default function Board() {
                   <ChipSelect scroll options={rinds} value={filters.rind} onChange={(v) => setF('rind', v)} />
                 </FilterRow>
               )}
-              <FilterRow label={t('Melkdier')}>
+              <FilterRow label={t('Dier')}>
                 <ChipSelect scroll options={MILK_ANIMALS} value={filters.milk} onChange={(v) => setF('milk', v)} />
               </FilterRow>
               {anyRaw && (

@@ -92,7 +92,7 @@ export default function Stats() {
         </Section>
       )}
       {byMilk.length > 0 && (
-        <Section title={t('Score per melkdier')}>
+        <Section title={t('Score per dier')}>
           <Bars rows={byMilk} />
         </Section>
       )}
