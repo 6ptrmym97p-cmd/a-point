@@ -33,6 +33,7 @@ export const GRAPJES = {
   legePlank: [
     { nl: 'Tijd om de kaas aan het rollen te brengen.', en: 'Time to get the cheese rolling.' },
     { nl: 'Elke kenner begon ooit met één plakje.', en: 'Every expert started with a single slice.' },
+    { nl: 'Just brie yourself.', en: 'Just brie yourself.' },
   ],
 
   /** Verlanglijst, als die nog leeg is. */
@@ -52,6 +53,7 @@ export const GRAPJES = {
   foutscherm: [
     { nl: 'Dat is een gat in de kaas.', en: 'Well, that’s a hole in the cheese.' },
     { nl: 'Er is iets uit de vorm gelopen.', en: 'Something got a bit runny.' },
+    { nl: 'What the fondue?!', en: 'What the fondue?!' },
   ],
 } satisfies Record<string, Grapje[]>;
 
