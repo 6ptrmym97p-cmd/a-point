@@ -21,6 +21,12 @@ export const releaseItems = (r: Release) => (lang === 'en' && r.en ? r.en : r.it
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.16.0',
+    date: '2026-12-12',
+    items: ['Overal in de app een cheesy grapje: bij het opslaan en delen van een proefnotitie, bij Kaasstress, als je uitlogt of niets kunt vinden, en nog veel meer.'],
+    en: ['Cheesy jokes all over the app: when you save or share a tasting note, on Cheese stress, when you sign out or can’t find anything, and plenty more.'],
+  },
+  {
     version: '0.15.0',
     date: '2026-12-12',
     items: [

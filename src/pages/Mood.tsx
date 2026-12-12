@@ -8,6 +8,7 @@ import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
 import { compareNl, normalize } from '../lib/format';
+import { useGrapje } from '../lib/grapje';
 import { type Answers, answerLabel, filterItems, type MoodItem, nextStep } from '../lib/mood';
 import { Thumb } from '../ui/CheeseThumb';
 import { EmptyState, Page } from '../ui/layout';
@@ -149,6 +150,7 @@ export default function Mood() {
 /** De lijst onder de keuzes: krimpt bij elke keuze, met een balk die laat zien hoeveel er nog over is. */
 function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: number; limit: number; onMore: () => void }) {
   const navigate = useNavigate();
+  const nietsGevonden = useGrapje('nietsGevonden');
   const sorted = useMemo(
     () =>
       [...items].sort(
@@ -173,7 +175,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
       </div>
 
       {items.length === 0 ? (
-        <EmptyState icon={<X />} title={t('Geen kaas gevonden')} />
+        <EmptyState icon={<X />} title={t('Geen kaas gevonden')} text={nietsGevonden} />
       ) : (
         <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-4 lg:gap-x-4">
           {sorted.slice(0, limit).map((i) => {

@@ -2,6 +2,7 @@ import { ChevronRight, Search, Send, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { locale, t, tn } from '../i18n';
+import { useGrapje } from '../lib/grapje';
 import { cachedFeed, fetchFeed, signIn, social, useAccount, useFollowing } from '../lib/social';
 import { FEED_PAGE, PEOPLE_PAGE, type Feed, type Person, type Review } from '../lib/social/api';
 import { cachedRecent, fetchRecent } from '../lib/social/ratings';
@@ -357,6 +358,7 @@ type Loaded = { data?: Feed; fetchedAt?: number; error?: string; more?: boolean;
 /** Recensies van wie je volgt: eerst de bewaarde kopie (ook offline), dan vers; verder bladeren met Meer laden. */
 function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
   const following = useFollowing();
+  const maatjes = useGrapje('niemandGevolgd');
   // Volg je iemand vanuit de suggesties hieronder, dan laadt de tijdlijn opnieuw.
   const key = useMemo(() => [...following].sort().join(','), [following]);
   const [state, setState] = useState<Loaded>(() => {
@@ -408,7 +410,7 @@ function Timeline({ me, onAll }: { me: string; onAll: () => void }) {
   if (data.following === 0)
     return (
       <>
-        <EmptyState icon={<Users />} title={t('Je volgt nog niemand')} />
+        <EmptyState icon={<Users />} title={t('Je volgt nog niemand')} text={maatjes} />
         <AllPeople onAll={onAll} />
       </>
     );

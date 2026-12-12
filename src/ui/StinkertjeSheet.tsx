@@ -2,6 +2,7 @@ import { Send, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Cheese } from '../db/types';
+import { useGrapje } from '../lib/grapje';
 import { useAccount } from '../lib/social';
 import { stinkertjeFrom, stinkertjeUrl } from '../lib/stinkertje';
 import { t } from '../i18n';
@@ -12,6 +13,7 @@ import { Button, Field, IconButton, Textarea } from './controls';
 export function StinkertjeSheet({ cheese, rating, onClose }: { cheese: Cheese; rating?: number; onClose: () => void }) {
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
+  const grap = useGrapje('stinkertje');
   // Een stinkertje komt van je gebruikersnaam; zonder account van "Iemand".
   const account = useAccount();
   const from = account.status === 'lid' ? account.profile.name : '';
@@ -42,6 +44,7 @@ export function StinkertjeSheet({ cheese, rating, onClose }: { cheese: Cheese; r
           </IconButton>
         </div>
         <div className="space-y-4 px-4 pt-2 pb-4">
+          {grap && <p className="text-[15px] text-muted">{grap}</p>}
           <Field label={t('Waarom deze proeven?')}>
             <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('bv. Lekker met een glas Vin Jaune')} maxLength={300} />
           </Field>

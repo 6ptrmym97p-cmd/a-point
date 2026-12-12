@@ -6,6 +6,7 @@ import { db } from '../db/db';
 import { lang, locale, t } from '../i18n';
 import { community } from '../lib/community';
 import { prepareSignOut, syncNow, takeOverDevice, useSyncStatus, wipeAfterSignOut } from '../lib/sync';
+import { useGrapje } from '../lib/grapje';
 import { chooseName, deleteAccount, lastSyncError, refreshProfile, setListed, setShareDefault, shareDefault, signIn, signOut, useAccount } from '../lib/social';
 import { Button, Field, Input } from '../ui/controls';
 import { Card, EmptyState, List, ListRow, Page, Section } from '../ui/layout';
@@ -164,10 +165,12 @@ function ListedSwitch({ checked, onChange, disabled }: { checked: boolean; onCha
 
 export function ChooseName({ email }: { email?: string }) {
   const [initial] = useState(suggestName);
+  const grap = useGrapje('proevernaam');
   return (
     <div className="mt-2 space-y-5">
       <div>
         <h2 className="font-serif text-[26px] leading-tight text-crust">{t('Kies een naam')}</h2>
+        {grap && <p className="mt-1 text-[16px] font-medium text-crust">{grap}</p>}
         <p className="mt-2 text-[15px] text-muted">
           {email && `${t('Ingelogd als {email}.', { email })} `}
           {t('Met een naam ga je akkoord met de')}{' '}
@@ -398,7 +401,8 @@ function SignOut() {
   async function finish(everywhere: boolean, wipe: boolean) {
     await signOut(everywhere);
     if (wipe) await wipeAfterSignOut();
-    navigate('/', { replace: true });
+    // Ontdekken zegt dan even gedag.
+    navigate('/', { replace: true, state: { melding: 'uitgelogd' } });
   }
   async function start(everywhere: boolean) {
     setStep({ everywhere, checking: true });

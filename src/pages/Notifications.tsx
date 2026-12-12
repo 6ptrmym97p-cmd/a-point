@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../i18n';
 import { timeAgo } from '../lib/format';
+import { useGrapje } from '../lib/grapje';
 import { useAccount } from '../lib/social';
 import { markInboxSeen, refreshInbox, useInbox } from '../lib/social/inbox';
 import { EmptyState, Page } from '../ui/layout';
@@ -14,6 +15,7 @@ export default function Notifications() {
   const { items, seen } = useInbox();
   // Wat nieuw was toen je hier kwam, blijft gemarkeerd zolang je kijkt.
   const [seenBefore] = useState(seen);
+  const stil = useGrapje('geenMeldingen');
   useEffect(() => {
     refreshInbox().then(markInboxSeen);
   }, []);
@@ -24,7 +26,7 @@ export default function Notifications() {
       {account.status !== 'lid' ? (
         <EmptyState icon={<Bell />} title={t('Meldingen')} text={t('Log in om meldingen te krijgen.')} />
       ) : items.length === 0 ? (
-        <EmptyState icon={<Bell />} title={t('Nog geen meldingen')} text={t('Vindt iemand je recensie stinkerig, dan zie je dat hier.')} />
+        <EmptyState icon={<Bell />} title={t('Nog geen meldingen')} text={t('Vindt iemand je recensie stinkerig, dan zie je dat hier.')} grap={stil} />
       ) : (
         <ul className="divide-y divide-line">
           {items.map((n) => (

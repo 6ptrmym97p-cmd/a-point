@@ -6,6 +6,7 @@ import type { MilkAnimal, Rind, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { locale, t, tn } from '../i18n';
 import { cheeseCount, compareNl, normalize } from '../lib/format';
+import { useGrapje } from '../lib/grapje';
 import { houseOf } from '../lib/house';
 import { MILK_ANIMALS, RINDS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, FilterButton, FilterPanel, FilterRow, Input, SortPills } from '../ui/controls';
@@ -41,6 +42,7 @@ const SCORES = ['3', '3.5', '4', '4.5'].map((v) => ({ value: v, label: `≥ ${Nu
 export default function Board() {
   const board = useBoard();
   const navigate = useNavigate();
+  const legePlank = useGrapje('legePlank');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('recent');
   const [filters, setFilters] = useState<Filters>({});
@@ -137,6 +139,7 @@ export default function Board() {
         <EmptyState
           icon={<CheeseArt style="halfhard" className="art h-auto w-32" />}
           title={t('Nog geen kazen geproefd')}
+          text={legePlank}
           action={
             <div className="flex flex-col gap-3">
               <Button onClick={() => navigate('/nieuw')}>
