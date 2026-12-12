@@ -288,13 +288,14 @@ export function CatalogDetail() {
   const data = useDiscoverData();
   const [justWished, setJustWished] = useState(false);
   const requireMember = useRequireMember();
+  const kapot = useGrapje('kapotteLink');
   const ratings = useCheeseRatings();
   if (!data) return null;
   const e = id ? data.catalog.find((x) => x.id === canonicalId(id)) : undefined;
   if (!e)
     return (
       <Page back title={t('Kaas')}>
-        <EmptyState icon={<Search />} title={t('Niet gevonden')} />
+        <EmptyState icon={<Search />} title={t('Niet gevonden')} text={kapot} />
       </Page>
     );
   const boardId = data.onBoard.get(e.id);

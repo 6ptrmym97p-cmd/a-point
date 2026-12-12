@@ -5,10 +5,11 @@ import { removeCheese } from '../db/remove';
 import { tastingAge, useCheese } from '../db/queries';
 import type { Cheese, Purchase, Shop, Tasting } from '../db/types';
 import { ageOn, formatStatedAge } from '../lib/age';
-import { grapje } from '../lib/grapje';
+import { grapje, useGrapje } from '../lib/grapje';
 import { t, tn } from '../i18n';
 import { average, formatDate, formatEuro, formatRating, today } from '../lib/format';
 import { AgeBadge } from '../ui/AgeBadge';
+import { Banner } from '../ui/Banner';
 import { PhotoGallery } from '../ui/PhotoGallery';
 import { StinkertjeSheet } from '../ui/StinkertjeSheet';
 import { compareHouses, type HouseRow, houseOf } from '../lib/house';
@@ -31,11 +32,12 @@ export default function CheeseDetail() {
   const navigate = useNavigate();
   const data = useCheese(id);
   const [sharing, setSharing] = useState(false);
+  const kapot = useGrapje('kapotteLink');
   const location = useLocation();
-  const justSaved = (location.state as { opgeslagen?: boolean } | null)?.opgeslagen;
-  // Net een proefnotitie opgeslagen: een grapje, zolang je op deze pagina blijft. Daarna wissen we het teken, zodat
-  // opnieuw laden of terugkomen het niet nog eens laat zien.
-  const [saved] = useState(() => (justSaved ? (grapje('opgeslagen') ?? t('Opgeslagen')) : undefined));
+  const justSaved = (location.state as { melding?: 'opgeslagen' | 'gedeeld' } | null)?.melding;
+  // Net een proefnotitie opgeslagen (of gedeeld): een grapje, zolang je op deze pagina blijft. Daarna wissen we het
+  // teken, zodat opnieuw laden of terugkomen het niet nog eens laat zien.
+  const [saved] = useState(() => (justSaved ? (grapje(justSaved) ?? grapje('opgeslagen') ?? t('Opgeslagen')) : undefined));
   useEffect(() => {
     if (justSaved) navigate(location.pathname, { replace: true, state: null });
   }, [justSaved, navigate, location.pathname]);
@@ -45,7 +47,7 @@ export default function CheeseDetail() {
   if (!s)
     return (
       <Page back title={t('Kaas')}>
-        <EmptyState icon={<Utensils />} title={t('Niet gevonden')} />
+        <EmptyState icon={<Utensils />} title={t('Niet gevonden')} text={kapot} />
       </Page>
     );
 
@@ -89,11 +91,7 @@ export default function CheeseDetail() {
         </>
       }
     >
-      {saved && (
-        <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-herb/12 px-4 py-3 text-[15px] font-medium text-herb">
-          <Check size={18} className="shrink-0" /> {saved}
-        </p>
-      )}
+      {saved && <Banner icon={<Check size={18} />}>{saved}</Banner>}
       <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
       <div className="lg:sticky lg:top-24">
       <CheeseHeader cheese={cheese} origin={origin} onAddHouse={() => navigate(`/kaas/${cheese.id}/bewerken`)} />

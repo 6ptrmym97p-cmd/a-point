@@ -6,6 +6,7 @@ import type { CatalogEntry } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
 import { t } from '../i18n';
 import { formatDate } from '../lib/format';
+import { useGrapje } from '../lib/grapje';
 import { useAccount } from '../lib/social';
 import type { Review } from '../lib/social/api';
 import { cachedRecent, fetchRecent, rankByRating, useCheeseRatings, type Rating } from '../lib/social/ratings';
@@ -20,6 +21,7 @@ import { Stars } from './Stars';
  */
 export default function Highlights() {
   const [recent, setRecent] = useState<Review[] | undefined>(cachedRecent);
+  const vers = useGrapje('nieuweRecensies');
   const ratings = useCheeseRatings();
   const catalog = useLiveQuery(() => loadCatalog(), []);
 
@@ -51,7 +53,7 @@ export default function Highlights() {
   if (!recent?.length) return <Invite />;
   return (
     <div className="mb-10 space-y-10">
-      <Row title={t('Net geproefd')} action={<MoreLink to="/proevers?tab=iedereen">{t('Alle recensies')}</MoreLink>}>
+      <Row title={t('Net geproefd')} sub={vers} action={<MoreLink to="/proevers?tab=iedereen">{t('Alle recensies')}</MoreLink>}>
         {recent.slice(0, 12).map((r) => (
           <RecentCard key={r.id} r={r} />
         ))}
@@ -74,11 +76,14 @@ export default function Highlights() {
   );
 }
 
-function Row({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+function Row({ title, sub, action, children }: { title: string; sub?: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section>
       <div className="mb-3 flex items-end justify-between gap-3">
-        <h2 className="font-serif text-[22px] leading-tight text-crust lg:text-[26px]">{title}</h2>
+        <div className="min-w-0">
+          <h2 className="font-serif text-[22px] leading-tight text-crust lg:text-[26px]">{title}</h2>
+          {sub && <p className="mt-0.5 text-[15px] text-muted">{sub}</p>}
+        </div>
         {action}
       </div>
       <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:-mx-8 lg:scroll-px-8 lg:px-8">{children}</div>

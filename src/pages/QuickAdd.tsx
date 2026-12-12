@@ -5,6 +5,7 @@ import { alive, create, db, save } from '../db/db';
 import type { Cheese, MilkTreatment } from '../db/types';
 import { addToUserCatalog, fromCatalog, loadCatalog, type Suggestion } from '../lib/catalog';
 import { canonicalId } from '../lib/catalogOverlay';
+import { grapje } from '../lib/grapje';
 import { lookupBatch, type BatchMatch } from '../lib/batch';
 import { formatStatedAge } from '../lib/age';
 import { t } from '../i18n';
@@ -14,6 +15,7 @@ import { findMaker, makerById, makerOfEntry } from '../lib/makers';
 import { MakerPicker } from '../ui/MakerPicker';
 import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
+import { Banner } from '../ui/Banner';
 import { Button, Chip, ChipSelect, Field, IconButton, Input } from '../ui/controls';
 import { MILK_TREATMENTS } from '../lib/labels';
 import { List, ListRow, Page, Section } from '../ui/layout';
@@ -30,6 +32,8 @@ export default function QuickAdd() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const tasting = !params.get('catalogus') && !params.get('maker') && !params.get('naam');
+  // Via "Gekocht" op je verlanglijst: een grapje boven het formulier.
+  const [boughtJoke] = useState(() => (params.get('gekocht') ? grapje('gekocht') : undefined));
   // Bij een proefnotitie eerst alleen naam en maker; de aankoop klap je open. Bij "Gekocht" staat alles er meteen.
   const [details, setDetails] = useState(!tasting);
   const [name, setName] = useState(params.get('naam') ?? '');
@@ -198,6 +202,7 @@ export default function QuickAdd() {
         )
       }
     >
+      {boughtJoke && <Banner>{boughtJoke}</Banner>}
       <NameAutocomplete value={name} onChange={changeName} onPick={pick} picked={!!picked} />
       {name.trim() && !picked && <p className="mt-2 text-[13px] text-muted">{t('Nieuwe kaas')}</p>}
       {picked?.kind === 'cheese' && (

@@ -79,7 +79,7 @@ export default function TastingForm() {
     if (row.shared || original?.shared) syncReviews();
     // Via de plusknop: door naar de kaas met je nieuwe proefnotitie. Anders terug naar waar je vandaan kwam.
     // De kaaspagina zegt dan even dat het is opgeslagen, met een grapje.
-    if (fresh && row.cheeseId) navigate(`/kaas/${row.cheeseId}`, { replace: true, state: { opgeslagen: true } });
+    if (fresh && row.cheeseId) navigate(`/kaas/${row.cheeseId}`, { replace: true, state: { melding: row.shared ? 'gedeeld' : 'opgeslagen' } });
     else navigate(-1);
   }
 

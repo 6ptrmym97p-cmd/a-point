@@ -1,7 +1,9 @@
-import { lazy, Suspense } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/community';
 import { t } from '../i18n';
+import { grapje } from '../lib/grapje';
+import { Banner } from '../ui/Banner';
 import { KaasstressCard } from '../ui/KaasstressCard';
 import { LanguageButton } from '../ui/LanguageSwitch';
 import { Page } from '../ui/layout';
@@ -21,10 +23,19 @@ const LEGACY: Record<string, string> = {
 /** De startpagina: ontdek kazen en makers, en zie wat andere proevers ervan vinden. */
 export default function Home() {
   const [params] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Net uitgelogd: één keer een afscheid. Daarna wissen we het teken, zodat opnieuw laden het niet nog eens laat zien.
+  const signedOut = (location.state as { melding?: string } | null)?.melding === 'uitgelogd';
+  const [bye] = useState(() => (signedOut ? grapje('uitloggen') : undefined));
+  useEffect(() => {
+    if (signedOut) navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: null });
+  }, [signedOut, navigate, location.pathname, location.search]);
   const legacy = LEGACY[params.get('tab') ?? ''];
   if (legacy) return <Navigate to={legacy} replace />;
   return (
     <Page title={t('Ontdekken')} brand wide actions={<LanguageButton className="lg:hidden" />}>
+      {bye && <Banner>{bye}</Banner>}
       <DiscoverList
         top={
           <>

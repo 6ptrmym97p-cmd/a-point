@@ -164,13 +164,14 @@ export function Card({ children, className = '', onClick }: { children: ReactNod
   );
 }
 
-export function EmptyState({ icon, title, text, action }: { icon: ReactNode; title: string; text?: string; action?: ReactNode }) {
+export function EmptyState({ icon, title, text, grap, action }: { icon: ReactNode; title: string; text?: string; grap?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
       {/* Een pictogram klein; een kaastekening (art) op ware grootte. */}
       <div className="mb-3 text-muted [&_svg:not(.art)]:h-7 [&_svg:not(.art)]:w-7">{icon}</div>
       <h2 className="font-serif text-[22px] text-crust">{title}</h2>
       {text && <p className="mt-2 max-w-xs text-muted">{text}</p>}
+      {grap && <p className="mt-2 max-w-xs text-muted">{grap}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

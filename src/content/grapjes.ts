@@ -29,6 +29,45 @@ export const GRAPJES = {
     { nl: 'Weer een kaas wijzer.', en: 'One cheese wiser.' },
   ],
 
+  /** Kaaspagina, net nadat je een proefnotitie hebt opgeslagen én als recensie gedeeld. */
+  gedeeld: [{ nl: 'Er is net verse kaas geraspt.', en: 'Some fresh cheese just got grated.' }],
+
+  /** Ontdekken, klein onder de kop "Net geproefd" (de nieuwste recensies van proevers). */
+  nieuweRecensies: [{ nl: 'Er is net verse kaas geraspt.', en: 'Some fresh cheese just got grated.' }],
+
+  /**
+   * De Kaasstress-kaart (Ontdekken en Verlanglijst): soms staat een van deze teksten als kop in plaats van "Kaasstress?".
+   * Het is een kop, dus kort: een paar woorden.
+   */
+  kaasstress: [{ nl: 'Feeling cheesy?', en: 'Feeling cheesy?' }],
+
+  /** Bij het kiezen van je proevernaam, onder "Kies een naam". */
+  proevernaam: [{ nl: 'Just brie yourself.', en: 'Just brie yourself.' }],
+
+  /** Een kaas die niet (meer) bestaat, bijvoorbeeld via een oude of kapotte link. */
+  kapotteLink: [
+    { nl: 'What the fondue?!', en: 'What the fondue?!' },
+    { nl: 'Deze kaas is van de plank gerold.', en: 'This cheese rolled off the board.' },
+  ],
+
+  /** Net uitgelogd: boven het inlogscherm. */
+  uitloggen: [{ nl: 'Tot kaas!', en: 'Cheese you later!' }],
+
+  /** Meldingen, als er nog geen zijn. */
+  geenMeldingen: [{ nl: 'Het is hier nog muisstil.', en: 'Quiet as a mouse in here.' }],
+
+  /** Proevers → Volgend, als je nog niemand volgt. */
+  niemandGevolgd: [{ nl: 'Zoek je kaasmaatjes.', en: 'Go find your cheese mates.' }],
+
+  /** Onder de kop van "Stuur een stinkertje" (een kaas aanraden aan een vriend). */
+  stinkertje: [{ nl: 'Delen is lief, kaas delen is liever.', en: 'Sharing is caring, and sharing cheese even more so.' }],
+
+  /** Je tikt op "Gekocht" bij een kaas op je verlanglijst: boven het formulier. */
+  gekocht: [
+    { nl: 'Goed gekocht is half geproefd.' },
+    { nl: 'Gekocht! Nu proeven voor hij wegloopt.', en: 'Bought it! Now taste it before it runs off.' },
+  ],
+
   /** Mijn kazen, als je nog niets hebt geproefd. */
   legePlank: [
     { nl: 'Tijd om de kaas aan het rollen te brengen.', en: 'Time to get the cheese rolling.' },

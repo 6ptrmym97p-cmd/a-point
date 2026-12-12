@@ -31,7 +31,7 @@ export function WishlistTab() {
 
   async function addToBoard(item: WishItem) {
     await save(db.wishlist, { ...item, done: true });
-    const q = new URLSearchParams({ naam: item.name, ...(item.maker ? { maker: item.maker } : {}) });
+    const q = new URLSearchParams({ naam: item.name, ...(item.maker ? { maker: item.maker } : {}), gekocht: '1' });
     navigate(`/nieuw?${q}`);
   }
 
