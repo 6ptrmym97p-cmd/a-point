@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { alive, create, db, save, softDelete } from '../db/db';
 import type { WishItem } from '../db/types';
 import type { Suggestion } from '../lib/catalog';
+import { useGrapje } from '../lib/grapje';
 import { t, tn } from '../i18n';
 import { Button, Field, IconButton, Input, Textarea } from '../ui/controls';
 import { KaasstressCard } from '../ui/KaasstressCard';
@@ -23,6 +24,7 @@ export function WishlistTab() {
   const navigate = useNavigate();
   const items = useLiveQuery(async () => alive(await db.wishlist.toArray()).sort((a, b) => b.createdAt - a.createdAt), []);
   const [adding, setAdding] = useState(false);
+  const leeg = useGrapje('legeVerlanglijst');
   if (!items) return null;
   const open = items.filter((i) => !i.done);
   const done = items.filter((i) => i.done);
@@ -52,6 +54,7 @@ export function WishlistTab() {
         <EmptyState
           icon={<Heart size={34} />}
           title={t('Nog niets op je verlanglijst')}
+          text={leeg}
           action={
             <div className="flex flex-col gap-3">
               <Button onClick={() => setAdding(true)}>{t('Kaas op je lijst')}</Button>

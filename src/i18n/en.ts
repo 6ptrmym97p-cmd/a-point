@@ -61,6 +61,7 @@ const en: Record<string, string> = {
   'Smelt- en smeerkaas': 'Processed or spread',
   'Witte schimmelkorst': 'Bloomy rind',
   'Gewassen korst': 'Washed rind',
+  Opgeslagen: 'Saved',
   'Natuurlijke korst': 'Natural rind',
   'Coating of was': 'Coated or waxed',
   'Zonder korst': 'No rind',

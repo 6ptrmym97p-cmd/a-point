@@ -24,6 +24,7 @@ import { SimilarCheeses } from '../ui/SimilarCheeses';
 import { Stars } from '../ui/Stars';
 import { EmptyState, Page, Pill, Section } from '../ui/layout';
 import { rankByRating, useCheeseRatings } from '../lib/social/ratings';
+import { useGrapje } from '../lib/grapje';
 import { useRequireMember } from '../ui/member';
 import { MakerList } from './Makers';
 
@@ -90,6 +91,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
   const [raw, setRaw] = useState(false);
   const [untasted, setUntasted] = useState(false);
   const [sort, setSort] = useState<'aanbevolen' | 'sterren' | 'az'>('aanbevolen');
+  const nietsGevonden = useGrapje('nietsGevonden');
   const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const scores = useMemo(() => new Map(ratings ? rankByRating(ratings, 1).map((x) => [x.key, x.score]) : []), [ratings]);
@@ -247,6 +249,7 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
           />
         ))}
       </div>
+      {list.length === 0 && nietsGevonden && <p className="mt-8 text-center text-muted">{nietsGevonden}</p>}
       {list.length > limit ? (
         <LoadOnScroll shown={limit} onMore={() => setLimit((l) => l + PAGE)} />
       ) : (

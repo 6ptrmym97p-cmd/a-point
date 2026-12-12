@@ -78,7 +78,8 @@ export default function TastingForm() {
     if (canShare && !original) await setShareDefault(!!draft.shared);
     if (row.shared || original?.shared) syncReviews();
     // Via de plusknop: door naar de kaas met je nieuwe proefnotitie. Anders terug naar waar je vandaan kwam.
-    if (fresh && row.cheeseId) navigate(`/kaas/${row.cheeseId}`, { replace: true });
+    // De kaaspagina zegt dan even dat het is opgeslagen, met een grapje.
+    if (fresh && row.cheeseId) navigate(`/kaas/${row.cheeseId}`, { replace: true, state: { opgeslagen: true } });
     else navigate(-1);
   }
 

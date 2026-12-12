@@ -1,5 +1,6 @@
 import { AlertTriangle, Home, RotateCw } from 'lucide-react';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { useGrapje } from '../lib/grapje';
 import { reportError } from '../lib/monitoring';
 import { VERSION } from '../lib/version';
 import { Button } from './controls';
@@ -41,10 +42,12 @@ export class ErrorBoundary extends Component<{ resetKey: string; children: React
 
 export function ErrorScreen({ error }: { error: unknown }) {
   const offline = isChunkError(error) && !navigator.onLine;
+  const grap = useGrapje('foutscherm');
   return (
     <div role="alert" className="pt-safe mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center lg:pl-64">
       <AlertTriangle size={32} className="text-wax" />
       <h1 className="mt-4 font-serif text-[26px] text-crust">{offline ? t('Dit scherm is nog niet offline beschikbaar') : t('Er ging iets mis')}</h1>
+      {!offline && grap && <p className="mt-2 text-crust">{grap}</p>}
       <p className="mt-2 text-muted">
         {offline
           ? t('Probeer het opnieuw met internet.')
