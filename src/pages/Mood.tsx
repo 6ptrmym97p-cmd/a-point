@@ -3,6 +3,7 @@ import { RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loadBoard } from '../db/queries';
+import { canonicalId } from '../lib/catalogOverlay';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
@@ -24,13 +25,14 @@ function useMoodItems() {
     const byName = new Map<string, string>();
     for (const e of catalog) {
       if (items.has(e.id)) continue;
-      items.set(e.id, { key: e.id, name: e.name, href: `/catalogus/${encodeURIComponent(e.id)}`, catalogId: e.id, country: e.country, region: e.region, milkAnimal: e.milkAnimal, style: e.style, pdo: e.pdo });
+      items.set(e.id, { key: e.id, name: e.name, href: `/catalogus/${encodeURIComponent(e.id)}`, catalogId: e.id, country: e.country, region: e.region, milkAnimal: e.milkAnimal, style: e.style, rind: e.rind, pdo: e.pdo });
       const n = normalize(e.name);
       if (!byName.has(n)) byName.set(n, e.id);
     }
     for (const s of board.summaries) {
       const c = s.cheese;
-      const id = c.catalogId && items.has(c.catalogId) ? c.catalogId : byName.get(normalize(c.name));
+      const cid = c.catalogId && canonicalId(c.catalogId);
+      const id = cid && items.has(cid) ? cid : byName.get(normalize(c.name));
       const base = id ? items.get(id)! : { key: c.id, name: c.name, href: '' };
       items.set(base.key, {
         ...base,
@@ -41,6 +43,7 @@ function useMoodItems() {
         region: c.region ?? base.region,
         milkAnimal: c.milkAnimal ?? base.milkAnimal,
         style: c.style ?? base.style,
+        rind: c.style ? c.rind : base.rind,
         pdo: c.pdo ?? base.pdo,
         onBoard: true,
         rating: s.avgRating,
@@ -178,7 +181,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
             return (
               <CheeseTile
                 key={i.key}
-                image={<Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="h-full w-full" />}
+                image={<Thumb name={i.name} style={i.style} rind={i.rind} src={img && imageUrl(img)} className="h-full w-full" />}
                 name={i.name}
                 sub={i.region ?? (i.country && t(i.country))}
                 score={i.rating}

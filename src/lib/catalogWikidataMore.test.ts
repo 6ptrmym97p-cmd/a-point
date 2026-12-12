@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import more from '../data/catalog-wikidata-meer.json';
 import { BUILT_IN } from './catalog';
+import { canonicalId } from './catalogOverlay';
 import { normalize } from './format';
 
 const byId = new Map(BUILT_IN.map((e) => [e.id, e]));
@@ -11,7 +12,8 @@ describe('extra kazen uit Wikidata', () => {
     for (const e of more) {
       expect(e.id, e.name).toMatch(/^wd-q\d+$/);
       expect(e.name.trim(), e.id).not.toBe('');
-      expect(byId.get(e.id)?.country, e.id).toBeTruthy();
+      // Een dubbele is opgegaan in een ander item; dat telt.
+      expect(byId.get(canonicalId(e.id))?.country, e.id).toBeTruthy();
     }
   });
 

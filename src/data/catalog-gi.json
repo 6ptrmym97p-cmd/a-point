@@ -100,7 +100,8 @@
   },
   "chabichou-du-poitou": {
    "bob": true,
-   "nr": "PDO-FR-0115"
+   "nr": "PDO-FR-0115",
+   "style": "witte-korst"
   },
   "chaource": {
    "bob": true,
@@ -200,7 +201,8 @@
   },
   "mahon-menorca": {
    "bob": true,
-   "nr": "PDO-ES-9083"
+   "nr": "PDO-ES-9083",
+   "style": "halfhard"
   },
   "majorero": {
    "bob": true,
@@ -422,6 +424,10 @@
    "bga": true,
    "nr": "PGI-FR-0177"
   },
+  "tomme-des-bauges": {
+   "bob": true,
+   "nr": "PDO-FR-0254"
+  },
   "torta-del-casar": {
    "bob": true,
    "nr": "PDO-ES-0213"
@@ -442,9 +448,15 @@
    "bob": true,
    "nr": "PDO-AT-1419"
   },
+  "wd-q1018113": {
+   "region": "Zuid-Tirol"
+  },
   "wd-q1046941": {
    "bob": true,
    "nr": "PDO-IT-0005"
+  },
+  "wd-q1056415": {
+   "country": "Verenigde Staten"
   },
   "wd-q1061508": {
    "bob": true,
@@ -471,6 +483,9 @@
    "bob": true,
    "nr": "PDO-ES-02621"
   },
+  "wd-q117307294": {
+   "milkAnimal": "koe"
+  },
   "wd-q118819222": {
    "bob": true,
    "nr": "PDO-IT-1166"
@@ -488,6 +503,10 @@
   },
   "wd-q121757100": {
    "name": "Shirak"
+  },
+  "wd-q1221061": {
+   "bob": true,
+   "nr": "PDO-GR-0448"
   },
   "wd-q1223811": {
    "bob": true,
@@ -594,16 +613,12 @@
    "nr": "PGI-IT-02807",
    "name": "Caciottone di Norcia"
   },
-  "wd-q140642404": {
-   "bob": true,
-   "nr": "PDO-IT-0639"
-  },
-  "wd-q140645917": {
-   "milkAnimal": "koe"
-  },
   "wd-q1471649": {
    "bob": true,
    "nr": "PDO-PT-0035"
+  },
+  "wd-q15666111": {
+   "region": "Trentino"
   },
   "wd-q1591487": {
    "bga": true,
@@ -612,6 +627,9 @@
   "wd-q1790730": {
    "bga": true,
    "nr": "PGI-RO-02473"
+  },
+  "wd-q18745104": {
+   "region": "Sardinië"
   },
   "wd-q1972540": {
    "bga": true,
@@ -634,6 +652,9 @@
    "nr": "PDO-PT-0260",
    "pdo": true
   },
+  "wd-q2079846": {
+   "milkAnimal": "geit"
+  },
   "wd-q21029475": {
    "bob": true,
    "nr": "PDO-IT-1252"
@@ -646,13 +667,26 @@
    "bob": true,
    "nr": "PDO-IT-0580"
   },
+  "wd-q216781": {
+   "name": "Ricotta"
+  },
   "wd-q22694615": {
    "bga": true,
    "nr": "PGI-PL-0551"
   },
+  "wd-q2445968": {
+   "region": "Tounj"
+  },
   "wd-q24636822": {
    "bob": true,
    "nr": "PDO-DE-00897"
+  },
+  "wd-q2513291": {
+   "name": "Aisy cendré"
+  },
+  "wd-q25496672": {
+   "bga": true,
+   "nr": "PGI-LT-0853"
   },
   "wd-q2557248": {
    "bob": true,
@@ -665,6 +699,14 @@
   "wd-q25999115": {
    "bga": true,
    "nr": "PGI-SK-0549"
+  },
+  "wd-q2719216": {
+   "milkAnimal": "koe"
+  },
+  "wd-q27668574": {
+   "bob": true,
+   "nr": "PDO-SI-0423",
+   "pdo": true
   },
   "wd-q283430": {
    "bga": true,
@@ -686,6 +728,16 @@
    "bob": true,
    "nr": "PDO-GB-0300"
   },
+  "wd-q3077304": {
+   "pdo": true
+  },
+  "wd-q30908992": {
+   "region": "Extremadura"
+  },
+  "wd-q3118260": {
+   "bga": true,
+   "nr": "PGI-FR-0612"
+  },
   "wd-q3325139": {
    "bob": true,
    "nr": "PDO-FR-03397"
@@ -698,60 +750,140 @@
    "bob": true,
    "nr": "PDO-PT-0251"
   },
+  "wd-q3531279": {
+   "region": "Valle d'Aosta",
+   "milkAnimal": "koe"
+  },
   "wd-q3555005": {
    "bob": true,
    "nr": "PDO-IT-0661"
+  },
+  "wd-q3594600": {
+   "country": "Roemenië"
+  },
+  "wd-q3649389": {
+   "region": "Campanië"
   },
   "wd-q3655318": {
    "bga": true,
    "nr": "PGI-IT-0487"
   },
+  "wd-q3661509": {
+   "region": "Lombardije"
+  },
   "wd-q3841973": {
    "region": "Lombardije"
   },
+  "wd-q3862193": {
+   "milkAnimal": "gemengd"
+  },
+  "wd-q3863036": {
+   "region": "Veneto"
+  },
   "wd-q3878649": {
    "bob": true,
-   "nr": "PDO-IT-0823"
+   "nr": "PDO-IT-0823",
+   "region": "Lombardije",
+   "milkAnimal": "koe",
+   "pdo": true
   },
   "wd-q3886850": {
    "bob": true,
    "nr": "PDO-IT-02093"
   },
+  "wd-q3888713": {
+   "region": "Basilicata"
+  },
+  "wd-q3892687": {
+   "region": "Apulië"
+  },
+  "wd-q3893347": {
+   "region": "Lombardije"
+  },
   "wd-q3898541": {
    "bob": true,
-   "nr": "PDO-IT-1111"
+   "nr": "PDO-IT-1111",
+   "region": "Calabrië",
+   "milkAnimal": "schaap",
+   "pdo": true
   },
   "wd-q3898549": {
    "bob": true,
    "nr": "PDO-IT-0279"
   },
+  "wd-q3901812": {
+   "bob": true,
+   "nr": "PDO-IT-0646",
+   "name": "Piacentinu Ennese",
+   "region": "Sicilië",
+   "pdo": true
+  },
+  "wd-q3921923": {
+   "region": "Sicilië"
+  },
+  "wd-q3924725": {
+   "name": "Provola affumicata",
+   "milkAnimal": "koe"
+  },
+  "wd-q3924726": {
+   "name": "Provola dei Monti Sicani",
+   "region": "Sicilië"
+  },
   "wd-q3924727": {
    "bob": true,
    "nr": "PDO-IT-02394"
+  },
+  "wd-q3924728": {
+   "milkAnimal": "koe"
+  },
+  "wd-q3924729": {
+   "name": "Provola siciliana",
+   "region": "Sicilië"
   },
   "wd-q3924731": {
    "bob": true,
    "nr": "PDO-IT-0466"
   },
+  "wd-q3945874": {
+   "bob": true,
+   "nr": "PDO-IT-0639",
+   "name": "Salva Cremasco"
+  },
   "wd-q3974593": {
    "bob": true,
    "nr": "PDO-IT-1047"
+  },
+  "wd-q3992110": {
+   "region": "Zuid-Tirol"
+  },
+  "wd-q4024452": {
+   "region": "Lombardije"
+  },
+  "wd-q4394456": {
+   "style": "gewassen-korst"
   },
   "wd-q4845303": {
    "bob": true,
    "nr": "PDO-ES-0497"
   },
-  "wd-q524966": {
-   "bob": true,
-   "nr": "PDO-FR-0254"
+  "wd-q518472": {
+   "bga": true,
+   "nr": "PGI-DE-0618"
   },
   "wd-q532726": {
    "bob": true,
    "nr": "PDO-GR-0440"
   },
+  "wd-q540837": {
+   "bob": true,
+   "nr": "PDO-GR-0450"
+  },
   "wd-q542046": {
    "bob": true,
    "nr": "PDO-FR-02424"
+  },
+  "wd-q5435749": {
+   "name": "Farmer cheese"
   },
   "wd-q5460249": {
    "bob": true,
@@ -768,6 +900,9 @@
   "wd-q5492100": {
    "bob": true,
    "nr": "PDO-AT-1425"
+  },
+  "wd-q554": {
+   "name": "Cervelle de canut"
   },
   "wd-q5555631": {
    "bob": true,
@@ -835,6 +970,9 @@
    "bob": true,
    "nr": "PDO-AT-1416"
   },
+  "wd-q7939018": {
+   "country": "Nederland"
+  },
   "wd-q8079998": {
    "bob": true,
    "nr": "PDO-MT-02973"
@@ -849,10 +987,10 @@
   },
   "wd-q848380": {
    "bob": true,
-   "nr": "PDO-IT-0009"
-  },
-  "wd-q860761": {
-   "name": "Chimay"
+   "nr": "PDO-IT-0009",
+   "region": "Lombardije",
+   "milkAnimal": "koe",
+   "pdo": true
   },
   "wd-q9017323": {
    "bob": true,
@@ -871,10 +1009,20 @@
    "nr": "PDO-ES-0172",
    "name": "Queso Palmero"
   },
+  "wd-q9065244": {
+   "bob": true,
+   "nr": "PDO-ES-0090",
+   "name": "Quesucos de Liébana",
+   "region": "Cantabrië",
+   "pdo": true
+  },
   "wd-q9079780": {
    "bob": true,
    "nr": "PDO-IT-0255",
    "pdo": true
+  },
+  "wd-q90822202": {
+   "name": "Ricotta iblea"
   },
   "wd-q9087832": {
    "bob": true,
@@ -909,9 +1057,8 @@
    "bob": true,
    "nr": "PDO-GB-0279"
   },
-  "wp-bovski-sir": {
-   "bob": true,
-   "nr": "PDO-SI-0423"
+  "wp-aunis-of-caillebotte-d-aunis": {
+   "name": "Caillebotte d'Aunis"
   },
   "wp-burgos": {
    "bga": true,
@@ -920,6 +1067,9 @@
   "wp-canestrato-pugliese": {
    "bob": true,
    "nr": "PDO-IT-0004"
+  },
+  "wp-carrigaline": {
+   "region": "Cork"
   },
   "wp-danablu": {
    "bga": true,
@@ -933,6 +1083,9 @@
    "bga": true,
    "nr": "PGI-GB-0001"
   },
+  "wp-fivemiletown-cheddar-range": {
+   "region": "Tyrone"
+  },
   "wp-galotyri": {
    "bob": true,
    "nr": "PDO-GR-0443",
@@ -943,30 +1096,29 @@
    "nr": "PDO-CY-01243",
    "name": "Halloumi"
   },
-  "wp-hessischer-handkase-hessischer-handkas": {
-   "bga": true,
-   "nr": "PGI-DE-0618",
-   "name": "Hessischer Handkäse"
+  "wp-hegarty-s-cheddar": {
+   "region": "Cork"
   },
   "wp-jihoceska-zlata-niva": {
    "bga": true,
    "nr": "PGI-CZ-0406"
-  },
-  "wp-kopanisti": {
-   "bob": true,
-   "nr": "PDO-GR-0450"
   },
   "wp-l-alt-urgell-y-la-cerdanya": {
    "bob": true,
    "nr": "PDO-ES-0094",
    "milkAnimal": "koe"
   },
-  "wp-lietuviskas-varskes-suris": {
-   "bga": true,
-   "nr": "PGI-LT-0853"
-  },
   "wp-matusc": {
    "region": "Lombardije"
+  },
+  "wp-millhouse-sheep-s": {
+   "region": "Offaly"
+  },
+  "wp-moonshine-organic": {
+   "region": "Westmeath"
+  },
+  "wp-mossfield": {
+   "region": "Offaly"
   },
   "wp-nata-de-cantabria-d-o-p": {
    "bob": true,
@@ -985,9 +1137,8 @@
    "bga": true,
    "nr": "PGI-GB-0908"
   },
-  "wp-piacentinu-ennese": {
-   "bob": true,
-   "nr": "PDO-IT-0646"
+  "wp-pecorino-della-garfagnana": {
+   "milkAnimal": "schaap"
   },
   "wp-queijo-mestico-de-tolosa": {
    "bga": true,
@@ -1000,10 +1151,6 @@
   "wp-queijo-terrincho": {
    "bob": true,
    "nr": "PDO-PT-0218"
-  },
-  "wp-quesucos-de-liebana": {
-   "bob": true,
-   "nr": "PDO-ES-0090"
   },
   "wp-skripavac": {
    "bga": true,
@@ -1021,10 +1168,6 @@
   },
   "wp-urda-izvara": {
    "name": "Urdă"
-  },
-  "wp-xynomyzithra": {
-   "bob": true,
-   "nr": "PDO-GR-0448"
   },
   "wp-zazrivsky-korbacik": {
    "bga": true,
@@ -1131,16 +1274,8 @@
    "region": "Parnassos",
    "style": "hard",
    "bob": true,
-   "nr": "PDO-GR-0430"
-  },
-  {
-   "id": "gi-franse-gruyere",
-   "name": "Franse Gruyère",
-   "country": "Frankrijk",
-   "milkAnimal": "koe",
-   "style": "hard",
-   "bga": true,
-   "nr": "PGI-FR-0612"
+   "nr": "PDO-GR-0430",
+   "milkAnimal": "gemengd"
   },
   {
    "id": "gi-gyor-moson-sopron-megyei-csemege-sajt",
@@ -1253,7 +1388,8 @@
    "region": "Livno",
    "style": "hard",
    "bga": true,
-   "nr": "PGI-BA-2881"
+   "nr": "PGI-BA-2881",
+   "milkAnimal": "koe"
   },
   {
    "id": "gi-olomoucke-tvaruzky",
@@ -1308,7 +1444,8 @@
    "milkAnimal": "koe",
    "style": "vers",
    "bga": true,
-   "nr": "PGI-FR-02839"
+   "nr": "PGI-FR-02839",
+   "pdo": true
   },
   {
    "id": "gi-traditional-welsh-caerphilly",
@@ -1356,48 +1493,241 @@
   }
  ],
  "samen": {
+  "gi-franse-gruyere": "wd-q3118260",
+  "wd-q1047384": "cashel-blue",
+  "wd-q1057544": "gubbeen",
+  "wd-q1058296": "chabichou-du-poitou",
+  "wd-q112811065": "wp-hegarty-s-cheddar",
+  "wd-q113410616": "gi-istarski-ovcji-sir",
   "wd-q1215556": "wp-l-alt-urgell-y-la-cerdanya",
+  "wd-q1233805": "mahon-menorca",
+  "wd-q1243181": "gi-formaella-arachovas-parnassou",
   "wd-q1246822": "cabrales",
   "wd-q140642144": "wd-q63524591",
   "wd-q140642371": "puzzone-di-moena",
+  "wd-q140642404": "wd-q3945874",
   "wd-q140642420": "wd-q9079780",
+  "wd-q140645917": "wd-q3531279",
+  "wd-q1626037": "wd-q2719216",
+  "wd-q16992217": "wp-fivemiletown-cheddar-range",
+  "wd-q18088658": "wd-q19543749",
+  "wd-q19396369": "wd-q97358622",
+  "wd-q1945456": "mont-d-or-vacherin-du-haut-doubs",
+  "wd-q20552709": "emmentaler",
+  "wd-q2255281": "wd-q3538049",
+  "wd-q2961427": "wd-q2079846",
+  "wd-q30738969": "wd-q20968805",
+  "wd-q3375682": "wd-q2906496",
+  "wd-q3437219": "gi-livanjski-sir",
+  "wd-q3531223": "gi-tome-fraiche-de-laubrac",
+  "wd-q436943": "altenburger-ziegenkase",
+  "wd-q5046386": "wp-carrigaline",
+  "wd-q524966": "tomme-des-bauges",
   "wd-q530307": "queso-de-la-serena",
+  "wd-q5731192": "boeren-leidse-met-sleutels",
+  "wd-q597473": "gi-edam-holland",
+  "wd-q614672": "herve",
+  "wd-q688683": "tiroler-graukase",
+  "wd-q6916653": "wp-mossfield",
   "wd-q761524": "brocciu",
+  "wd-q843261": "wd-q2052108",
+  "wd-q860761": "chimay",
+  "wd-q9065233": "gi-queijo-de-cabra-transmontano",
+  "wd-q917325": "fleur-du-maquis",
+  "wd-q943599": "chimay",
+  "wd-q952979": "gi-olomoucke-tvaruzky",
+  "wp-alpeggio-di-triora": "wp-d-alpeggio-di-triora",
+  "wp-asco": "wp-fourme-d-asco",
+  "wp-asino": "wp-salato-o-asino",
+  "wp-averbode-abdijkaas": "wp-abdij-van-averbode",
+  "wp-beaufort-d-alpage": "beaufort",
+  "wp-beaufort-d-ete": "beaufort",
+  "wp-beaufort-d-hiver": "beaufort",
+  "wp-beaufort-de-savoie": "beaufort",
+  "wp-bela-badia": "wd-q117307294",
+  "wp-bella-badia": "wd-q117307294",
+  "wp-belloc": "wd-q13218977",
   "wp-bleu-du-quercy": "wd-q2906497",
+  "wp-bonchester-bob": "wd-q135178",
+  "wp-bovski-sir": "wd-q27668574",
+  "wp-brusselse": "wd-q3088322",
+  "wp-bruz-d-murazzanivan": "wp-bruz-d-murazzan",
+  "wp-bryndza": "wd-q2838035",
+  "wp-butterkase": "wd-q1018113",
+  "wp-buxton-blue-bob": "wd-q94021",
+  "wp-caciofiore-aquilino": "wd-q120446101",
+  "wp-cacioricotta-di-capra-cilentina": "wd-q3649389",
+  "wp-callu-de-cabreddu": "wd-q18745104",
+  "wp-camembert-du-calvados": "wp-camembert-au-calvados",
+  "wp-canestrato-canestrato-pugliese-canestrato-trenti": "wd-q3655317",
+  "wp-casatta-nostrana-di-corteno-golgi": "wd-q3661509",
   "wp-casu-axedu-o-frue": "wd-q140655384",
   "wp-cebreiro-voor-d-o-p-voorgedragen": "wd-q1217008",
+  "wp-cervelle-de-canut": "wd-q554",
+  "wp-coleraine-cheddar": "wd-q2961937",
+  "wp-derby-sage-derby": "wd-q1591102",
+  "wp-dobbiaco": "wd-q3992110",
+  "wp-exmoor-blue-bga": "wp-exmoor-blue",
+  "wp-fallone-di-gravina": "wd-q3892687",
+  "wp-fatuli": "wp-fatuli-della-val-saviore",
   "wp-flor-de-guia-of-guia-d-o-p": "wd-q5460249",
+  "wp-formaggela-della-di-sabbia": "wp-formaggela-della-val-di-sabbia",
+  "wp-formaggella-della-val-di-scalve": "wd-q3748114",
+  "wp-formai-de-mut": "wd-q848380",
+  "wp-formai-de-mut-from-alta-valle-brembana": "wd-q848380",
   "wp-fourme-de-cantal": "cantal",
+  "wp-gamonedo": "wd-q774085",
+  "wp-gelundener-kase": "wd-q1499852",
+  "wp-greyerzer": "gruyere",
+  "wp-gruyere-de-savoie": "wd-q3118260",
   "wp-guia-of-flor-de-guia-d-o-p": "wd-q5460249",
+  "wp-hessischer-handkase-hessischer-handkas": "wd-q518472",
+  "wp-idiazabal-d-o": "idiazabal",
+  "wp-kalathaki-lemnou": "wd-q135153",
+  "wp-kopanisti": "wd-q540837",
+  "wp-krassotyri": "gi-krasotiri-ko",
+  "wp-krivovirski-kackavalj": "wp-krivi-vir-caciocavallo",
   "wp-l-alt-urgell-y-la-cerdanya-d-o-p": "wp-l-alt-urgell-y-la-cerdanya",
   "wp-la-garrotxa": "garrotxa",
+  "wp-la-siberia-extremena": "wd-q30908992",
   "wp-lecevacki-sir": "wd-q134885329",
+  "wp-levejac": "wd-q3272044",
+  "wp-lietuviskas-varskes-suris": "wd-q25496672",
   "wp-liliputas": "wd-q11689160",
   "wp-maccagno-o-toma-maccagno": "wd-q3841973",
+  "wp-madonie-provola": "wd-q3924728",
   "wp-mahon-menorca-d-o-p": "mahon-menorca",
+  "wp-maiorchino": "wd-q136678592",
   "wp-majorero-d-o-p": "majorero",
+  "wp-mamirollais": "wd-q1888223",
+  "wp-mascarpone-torta": "wp-torta-mascarpone",
   "wp-matusc-o-magro-di-latteria": "wp-matusc",
+  "wp-millhouse-sheeps": "wp-millhouse-sheep-s",
+  "wp-misotte": "wd-q3317334",
+  "wp-monte-baldo-e-monte-baldo-primo-fiore": "wp-monte-baldo",
+  "wp-montebore-montebore": "wd-q3862193",
+  "wp-moonshine-farm": "wp-moonshine-organic",
+  "wp-morlac": "wd-q3863036",
   "wp-murcia-al-vino-d-o-p": "queso-de-murcia-al-vino",
+  "wp-myzithra": "wd-q1235430",
   "wp-nanoski": "wd-q28771803",
+  "wp-nostrano-di-valle-trompia": "wd-q3878649",
+  "wp-orval": "wd-q3356849",
+  "wp-owicki": "wd-q9335367",
+  "wp-paddaccio": "wd-q3888713",
   "wp-palmero-d-o-p": "wd-q9065235",
+  "wp-pannerone-lodigiano": "wd-q3893347",
+  "wp-patamulo": "wp-villalon",
+  "wp-pecorino-di-crotone": "wd-q3898541",
+  "wp-pecorino-di-garfagnina": "wp-pecorino-della-garfagnana",
+  "wp-piacentinu": "wd-q3901812",
+  "wp-piacentinu-di-enna": "wd-q3901812",
+  "wp-piacentinu-ennese": "wd-q3901812",
+  "wp-picon-azul": "picon-bejes-tresviso",
+  "wp-pojna-enfumegada": "wp-poina-enfumegada",
+  "wp-postel-abdijkaas": "wp-abdijkaas-postel",
+  "wp-primo-sale": "wd-q3921923",
+  "wp-primusali": "wd-q3921923",
+  "wp-provola-affumicata": "wd-q3924725",
+  "wp-provola-dei-monti-sicani": "wd-q3924726",
+  "wp-provola-siciliana": "wd-q3924729",
   "wp-queijo-serpa": "wd-q2048709",
-  "wp-quesucos-de-liebana-d-o-p": "wp-quesucos-de-liebana",
+  "wp-quesucos-de-liebana": "wd-q9065244",
+  "wp-quesucos-de-liebana-d-o-p": "wd-q9065244",
+  "wp-raveggiolo": "wp-raviggiolo",
+  "wp-ridderost": "wd-q4394456",
   "wp-roncal-d-o-p": "roncal",
+  "wp-saint-moret": "wd-q3495344",
   "wp-san-simon-da-costa-voor-d-o-p-voorgedragen": "san-simon-da-costa",
+  "wp-sbrinz": "sbrinz",
   "wp-scuete-fumade-o-ricotta-affumicata": "wp-scuete-fumade",
   "wp-semitenero-loiano": "wp-semitenero-di-loiano",
   "wp-serrat": "wd-q11922605",
+  "wp-squaquarone": "wd-q20009815",
+  "wp-squrquaglione-dei-monti-lepini": "wp-squarquaglione-dei-monti-lepini",
+  "wp-steirerkase": "gi-ennstaler-steirerkas",
   "wp-stelvio-stilfser": "wd-q9079780",
+  "wp-strachitund": "wd-q3974593",
+  "wp-swaledale-bob": "wd-q94011",
+  "wp-tessiner-alpenkase": "wd-q3077304",
   "wp-tetilla-d-o-p": "tetilla",
+  "wp-teviotdale-bga": "wd-q7707149",
   "wp-tiroler-almkase-tiroler-alpkase": "wd-q9087832",
+  "wp-toblach": "wd-q3992110",
   "wp-toma-di-capra-o-crava": "wp-toma-di-capra",
-  "wp-toma-of-gressoney": "wd-q140645917",
+  "wp-toma-of-gressoney": "wd-q3531279",
+  "wp-tome-d-arles": "wd-q3531276",
+  "wp-tomini-del-talucco": "wp-tomino-del-talucco",
+  "wp-tomini-di-bollengo-e-del-talucco": "wp-tomino-del-talucco",
   "wp-tomino-di-talucco": "wp-tomino-del-talucco",
-  "wp-zamorano-d-o-p": "zamorano"
+  "wp-tosela": "wd-q15666111",
+  "wp-tosela-del-primiero": "wd-q15666111",
+  "wp-tou-dels-till-lers": "wp-tou-dels-til-lers",
+  "wp-toumin-dal-mel": "wp-tomino-del-mel",
+  "wp-tounjski-sir": "wd-q2445968",
+  "wp-trappe-d-echourgnac": "wd-q13736638",
+  "wp-tuma-di-celle": "wp-toma-di-celle",
+  "wp-tumin-del-mel": "wp-tomino-del-mel",
+  "wp-westmalle": "wd-q12275182",
+  "wp-xynomyzithra": "wd-q1221061",
+  "wp-xynotyri": "wd-q8045571",
+  "wp-yarg-wild-garlic-yarg": "wp-cornish-wild-garlic-yarg",
+  "wp-zamorano-d-o-p": "zamorano",
+  "wp-zincarlin": "wd-q4024452"
  },
  "weg": [
+  "wd-q100260474",
+  "wd-q111664316",
+  "wd-q119805381",
+  "wd-q132513489",
+  "wd-q17115879",
+  "wd-q248711",
+  "wd-q28172393",
   "wd-q3088359",
+  "wd-q3092802",
+  "wd-q3148632",
+  "wd-q4381789",
+  "wd-q4663974",
+  "wd-q466430",
+  "wd-q4787790",
+  "wd-q4788283",
+  "wd-q5017417",
   "wd-q5089436",
-  "wp-other-pdo-cheeses"
+  "wd-q5676711",
+  "wd-q590739",
+  "wd-q66309306",
+  "wp-afbeeldingenlijst-van-alle-franse-aop-kazen",
+  "wp-bleus",
+  "wp-bo-rua-farm",
+  "wp-brebis",
+  "wp-briques",
+  "wp-cacio",
+  "wp-carres",
+  "wp-caso",
+  "wp-casu",
+  "wp-cauliflower",
+  "wp-crema",
+  "wp-fior",
+  "wp-fiore",
+  "wp-fondue",
+  "wp-formai",
+  "wp-fourmes",
+  "wp-furmai",
+  "wp-jod-foods",
+  "wp-name-and-styles",
+  "wp-old-macdonnells-farm",
+  "wp-olivets",
+  "wp-orchard-cottage-dairy",
+  "wp-other-pdo-cheeses",
+  "wp-pavees",
+  "wp-pecora",
+  "wp-salato",
+  "wp-tipo",
+  "wp-tipo-dolce",
+  "wp-tipo-fresco",
+  "wp-tipo-malga-friulano",
+  "wp-tipo-stagionato",
+  "wp-tommes",
+  "wp-torta"
  ]
 }

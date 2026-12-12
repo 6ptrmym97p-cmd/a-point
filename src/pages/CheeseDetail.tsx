@@ -12,7 +12,7 @@ import { PhotoGallery } from '../ui/PhotoGallery';
 import { StinkertjeSheet } from '../ui/StinkertjeSheet';
 import { compareHouses, type HouseRow, houseOf } from '../lib/house';
 import { makerOfCheese } from '../lib/makers';
-import { milkLabel, PROFILE_AXES, styleLabel, treatmentLabel } from '../lib/labels';
+import { milkLabel, PROFILE_AXES, rindLabel, styleLabel, treatmentLabel } from '../lib/labels';
 import { Button, IconButton, ProfileBar } from '../ui/controls';
 import { Thumb } from '../ui/CheeseThumb';
 import { useAllMakers, useCheeseImage } from '../ui/hooks';
@@ -86,6 +86,7 @@ export default function CheeseDetail() {
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {cheese.style && <Pill>{styleLabel(cheese.style)}</Pill>}
+        {cheese.rind && cheese.rind !== 'geen' && <Pill>{rindLabel(cheese.rind)}</Pill>}
         {cheese.milkAnimal && <Pill>{milkLabel(cheese.milkAnimal)}</Pill>}
         {cheese.milkTreatment && <Pill tone={cheese.milkTreatment === 'rauw' ? 'herb' : 'curd'}>{treatmentLabel(cheese.milkTreatment)}</Pill>}
         {cheese.pdo && <Pill tone="wax">{t('AOP')}</Pill>}
@@ -259,7 +260,7 @@ function CheeseHeader({ cheese, origin, onAddHouse }: { cheese: Cheese; origin: 
     <>
       <div className="flex gap-4 lg:flex-col lg:gap-5">
         <div className="relative shrink-0 lg:w-full">
-          <Thumb key={image.src} name={cheese.name} style={cheese.style} src={image.src} large className="h-28 w-28 rounded-card text-[1.4rem] lg:aspect-[4/3] lg:h-auto lg:w-full lg:text-[2.4rem]" />
+          <Thumb key={image.src} name={cheese.name} style={cheese.style} rind={cheese.rind} src={image.src} large className="h-28 w-28 rounded-card text-[1.4rem] lg:aspect-[4/3] lg:h-auto lg:w-full lg:text-[2.4rem]" />
           {image.credit && <ImageCredit img={image.credit} />}
         </div>
         <div className="min-w-0 flex-1 pt-1 lg:pt-0">

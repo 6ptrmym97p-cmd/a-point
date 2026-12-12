@@ -9,6 +9,21 @@ import { LinkLine, Section } from './layout';
  */
 const READABLE = 60;
 
+/** Soorten uit Wikidata die de labels bovenaan (soort en korst) al noemen, in beide talen van de app. */
+const SHOWN_ABOVE = new Set([
+  'blauwschimmelkaas', 'blue cheese',
+  'gewassen korstkaas', 'washed-rind cheese',
+  'zachte kaas met witte korst', 'white mold-rind cheese',
+  'zachte kaas met natuurlijke korst', 'natural-rind soft cheese',
+  'zachte kaas', 'soft cheese',
+  'schnittkäse', 'semi-hard cheese',
+  'roomkaas', 'fresh cheese', 'fromage frais',
+  'pasta filata',
+  'pekelkaas', 'brined cheese',
+  'wei-kaas', 'whey cheese',
+  'smeltkaas', 'processed cheese',
+]);
+
 /**
  * "Over deze kaas": inleiding uit Wikipedia, kenmerken uit Wikidata, de EU-bescherming en links naar andere databases.
  * Verschijnt alleen als er iets bekend is. De inleiding alleen als het artikel in de taal van de app is; anders een
@@ -32,7 +47,7 @@ export function CheeseInfo({ catalogId, name, gi }: { catalogId?: string; name: 
   // Wikidata schrijft soorten en kleuren klein ("koemelk, rauwe melk"); in een tabel begint een waarde met een hoofdletter.
   const sentence = (v?: string) => v && v.charAt(0).toLocaleUpperCase(lang) + v.slice(1);
   const facts: [string, ReactNode][] = [
-    [t('Soort'), sentence(d.t?.join(', '))],
+    [t('Soort'), sentence(d.t?.filter((x) => !SHOWN_ABOVE.has(x.toLowerCase())).join(', '))],
     [t('Gemaakt van'), sentence(d.m?.join(', '))],
     [t('Herkomst'), d.o?.join(', ')],
     // De EU-bescherming met dossiernummer zegt meer dan de keurmerken uit Wikidata (AOC, BOB, …).

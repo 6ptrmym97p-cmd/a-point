@@ -3,14 +3,14 @@ import { Check, ChevronDown, ChevronRight, Heart, Plus, Search, Star, X } from '
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { alive, create, db } from '../db/db';
-import type { Cheese, MilkAnimal, Style } from '../db/types';
+import type { Cheese, MilkAnimal, Rind, Style } from '../db/types';
 import { fromCatalog, loadCatalog } from '../lib/catalog';
 import { canonicalId } from '../lib/catalogOverlay';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
 import { locale, t } from '../i18n';
 import { cheeseCount, compareNl, formatRating, normalize, reviewCount } from '../lib/format';
-import { MILK_ANIMALS, milkLabel, STYLES, styleLabel } from '../lib/labels';
+import { MILK_ANIMALS, milkLabel, RINDS, rindLabel, STYLES, styleLabel } from '../lib/labels';
 import { KIND_LABEL, makerOfEntry, makerPlace, versionsOfSoort } from '../lib/makers';
 import { Thumb } from '../ui/CheeseThumb';
 import { CatalogTile } from '../ui/CatalogTile';
@@ -33,10 +33,13 @@ const CommunityReviews = lazy(() => import('../ui/Social').then((m) => ({ defaul
 
 function useDiscoverData() {
   return useLiveQuery(async () => {
-    const [catalog, cheeses, wishes] = await Promise.all([loadCatalog(), db.cheeses.toArray(), db.wishlist.toArray()]);
-    const onBoard = new Map(alive(cheeses).filter((c) => c.catalogId).map((c) => [c.catalogId!, c.id]));
-    const wished = new Set(alive(wishes).map((w) => w.catalogId).filter(Boolean));
-    return { catalog, onBoard, wished };
+    const [catalog, cheeses, wishes, tastings] = await Promise.all([loadCatalog(), db.cheeses.toArray(), db.wishlist.toArray(), db.tastings.toArray()]);
+    // Een kaas kan op je plank staan onder een id dat later is samengevoegd; canonicalId geeft het id dat bleef.
+    const onBoard = new Map(alive(cheeses).filter((c) => c.catalogId).map((c) => [canonicalId(c.catalogId!), c.id]));
+    const wished = new Set(alive(wishes).map((w) => w.catalogId && canonicalId(w.catalogId)).filter(Boolean));
+    const tastedCheeses = new Set(alive(tastings).map((x) => x.cheeseId));
+    const tasted = new Set(alive(cheeses).filter((c) => c.catalogId && tastedCheeses.has(c.id)).map((c) => canonicalId(c.catalogId!)));
+    return { catalog, onBoard, wished, tasted };
   }, []);
 }
 
@@ -80,9 +83,12 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
   const navigate = useNavigate();
   const [query, setQuery] = useState(initialQuery);
   const [style, setStyle] = useState<Style>();
+  const [rind, setRind] = useState<Rind>();
   const [milk, setMilk] = useState<MilkAnimal>();
   const [country, setCountry] = useState<string>();
   const [guarded, setGuarded] = useState(false);
+  const [raw, setRaw] = useState(false);
+  const [untasted, setUntasted] = useState(false);
   const [sort, setSort] = useState<'aanbevolen' | 'sterren' | 'az'>('aanbevolen');
   const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(PAGE);
@@ -107,9 +113,12 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
         (e) =>
           (!q || normalize(`${e.name} ${e.region ?? ''} ${e.country ?? ''} ${makerOfEntry(e)?.name ?? ''}`).includes(q)) &&
           (!style || e.style === style) &&
+          (!rind || e.rind === rind) &&
           (!milk || e.milkAnimal === milk) &&
           (!country || e.country === country) &&
-          (!guarded || e.pdo || e.pgi),
+          (!guarded || e.pdo || e.pgi) &&
+          (!raw || e.raw) &&
+          (!untasted || !data.tasted.has(e.id)),
       )
       // Aanbevolen: bekende kazen (eigen, handmatig en van bekende makers) eerst, dan Wikidata, dan de lijsten; binnen elke
       // groep die met een foto eerst. Best beoordeeld: zoals proevers ze waarderen (zie rankByRating), de rest daarna.
@@ -121,11 +130,13 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
           Number(!catalogImage(a.id)) - Number(!catalogImage(b.id)) ||
           compareNl(a.name, b.name),
       );
-  }, [data, query, style, milk, country, guarded, sort, scores]);
+  }, [data, query, style, rind, milk, country, guarded, raw, untasted, sort, scores]);
 
   if (!data) return null;
-  const active = [style, milk, country, guarded].filter(Boolean).length;
-  const reset = () => (setStyle(undefined), setMilk(undefined), setCountry(undefined), setGuarded(false), setLimit(PAGE));
+  const active = [style, rind, milk, country, guarded, raw, untasted].filter(Boolean).length;
+  const reset = () => (
+    setStyle(undefined), setRind(undefined), setMilk(undefined), setCountry(undefined), setGuarded(false), setRaw(false), setUntasted(false), setLimit(PAGE)
+  );
   // Bovenaan de startpagina (net geproefd, Kaasstress) alleen als je nog niet zoekt of filtert.
   const browsing = !query.trim() && !showFilters && active === 0;
   return (
@@ -146,8 +157,11 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
       </div>
       {showFilters && (
         <FilterPanel>
-          <FilterRow label={t('Stijl')}>
+          <FilterRow label={t('Soort')}>
             <ChipSelect scroll options={STYLES} value={style} onChange={(v) => (setStyle(v), setLimit(PAGE))} />
+          </FilterRow>
+          <FilterRow label={t('Korst')}>
+            <ChipSelect scroll options={RINDS} value={rind} onChange={(v) => (setRind(v), setLimit(PAGE))} />
           </FilterRow>
           <FilterRow label={t('Melkdier')}>
             <ChipSelect scroll options={MILK_ANIMALS} value={milk} onChange={(v) => (setMilk(v), setLimit(PAGE))} />
@@ -183,10 +197,18 @@ function CheeseList({ initialQuery, top }: { initialQuery: string; top?: ReactNo
               ))}
             </div>
           </FilterRow>
-          <FilterRow label={t('Bescherming')}>
-            <Chip selected={guarded} onClick={() => (setGuarded((g) => !g), setLimit(PAGE))}>
-              {t('AOP of IGP')}
-            </Chip>
+          <FilterRow label={t('Alleen')}>
+            <div className="flex flex-wrap gap-2">
+              <Chip selected={guarded} onClick={() => (setGuarded((g) => !g), setLimit(PAGE))}>
+                {t('AOP of IGP')}
+              </Chip>
+              <Chip selected={raw} onClick={() => (setRaw((r) => !r), setLimit(PAGE))}>
+                {t('Rauwe melk')}
+              </Chip>
+              <Chip selected={untasted} onClick={() => (setUntasted((u) => !u), setLimit(PAGE))}>
+                {t('Nog niet geproefd')}
+              </Chip>
+            </div>
           </FilterRow>
           {active > 0 && (
             <Button variant="ghost" size="sm" onClick={reset}>
@@ -322,12 +344,12 @@ export function CatalogDetail() {
         {img ? (
           <figure className="mt-2 mb-5 lg:mb-0">
             <div className="relative">
-              <Thumb name={e.name} style={e.style} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
+              <Thumb name={e.name} style={e.style} rind={e.rind} src={imageUrl(img, 640)} large className="aspect-[4/3] w-full rounded-card text-[32px]" />
               <ImageCredit img={img} />
             </div>
           </figure>
         ) : (
-          <Thumb name={e.name} style={e.style} className="mt-2 mb-5 aspect-[4/3] w-full rounded-card lg:mb-0" />
+          <Thumb name={e.name} style={e.style} rind={e.rind} className="mt-2 mb-5 aspect-[4/3] w-full rounded-card lg:mb-0" />
         )}
         <div>
           <h1 className="font-serif text-[32px] leading-[1.05] text-crust lg:text-[46px]">{e.name}</h1>
@@ -335,6 +357,7 @@ export function CatalogDetail() {
           {rating && <RatingSummary average={rating.average} count={rating.count} />}
           <div className="mt-4 flex flex-wrap gap-1.5">
             {e.style && <Pill>{styleLabel(e.style)}</Pill>}
+            {e.rind && e.rind !== 'geen' && <Pill>{rindLabel(e.rind)}</Pill>}
             {e.milkAnimal && <Pill>{milkLabel(e.milkAnimal)}</Pill>}
             {e.raw && <Pill>{t('Rauwe melk')}</Pill>}
             {e.pdo && <Pill tone="wax">{t('AOP')}</Pill>}

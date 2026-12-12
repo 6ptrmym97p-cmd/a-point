@@ -3,17 +3,18 @@ import { catalogImage } from './catalogImages';
 import { catalogRank } from './rank';
 import { compareNl, normalize } from './format';
 
-type Traits = Pick<CatalogEntry, 'style' | 'milkAnimal' | 'country' | 'region' | 'pdo'> & { id?: string; name?: string };
+type Traits = Pick<CatalogEntry, 'style' | 'rind' | 'milkAnimal' | 'country' | 'region' | 'pdo'> & { id?: string; name?: string };
 
-const SOFT = new Set(['witte-korst', 'gewassen-korst', 'vers']);
+const SOFT = new Set(['zacht', 'vers']);
 
-/** Hoe goed twee kazen op elkaar lijken: stijl weegt het zwaarst, dan melkdier en streek. */
+/** Hoe goed twee kazen op elkaar lijken: soort weegt het zwaarst (met dezelfde korst nog iets meer), dan melkdier en streek. */
 export function similarity(a: Traits, b: Traits): number {
   let score = 0;
   if (a.style && b.style) {
     if (a.style === b.style) score += 3;
     else if (SOFT.has(a.style) && SOFT.has(b.style)) score += 1;
   }
+  if (a.rind && a.rind === b.rind && a.rind !== 'geen') score += 1;
   if (a.milkAnimal && a.milkAnimal === b.milkAnimal) score += 2;
   if (a.region && a.region === b.region) score += 2;
   else if (a.country && a.country === b.country) score += 1;

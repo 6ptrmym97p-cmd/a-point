@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { Contribution } from '../lib/community/merge';
+import { normalizeKind } from '../lib/kind';
 import type { CheeseReviews } from '../lib/social/api';
 import type {
   Base,
@@ -56,6 +57,9 @@ export class KaasDB extends Dexie {
     this.version(4).stores({
       syncMarks: 'key, tbl',
     });
+    // Oude soorten (witte korst, gewassen korst) lezen als zachte kaas met die korst; bij de volgende keer opslaan blijft dat zo.
+    this.cheeses.hook('reading', normalizeKind);
+    this.userCatalog.hook('reading', normalizeKind);
   }
 }
 

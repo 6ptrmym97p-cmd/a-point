@@ -1,6 +1,6 @@
-import type { MilkAnimal, Style } from '../db/types';
+import type { MilkAnimal, Rind, Style } from '../db/types';
 import { t } from '../i18n';
-import { MILK_ANIMALS, STYLES, TAG_GROUPS } from './labels';
+import { MILK_ANIMALS, RINDS, STYLES, TAG_GROUPS } from './labels';
 import { compareNl } from './format';
 
 /** Een kaas om uit te kiezen: uit de catalogus, eventueel aangevuld met wat je er zelf van vond. */
@@ -12,6 +12,7 @@ export interface MoodItem {
   region?: string;
   milkAnimal?: MilkAnimal;
   style?: Style;
+  rind?: Rind;
   pdo?: boolean;
   catalogId?: string;
   onBoard?: boolean;
@@ -42,13 +43,17 @@ interface Step {
   max?: number;
 }
 
-const FIRMNESS: Record<string, string> = {
+/** Hoe stevig, voor de eerste vraag; de soorten die je niet aan hun stevigheid herkent, vallen onder 'iets anders'. */
+const FIRMNESS: Record<Style, string> = {
   hard: 'hard',
   halfhard: 'halfhard',
-  'witte-korst': 'zacht',
-  'gewassen-korst': 'zacht',
+  zacht: 'zacht',
   vers: 'zacht',
   blauw: 'blauw',
+  'pasta-filata': 'anders',
+  pekel: 'anders',
+  wei: 'anders',
+  smelt: 'anders',
 };
 
 export const STEPS: Step[] = [
@@ -61,14 +66,26 @@ export const STEPS: Step[] = [
       { value: 'halfhard', get label() { return t('Halfhard'); } },
       { value: 'zacht', get label() { return t('Zacht'); } },
       { value: 'blauw', get label() { return t('Blauw'); } },
+      { value: 'anders', get label() { return t('Iets anders'); } },
     ],
   },
   {
     id: 'korst',
     get question() { return t('Wat voor zachte kaas?'); },
     when: (a) => a.stevig === 'zacht',
-    values: (i) => (i.style ? [i.style] : []),
-    labels: STYLES.filter((s) => FIRMNESS[s.value] === 'zacht'),
+    // Verse kaas heeft geen korst; de andere zachte kazen naar hun korst.
+    values: (i) => (i.style === 'vers' ? ['vers'] : i.style === 'zacht' && i.rind && i.rind !== 'geen' && i.rind !== 'coating' ? [i.rind] : []),
+    labels: [
+      { value: 'vers', get label() { return t('Vers'); } },
+      ...RINDS.filter((r) => r.value === 'witte-schimmel' || r.value === 'gewassen' || r.value === 'natuurlijk'),
+    ],
+  },
+  {
+    id: 'soort',
+    get question() { return t('Wat voor kaas?'); },
+    when: (a) => a.stevig === 'anders',
+    values: (i) => (i.style && FIRMNESS[i.style] === 'anders' ? [i.style] : []),
+    labels: STYLES.filter((s) => FIRMNESS[s.value] === 'anders'),
   },
   {
     id: 'dier',

@@ -67,6 +67,9 @@ missing_q = {}
 
 def descriptions(nl, en):
     """(Nederlands, Engels) of None, zonder omschrijvingen die alleen 'kaas uit <land>' zeggen."""
+    # Een verkeerd gekoppeld Wikidata-item (doorverwijspagina, lijst) zegt niets over de kaas.
+    nl = '' if re.match(r'wikimedia', nl or '', re.I) else nl
+    en = '' if re.match(r'wikimedia', en or '', re.I) else en
     if en in DESC_NL and not DESC_NL[en]:
         en = ''
     elif en and GENERIC_EN.fullmatch(en) and en not in DESC_NL:

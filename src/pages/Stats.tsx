@@ -4,7 +4,7 @@ import { tastingAge, useBoard } from '../db/queries';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { average, formatRating } from '../lib/format';
 import { houseOf } from '../lib/house';
-import { MILK_ANIMALS, STYLES } from '../lib/labels';
+import { MILK_ANIMALS, RINDS, STYLES } from '../lib/labels';
 import { t, tn } from '../i18n';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Button } from '../ui/controls';
@@ -60,6 +60,7 @@ export default function Stats() {
   );
   const byMilk = rows(group(tastings, (x) => x.s.cheese.milkAnimal, rating), MILK_ANIMALS.map((m) => ({ key: m.value, label: m.label })));
   const byStyle = rows(group(tastings, (x) => x.s.cheese.style, rating), STYLES.map((m) => ({ key: m.value, label: m.label })));
+  const byRind = rows(group(tastings, (x) => x.s.cheese.rind, rating), RINDS.map((m) => ({ key: m.value, label: m.label })));
   const byShop = rows(group(tastings, (x) => x.shopId, rating), board.shops.map((s) => ({ key: s.id, label: s.name }))).sort((a, b) => b.avg - a.avg);
 
   const houses = [...new Set(tastings.map((x) => houseOf(x.s.cheese)).filter((h): h is string => !!h))];
@@ -96,8 +97,13 @@ export default function Stats() {
         </Section>
       )}
       {byStyle.length > 0 && (
-        <Section title={t('Score per stijl')}>
+        <Section title={t('Score per soort')}>
           <Bars rows={byStyle} />
+        </Section>
+      )}
+      {byRind.length > 1 && (
+        <Section title={t('Score per korst')}>
+          <Bars rows={byRind} />
         </Section>
       )}
       {byHouse.length > 0 && (

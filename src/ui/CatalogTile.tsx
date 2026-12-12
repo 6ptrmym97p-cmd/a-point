@@ -30,7 +30,7 @@ export function CatalogTile({
   const img = catalogImage(e.id);
   return (
     <CheeseTile
-      image={<Thumb name={e.name} style={e.style} src={img && imageUrl(img)} className="h-full w-full" />}
+      image={<Thumb name={e.name} style={e.style} rind={e.rind} src={img && imageUrl(img)} className="h-full w-full" />}
       name={title ?? e.name}
       sub={sub ?? makerOfEntry(e)?.name ?? e.region ?? e.country}
       score={score}

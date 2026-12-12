@@ -2,12 +2,12 @@ import { Plus, Search, SquareCheck, Trash2, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { type CheeseSummary, useBoard } from '../db/queries';
-import type { MilkAnimal, Style } from '../db/types';
+import type { MilkAnimal, Rind, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { locale, t, tn } from '../i18n';
 import { cheeseCount, compareNl, normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
-import { MILK_ANIMALS, STYLES } from '../lib/labels';
+import { MILK_ANIMALS, RINDS, STYLES } from '../lib/labels';
 import { Button, ChipSelect, FilterButton, FilterPanel, FilterRow, Input, SortPills } from '../ui/controls';
 import { CheeseArt } from '../ui/CheeseArt';
 import { CheeseThumb } from '../ui/CheeseThumb';
@@ -21,7 +21,9 @@ const WishlistTab = lazy(() => import('./Wishlist').then((m) => ({ default: m.Wi
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
   style?: Style;
+  rind?: Rind;
   milk?: MilkAnimal;
+  raw?: 'rauw';
   country?: string;
   shop?: string;
   minScore?: string;
@@ -51,6 +53,15 @@ export default function Board() {
     () => [...new Set(board?.summaries.map((s) => s.cheese.country).filter((c): c is string => !!c))].sort(),
     [board],
   );
+  // Alleen de soorten en korsten die op je plank voorkomen.
+  const { styles, rinds, anyRaw } = useMemo(() => {
+    const cheeses = board?.summaries.map((s) => s.cheese) ?? [];
+    return {
+      styles: STYLES.filter((o) => cheeses.some((c) => c.style === o.value)),
+      rinds: RINDS.filter((o) => cheeses.some((c) => c.rind === o.value)),
+      anyRaw: cheeses.some((c) => c.milkTreatment === 'rauw'),
+    };
+  }, [board]);
 
   const list = useMemo(() => {
     if (!board) return [];
@@ -58,7 +69,9 @@ export default function Board() {
     const rows = board.summaries.filter(({ cheese: c, avgRating, shopIds, lastAge, purchases }) => {
       if (q && !normalize([c.name, c.maker, c.affineur, c.region, c.country, ...purchases.map((p) => p.kaasmerkCode)].join(' ')).includes(q)) return false;
       if (filters.style && c.style !== filters.style) return false;
+      if (filters.rind && c.rind !== filters.rind) return false;
       if (filters.milk && c.milkAnimal !== filters.milk) return false;
+      if (filters.raw && c.milkTreatment !== 'rauw') return false;
       if (filters.country && c.country !== filters.country) return false;
       if (filters.shop && !shopIds.includes(filters.shop)) return false;
       if (filters.minScore && (avgRating ?? 0) < Number(filters.minScore)) return false;
@@ -147,12 +160,24 @@ export default function Board() {
 
           {showFilters && (
             <FilterPanel>
-              <FilterRow label={t('Stijl')}>
-                <ChipSelect scroll options={STYLES} value={filters.style} onChange={(v) => setF('style', v)} />
-              </FilterRow>
+              {styles.length > 1 && (
+                <FilterRow label={t('Soort')}>
+                  <ChipSelect scroll options={styles} value={filters.style} onChange={(v) => setF('style', v)} />
+                </FilterRow>
+              )}
+              {rinds.length > 1 && (
+                <FilterRow label={t('Korst')}>
+                  <ChipSelect scroll options={rinds} value={filters.rind} onChange={(v) => setF('rind', v)} />
+                </FilterRow>
+              )}
               <FilterRow label={t('Melkdier')}>
                 <ChipSelect scroll options={MILK_ANIMALS} value={filters.milk} onChange={(v) => setF('milk', v)} />
               </FilterRow>
+              {anyRaw && (
+                <FilterRow label={t('Melk')}>
+                  <ChipSelect options={[{ value: 'rauw' as const, label: t('Rauwe melk') }]} value={filters.raw} onChange={(v) => setF('raw', v)} />
+                </FilterRow>
+              )}
               {countries.length > 0 && (
                 <FilterRow label={t('Land')}>
                   <ChipSelect scroll options={countries.map((c) => ({ value: c, label: t(c) }))} value={filters.country} onChange={(v) => setF('country', v)} />

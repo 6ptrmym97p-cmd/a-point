@@ -21,6 +21,24 @@ export const releaseItems = (r: Release) => (lang === 'en' && r.en ? r.en : r.it
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.15.0',
+    date: '2026-12-12',
+    items: [
+      'Alle kazen opnieuw ingedeeld en met de hand nagelopen: nieuwe soorten als pasta filata, pekelkaas en weikaas.',
+      'Nieuw: de korst. Witte schimmel, gewassen, natuurlijk of met een laagje was, op de kaaspagina en als filter.',
+      'Ontdekken filtert ook op rauwe melk en op kazen die je nog niet hebt geproefd.',
+      '143 dubbele kazen samengevoegd en 50 dingen die geen kaas zijn weggehaald.',
+      'Kaasstress vraagt bij zachte kaas naar de korst, en kent nu ook ‘iets anders’.',
+    ],
+    en: [
+      'Every cheese reclassified and checked by hand, with new types such as pasta filata, brined and whey cheese.',
+      'New: the rind. Bloomy, washed, natural or waxed, on the cheese page and as a filter.',
+      'Discover also filters on raw milk and on cheeses you haven’t tasted yet.',
+      '143 duplicate cheeses merged and 50 things that aren’t cheese removed.',
+      'Cheese stress asks about the rind for soft cheese, and now also knows ‘something else’.',
+    ],
+  },
+  {
     version: '0.14.0',
     date: '2026-12-11',
     items: [

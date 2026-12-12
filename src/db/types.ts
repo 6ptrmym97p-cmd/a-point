@@ -12,7 +12,11 @@ export interface Base {
 
 export type MilkAnimal = 'koe' | 'geit' | 'schaap' | 'buffel' | 'gemengd';
 export type MilkTreatment = 'rauw' | 'gepasteuriseerd';
-export type Style = 'hard' | 'halfhard' | 'witte-korst' | 'gewassen-korst' | 'blauw' | 'vers';
+/** Soort kaas: hoe stevig, of een bijzondere soort (blauw, pasta filata, pekel, wei, smeerkaas). */
+export type Style = 'vers' | 'zacht' | 'halfhard' | 'hard' | 'blauw' | 'pasta-filata' | 'pekel' | 'wei' | 'smelt';
+/** Tot versie 0.15 waren de zachte kazen naar hun korst ingedeeld; zie normalizeKind in src/lib/kind.ts. */
+export type LegacyStyle = 'witte-korst' | 'gewassen-korst';
+export type Rind = 'witte-schimmel' | 'gewassen' | 'natuurlijk' | 'coating' | 'geen';
 export type AgeUnit = 'dagen' | 'weken' | 'maanden' | 'jaren';
 
 export interface StatedAge {
@@ -32,6 +36,7 @@ export interface Cheese extends Base {
   milkAnimal?: MilkAnimal;
   milkTreatment?: MilkTreatment;
   style?: Style;
+  rind?: Rind;
   pdo?: boolean;
   /** Goudse kaas / boerenkaas: toon de Nederlandse rijpingsklasse. */
   isGouda?: boolean;
@@ -101,6 +106,7 @@ export interface CatalogEntry {
   region?: string;
   milkAnimal?: MilkAnimal;
   style?: Style;
+  rind?: Rind;
   pdo?: boolean;
   /** Beschermde geografische aanduiding (BGA, IGP): losser dan een BOB. */
   pgi?: boolean;
