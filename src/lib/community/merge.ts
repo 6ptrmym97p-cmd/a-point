@@ -35,6 +35,7 @@ const FIELDS: Record<ContributionKind, Record<string, 'string' | 'boolean'>> = {
     region: 'string',
     milkAnimal: 'string',
     style: 'string',
+    rind: 'string',
     pdo: 'boolean',
     isGouda: 'boolean',
     raw: 'boolean',
@@ -45,7 +46,13 @@ const FIELDS: Record<ContributionKind, Record<string, 'string' | 'boolean'>> = {
 const ENUMS: Record<string, string[]> = {
   kind: ['boerderij', 'kaasmakerij', 'affineur', 'zuivelbedrijf'],
   milkAnimal: ['koe', 'geit', 'schaap', 'buffel', 'gemengd'],
-  style: ['hard', 'halfhard', 'witte-korst', 'gewassen-korst', 'blauw', 'vers'],
+  style: ['vers', 'zacht', 'halfhard', 'hard', 'blauw', 'pasta-filata', 'pekel', 'wei', 'smelt'],
+  rind: ['witte-schimmel', 'gewassen', 'natuurlijk', 'coating', 'geen'],
+};
+/** Voorstellen van vóór versie 0.15 kenden de zachte kazen alleen naar hun korst. */
+const LEGACY_STYLE: Record<string, [string, string]> = {
+  'witte-korst': ['zacht', 'witte-schimmel'],
+  'gewassen-korst': ['zacht', 'gewassen'],
 };
 
 /**
@@ -68,6 +75,11 @@ export function cleanData(kind: ContributionKind, data: Record<string, unknown>,
     if (typeof raw !== 'string') continue;
     const v = raw.trim().replace(/\s+/g, ' ');
     if (!v || v.length > 120) continue;
+    if (k === 'style' && LEGACY_STYLE[v]) {
+      out.style = LEGACY_STYLE[v][0];
+      if (typeof data.rind !== 'string') out.rind = LEGACY_STYLE[v][1];
+      continue;
+    }
     if (ENUMS[k] && !ENUMS[k].includes(v)) continue;
     if (k === 'web' && !/^https?:\/\/\S+$/.test(v)) continue;
     if ((k === 'makerId' || k === 'soort') && !/^[a-z0-9][a-z0-9:._-]*$/.test(v)) continue;

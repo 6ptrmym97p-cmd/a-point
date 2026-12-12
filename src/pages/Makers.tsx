@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowUpRight, ChevronRight, MapPin, Plus, Search, Store } from 'lucide-react';
+import { ChevronRight, MapPin, Plus, Search, Store } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { alive, db } from '../db/db';
@@ -16,7 +16,7 @@ import { SuggestLink } from '../ui/Community';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { CheeseTile, TILE_GRID } from '../ui/CheeseTile';
 import { Button, ChipSelect, Input } from '../ui/controls';
-import { EmptyState, Page, Pill, Section } from '../ui/layout';
+import { EmptyState, LinkLine, Page, Pill, Section } from '../ui/layout';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
 
 const PAGE = 60;
@@ -289,21 +289,7 @@ export function MakerDetail() {
               <MapPin size={17} /> {makerPlace(m)}
             </p>
           )}
-          {links.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-9 items-center gap-1 rounded-lg bg-paper px-3 text-[14px] font-medium text-crust hover:bg-[#ece7de]"
-                >
-                  {l.label} <ArrowUpRight size={14} className="text-muted" />
-                </a>
-              ))}
-            </div>
-          )}
+          <LinkLine links={links} className="mt-3" />
         </div>
         {avg !== undefined && (
           <div className="mt-6 flex items-baseline gap-3 border-y border-line py-4 lg:mt-0 lg:min-w-56 lg:border-0 lg:py-0">
@@ -358,7 +344,7 @@ export function MakerDetail() {
         )}
       </Section>
 
-      <div className="mt-8 border-t border-line pt-3">
+      <div className="mt-8 border-t border-line pt-3 empty:hidden">
         <SuggestLink to={`/aanvullen?wat=kaas&maker=${encodeURIComponent(m.id)}`}>{t('Kaas toevoegen')}</SuggestLink>
         <SuggestLink to={`/aanvullen?wat=maker&doel=${encodeURIComponent(m.id)}`}>{t('Iets aanvullen of verbeteren')}</SuggestLink>
       </div>

@@ -14,6 +14,7 @@ import { StarInput } from '../ui/Stars';
 import { setShareDefault, shareDefault, syncReviews, useAccount } from '../lib/social';
 import { cheeseKeyOf } from '../lib/social/review';
 import { ShareCard } from '../ui/Social';
+import { ask } from '../ui/ask';
 
 type Draft = Omit<Tasting, 'id' | 'createdAt' | 'updatedAt'>;
 
@@ -82,7 +83,15 @@ export default function TastingForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(original.shared ? t('Dit proefmoment en de gedeelde recensie verwijderen?') : t('Dit proefmoment verwijderen?'))) return;
+    if (
+      !original ||
+      !(await ask({
+        title: original.shared ? t('Dit proefmoment en de gedeelde recensie verwijderen?') : t('Dit proefmoment verwijderen?'),
+        ok: t('Verwijderen'),
+        danger: true,
+      }))
+    )
+      return;
     await softDelete(db.tastings, original.id);
     if (original.shared) syncReviews();
     navigate(-1);
@@ -152,7 +161,7 @@ export default function TastingForm() {
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTag())}
               placeholder={t('Eigen smaaknoot')}
             />
-            <Button variant="secondary" size="md" className="h-12" onClick={addCustomTag}>
+            <Button variant="secondary" size="md" className="h-12 shrink-0 whitespace-nowrap" onClick={addCustomTag} disabled={!customTag.trim()}>
               {t('Voeg toe')}
             </Button>
           </div>

@@ -1,7 +1,7 @@
-import type { Style } from '../db/types';
+import type { Rind, Style } from '../db/types';
 
 /**
- * Getekende punt kaas als er geen foto is: per stijl een andere korst en kaasmassa.
+ * Getekende punt kaas als er geen foto is: per soort en korst een andere korst en kaasmassa.
  * Eén lichtrichting (linksboven): bovenvlak licht, snijvlak midden, korst donker.
  */
 interface Look {
@@ -12,14 +12,39 @@ interface Look {
   veins?: string;
 }
 
-const LOOKS: Record<string, Look> = {
+const LOOKS = {
   hard: { top: '#f6dd8c', cut: '#e8c463', rind: '#a26c33' },
   halfhard: { top: '#f8e295', cut: '#edcb68', rind: '#d9a11c', holes: '#d6b250' },
-  'witte-korst': { top: '#fbf8f0', cut: '#f2dd9c', rind: '#efe9db' },
-  'gewassen-korst': { top: '#e5913f', cut: '#f3d993', rind: '#c56a24' },
+  wit: { top: '#fbf8f0', cut: '#f2dd9c', rind: '#efe9db' },
+  gewassen: { top: '#e5913f', cut: '#f3d993', rind: '#c56a24' },
+  natuurlijk: { top: '#e9dcc0', cut: '#f2dfa6', rind: '#b9a27c' },
   blauw: { top: '#f3ecdb', cut: '#e7dcc2', rind: '#cdbd9c', veins: '#5d778a' },
   vers: { top: '#fdfcf8', cut: '#f2efe7', rind: '#e4dfd3' },
-};
+  filata: { top: '#fbf7ec', cut: '#f4ecd8', rind: '#ece2cc' },
+  smelt: { top: '#f9d77e', cut: '#f4c85f', rind: '#ecbb4c' },
+} satisfies Record<string, Look>;
+
+/** Zachte kaas naar zijn korst; de bijzondere soorten naar hoe ze eruitzien. */
+function lookOf(style?: Style, rind?: Rind): Look {
+  switch (style) {
+    case 'vers':
+    case 'wei':
+    case 'pekel':
+      return LOOKS.vers;
+    case 'pasta-filata':
+      return LOOKS.filata;
+    case 'smelt':
+      return LOOKS.smelt;
+    case 'blauw':
+      return LOOKS.blauw;
+    case 'zacht':
+      return rind === 'gewassen' ? LOOKS.gewassen : rind === 'natuurlijk' ? LOOKS.natuurlijk : LOOKS.wit;
+    case 'halfhard':
+      return rind === 'gewassen' ? { ...LOOKS.halfhard, rind: LOOKS.gewassen.rind } : LOOKS.halfhard;
+    default:
+      return rind === 'gewassen' ? { ...LOOKS.hard, rind: LOOKS.gewassen.rind } : LOOKS.hard;
+  }
+}
 
 // Hoeken van de punt (viewBox 120×92): punt links, korst rechts, hoogte H.
 const T = [20, 46];
@@ -28,8 +53,8 @@ const B = [108, 32];
 const H = 22;
 const pts = (...p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
 
-export function CheeseArt({ style, className = '' }: { style?: Style; className?: string }) {
-  const l = LOOKS[style ?? ''] ?? LOOKS.hard;
+export function CheeseArt({ style, rind, className = '' }: { style?: Style; rind?: Rind; className?: string }) {
+  const l = lookOf(style, rind);
   const down = (p: number[]) => [p[0], p[1] + H];
   return (
     <svg viewBox="0 0 120 92" className={className} aria-hidden="true">

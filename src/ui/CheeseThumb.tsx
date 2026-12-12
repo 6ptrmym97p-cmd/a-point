@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Cheese, Style } from '../db/types';
+import type { Cheese, Rind, Style } from '../db/types';
 import { CheeseArt } from './CheeseArt';
 import { useCheeseImage } from './hooks';
 
@@ -7,12 +7,14 @@ import { useCheeseImage } from './hooks';
 export function Thumb({
   name,
   style,
+  rind,
   src,
   className = '',
   large,
 }: {
   name: string;
   style?: Style;
+  rind?: Rind;
   src?: string;
   className?: string;
   large?: boolean;
@@ -30,7 +32,7 @@ export function Thumb({
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
-        <CheeseArt style={style} className="w-[68%] max-w-56" />
+        <CheeseArt style={style} rind={rind} className="w-[68%] max-w-56" />
       )}
     </div>
   );
@@ -38,5 +40,5 @@ export function Thumb({
 
 export function CheeseThumb({ cheese, className = '', large }: { cheese: Cheese; className?: string; large?: boolean }) {
   const { src } = useCheeseImage(cheese, large);
-  return <Thumb key={src} name={cheese.name} style={cheese.style} src={src} className={className} large={large} />;
+  return <Thumb key={src} name={cheese.name} style={cheese.style} rind={cheese.rind} src={src} className={className} large={large} />;
 }

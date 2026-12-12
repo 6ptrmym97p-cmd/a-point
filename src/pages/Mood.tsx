@@ -3,6 +3,7 @@ import { RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loadBoard } from '../db/queries';
+import { canonicalId } from '../lib/catalogOverlay';
 import { loadCatalog } from '../lib/catalog';
 import { catalogImage, imageUrl } from '../lib/catalogImages';
 import { catalogRank } from '../lib/rank';
@@ -12,7 +13,7 @@ import { Thumb } from '../ui/CheeseThumb';
 import { EmptyState, Page } from '../ui/layout';
 import { CheeseTile } from '../ui/CheeseTile';
 import { LoadOnScroll } from '../ui/LoadOnScroll';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
 
 const RESULTS_PAGE = 36;
 
@@ -24,13 +25,14 @@ function useMoodItems() {
     const byName = new Map<string, string>();
     for (const e of catalog) {
       if (items.has(e.id)) continue;
-      items.set(e.id, { key: e.id, name: e.name, href: `/catalogus/${encodeURIComponent(e.id)}`, catalogId: e.id, country: e.country, region: e.region, milkAnimal: e.milkAnimal, style: e.style, pdo: e.pdo });
+      items.set(e.id, { key: e.id, name: e.name, href: `/catalogus/${encodeURIComponent(e.id)}`, catalogId: e.id, country: e.country, region: e.region, milkAnimal: e.milkAnimal, style: e.style, rind: e.rind, pdo: e.pdo });
       const n = normalize(e.name);
       if (!byName.has(n)) byName.set(n, e.id);
     }
     for (const s of board.summaries) {
       const c = s.cheese;
-      const id = c.catalogId && items.has(c.catalogId) ? c.catalogId : byName.get(normalize(c.name));
+      const cid = c.catalogId && canonicalId(c.catalogId);
+      const id = cid && items.has(cid) ? cid : byName.get(normalize(c.name));
       const base = id ? items.get(id)! : { key: c.id, name: c.name, href: '' };
       items.set(base.key, {
         ...base,
@@ -41,6 +43,7 @@ function useMoodItems() {
         region: c.region ?? base.region,
         milkAnimal: c.milkAnimal ?? base.milkAnimal,
         style: c.style ?? base.style,
+        rind: c.style ? c.rind : base.rind,
         pdo: c.pdo ?? base.pdo,
         onBoard: true,
         rating: s.avgRating,
@@ -161,9 +164,9 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
     <section className="mt-8 lg:mt-0" aria-live="polite">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[15px] text-crust">
-          <span className="text-[22px] font-bold tabular-nums">{items.length}</span> {items.length === 1 ? t('kaas over') : t('kazen over')}
+          <span className="text-[22px] font-bold">{items.length.toLocaleString(locale)}</span> {items.length === 1 ? t('kaas over') : t('kazen over')}
         </p>
-        <p className="text-[13px] text-muted tabular-nums">{t('van {n}', { n: total })}</p>
+        <p className="text-[13px] text-muted">{t('van {n}', { n: total.toLocaleString(locale) })}</p>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper">
         <div className="h-full rounded-full bg-wax transition-[width] duration-500 ease-out" style={{ width: `${Math.max((items.length / total) * 100, items.length ? 1 : 0)}%` }} />
@@ -178,7 +181,7 @@ function Results({ items, total, limit, onMore }: { items: MoodItem[]; total: nu
             return (
               <CheeseTile
                 key={i.key}
-                image={<Thumb name={i.name} style={i.style} src={img && imageUrl(img)} className="h-full w-full" />}
+                image={<Thumb name={i.name} style={i.style} rind={i.rind} src={img && imageUrl(img)} className="h-full w-full" />}
                 name={i.name}
                 sub={i.region ?? (i.country && t(i.country))}
                 score={i.rating}

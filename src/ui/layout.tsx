@@ -1,4 +1,4 @@
-import { ChevronLeft, CircleUserRound, Compass, Heart, LayoutGrid, type LucideIcon, Plus, UsersRound } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CircleUserRound, Compass, Heart, LayoutGrid, type LucideIcon, Plus, UsersRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { t } from '../i18n';
@@ -92,6 +92,65 @@ export function Section({ title, action, children }: { title?: string; action?: 
       {children}
     </section>
   );
+}
+
+/** Een gegroepeerde lijst, zoals Instellingen op iOS: één vlak, rijen gescheiden door een dunne lijn. */
+export function List({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`overflow-hidden rounded-card bg-paper ${className}`}>{children}</div>;
+}
+
+/**
+ * Een rij in een List: een link (`to`), een knop (`onClick`) of alleen inhoud (`trailing`, bv. een schakelaar).
+ * Met `to` of `onClick` rechts een pijltje, tenzij `trailing` iets anders geeft.
+ */
+export function ListRow({
+  to,
+  onClick,
+  icon,
+  title,
+  detail,
+  trailing,
+  danger,
+  id,
+}: {
+  to?: string;
+  onClick?: () => void;
+  icon?: ReactNode;
+  title: ReactNode;
+  detail?: ReactNode;
+  trailing?: ReactNode;
+  danger?: boolean;
+  /** Voor aria-labelledby van een schakelaar in `trailing`. */
+  id?: string;
+}) {
+  const body = (
+    <>
+      {icon && <span className={`shrink-0 [&_svg]:h-[22px] [&_svg]:w-[22px] ${danger ? 'text-wax' : 'text-crust'}`}>{icon}</span>}
+      <span className="flex min-w-0 flex-1 items-center gap-3 border-t border-line py-3.5 pr-4 group-first:border-t-0">
+        <span className="min-w-0 flex-1">
+          <span id={id} className={`block font-medium ${danger ? 'text-wax' : 'text-crust'}`}>
+            {title}
+          </span>
+          {detail && <span className="block text-sm text-muted">{detail}</span>}
+        </span>
+        {trailing ?? ((to || onClick) && <ChevronRight size={20} className="shrink-0 text-muted" />)}
+      </span>
+    </>
+  );
+  const cls = 'group flex min-h-14 w-full items-center gap-3 pl-4 text-left';
+  if (to)
+    return (
+      <Link to={to} className={`${cls} transition hover:bg-[#ece7de] active:bg-[#ece7de]`}>
+        {body}
+      </Link>
+    );
+  if (onClick)
+    return (
+      <button type="button" onClick={onClick} className={`${cls} transition hover:bg-[#ece7de] active:bg-[#ece7de]`}>
+        {body}
+      </button>
+    );
+  return <div className={cls}>{body}</div>;
 }
 
 export function Card({ children, className = '', onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
@@ -214,8 +273,9 @@ function SideNav() {
           );
         })}
       </nav>
-      <div className="mt-auto flex items-end justify-between gap-2 pl-3">
-        <p className="pb-2.5 text-[13px] leading-relaxed text-muted">
+      <div className="mt-auto px-3">
+        <LanguageButton full className="-ml-2" />
+        <p className="mt-1 text-[13px] leading-relaxed text-muted">
           <NavLink to="/over" className="hover:text-crust">
             {t('Over à point')}
           </NavLink>
@@ -228,7 +288,6 @@ function SideNav() {
             {t('Bronnen')}
           </NavLink>
         </p>
-        <LanguageButton className="shrink-0" />
       </div>
     </aside>
   );
@@ -273,5 +332,28 @@ function BottomNav() {
         {item(NAV[3])}
       </div>
     </nav>
+  );
+}
+
+/** Links naar andere sites als één rustige regel ("Meer op TasteAtlas · Wikidata"), geen rij knoppen. */
+export function LinkLine({ links, lead, className = '' }: { links: { label: string; href: string }[]; lead?: string; className?: string }) {
+  if (links.length === 0) return null;
+  return (
+    <p className={`text-[14px] leading-relaxed text-muted ${className}`}>
+      {lead && `${lead} `}
+      {links.map((l, i) => (
+        <span key={l.label}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-crust underline decoration-line decoration-1 underline-offset-4 hover:decoration-crust"
+          >
+            {l.label}
+          </a>
+          {i < links.length - 1 && <span aria-hidden> · </span>}
+        </span>
+      ))}
+    </p>
   );
 }

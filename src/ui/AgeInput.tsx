@@ -1,5 +1,5 @@
 import { Minus, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { DateStr, StatedAge } from '../db/types';
 import { AGE_STOPS, formatStatedAge, nearestStop } from '../lib/age';
 import { Chip, IconButton, Input } from './controls';
@@ -42,7 +42,7 @@ export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: A
             <IconButton label={t('Jonger')} onClick={() => setIndex((index ?? 1) - 1)} disabled={index === 0}>
               <Minus size={22} />
             </IconButton>
-            <div className={`text-center font-serif text-[26px] tabular-nums ${value.statedAge ? 'text-crust' : 'text-muted'}`}>
+            <div className={`text-center tabular-nums ${value.statedAge ? 'font-serif text-[26px] text-crust' : 'text-[16px] font-medium text-muted'}`}>
               {value.statedAge ? formatStatedAge(value.statedAge) : t('Schuif naar de leeftijd')}
             </div>
             <IconButton label={t('Ouder')} onClick={() => setIndex((index ?? -1) + 1)} disabled={index === LAST}>
@@ -57,7 +57,9 @@ export function AgeInput({ value, onChange }: { value: AgeValue; onChange: (v: A
             value={index ?? 15}
             onChange={(e) => setIndex(Number(e.target.value))}
             onPointerDown={() => index === undefined && setIndex(15)}
-            className={`h-10 w-full ${index === undefined ? 'opacity-40' : ''}`}
+            className="h-10 w-full"
+            data-leeg={index === undefined ? '' : undefined}
+            style={{ '--pct': `${((index ?? 15) / LAST) * 100}%` } as CSSProperties}
             aria-label={t('Leeftijd')}
             aria-valuetext={value.statedAge ? formatStatedAge(value.statedAge) : t('Geen leeftijd')}
           />

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { create, db } from '../db/db';
 import { decodeStinkertje } from '../lib/stinkertje';
-import { milkLabel, styleLabel } from '../lib/labels';
+import { milkLabel, rindLabel, styleLabel } from '../lib/labels';
 import { t } from '../i18n';
 import { Button } from '../ui/controls';
 import { Card, EmptyState, Page, Pill } from '../ui/layout';
@@ -54,6 +54,7 @@ export default function StinkertjeReceive() {
         {origin && <p className="text-muted">{origin}</p>}
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
           {s.style && <Pill>{styleLabel(s.style)}</Pill>}
+          {s.rind && s.rind !== 'geen' && <Pill>{rindLabel(s.rind)}</Pill>}
           {s.milkAnimal && <Pill>{milkLabel(s.milkAnimal)}</Pill>}
           {s.pdo && <Pill tone="wax">{t('AOP')}</Pill>}
         </div>

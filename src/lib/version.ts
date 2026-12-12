@@ -21,6 +21,44 @@ export const releaseItems = (r: Release) => (lang === 'en' && r.en ? r.en : r.it
  */
 export const CHANGELOG: Release[] = [
   {
+    version: '0.15.0',
+    date: '2026-12-12',
+    items: [
+      'Alle kazen opnieuw ingedeeld en met de hand nagelopen: nieuwe soorten als pasta filata, pekelkaas en weikaas.',
+      'Nieuw: de korst. Witte schimmel, gewassen, natuurlijk of met een laagje was, op de kaaspagina en als filter.',
+      'Ontdekken filtert ook op rauwe melk en op kazen die je nog niet hebt geproefd.',
+      '143 dubbele kazen samengevoegd en 50 dingen die geen kaas zijn weggehaald.',
+      'Kaasstress vraagt bij zachte kaas naar de korst, en kent nu ook ‘iets anders’.',
+    ],
+    en: [
+      'Every cheese reclassified and checked by hand, with new types such as pasta filata, brined and whey cheese.',
+      'New: the rind. Bloomy, washed, natural or waxed, on the cheese page and as a filter.',
+      'Discover also filters on raw milk and on cheeses you haven’t tasted yet.',
+      '143 duplicate cheeses merged and 50 things that aren’t cheese removed.',
+      'Cheese stress asks about the rind for soft cheese, and now also knows ‘something else’.',
+    ],
+  },
+  {
+    version: '0.14.0',
+    date: '2026-12-11',
+    items: [
+      'Ontdekken is rustiger: zoeken bovenaan, filters achter één knop.',
+      'Kaaspagina’s zonder dubbele informatie, en feiten netjes in een tabel.',
+      'Een proefnotitie is korter: kaasboer, prijs en foto voeg je toe als je wilt.',
+      'Profiel en Account als overzichtelijke lijsten, met schakelaars voor je privacy.',
+      'Verwijderen en melden vraagt de app zelf, niet meer met een grijs venster van de browser.',
+      'Alle teksten nagelopen, in het Nederlands en het Engels.',
+    ],
+    en: [
+      'Discover is calmer: search at the top, filters behind one button.',
+      'Cheese pages without repeated details, with the facts in a tidy table.',
+      'A tasting note is shorter: add the shop, price and photo only if you want.',
+      'Profile and Account as clear lists, with switches for your privacy.',
+      'Deleting and reporting are confirmed in the app itself, no longer in a grey browser window.',
+      'Every text checked, in Dutch and English.',
+    ],
+  },
+  {
     version: '0.13.1',
     date: '2026-12-10',
     items: ['Een kaas of maker voorstellen kan alleen nog als je bent ingelogd.'],

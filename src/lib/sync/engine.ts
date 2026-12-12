@@ -9,7 +9,7 @@ import type { Base, Photo } from '../../db/types';
  * - syncMarks onthoudt per rij welke versie in je account staat. Wat daarvan afwijkt, gaat mee bij push;
  *   een merk zonder rij betekent dat de rij hier is verwijderd: dan gaat er een verwijdering mee.
  * - Ophalen gaat vanaf de laatste rev (sync.cursor), zodat alleen nieuwe wijzigingen komen.
- * - Foto's: de rij gaat zonder blob; het plaatje zelf staat in Storage (upload/download).
+ * - Foto’s: de rij gaat zonder blob; het plaatje zelf staat in Storage (upload/download).
  */
 export interface RemoteRow {
   tbl: SyncTable;
@@ -55,7 +55,7 @@ export async function pendingChanges(): Promise<{ row: RemoteRow; blob?: Blob }[
       }
       out.push({ row: { tbl, id: r.id, data, updatedAt: r.updatedAt, deleted: !!r.deletedAt }, blob });
     }
-    // Wel een merk, geen rij meer: hier verwijderd (zoals foto's). Dat moet ook in je account.
+    // Wel een merk, geen rij meer: hier verwijderd (zoals foto’s). Dat moet ook in je account.
     const present = new Set(rows.map((r) => r.id));
     for (const m of marks)
       if (!present.has(m.id)) out.push({ row: { tbl, id: m.id, data: {}, updatedAt: Math.max(Date.now(), m.updatedAt + 1), deleted: true } });

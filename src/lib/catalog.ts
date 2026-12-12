@@ -4,6 +4,7 @@ import makerCheeses from '../data/catalog-makers.json';
 import wikidata from '../data/catalog-wikidata.json';
 import wikidataMore from '../data/catalog-wikidata-meer.json';
 import { alive, create, db, save } from '../db/db';
+import { applyIndeling } from './catalogIndeling';
 import { applyOverlay } from './catalogOverlay';
 import type { CatalogEntry, Cheese, Maker } from '../db/types';
 import { mergeCommunity } from './community/merge';
@@ -12,9 +13,10 @@ import { loadBuiltInMakers, makerOfEntry, setMakers } from './makers';
 
 /**
  * Eerst de handmatig gecontroleerde lijst en de kazen van bekende makers, dan Wikidata, dan de Wikipedia-lijsten;
- * daaroverheen het EU-register van beschermde benamingen (BOB/BGA, nieuwe beschermde kazen, dubbele samengevoegd).
+ * daaroverheen het EU-register van beschermde benamingen (BOB/BGA, nieuwe beschermde kazen, dubbele samengevoegd)
+ * en de nagelopen indeling (soort, korst, melkdier, rauwe melk).
  */
-export const BUILT_IN = applyOverlay([...curated, ...makerCheeses, ...wikidata, ...wikidataMore, ...lists] as CatalogEntry[]);
+export const BUILT_IN = applyIndeling(applyOverlay([...curated, ...makerCheeses, ...wikidata, ...wikidataMore, ...lists] as CatalogEntry[]));
 
 /** Eigen catalogusitems krijgen het voorvoegsel 'u:' zodat ze nooit botsen met de startcatalogus. */
 const USER_PREFIX = 'u:';
@@ -75,7 +77,7 @@ export function suggest(query: string, cheeses: Cheese[], catalog: CatalogEntry[
 }
 
 export function fromCatalog(e: CatalogEntry): Partial<Cheese> {
-  const { id, name, country, region, milkAnimal, style, pdo, isGouda, raw } = e;
+  const { id, name, country, region, milkAnimal, style, rind, pdo, isGouda, raw } = e;
   const maker = makerOfEntry(e);
   return {
     catalogId: id,
@@ -84,6 +86,7 @@ export function fromCatalog(e: CatalogEntry): Partial<Cheese> {
     region,
     milkAnimal,
     style,
+    rind,
     pdo,
     isGouda,
     ...(raw ? { milkTreatment: 'rauw' as const } : {}),
@@ -99,6 +102,7 @@ export async function addToUserCatalog(c: Cheese): Promise<string> {
     region: c.region,
     milkAnimal: c.milkAnimal,
     style: c.style,
+    rind: c.rind,
     pdo: c.pdo,
     isGouda: c.isGouda,
   });
@@ -110,6 +114,6 @@ export async function syncUserCatalog(c: Cheese): Promise<void> {
   if (!c.catalogId?.startsWith(USER_PREFIX)) return;
   const entry = await db.userCatalog.get(c.catalogId.slice(USER_PREFIX.length));
   if (!entry) return;
-  const { name, country, region, milkAnimal, style, pdo, isGouda } = c;
-  await save(db.userCatalog, { ...entry, name, country, region, milkAnimal, style, pdo, isGouda });
+  const { name, country, region, milkAnimal, style, rind, pdo, isGouda } = c;
+  await save(db.userCatalog, { ...entry, name, country, region, milkAnimal, style, rind, pdo, isGouda });
 }

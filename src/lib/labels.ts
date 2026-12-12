@@ -1,15 +1,27 @@
-import type { MilkAnimal, MilkTreatment, Style } from '../db/types';
+import type { MilkAnimal, MilkTreatment, Rind, Style } from '../db/types';
 import { t } from '../i18n';
 
 // De waarden zijn Nederlands en worden zo bewaard; het label vertaalt pas bij het tonen (een getter, zie ../i18n).
 
+/** Eerst van vers naar hard, dan de soorten die je aan iets anders herkent dan hun stevigheid. */
 export const STYLES: { value: Style; label: string }[] = [
-  { value: 'hard', get label() { return t('Hard'); } },
-  { value: 'halfhard', get label() { return t('Halfhard'); } },
-  { value: 'witte-korst', get label() { return t('Witte korst'); } },
-  { value: 'gewassen-korst', get label() { return t('Gewassen korst'); } },
-  { value: 'blauw', get label() { return t('Blauw'); } },
   { value: 'vers', get label() { return t('Vers'); } },
+  { value: 'zacht', get label() { return t('Zacht'); } },
+  { value: 'halfhard', get label() { return t('Halfhard'); } },
+  { value: 'hard', get label() { return t('Hard'); } },
+  { value: 'blauw', get label() { return t('Blauw'); } },
+  { value: 'pasta-filata', get label() { return t('Pasta filata'); } },
+  { value: 'pekel', get label() { return t('Pekelkaas'); } },
+  { value: 'wei', get label() { return t('Weikaas'); } },
+  { value: 'smelt', get label() { return t('Smelt- en smeerkaas'); } },
+];
+
+export const RINDS: { value: Rind; label: string }[] = [
+  { value: 'witte-schimmel', get label() { return t('Witte schimmelkorst'); } },
+  { value: 'gewassen', get label() { return t('Gewassen korst'); } },
+  { value: 'natuurlijk', get label() { return t('Natuurlijke korst'); } },
+  { value: 'coating', get label() { return t('Coating of was'); } },
+  { value: 'geen', get label() { return t('Zonder korst'); } },
 ];
 
 export const MILK_ANIMALS: { value: MilkAnimal; label: string }[] = [
@@ -26,6 +38,7 @@ export const MILK_TREATMENTS: { value: MilkTreatment; label: string }[] = [
 ];
 
 export const styleLabel = (s?: Style) => STYLES.find((x) => x.value === s)?.label;
+export const rindLabel = (r?: Rind) => RINDS.find((x) => x.value === r)?.label;
 export const milkLabel = (m?: MilkAnimal) => MILK_ANIMALS.find((x) => x.value === m)?.label;
 export const treatmentLabel = (t?: MilkTreatment) => MILK_TREATMENTS.find((x) => x.value === t)?.label;
 

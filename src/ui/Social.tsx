@@ -1,5 +1,5 @@
-import { Check, Flag, MessageSquareText, UserPlus, Users, Wind, Wine } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Check, Ellipsis, Flag, MessageSquareText, UserPlus, Users, Wind, Wine } from 'lucide-react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Cheese } from '../db/types';
 import { locale, t, tn } from '../i18n';
@@ -11,9 +11,10 @@ import { useCheer, toggleCheer } from '../lib/social/ratings';
 import { cheeseKeyOf } from '../lib/social/review';
 import { tasteSummary } from '../lib/social/taste';
 import { useRequireMember } from './member';
-import { Button } from './controls';
+import { Button, IconButton } from './controls';
 import { Card, Pill, Section } from './layout';
 import { Stars } from './Stars';
+import { askText, choose, tell } from './ask';
 
 /** Aan/uit-schakelaar met een label elders op de pagina. */
 export function Switch({
@@ -38,7 +39,7 @@ export function Switch({
       aria-describedby={describedBy}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60 ${checked ? 'bg-herb' : 'bg-line'}`}
+      className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-60 ${checked ? 'bg-crust' : 'bg-line'}`}
     >
       <span className={`absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-6' : ''}`} />
     </button>
@@ -147,9 +148,10 @@ export function CommunityReviews({ cheeseKey }: { cheeseKey?: string }) {
         <p className="text-[15px] text-muted">{t('Nog geen recensies.')}</p>
       ) : (
         <>
-          <Summary data={data} />
+          {/* Bij een of twee recensies zegt de verdeling niets; het gemiddelde staat al bovenaan de kaas. */}
+          {data.count >= 3 && <Summary data={data} />}
           <TasteNotes reviews={data.reviews} />
-          <div className="mt-4 space-y-3">
+          <div className="[&>article+article]:border-t [&>article+article]:border-line">
             {(all ? data.reviews : data.reviews.slice(0, SHOWN)).map((r) => (
               <ReviewCard key={r.id} r={r} own={r.userId === me} canReport={account.status === 'lid'} />
             ))}
@@ -261,8 +263,15 @@ export function ReviewCard({
   const [reported, setReported] = useState<string>();
   const extras = [r.texture, ...r.pairing].filter((x): x is string => !!x).map((x) => t(x)).join(' · ');
 
-  async function report() {
-    const reason = prompt(t('Waarom meld je deze recensie? (Mag leeg.)'));
+  async function more() {
+    if ((await choose([{ label: t('Recensie melden'), danger: true, icon: <Flag size={18} aria-hidden /> }])) !== 0) return;
+    const reason = await askText({
+      title: t('Recensie melden'),
+      text: t('Wat klopt er niet? Een beheerder kijkt ernaar.'),
+      placeholder: t('Mag leeg'),
+      ok: t('Melden'),
+      danger: true,
+    });
     if (reason === null) return;
     try {
       await social!.report(r.id, reason);
@@ -273,7 +282,7 @@ export function ReviewCard({
   }
 
   return (
-    <Card className="p-4">
+    <article className="py-5">
       {(!showCheese || withAuthor) && (
         <div className="flex items-center gap-3">
           <Avatar name={r.author} />
@@ -289,7 +298,7 @@ export function ReviewCard({
         <button
           type="button"
           onClick={() => navigate(`/catalogus/${encodeURIComponent(r.cheeseKey)}`)}
-          className={`text-left text-[17px] font-semibold text-crust underline decoration-line underline-offset-4 hover:decoration-crust ${withAuthor ? 'mt-3 block' : ''}`}
+          className={`text-left text-[17px] font-semibold text-crust underline-offset-4 hover:underline ${withAuthor ? 'mt-3 block' : ''}`}
         >
           {r.cheeseName}
         </button>
@@ -316,13 +325,13 @@ export function ReviewCard({
       <div className="mt-3 flex items-center justify-between gap-3">
         <CheerButton id={r.id} own={own} />
         {!own && canReport && !reported && (
-          <button type="button" onClick={report} className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-crust">
-            <Flag size={13} aria-hidden /> {t('Melden')}
-          </button>
+          <IconButton label={t('Meer')} onClick={more} className="-mr-2 text-muted!">
+            <Ellipsis size={20} />
+          </IconButton>
         )}
       </div>
       {reported && <p className="mt-2 text-[13px] text-muted">{reported}</p>}
-    </Card>
+    </article>
   );
 }
 
@@ -383,7 +392,7 @@ export function FollowButton({ userId, name, onChange }: { userId: string; name:
       await setFollow(userId, !on);
       onChange?.(!on);
     } catch (err) {
-      alert((err as Error).message);
+      void tell((err as Error).message);
     } finally {
       setBusy(false);
     }
@@ -424,11 +433,12 @@ export function PersonRow({ p }: { p: Person }) {
 }
 
 /** Voor in een lijst zonder recensies: een rustige uitnodiging. */
-export function NoReviews({ text }: { text: string }) {
+export function NoReviews({ text, action }: { text: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center px-6 py-10 text-center text-muted">
-      <MessageSquareText className="mb-2 h-7 w-7" />
-      <p>{text}</p>
+    <div className="flex flex-col items-center px-6 py-8 text-center text-muted">
+      <MessageSquareText className="mb-2 h-7 w-7" strokeWidth={1.6} />
+      <p className="text-[15px]">{text}</p>
+      {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }

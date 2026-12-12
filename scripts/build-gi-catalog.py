@@ -69,8 +69,8 @@ KOPPEL = {
     'PDO-BE-0312': ['herve'],
     'PGI-SK-0485': ['wd-q1193831'],
     'PGI-FR-03521': ['wp-trefle'],
-    # Zelfde naam, maar de Zwitserse Gruyère is niet de Franse IGP: die komt er apart bij (zie NIEUW).
-    'PGI-FR-0612': [],
+    # Zelfde naam, maar de Zwitserse Gruyère is niet de Franse IGP.
+    'PGI-FR-0612': ['wd-q3118260'],
 }
 # Geen kaas maar een gerecht van wrongel.
 OVERSLAAN = {'PGI-SE-02934'}  # Hälsingeostkaka
@@ -112,7 +112,6 @@ NIEUW = {
     'PDO-PT-0226': dict(region='Trás-os-Montes', milkAnimal='geit', style='hard'),
     'PGI-SK-1008': dict(region='Klenovec'),
     'PGI-DE-0807': dict(region='Sleeswijk-Holstein', milkAnimal='koe', style='halfhard'),
-    'PGI-FR-0612': dict(name='Franse Gruyère', milkAnimal='koe', style='hard'),
 }
 
 # Dubbel in de catalogus (zelfde kaas, andere naam of bron): oud id -> het id dat blijft.
@@ -169,6 +168,22 @@ NAAM = {
     'wd-q121757100': 'Shirak',
 }
 LAND_FIX = {'wd-q11689160': 'Litouwen'}
+
+# De hele catalogus met de hand nagelopen: nog meer dubbele, items die geen kaas zijn, kapotte namen, verkeerde landen.
+NAGELOPEN = json.load(open(f'{ROOT}/scripts/data/catalogus-nagelopen.json'))
+SAMEN.update(NAGELOPEN['samen'])
+WEG |= set(NAGELOPEN['weg'])
+NAAM.update(NAGELOPEN['naam'])
+LAND_FIX.update(NAGELOPEN['land'])
+# Ids die eerder door dit script zijn gemaakt en nu in een ander id zijn opgegaan; oude links blijven zo werken.
+VROEGER = {'gi-franse-gruyere'}
+
+
+def eind(i):
+    """Het id dat uiteindelijk blijft, ook als het id dat blijft later zelf nog dubbel bleek."""
+    while i in SAMEN:
+        i = SAMEN[i]
+    return i
 
 
 def norm(s):
@@ -232,7 +247,7 @@ def main():
         ophalen()
     reg = json.load(open(REG))['kazen']
     cat = []
-    for f in ['catalog', 'catalog-makers', 'catalog-wikidata', 'catalog-lists']:
+    for f in ['catalog', 'catalog-makers', 'catalog-wikidata', 'catalog-wikidata-meer', 'catalog-lists']:
         cat += json.load(open(f'{ROOT}/src/data/{f}.json'))
     by_id = {e['id']: e for e in cat}
     # Kazen van één maker (zoals Texelse schapenkaas van drie boerderijen) laten we buiten het koppelen.
@@ -242,8 +257,11 @@ def main():
         op_naam.setdefault(norm(e['name']), []).append(e)
         op_kern.setdefault(kern(e['name']), []).append(e)
 
+    for oud in list(SAMEN):
+        SAMEN[oud] = eind(oud)
     for oud, blijft in SAMEN.items():
-        assert oud in by_id and blijft in by_id, (oud, blijft)
+        assert oud in by_id or oud in VROEGER, oud
+        assert oud not in WEG and blijft not in WEG, (oud, blijft)
     for i in [*WEG, *NAAM, *LAND_FIX]:
         assert i in by_id, i
 
@@ -270,6 +288,8 @@ def main():
             gekoppeld += 1
             for e in {e['id']: e for e in treffers}.values():
                 eid = SAMEN.get(e['id'], e['id'])
+                if eid in WEG:
+                    continue
                 upd = bijwerken.setdefault(eid, {})
                 if beschermd:
                     upd.update(vlag)
@@ -305,11 +325,19 @@ def main():
             bijwerken.setdefault(eid, {})['name'] = naam
     for eid, land in LAND_FIX.items():
         bijwerken.setdefault(eid, {})['country'] = land
-    # Wat het dubbele item wel wist, gaat mee naar het item dat blijft.
+    # Wat het dubbele item wel wist, gaat mee naar het item dat blijft (een nieuw beschermd item krijgt het meteen).
+    nieuw_op_id = {e['id']: e for e in nieuw}
     for oud, blijft in SAMEN.items():
+        assert blijft in by_id or blijft in nieuw_op_id, (oud, blijft)
+        if oud not in by_id:
+            continue
+        doel = by_id.get(blijft) or nieuw_op_id[blijft]
         for veld in ['region', 'milkAnimal', 'style', 'raw', 'pdo']:
-            if by_id[oud].get(veld) and not by_id[blijft].get(veld) and (oud, veld) not in NIET_MEE:
-                bijwerken.setdefault(blijft, {}).setdefault(veld, by_id[oud][veld])
+            if by_id[oud].get(veld) and not doel.get(veld) and (oud, veld) not in NIET_MEE:
+                if blijft in nieuw_op_id:
+                    doel[veld] = by_id[oud][veld]
+                else:
+                    bijwerken.setdefault(blijft, {}).setdefault(veld, by_id[oud][veld])
 
     uit = {
         '_bron': 'eAmbrosia, het register van beschermde benamingen van de Europese Commissie (scripts/build-gi-catalog.py)',

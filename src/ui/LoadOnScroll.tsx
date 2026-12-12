@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 /**
  * Zet dit onder een lange lijst: zodra je in de buurt van het einde scrolt, komt het volgende stuk erbij.
- * Zo scrol je in één keer door de hele lijst zonder "Meer tonen", terwijl er nooit honderden foto's tegelijk laden.
+ * Zo scrol je in één keer door de hele lijst zonder "Meer tonen", terwijl er nooit honderden foto’s tegelijk laden.
  * `shown` is het aantal getoonde items; bij elke verandering kijken we opnieuw of het einde nog in beeld is.
  */
 export function LoadOnScroll({ shown, onMore }: { shown: number; onMore: () => void }) {

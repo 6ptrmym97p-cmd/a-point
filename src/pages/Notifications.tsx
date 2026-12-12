@@ -1,11 +1,11 @@
-import { Wind } from 'lucide-react';
+import { Bell, Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../i18n';
 import { timeAgo } from '../lib/format';
 import { useAccount } from '../lib/social';
 import { markInboxSeen, refreshInbox, useInbox } from '../lib/social/inbox';
-import { Page } from '../ui/layout';
+import { EmptyState, Page } from '../ui/layout';
 import { Avatar } from '../ui/Social';
 
 /** Meldingen: wie er bij jouw recensies "Zo, dat ziet er stinkerig uit zeg!" riep. */
@@ -22,9 +22,9 @@ export default function Notifications() {
   return (
     <Page back title={t('Meldingen')}>
       {account.status !== 'lid' ? (
-        <p className="mt-6 text-center text-muted">{t('Log in om meldingen te krijgen.')}</p>
+        <EmptyState icon={<Bell />} title={t('Meldingen')} text={t('Log in om meldingen te krijgen.')} />
       ) : items.length === 0 ? (
-        <p className="mt-6 text-center text-muted">{t('Nog geen meldingen.')}</p>
+        <EmptyState icon={<Bell />} title={t('Nog geen meldingen')} text={t('Vindt iemand je recensie stinkerig, dan zie je dat hier.')} />
       ) : (
         <ul className="divide-y divide-line">
           {items.map((n) => (

@@ -1,5 +1,4 @@
-import { X } from 'lucide-react';
-import { History } from 'lucide-react';
+import { History, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { alive, create, db, save } from '../db/db';
@@ -17,7 +16,7 @@ import { addPhoto, type Compressed, useObjectUrl } from '../lib/images';
 import { AgeInput, type AgeValue } from '../ui/AgeInput';
 import { Button, Chip, ChipSelect, Field, IconButton, Input } from '../ui/controls';
 import { MILK_TREATMENTS } from '../lib/labels';
-import { Page, Section } from '../ui/layout';
+import { List, ListRow, Page, Section } from '../ui/layout';
 import { NameAutocomplete } from '../ui/NameAutocomplete';
 import { PhotoInput } from '../ui/PhotoInput';
 import { resolveShop } from '../lib/shops';
@@ -31,6 +30,8 @@ export default function QuickAdd() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const tasting = !params.get('catalogus') && !params.get('maker') && !params.get('naam');
+  // Bij een proefnotitie eerst alleen naam en maker; de aankoop klap je open. Bij "Gekocht" staat alles er meteen.
+  const [details, setDetails] = useState(!tasting);
   const [name, setName] = useState(params.get('naam') ?? '');
   const [picked, setPicked] = useState<Suggestion>();
   // Via "Kaas van dit huis" komt het maker-id mee; anders mag er ook een naam in staan.
@@ -219,81 +220,89 @@ export default function QuickAdd() {
         />
       </div>
 
-      <Section>
-        <Field label={t('Batchcode / kaasmerk (optioneel)')}>
-          <Input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder={t('Code op etiket of kaasmerk')} autoCapitalize="characters" autoCorrect="off" />
-        </Field>
-        {match && (
-          <button
-            type="button"
-            onClick={() => applyMatch(match)}
-            className="mt-2 flex w-full items-center gap-3 rounded-card border border-herb/30 bg-herb/10 p-3 text-left active:scale-[0.99]"
-          >
-            <History size={22} className="shrink-0 text-herb" />
-            <span className="flex-1 text-[15px] text-crust">
-              {t('Bekende code')} ({match.source}):{' '}
-              <span className="font-semibold">
-                {[
-                  match.cheese?.name,
-                  match.productionDate && t('gemaakt {datum}', { datum: formatDate(match.productionDate) }),
-                  match.statedAge && t('nu ± {leeftijd}', { leeftijd: formatStatedAge(match.statedAge) }),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
+      {details ? (
+        <>
+        <Section>
+          <Field label={t('Batchcode / kaasmerk (optioneel)')}>
+            <Input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder={t('Code op etiket of kaasmerk')} autoCapitalize="characters" autoCorrect="off" />
+          </Field>
+          {match && (
+            <button
+              type="button"
+              onClick={() => applyMatch(match)}
+              className="mt-2 flex w-full items-center gap-3 rounded-card border border-herb/30 bg-herb/10 p-3 text-left active:scale-[0.99]"
+            >
+              <History size={22} className="shrink-0 text-herb" />
+              <span className="flex-1 text-[15px] text-crust">
+                {t('Bekende code')} ({match.source}):{' '}
+                <span className="font-semibold">
+                  {[
+                    match.cheese?.name,
+                    match.productionDate && t('gemaakt {datum}', { datum: formatDate(match.productionDate) }),
+                    match.statedAge && t('nu ± {leeftijd}', { leeftijd: formatStatedAge(match.statedAge) }),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
               </span>
-            </span>
-            <span className="text-sm font-semibold text-herb">{t('Neem over')}</span>
-          </button>
-        )}
-      </Section>
+              <span className="text-sm font-semibold text-herb">{t('Neem over')}</span>
+            </button>
+          )}
+        </Section>
 
-      <Section title={t('Foto')}>
-        {photoUrl ? (
-          <div className="relative">
-            <img src={photoUrl} alt="" className="h-48 w-full rounded-card object-cover" />
-            <IconButton label={t('Foto weghalen')} className="absolute top-2 right-2 bg-paper/90" onClick={() => setPhoto(undefined)}>
-              <X size={20} />
-            </IconButton>
+        <Section title={t('Foto')}>
+          {photoUrl ? (
+            <div className="relative">
+              <img src={photoUrl} alt="" className="h-48 w-full rounded-card object-cover" />
+              <IconButton label={t('Foto weghalen')} className="absolute top-2 right-2 bg-paper/90" onClick={() => setPhoto(undefined)}>
+                <X size={20} />
+              </IconButton>
+            </div>
+          ) : (
+            <PhotoInput onPhoto={setPhoto} />
+          )}
+        </Section>
+
+        <Section title={t('Kaasboer')}>
+          <ShopPicker value={shopId} onChange={setShopId} newName={newShop} onNewName={setNewShop} />
+        </Section>
+
+        <Section title={t('Leeftijd')}>
+          <AgeInput key={ageKey} value={age} onChange={setAge} />
+        </Section>
+
+        <Section title={t('Melk')}>
+          <ChipSelect options={MILK_TREATMENTS} value={treatment} onChange={setTreatment} />
+        </Section>
+
+        <Section title={t('Betaald')}>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="w-32 shrink-0">
+            <Input
+              type="number"
+              inputMode="decimal"
+              min={0}
+              step="0.01"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              placeholder="€ 0,00"
+              aria-label={t('Prijs')}
+            />
+            </div>
+            <Chip selected={!perKg} onClick={() => setPerKg(false)}>
+              {t('Totaal')}
+            </Chip>
+            <Chip selected={perKg} onClick={() => setPerKg(true)}>
+              {t('Per kg')}
+            </Chip>
           </div>
-        ) : (
-          <PhotoInput onPhoto={setPhoto} />
-        )}
-      </Section>
-
-      <Section title={t('Kaasboer')}>
-        <ShopPicker value={shopId} onChange={setShopId} newName={newShop} onNewName={setNewShop} />
-      </Section>
-
-      <Section title={t('Leeftijd')}>
-        <AgeInput key={ageKey} value={age} onChange={setAge} />
-      </Section>
-
-      <Section title={t('Melk')}>
-        <ChipSelect options={MILK_TREATMENTS} value={treatment} onChange={setTreatment} />
-      </Section>
-
-      <Section title={t('Betaald')}>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="w-32 shrink-0">
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="0.01"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            placeholder="€ 0,00"
-            aria-label={t('Prijs')}
-          />
-          </div>
-          <Chip selected={!perKg} onClick={() => setPerKg(false)}>
-            {t('totaal')}
-          </Chip>
-          <Chip selected={perKg} onClick={() => setPerKg(true)}>
-            {t('per kg')}
-          </Chip>
-        </div>
-      </Section>
+        </Section>
+        </>
+      ) : (
+        <List className="mt-6">
+          <ListRow onClick={() => setDetails(true)} icon={<ShoppingBag />} title={t('Aankoop toevoegen')} detail={t('Kaasboer, leeftijd, prijs, foto')} />
+        </List>
+      )}
 
     </Page>
   );

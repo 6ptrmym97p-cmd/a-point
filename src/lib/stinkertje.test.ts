@@ -3,8 +3,13 @@ import { decodeStinkertje, encodeStinkertje } from './stinkertje';
 
 describe('stinkertje', () => {
   it('overleeft een rondje coderen, ook met accenten', () => {
-    const s = { name: 'Époisses', maker: 'Berthaut', country: 'Frankrijk', style: 'gewassen-korst' as const, rating: 4.5, note: 'Stinkt héérlijk', from: 'Sem' };
+    const s = { name: 'Époisses', maker: 'Berthaut', country: 'Frankrijk', style: 'zacht' as const, rind: 'gewassen' as const, rating: 4.5, note: 'Stinkt héérlijk', from: 'Sem' };
     expect(decodeStinkertje(encodeStinkertje(s))).toEqual({ ...s, milkAnimal: undefined, region: undefined, pdo: undefined });
+  });
+
+  it('leest oude links met witte of gewassen korst als soort', () => {
+    const old = btoa(JSON.stringify({ v: 1, n: 'Époisses', s: 'gewassen-korst' }));
+    expect(decodeStinkertje(old)).toMatchObject({ style: 'zacht', rind: 'gewassen' });
   });
 
   it('negeert onbekende waarden en rare scores', () => {

@@ -1,5 +1,6 @@
-import type { Cheese, MilkAnimal, Style } from '../db/types';
-import { MILK_ANIMALS, STYLES } from './labels';
+import type { Cheese, MilkAnimal, Rind, Style } from '../db/types';
+import { normalizeKind } from './kind';
+import { MILK_ANIMALS, RINDS, STYLES } from './labels';
 
 /** Een stinkertje: een kaastip die volledig in de link zit, zonder server. */
 export interface Stinkertje {
@@ -9,6 +10,7 @@ export interface Stinkertje {
   country?: string;
   milkAnimal?: MilkAnimal;
   style?: Style;
+  rind?: Rind;
   pdo?: boolean;
   rating?: number;
   note?: string;
@@ -30,7 +32,7 @@ function fromBase64Url(s: string): string {
 }
 
 export function encodeStinkertje(s: Stinkertje): string {
-  const short = { v: 1, n: s.name, m: s.maker, r: s.region, c: s.country, a: s.milkAnimal, s: s.style, p: s.pdo || undefined, sc: s.rating, t: s.note, f: s.from };
+  const short = { v: 1, n: s.name, m: s.maker, r: s.region, c: s.country, a: s.milkAnimal, s: s.style, k: s.rind, p: s.pdo || undefined, sc: s.rating, t: s.note, f: s.from };
   return toBase64Url(JSON.stringify(short));
 }
 
@@ -39,7 +41,9 @@ const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim().slice(
 /** De link komt van buiten: alleen bekende velden en waarden worden overgenomen. */
 export function decodeStinkertje(data: string): Stinkertje | undefined {
   try {
-    const o = JSON.parse(fromBase64Url(data));
+    // Links van vóór versie 0.15 kunnen nog een oude soort hebben (witte of gewassen korst).
+    const parsed = JSON.parse(fromBase64Url(data));
+    const o = parsed && typeof parsed === 'object' ? normalizeKind({ ...parsed, style: parsed.s, rind: parsed.k }) : parsed;
     const name = str(o?.n);
     if (o?.v !== 1 || !name) return undefined;
     const rating = typeof o.sc === 'number' && o.sc >= 0.5 && o.sc <= 5 ? Math.round(o.sc * 2) / 2 : undefined;
@@ -49,7 +53,8 @@ export function decodeStinkertje(data: string): Stinkertje | undefined {
       region: str(o.r),
       country: str(o.c),
       milkAnimal: MILK_ANIMALS.some((x) => x.value === o.a) ? o.a : undefined,
-      style: STYLES.some((x) => x.value === o.s) ? o.s : undefined,
+      style: STYLES.some((x) => x.value === o.style) ? o.style : undefined,
+      rind: RINDS.some((x) => x.value === o.rind) ? o.rind : undefined,
       pdo: o.p === true || undefined,
       rating,
       note: str(o.t),
@@ -68,6 +73,7 @@ export function stinkertjeFrom(c: Cheese, rating: number | undefined, note: stri
     country: c.country,
     milkAnimal: c.milkAnimal,
     style: c.style,
+    rind: c.rind,
     pdo: c.pdo,
     rating: rating ? Math.round(rating * 2) / 2 : undefined,
     note: note.trim() || undefined,

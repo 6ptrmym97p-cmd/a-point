@@ -183,7 +183,7 @@ function ProposeMaker({ name: initial, onCancel, onDone }: { name: string; onCan
         <Input value={web} onChange={(e) => setWeb(e.target.value)} type="url" inputMode="url" placeholder="https://" maxLength={120} />
       </Field>
       <Field label={t('Toelichting (optioneel)')}>
-        <Textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} placeholder="bv. waar je de kaas kocht" />
+        <Textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} placeholder={t('bv. waar je de kaas kocht')} />
       </Field>
       {error && <p className="text-[15px] font-medium text-wax">{error}</p>}
       <div className="flex flex-wrap gap-2">

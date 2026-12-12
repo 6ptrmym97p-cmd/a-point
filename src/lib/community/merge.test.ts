@@ -74,6 +74,13 @@ describe('cleanData', () => {
     expect(cleanData('cheese', { name: 'Kaas', raw: 'ja', pdo: true, milkAnimal: 'koe' }, false)).toEqual({ name: 'Kaas', pdo: true, milkAnimal: 'koe' });
   });
 
+  it('soort en korst, en oude soorten worden zachte kaas met die korst', () => {
+    expect(cleanData('cheese', { name: 'Taleggio', style: 'zacht', rind: 'gewassen' }, false)).toEqual({ name: 'Taleggio', style: 'zacht', rind: 'gewassen' });
+    expect(cleanData('cheese', { name: 'Chaource', style: 'witte-korst' }, false)).toEqual({ name: 'Chaource', style: 'zacht', rind: 'witte-schimmel' });
+    expect(cleanData('cheese', { name: 'Kaas', style: 'gewassen-korst', rind: 'natuurlijk' }, false)).toEqual({ name: 'Kaas', style: 'zacht', rind: 'natuurlijk' });
+    expect(cleanData('cheese', { name: 'Kaas', style: 'smeuig', rind: 'plastic' }, false)).toEqual({ name: 'Kaas' });
+  });
+
   it('null alleen bij een aanvulling, en nooit voor de naam', () => {
     expect(cleanData('cheese', { name: null, region: null }, true)).toEqual({ region: null });
     expect(cleanData('cheese', { name: 'Kaas', region: null }, false)).toEqual({ name: 'Kaas' });

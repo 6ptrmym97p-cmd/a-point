@@ -15,7 +15,7 @@ export function KaasstressCard({ className = '' }: { className?: string }) {
       <span className="min-w-0 flex-1 py-4 lg:py-5">
         <span className="block font-serif text-[24px] leading-tight lg:text-[30px]">{t('Kaasstress?')}</span>
         <span className="mt-0.5 flex items-center gap-1 text-[15px] font-medium">
-          {t('Kies wat je wilt, wij strepen weg')} <ChevronRight size={16} />
+          {t('Vind je kaas in een paar tikken')} <ChevronRight size={16} />
         </span>
       </span>
       <CheeseArt style="halfhard" className="-mr-3 w-32 shrink-0 translate-y-3 lg:w-40" />

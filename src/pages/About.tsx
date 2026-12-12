@@ -1,10 +1,10 @@
-import { ChevronRight } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useState, type ReactNode } from 'react';
+import { useParams } from 'react-router-dom';
 import { locale, t } from '../i18n';
 import { socialEnabled } from '../lib/social';
 import { CHANGELOG, COMMIT, releaseItems, VERSION } from '../lib/version';
-import { Card, Page, Section } from '../ui/layout';
+import { Button } from '../ui/controls';
+import { List, ListRow, Page, Section } from '../ui/layout';
 import { ContactLine, PrivacyBody, RulesBody, SourcesBody, Updated } from './legal';
 
 /** Over à point, met de subpagina's Bronnen en licenties, Privacy en Spelregels (#/over/bronnen, …). */
@@ -25,16 +25,12 @@ function Legal({ title, body, updated }: { title: string; body: ReactNode; updat
   );
 }
 
-function Row({ to, title }: { to: string; title: string }) {
-  return (
-    <Link to={to} className="flex items-center gap-3 border-b border-line px-1 py-4 font-medium text-crust last:border-b-0">
-      <span className="flex-1">{title}</span>
-      <ChevronRight size={20} className="shrink-0 text-muted" />
-    </Link>
-  );
-}
+/** Zoveel versies staan er meteen; de rest achter "Eerdere versies". */
+const RECENT = 3;
 
 function Overview() {
+  const [all, setAll] = useState(false);
+  const releases = all ? CHANGELOG : CHANGELOG.slice(0, RECENT);
   return (
     <Page back title={t('Over à point')}>
       <Section>
@@ -57,16 +53,16 @@ function Overview() {
       </Section>
 
       <Section>
-        <Card className="px-3">
-          <Row to="/over/bronnen" title={t('Bronnen en licenties')} />
-          <Row to="/over/privacy" title={t('Privacy')} />
-          {socialEnabled && <Row to="/over/spelregels" title={t('Spelregels')} />}
-        </Card>
+        <List>
+          <ListRow to="/over/bronnen" title={t('Bronnen en licenties')} />
+          <ListRow to="/over/privacy" title={t('Privacy')} />
+          {socialEnabled && <ListRow to="/over/spelregels" title={t('Spelregels')} />}
+        </List>
       </Section>
 
       <Section title={t('Wat is er nieuw')}>
         <div className="space-y-5">
-          {CHANGELOG.map((r) => (
+          {releases.map((r) => (
             <div key={r.version}>
               <h3 className="text-sm font-medium text-muted">
                 {t('Versie {v}', { v: r.version })} · {new Date(r.date).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -79,6 +75,11 @@ function Overview() {
             </div>
           ))}
         </div>
+        {!all && CHANGELOG.length > RECENT && (
+          <Button variant="secondary" size="md" className="mt-5" onClick={() => setAll(true)}>
+            {t('Eerdere versies')}
+          </Button>
+        )}
       </Section>
 
       <p className="mt-10 text-center text-sm text-muted">{t('© 2026 à point. Alle rechten voorbehouden.')}</p>

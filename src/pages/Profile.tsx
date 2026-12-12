@@ -1,6 +1,5 @@
-import { Bell, ChartColumn, ChevronRight, Info, Settings } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Bell, ChartColumn, Info, Settings } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useBoard } from '../db/queries';
 import { t } from '../i18n';
 import { cheeseCount, formatRating } from '../lib/format';
@@ -9,7 +8,7 @@ import { useUnread } from '../lib/unread';
 import { VERSION } from '../lib/version';
 import { Button, IconButton } from '../ui/controls';
 import { LanguagePicker } from '../ui/LanguageSwitch';
-import { Page, Section } from '../ui/layout';
+import { List, ListRow, Page, Section } from '../ui/layout';
 import { useMember } from '../ui/member';
 import { ChooseName, Proposals, SignIn } from './Account';
 import { ReviewerView } from './Reviewer';
@@ -26,17 +25,12 @@ export default function Profile() {
       title={t('Profiel')}
       actions={
         member && (
-          <>
-            <IconButton label={unread ? t('Meldingen ({n} nieuw)', { n: unread }) : t('Meldingen')} onClick={() => navigate('/meldingen')}>
-              <span className="relative">
-                <Bell size={22} />
-                {unread > 0 && <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-wax ring-2 ring-white" />}
-              </span>
-            </IconButton>
-            <IconButton label={t('Account en privacy')} onClick={() => navigate('/account')}>
-              <Settings size={22} />
-            </IconButton>
-          </>
+          <IconButton label={unread ? t('Meldingen ({n} nieuw)', { n: unread }) : t('Meldingen')} onClick={() => navigate('/meldingen')}>
+            <span className="relative">
+              <Bell size={22} />
+              {unread > 0 && <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-wax ring-2 ring-white" />}
+            </span>
+          </IconButton>
         )
       }
     >
@@ -58,14 +52,12 @@ export default function Profile() {
       {account.status === 'naam-kiezen' && <ChooseName email={account.email} />}
       {member && <ReviewerView id={member.userId} own />}
 
-      <Section title={t('Jij en kaas')}>
-        <div className="space-y-2">
+      <Section>
+        <List>
           {!needsLogin && <TasteLink />}
-          {member && <RowLink to="/account" icon={<Settings className="text-crust" />} title={t('Account en privacy')} />}
-          <RowLink to="/over" icon={<Info className="text-crust" />} title={t('Over à point')}>
-            {t('Versie {v}', { v: VERSION })}
-          </RowLink>
-        </div>
+          {member && <ListRow to="/account" icon={<Settings />} title={t('Account en privacy')} />}
+          <ListRow to="/over" icon={<Info />} title={t('Over à point')} detail={t('Versie {v}', { v: VERSION })} />
+        </List>
       </Section>
       <Section title={t('Taal')}>
         <LanguagePicker />
@@ -81,21 +73,11 @@ function TasteLink() {
   const tastings = board?.summaries.flatMap((s) => s.tastings) ?? [];
   const avg = tastings.length ? tastings.reduce((n, t) => n + t.rating, 0) / tastings.length : undefined;
   return (
-    <RowLink to="/statistiek" icon={<ChartColumn className="text-crust" />} title={t('Jouw smaak')}>
-      {tastings.length > 0 && `${cheeseCount(board!.summaries.filter((s) => s.tastings.length).length)} · ${t('gemiddeld {score}', { score: formatRating(avg!) })}`}
-    </RowLink>
-  );
-}
-
-function RowLink({ to, icon, title, children }: { to: string; icon: ReactNode; title: string; children?: ReactNode }) {
-  return (
-    <Link to={to} className="flex items-center gap-3 rounded-card bg-paper p-4 transition hover:bg-[#ece7de]">
-      <span className="shrink-0">{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-medium text-crust">{title}</span>
-        {children && <span className="block text-sm text-muted">{children}</span>}
-      </span>
-      <ChevronRight size={20} className="shrink-0 text-muted" />
-    </Link>
+    <ListRow
+      to="/statistiek"
+      icon={<ChartColumn />}
+      title={t('Jouw smaak')}
+      detail={tastings.length > 0 && `${cheeseCount(board!.summaries.filter((s) => s.tastings.length).length)} · ${t('gemiddeld {score}', { score: formatRating(avg!) })}`}
+    />
   );
 }

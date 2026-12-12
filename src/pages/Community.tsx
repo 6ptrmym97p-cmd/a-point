@@ -17,6 +17,7 @@ import { FIELD_LABEL, showValue } from '../lib/community/labels';
 import { StatusPill } from '../ui/Community';
 import { Button, Field, Input } from '../ui/controls';
 import { Card, EmptyState, Page, Section } from '../ui/layout';
+import { tell } from '../ui/ask';
 
 const day = (iso?: string | null) => (iso ? formatDate(iso.slice(0, 10)) : '');
 
@@ -95,7 +96,7 @@ export function MyContributions() {
                     </Button>
                   )}
                   {c.status === 'pending' && (
-                    <Button variant="ghost" size="sm" onClick={() => withdrawContribution(c.id).catch((e) => alert((e as Error).message))}>
+                    <Button variant="ghost" size="sm" onClick={() => withdrawContribution(c.id).catch((e) => tell((e as Error).message))}>
                       {t('Intrekken')}
                     </Button>
                   )}

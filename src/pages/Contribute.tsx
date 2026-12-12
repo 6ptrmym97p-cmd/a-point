@@ -3,12 +3,12 @@ import { CircleCheck, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { db } from '../db/db';
-import type { CatalogEntry, Cheese, Maker, MakerKind, MilkAnimal, Style } from '../db/types';
+import type { CatalogEntry, Cheese, Maker, MakerKind, MilkAnimal, Rind, Style } from '../db/types';
 import { loadCatalog } from '../lib/catalog';
 import { communityEnabled, submitContribution } from '../lib/community';
 import { cleanData, COMMUNITY_PREFIX, diffData, type ContributionData, type ContributionKind } from '../lib/community/merge';
 import { normalize } from '../lib/format';
-import { MILK_ANIMALS, STYLES } from '../lib/labels';
+import { MILK_ANIMALS, RINDS, STYLES } from '../lib/labels';
 import { t } from '../i18n';
 import { findMaker, KIND_LABEL, makerById, makerOfEntry, MAKERS } from '../lib/makers';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
@@ -27,6 +27,7 @@ interface Form {
   kind?: MakerKind;
   milkAnimal?: MilkAnimal;
   style?: Style;
+  rind?: Rind;
   raw: boolean;
   pdo: boolean;
   isGouda: boolean;
@@ -49,6 +50,7 @@ function fromEntry(e: CatalogEntry): Form {
     region: e.region ?? '',
     milkAnimal: e.milkAnimal,
     style: e.style,
+    rind: e.rind,
     raw: !!e.raw,
     pdo: !!e.pdo,
     isGouda: !!e.isGouda,
@@ -63,6 +65,7 @@ function fromCheese(c: Cheese): Form {
     region: c.region ?? '',
     milkAnimal: c.milkAnimal,
     style: c.style,
+    rind: c.rind,
     raw: c.milkTreatment === 'rauw',
     pdo: !!c.pdo,
     isGouda: !!c.isGouda,
@@ -174,6 +177,7 @@ function ContributeForm({
           region: s(f.region),
           milkAnimal: f.milkAnimal ?? null,
           style: f.style ?? null,
+          rind: f.rind ?? null,
           raw: f.raw,
           pdo: f.pdo,
           isGouda: f.isGouda,
@@ -324,6 +328,9 @@ function ContributeForm({
             </Field>
             <Field label={t('Soort kaas')}>
               <ChipSelect options={STYLES} value={f.style} onChange={(v) => set('style', v)} />
+            </Field>
+            <Field label={t('Korst')}>
+              <ChipSelect options={RINDS} value={f.rind} onChange={(v) => set('rind', v)} />
             </Field>
             <div className="flex flex-wrap gap-2">
               <Chip selected={f.raw} onClick={() => set('raw', !f.raw)}>

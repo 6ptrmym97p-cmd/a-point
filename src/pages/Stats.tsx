@@ -4,7 +4,7 @@ import { tastingAge, useBoard } from '../db/queries';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { average, formatRating } from '../lib/format';
 import { houseOf } from '../lib/house';
-import { MILK_ANIMALS, STYLES } from '../lib/labels';
+import { MILK_ANIMALS, RINDS, STYLES } from '../lib/labels';
 import { t, tn } from '../i18n';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { Button } from '../ui/controls';
@@ -60,6 +60,7 @@ export default function Stats() {
   );
   const byMilk = rows(group(tastings, (x) => x.s.cheese.milkAnimal, rating), MILK_ANIMALS.map((m) => ({ key: m.value, label: m.label })));
   const byStyle = rows(group(tastings, (x) => x.s.cheese.style, rating), STYLES.map((m) => ({ key: m.value, label: m.label })));
+  const byRind = rows(group(tastings, (x) => x.s.cheese.rind, rating), RINDS.map((m) => ({ key: m.value, label: m.label })));
   const byShop = rows(group(tastings, (x) => x.shopId, rating), board.shops.map((s) => ({ key: s.id, label: s.name }))).sort((a, b) => b.avg - a.avg);
 
   const houses = [...new Set(tastings.map((x) => houseOf(x.s.cheese)).filter((h): h is string => !!h))];
@@ -80,8 +81,8 @@ export default function Stats() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Tile value={String(board.summaries.length)} label={board.summaries.length === 1 ? t('kaas op je plank') : t('kazen op je plank')} />
         <Tile value={String(tastings.length)} label={tastings.length === 1 ? t('proefmoment') : t('proefmomenten')} />
-        <Tile value={formatRating(average(tastings.map(rating))!)} label="gemiddelde score" />
-        <Tile value={sweetSpot?.label ?? '–'} label="jouw lekkerste leeftijd" small />
+        <Tile value={formatRating(average(tastings.map(rating))!)} label={t('gemiddelde score')} />
+        <Tile value={sweetSpot?.label ?? '–'} label={t('jouw lekkerste leeftijd')} small />
       </div>
 
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:[&>section]:mt-9">
@@ -91,13 +92,18 @@ export default function Stats() {
         </Section>
       )}
       {byMilk.length > 0 && (
-        <Section title={t('Score per melkdier')}>
+        <Section title={t('Score per dier')}>
           <Bars rows={byMilk} />
         </Section>
       )}
       {byStyle.length > 0 && (
-        <Section title={t('Score per stijl')}>
+        <Section title={t('Score per soort')}>
           <Bars rows={byStyle} />
+        </Section>
+      )}
+      {byRind.length > 1 && (
+        <Section title={t('Score per korst')}>
+          <Bars rows={byRind} />
         </Section>
       )}
       {byHouse.length > 0 && (
@@ -173,7 +179,7 @@ function FavoriteShops({ board }: { board: NonNullable<ReturnType<typeof useBoar
                   <div className="truncate font-medium text-crust">{shop.name}</div>
                   {(shop.place || shop.note) && <div className="truncate text-sm text-muted">{shop.place ?? shop.note}</div>}
                 </div>
-                {avg !== undefined && <span className="font-semibold text-crust tabular-nums">★ {formatRating(avg)}</span>}
+                {avg !== undefined && <span className="font-semibold text-crust">★ {formatRating(avg)}</span>}
               </Card>
             );
           })}
@@ -186,7 +192,7 @@ function FavoriteShops({ board }: { board: NonNullable<ReturnType<typeof useBoar
 function Tile({ value, label, small }: { value: string; label: string; small?: boolean }) {
   return (
     <Card className="p-4">
-      <div className={`font-serif text-crust tabular-nums ${small ? 'text-2xl leading-9' : 'text-4xl'}`}>{value}</div>
+      <div className={`font-serif text-crust ${small ? 'text-2xl leading-9' : 'text-4xl'}`}>{value}</div>
       <div className="mt-1 text-sm text-muted">{label}</div>
     </Card>
   );
@@ -194,16 +200,20 @@ function Tile({ value, label, small }: { value: string; label: string; small?: b
 
 /** Gemiddelde score (0–5) als dunne balk, met het getal en het aantal proefmomenten als tekst. */
 function Bars({ rows }: { rows: Row[] }) {
+  // Naam boven de balk, zodat lange namen van makers en kaasboeren niet afgekapt worden.
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {rows.map((r) => (
-        <div key={r.key} className="flex items-center gap-3" title={`${r.label}: ${formatRating(r.avg)} · ${tn(r.n, '{n} proefmoment', '{n} proefmomenten')}`}>
-          <span className="w-24 shrink-0 truncate text-[15px] text-crust">{r.label}</span>
-          <div className="relative h-2 flex-1 rounded-full bg-paper">
+        <div key={r.key}>
+          <div className="flex items-baseline justify-between gap-3 text-[15px]">
+            <span className="min-w-0 truncate text-crust">{r.label}</span>
+            <span className="shrink-0 text-[13px] text-muted">
+              <span className="text-[15px] font-semibold text-crust">{formatRating(r.avg)}</span> · {tn(r.n, '{n} proefmoment', '{n} proefmomenten')}
+            </span>
+          </div>
+          <div className="relative mt-1.5 h-1.5 rounded-full bg-paper">
             <div className="absolute inset-y-0 left-0 rounded-full bg-wax" style={{ width: `${(r.avg / 5) * 100}%` }} />
           </div>
-          <span className="w-9 text-right font-semibold text-crust tabular-nums">{formatRating(r.avg)}</span>
-          <span className="w-8 text-right text-[13px] text-muted tabular-nums">{t('×')}{r.n}</span>
         </div>
       ))}
     </div>

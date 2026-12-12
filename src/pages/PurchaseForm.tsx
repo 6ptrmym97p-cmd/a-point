@@ -10,6 +10,7 @@ import { Button, Field, Input, Textarea } from '../ui/controls';
 import { Page, Section } from '../ui/layout';
 import { resolveShop } from '../lib/shops';
 import { ShopPicker } from '../ui/ShopPicker';
+import { ask } from '../ui/ask';
 
 type Draft = Omit<Purchase, 'id' | 'createdAt' | 'updatedAt'>;
 
@@ -40,7 +41,7 @@ export default function PurchaseForm() {
   }
 
   async function remove() {
-    if (!original || !confirm(t('Deze aankoop verwijderen?'))) return;
+    if (!original || !(await ask({ title: t('Deze aankoop verwijderen?'), ok: t('Verwijderen'), danger: true }))) return;
     await softDelete(db.purchases, original.id);
     navigate(-1);
   }

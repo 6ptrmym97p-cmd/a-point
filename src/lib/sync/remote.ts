@@ -4,7 +4,7 @@ import type { Remote, RemoteRow } from './engine';
 
 const BUCKET = 'fotos';
 
-/** De kaasplank in je account bij Supabase: sync_push/sync_pull en je foto's in Storage (fotos/<jouw id>/<foto id>). */
+/** De kaasplank in je account bij Supabase: sync_push/sync_pull en je foto’s in Storage (fotos/<jouw id>/<foto id>). */
 export function supabaseRemote(sb: Supabase, userId: string): Remote & { removeAllPhotos(): Promise<void> } {
   async function token(): Promise<string> {
     const tok = await sb.token();
@@ -44,7 +44,7 @@ export function supabaseRemote(sb: Supabase, userId: string): Remote & { removeA
       if (!res.ok) await failed(res, t('Foto ophalen'));
       return res.blob();
     },
-    /** Bij account verwijderen: al je foto's uit Storage (de database mag dat zelf niet). */
+    /** Bij account verwijderen: al je foto’s uit Storage (de database mag dat zelf niet). */
     async removeAllPhotos() {
       const tok = await token();
       for (;;) {
@@ -53,9 +53,9 @@ export function supabaseRemote(sb: Supabase, userId: string): Remote & { removeA
           { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefix: userId, limit: 1000, offset: 0 }) },
           tok,
         );
-        // Geen bucket (de migratie voor de kaasplank draaide niet): dan zijn er ook geen foto's.
+        // Geen bucket (de migratie voor de kaasplank draaide niet): dan zijn er ook geen foto’s.
         if (res.status === 400 || res.status === 404) return;
-        if (!res.ok) await failed(res, t("Foto's opzoeken"));
+        if (!res.ok) await failed(res, t("Foto’s opzoeken"));
         const files = ((await res.json()) as { name: string; id: string | null }[]).filter((f) => f.id);
         if (!files.length) return;
         const del = await sb.raw(
@@ -63,7 +63,7 @@ export function supabaseRemote(sb: Supabase, userId: string): Remote & { removeA
           { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: files.map((f) => `${userId}/${f.name}`) }) },
           tok,
         );
-        if (!del.ok) await failed(del, t("Foto's verwijderen"));
+        if (!del.ok) await failed(del, t("Foto’s verwijderen"));
         if (files.length < 1000) return;
       }
     },

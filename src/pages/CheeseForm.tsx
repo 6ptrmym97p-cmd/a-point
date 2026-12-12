@@ -4,9 +4,10 @@ import { create, db, save } from '../db/db';
 import { removeCheese } from '../db/remove';
 import type { Cheese } from '../db/types';
 import { BUILT_IN, syncUserCatalog } from '../lib/catalog';
+import { canonicalId } from '../lib/catalogOverlay';
 import { findMaker } from '../lib/makers';
 import { t } from '../i18n';
-import { MILK_ANIMALS, MILK_TREATMENTS, milkLabel, STYLES, styleLabel } from '../lib/labels';
+import { MILK_ANIMALS, MILK_TREATMENTS, milkLabel, RINDS, rindLabel, STYLES, styleLabel } from '../lib/labels';
 import { Button, Chip, ChipSelect, Field, Input, Textarea } from '../ui/controls';
 import { Card, Page, Pill, Section } from '../ui/layout';
 import { MakerPicker } from '../ui/MakerPicker';
@@ -29,8 +30,8 @@ export default function CheeseForm() {
   }, [id]);
 
   // Een kaas uit de kaasdatabase: wat de database weet staat vast; alleen lege velden en je eigen gegevens zijn vrij.
-  const entry = draft.catalogId ? BUILT_IN.find((e) => e.id === draft.catalogId) : undefined;
-  const fixed = (k: 'name' | 'country' | 'region' | 'style' | 'milkAnimal' | 'pdo' | 'isGouda') => entry?.[k] !== undefined;
+  const entry = draft.catalogId ? BUILT_IN.find((e) => e.id === canonicalId(draft.catalogId!)) : undefined;
+  const fixed = (k: 'name' | 'country' | 'region' | 'style' | 'rind' | 'milkAnimal' | 'pdo' | 'isGouda') => entry?.[k] !== undefined;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const text = (k: 'name' | 'country' | 'region' | 'notes') => ({
@@ -50,7 +51,7 @@ export default function CheeseForm() {
     const affineur = house('affineur');
     const clean = { ...draft, name: draft.name.trim(), maker, affineur, makerId: findMaker(maker)?.id ?? findMaker(affineur)?.id };
     // Vaste velden altijd terugzetten naar de database, ook als ze ooit anders waren opgeslagen.
-    if (entry) for (const k of ['name', 'country', 'region', 'style', 'milkAnimal', 'pdo', 'isGouda'] as const) if (entry[k] !== undefined) Object.assign(clean, { [k]: entry[k] });
+    if (entry) for (const k of ['name', 'country', 'region', 'style', 'rind', 'milkAnimal', 'pdo', 'isGouda'] as const) if (entry[k] !== undefined) Object.assign(clean, { [k]: entry[k] });
     if (original) {
       const next = { ...original, ...clean } as Cheese;
       await save(db.cheeses, next);
@@ -82,6 +83,7 @@ export default function CheeseForm() {
           <div className="mt-0.5 text-[15px] text-muted">{[entry.region, entry.country && t(entry.country)].filter(Boolean).join(', ')}</div>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {entry.style && <Pill>{styleLabel(entry.style)}</Pill>}
+            {entry.rind && entry.rind !== 'geen' && <Pill>{rindLabel(entry.rind)}</Pill>}
             {entry.milkAnimal && <Pill>{milkLabel(entry.milkAnimal)}</Pill>}
             {entry.pdo && <Pill tone="wax">{t('AOP')}</Pill>}
             {entry.isGouda && <Pill>{t('Goudse kaas')}</Pill>}
@@ -112,9 +114,12 @@ export default function CheeseForm() {
         )}
       </div>
 
-      {!fixed('style') && (
-        <Section title={t('Stijl')}>
-          <ChipSelect options={STYLES} value={draft.style} onChange={(v) => set('style', v)} />
+      {!(fixed('style') && fixed('rind')) && (
+        <Section title={fixed('style') ? t('Korst') : fixed('rind') ? t('Soort') : t('Soort en korst')}>
+          <div className="space-y-3">
+            {!fixed('style') && <ChipSelect options={STYLES} value={draft.style} onChange={(v) => set('style', v)} />}
+            {!fixed('rind') && <ChipSelect options={RINDS} value={draft.rind} onChange={(v) => set('rind', v)} />}
+          </div>
         </Section>
       )}
       <Section title={t('Melk')}>

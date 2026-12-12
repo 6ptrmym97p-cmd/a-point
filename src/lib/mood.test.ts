@@ -6,8 +6,8 @@ const item = (key: string, rest: Partial<MoodItem>): MoodItem => ({ key, name: k
 const ITEMS: MoodItem[] = [
   item('comte', { style: 'hard', milkAnimal: 'koe', country: 'Frankrijk', pdo: true }),
   item('manchego', { style: 'hard', milkAnimal: 'schaap', country: 'Spanje', pdo: true, onBoard: true, tags: ['nootachtig'] }),
-  item('epoisses', { style: 'gewassen-korst', milkAnimal: 'koe', country: 'Frankrijk', pdo: true }),
-  item('valencay', { style: 'witte-korst', milkAnimal: 'geit', country: 'Frankrijk', pdo: true }),
+  item('epoisses', { style: 'zacht', rind: 'gewassen', milkAnimal: 'koe', country: 'Frankrijk', pdo: true }),
+  item('valencay', { style: 'zacht', rind: 'natuurlijk', milkAnimal: 'geit', country: 'Frankrijk', pdo: true }),
   item('roquefort', { style: 'blauw', milkAnimal: 'schaap', country: 'Frankrijk' }),
   item('onbekend', { country: 'Nederland' }),
 ];
@@ -24,8 +24,17 @@ describe('waar heb ik zin in', () => {
   });
 
   it('vraagt naar de korst alleen bij zacht', () => {
-    expect(nextStep(ITEMS, { stevig: 'zacht' })!.step.id).toBe('korst');
+    const korst = nextStep(ITEMS, { stevig: 'zacht' })!;
+    expect(korst.step.id).toBe('korst');
+    expect(korst.options.map((o) => o.value)).toEqual(['gewassen', 'natuurlijk']);
     expect(nextStep(ITEMS, { stevig: 'hard' })!.step.id).toBe('dier');
+  });
+
+  it('zet soorten zonder vaste stevigheid onder iets anders', () => {
+    const more = [...ITEMS, item('mozzarella', { style: 'pasta-filata', milkAnimal: 'buffel' }), item('feta', { style: 'pekel', milkAnimal: 'schaap' })];
+    expect(nextStep(more, {})!.options.at(-1)).toEqual({ value: 'anders', label: 'Iets anders', count: 2 });
+    expect(nextStep(more, { stevig: 'anders' })!.step.id).toBe('soort');
+    expect(filterItems(more, { stevig: 'anders', soort: 'pekel' }).map((i) => i.key)).toEqual(['feta']);
   });
 
   it('laat kazen afvallen die niet passen of waarvan het onbekend is', () => {

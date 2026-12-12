@@ -141,12 +141,12 @@ export async function signOut(everywhere = false): Promise<void> {
 }
 
 /**
- * Account weg: profiel, recensies, volgen en je bewaarde kaasplank (met foto's) online weg, en ook van dit apparaat.
+ * Account weg: profiel, recensies, volgen en je bewaarde kaasplank (met foto’s) online weg, en ook van dit apparaat.
  */
 export async function deleteAccount(): Promise<'alles' | 'profiel'> {
   if (!social) throw new Error(t('Delen staat uit.'));
   const sync = await import('../sync');
-  // Eerst de foto's: Storage ruimt de database niet zelf op.
+  // Eerst de foto’s: Storage ruimt de database niet zelf op.
   await sync.forgetAccount();
   // Dit logt je ook uit (de inlog is weg).
   const result = await social.deleteAccount();

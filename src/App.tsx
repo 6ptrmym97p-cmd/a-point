@@ -6,6 +6,7 @@ import { CatalogDetail } from './pages/Discover';
 import { MakerDetail } from './pages/Makers';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { MemberOnly } from './ui/SignInPrompt';
+import { AskHost } from './ui/Sheet';
 import { WhatsNew } from './ui/WhatsNew';
 import { t } from './i18n';
 
@@ -91,6 +92,7 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
       <WhatsNew />
+      <AskHost />
     </>
   );
 }

@@ -1,14 +1,14 @@
-import { Plus, Search, SlidersHorizontal, SquareCheck, Trash2, X } from 'lucide-react';
+import { Plus, Search, SquareCheck, Trash2, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { type CheeseSummary, useBoard } from '../db/queries';
-import type { MilkAnimal, Style } from '../db/types';
+import type { MilkAnimal, Rind, Style } from '../db/types';
 import { AGE_GROUPS, ageGroup } from '../lib/age';
 import { locale, t, tn } from '../i18n';
 import { cheeseCount, compareNl, normalize } from '../lib/format';
 import { houseOf } from '../lib/house';
-import { MILK_ANIMALS, STYLES } from '../lib/labels';
-import { Button, ChipSelect, Input } from '../ui/controls';
+import { MILK_ANIMALS, RINDS, STYLES } from '../lib/labels';
+import { Button, ChipSelect, FilterButton, FilterPanel, FilterRow, Input, SortPills } from '../ui/controls';
 import { CheeseArt } from '../ui/CheeseArt';
 import { CheeseThumb } from '../ui/CheeseThumb';
 import { EmptyState, Page, Section, Tabs } from '../ui/layout';
@@ -21,7 +21,9 @@ const WishlistTab = lazy(() => import('./Wishlist').then((m) => ({ default: m.Wi
 type Sort = 'recent' | 'score' | 'naam';
 interface Filters {
   style?: Style;
+  rind?: Rind;
   milk?: MilkAnimal;
+  raw?: 'rauw';
   country?: string;
   shop?: string;
   minScore?: string;
@@ -51,6 +53,15 @@ export default function Board() {
     () => [...new Set(board?.summaries.map((s) => s.cheese.country).filter((c): c is string => !!c))].sort(),
     [board],
   );
+  // Alleen de soorten en korsten die op je plank voorkomen.
+  const { styles, rinds, anyRaw } = useMemo(() => {
+    const cheeses = board?.summaries.map((s) => s.cheese) ?? [];
+    return {
+      styles: STYLES.filter((o) => cheeses.some((c) => c.style === o.value)),
+      rinds: RINDS.filter((o) => cheeses.some((c) => c.rind === o.value)),
+      anyRaw: cheeses.some((c) => c.milkTreatment === 'rauw'),
+    };
+  }, [board]);
 
   const list = useMemo(() => {
     if (!board) return [];
@@ -58,7 +69,9 @@ export default function Board() {
     const rows = board.summaries.filter(({ cheese: c, avgRating, shopIds, lastAge, purchases }) => {
       if (q && !normalize([c.name, c.maker, c.affineur, c.region, c.country, ...purchases.map((p) => p.kaasmerkCode)].join(' ')).includes(q)) return false;
       if (filters.style && c.style !== filters.style) return false;
+      if (filters.rind && c.rind !== filters.rind) return false;
       if (filters.milk && c.milkAnimal !== filters.milk) return false;
+      if (filters.raw && c.milkTreatment !== 'rauw') return false;
       if (filters.country && c.country !== filters.country) return false;
       if (filters.shop && !shopIds.includes(filters.shop)) return false;
       if (filters.minScore && (avgRating ?? 0) < Number(filters.minScore)) return false;
@@ -142,27 +155,29 @@ export default function Board() {
               <Search size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
               <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Zoek kaas, maker, regio, batch')} className="pl-11" type="search" />
             </div>
-            <button
-              type="button"
-              aria-label={t('Filters')}
-              onClick={() => setShowFilters((v) => !v)}
-              className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-xl ${showFilters || activeFilters ? 'bg-crust text-white' : 'bg-paper text-crust'}`}
-            >
-              <SlidersHorizontal size={20} />
-              {activeFilters > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 grid h-5 w-5 place-items-center rounded-full bg-wax text-[11px] font-bold text-white">{activeFilters}</span>
-              )}
-            </button>
+            <FilterButton open={showFilters} active={activeFilters} onClick={() => setShowFilters((v) => !v)} />
           </div>
 
           {showFilters && (
-            <div className="mt-2 space-y-4 rounded-card bg-paper p-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
-              <FilterRow label={t('Stijl')}>
-                <ChipSelect scroll options={STYLES} value={filters.style} onChange={(v) => setF('style', v)} />
-              </FilterRow>
-              <FilterRow label={t('Melkdier')}>
+            <FilterPanel>
+              {styles.length > 1 && (
+                <FilterRow label={t('Soort')}>
+                  <ChipSelect scroll options={styles} value={filters.style} onChange={(v) => setF('style', v)} />
+                </FilterRow>
+              )}
+              {rinds.length > 1 && (
+                <FilterRow label={t('Korst')}>
+                  <ChipSelect scroll options={rinds} value={filters.rind} onChange={(v) => setF('rind', v)} />
+                </FilterRow>
+              )}
+              <FilterRow label={t('Dier')}>
                 <ChipSelect scroll options={MILK_ANIMALS} value={filters.milk} onChange={(v) => setF('milk', v)} />
               </FilterRow>
+              {anyRaw && (
+                <FilterRow label={t('Melk')}>
+                  <ChipSelect options={[{ value: 'rauw' as const, label: t('Rauwe melk') }]} value={filters.raw} onChange={(v) => setF('raw', v)} />
+                </FilterRow>
+              )}
               {countries.length > 0 && (
                 <FilterRow label={t('Land')}>
                   <ChipSelect scroll options={countries.map((c) => ({ value: c, label: t(c) }))} value={filters.country} onChange={(v) => setF('country', v)} />
@@ -184,7 +199,7 @@ export default function Board() {
                   <X size={16} /> {t('Wis filters')}
                 </Button>
               )}
-            </div>
+            </FilterPanel>
           )}
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -202,18 +217,7 @@ export default function Board() {
                 <SquareCheck size={16} aria-hidden /> {t('Kiezen')}
               </button>
             </div>
-            <div className="flex gap-1">
-              {SORTS.map((s) => (
-                <button
-                  key={s.value}
-                  type="button"
-                  onClick={() => setSort(s.value)}
-                  className={`h-8 rounded-lg px-3 text-sm font-medium ${sort === s.value ? 'bg-paper text-crust' : 'text-muted hover:text-crust'}`}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
+            <SortPills options={SORTS} value={sort} onChange={setSort} />
           </div>
 
           <Section>
@@ -232,15 +236,6 @@ export default function Board() {
         </>
       )}
     </Page>
-  );
-}
-
-function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div className="mb-2 text-sm font-medium text-muted">{label}</div>
-      {children}
-    </div>
   );
 }
 
